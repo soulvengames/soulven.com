@@ -39,6 +39,31 @@
 .press-contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .press-contact-actions .contact-cta { margin-top: 0; }
 @media (max-width: 575px) { .press-contact-actions { flex-direction: column; } }
+
+/* Quarterly recruitment calls – shared across careers overview and job postings */
+.recruitment-call-panel {
+  margin: 22px 0 12px;
+  padding: 23px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-left: 3px solid #7fc9db;
+  border-radius: 10px;
+  background: rgba(127, 201, 219, 0.065);
+}
+.recruitment-call-panel h3 { margin: 6px 0 14px; font-size: 1.25rem; }
+.recruitment-call-panel p { margin: 12px 0 0; }
+.recruitment-call-heading { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.recruitment-call-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.recruitment-call-item { padding: 12px 14px; border: 1px solid rgba(255,255,255,0.13); border-radius: 8px; }
+.recruitment-call-item span { display: block; margin-bottom: 5px; font-size: 0.8rem; opacity: 0.82; }
+.recruitment-call-item strong { display: block; font-size: 1rem; line-height: 1.5; }
+.recruitment-call-fineprint { font-size: 0.92rem; line-height: 1.6; }
+.job-call-note { margin: 13px 0 16px; padding: 11px 13px; border: 1px solid rgba(255,255,255,0.16); border-radius: 7px; font-size: 0.92rem; line-height: 1.65; }
+.job-call-note strong { font-weight: 700; }
+.modal-call-note { margin: 10px 0 14px; padding: 13px 15px; border-left: 3px solid #7fc9db; background: rgba(127,201,219,0.08); line-height: 1.7; }
+@media (max-width: 767px) {
+  .recruitment-call-panel { padding: 18px 16px; }
+  .recruitment-call-grid { grid-template-columns: 1fr; gap: 9px; }
+}
 </style>
 </head>
 <body>
@@ -235,6 +260,17 @@
 <span class="section-kicker">Careers &amp; Internships</span><h2>Build meaningful interactive products with us.</h2>
 <p>We are an independent studio developing our own games and reliable software solutions for business clients. We value initiative, technical excellence, and thoughtful collaboration. We particularly appreciate candidates who are based near our Frankfurt or Cologne offices and can communicate fluently in both German and English. However, location and language requirements may vary depending on the role. Do you believe to be the right person for Soulven? Send a meaningful unsolicited application to <script>var1="hello",var2="@",var3="soulven.com",document.write(var1+var2+var3);</script>.</p>
 </div>
+<section class="recruitment-call-panel" aria-labelledby="recruitment-calls-title">
+  <span class="recruitment-call-heading">Four application calls per year</span>
+  <h3 id="recruitment-calls-title">Quarterly Application Calls</h3>
+  <div class="recruitment-call-grid" aria-live="polite">
+    <div class="recruitment-call-item"><span>Current call · Accepting applications</span><strong data-recruitment="current-range">Jan – Mar</strong></div>
+    <div class="recruitment-call-item"><span>Review &amp; response period</span><strong data-recruitment="review-month">The following month</strong></div>
+    <div class="recruitment-call-item"><span>Next application call</span><strong data-recruitment="next-range">The following quarter</strong></div>
+  </div>
+  <p class="recruitment-call-fineprint"><strong>Submission deadline:</strong> <span data-recruitment="deadline">Last day of the current quarter</span> (23:59, Berlin time). Applications submitted during a call are reviewed and answered in the <strong>month following the end of that quarter</strong>. Please submit all required documents together: <strong>missing or incomplete documents may result in immediate rejection</strong>, without an opportunity to provide them later.</p>
+  <p class="recruitment-call-fineprint">Our annual call periods are <strong>January–March, April–June, July–September, and October–December</strong>. These dates apply to all positions and unsolicited applications.</p>
+</section>
 <div class="row medium-margin careers-card-row">
 <div class="col-md-6">
 <div class="job-card modern-job-card">
@@ -250,6 +286,8 @@
 <div class="badge-row compact" aria-label="Role skills">
 <span class="soulven-badge">React / Angular</span><span class="soulven-badge">TypeScript</span><span class="soulven-badge">C# / .NET</span><span class="soulven-badge">Unity / Unreal: Plus</span>
 </div>
+<div class="job-call-note"><strong>Application call:</strong> <span data-recruitment="current-label">Current quarter</span> · Apply by <span data-recruitment="deadline">quarter-end</span><br>
+<strong>Review &amp; response:</strong> <span data-recruitment="review-month">Following month</span> · <strong>Next call:</strong> <span data-recruitment="next-label">Next quarter</span></div>
 <button class="soulven-cta primary button-reset" data-toggle="modal" data-target="#modal1">View Details</button>
 </div>
 <div class="modal fade" id="modal1" tabindex="-1" role="dialog" aria-labelledby="lead-programmer" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">
@@ -284,12 +322,17 @@
 <li>Experience with AI-assisted development tools is welcome when paired with thoughtful code review and appropriate data-protection practices.</li>
 </ul>
 <br><h3>APPLICATION PROCESS</h3>
+<p class="modal-call-note"><strong>Current call:</strong> <span data-recruitment="current-range">Current quarter</span><br>
+<strong>Deadline:</strong> <span data-recruitment="deadline">End of the quarter</span>, 23:59 Berlin time<br>
+<strong>Review &amp; response:</strong> <span data-recruitment="review-month">Following month</span><br>
+<strong>Next call:</strong> <span data-recruitment="next-range">Following quarter</span></p>
 <ul>
 <li>Use <strong>WEBFORM:DEVELOPER</strong> in your email subject.</li>
 <li>Include a CV showing employment periods and responsibilities, plus <strong>supporting evidence for at least 2 years of professional experience</strong>.</li>
 <li>Include a portfolio, GitHub link, project case studies or redacted work samples that demonstrate your contribution. Respect existing confidentiality agreements.</li>
 <li>In a short introduction, tell us which technologies you have used professionally, why working across client software and games appeals to you, and which office you can attend at least twice a week.</li>
-<li>Please allow up to 12 weeks for us to review your application. If you have not heard from us within this period, please consider your application unsuccessful.</li>
+<li>We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). <strong>All applications received during a call are reviewed and answered in the month following the end of that quarter.</strong></li>
+<li><strong>Ensure your application is complete when submitted.</strong> Missing required documents or information may lead to immediate rejection without a request for additional materials.</li>
 </ul>
 <br><h3>HOW TO APPLY</h3>
 <p>Send your application and supporting documents to <u><script>var1="hello",var2="@",var3="soulven.com",document.write(var1+var2+var3);</script></u>.</p>
@@ -311,6 +354,8 @@
 <div class="badge-row compact" aria-label="Internship areas">
 <span class="soulven-badge">Unity</span><span class="soulven-badge">3D Art</span><span class="soulven-badge">Frontend</span><span class="soulven-badge">C# / C++</span>
 </div>
+<div class="job-call-note"><strong>Application call:</strong> <span data-recruitment="current-label">Current quarter</span> · Apply by <span data-recruitment="deadline">quarter-end</span><br>
+<strong>Review &amp; response:</strong> <span data-recruitment="review-month">Following month</span> · <strong>Next call:</strong> <span data-recruitment="next-label">Next quarter</span></div>
 <button class="soulven-cta primary button-reset" data-toggle="modal" data-target="#modal3">View Details</button>
 </div>
 <div class="modal fade" id="modal3" tabindex="-1" role="dialog" aria-labelledby="level-designer" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">
@@ -341,9 +386,14 @@
 <li>A small skills-based exercise or portfolio discussion may be part of the selection process.</li>
 </ul>
 <br><h3>APPLICATION PROCESS</h3>
+<p class="modal-call-note"><strong>Current call:</strong> <span data-recruitment="current-range">Current quarter</span><br>
+<strong>Deadline:</strong> <span data-recruitment="deadline">End of the quarter</span>, 23:59 Berlin time<br>
+<strong>Review &amp; response:</strong> <span data-recruitment="review-month">Following month</span><br>
+<strong>Next call:</strong> <span data-recruitment="next-range">Following quarter</span></p>
 <ul>
 <li>Send your CV, portfolio or example work, and a brief note explaining your preferred discipline, availability, internship type and <strong>EU country of residence</strong>.</li>
-<li>Please allow up to 12 weeks for us to review your application. If you have not heard from us within this period, please consider your application unsuccessful.</li>
+<li>We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). <strong>All applications received during a call are reviewed and answered in the month following the end of that quarter.</strong></li>
+<li><strong>Ensure your application is complete when submitted.</strong> Missing required documents or information may lead to immediate rejection without a request for additional materials.</li>
 </ul>
 <br><h3>HOW TO APPLY</h3>
 <p>Send your application to <u><script>var1="hello",var2="@",var3="soulven.com",document.write(var1+var2+var3);</script></u>. Remote arrangements are subject to the applicable administrative and legal requirements.</p>
@@ -547,6 +597,60 @@
 
   updateMdeReleaseStatus();
   setInterval(updateMdeReleaseStatus, 60000);
+})();
+</script>
+<script>
+/* Calculate Soulven's quarterly application calls in the Europe/Berlin calendar. */
+(function () {
+  'use strict';
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function berlinYearMonth() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric'
+    }).formatToParts(new Date());
+    return {
+      year: Number(parts.find(p => p.type === 'year').value),
+      month: Number(parts.find(p => p.type === 'month').value) - 1
+    };
+  }
+
+  function calculateCall() {
+    const now = berlinYearMonth();
+    const quarter = Math.floor(now.month / 3);
+    const first = quarter * 3;
+    const last = first + 2;
+    const nextQuarter = (quarter + 1) % 4;
+    const nextYear = now.year + (quarter === 3 ? 1 : 0);
+    const nextFirst = nextQuarter * 3;
+    const nextLast = nextFirst + 2;
+    const responseMonthIndex = (last + 1) % 12;
+    const responseYear = now.year + (last === 11 ? 1 : 0);
+    const deadlineDay = new Date(Date.UTC(now.year, last + 1, 0)).getUTCDate();
+    return {
+      'current-label': 'Q' + (quarter + 1) + ' ' + now.year,
+      'current-range': 'Q' + (quarter + 1) + ' ' + now.year + ' · 1 ' + months[first] + ' – ' + deadlineDay + ' ' + months[last] + ' ' + now.year,
+      'review-month': fullMonths[responseMonthIndex] + ' ' + responseYear,
+      'next-label': 'Q' + (nextQuarter + 1) + ' ' + nextYear,
+      'next-range': 'Q' + (nextQuarter + 1) + ' ' + nextYear + ' · 1 ' + months[nextFirst] + ' – ' + new Date(Date.UTC(nextYear, nextLast + 1, 0)).getUTCDate() + ' ' + months[nextLast] + ' ' + nextYear,
+      'deadline': deadlineDay + ' ' + months[last] + ' ' + now.year
+    };
+  }
+
+  function updateApplicationCalls() {
+    const call = calculateCall();
+    document.querySelectorAll('[data-recruitment]').forEach(function (element) {
+      const key = element.getAttribute('data-recruitment');
+      if (Object.prototype.hasOwnProperty.call(call, key)) element.textContent = call[key];
+    });
+  }
+
+  updateApplicationCalls();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) updateApplicationCalls();
+  });
+  setInterval(updateApplicationCalls, 60 * 60 * 1000);
 })();
 </script>
 </body>
