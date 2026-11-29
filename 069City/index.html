@@ -95,6 +95,21 @@ body.touch .kb .btn{min-width:4.5em;padding:2px 6px}
 .jbar b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff}
 .jbar u{position:absolute;left:0;top:0;bottom:0;background:var(--gold);opacity:.85}
 #jlSub{display:flex;flex-direction:column;gap:6px}
+#cc{background:rgba(5,6,10,.9);display:grid;place-items:center}
+.ccp{display:flex;gap:14px;align-items:center;justify-content:center}
+#ccC{width:96px;height:120px;image-rendering:crisp-edges;image-rendering:pixelated;background:#1c1f27;border:2px solid #3b414d}
+.ccrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(5.5em,auto) auto;gap:6px;align-items:center;font-size:20px}
+.ccrow .btn{padding:0 12px;font-size:22px}
+.ccrow em{font-style:normal;color:var(--gold);text-align:center;white-space:nowrap}
+.ccpre{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ccpre .btn{padding:2px 0;font-size:18px}
+#ccStory p{margin:0 0 8px;font-size:21px;line-height:1.15}
+#phBtn{font-size:18px;padding:1px 10px}
+#phBtn.new{border-color:var(--gold);color:var(--gold)}
+.sms{display:flex;flex-direction:column;gap:4px;max-height:38vh;overflow:auto;padding:2px}
+.sms div{max-width:82%;padding:3px 9px;border-radius:8px;font-size:19px;line-height:1.1;background:#232833;align-self:flex-start}
+.sms .me{align-self:flex-end;background:#2a2410;border:1px solid var(--gold);color:var(--gold)}
+.sms small{display:block;color:var(--dim);font-size:15px}
 #jlSub:empty{display:none}
 #jlTime{font:16px/1.3 var(--disp);color:var(--gold)}
 .money{color:var(--gold);font-size:25px;letter-spacing:1px}
@@ -279,7 +294,7 @@ body.touch #mid{top:auto;bottom:226px}
           <div class="bar" title="Beziehung"><i id="rel" class="p"></i></div>
         </div>
       </div>
-      <div class="acts"><div id="eye" class="chip">Keine Zeugen</div><div id="alert" class="chip warn" hidden>Polizei ist auf der Hut</div><div id="drunk" class="chip warn" hidden>Besoffen</div><div id="prob" class="chip warn" hidden>Auflagen</div><div id="pf" class="chip" hidden>Pfand: 0</div><button id="menuBtn" class="btn plain" type="button">Menü</button></div>
+      <div class="acts"><div id="eye" class="chip">Keine Zeugen</div><div id="alert" class="chip warn" hidden>Polizei ist auf der Hut</div><div id="drunk" class="chip warn" hidden>Besoffen</div><div id="prob" class="chip warn" hidden>Auflagen</div><div id="pf" class="chip" hidden>Pfand: 0</div><button id="phBtn" class="btn plain" type="button">Handy</button><button id="menuBtn" class="btn plain" type="button">Menü</button></div>
     </div>
     <div id="tr">
       <div class="slab map hw" data-w="map" data-tab="Karte">
@@ -382,6 +397,21 @@ body.touch #mid{top:auto;bottom:226px}
       <div id="jlSub"></div>
       <div class="mgb" id="jlMain"><button id="jlSport" class="btn" type="button">Sport</button><button id="jlQuiz" class="btn" type="button">Quiz</button><button id="jlPee" class="btn plain" type="button">Pinkeln</button><button id="jlSleep" class="btn plain" type="button">Schlafen</button></div>
       <p id="jlHint" style="margin:0;color:var(--dim);font-size:18px">Die Strafe läuft in Echtzeit ab. Sport macht dich fitter, Schlaf bringt Leben zurück. Wer das Quiz besteht, kommt wegen guter Führung sofort raus.</p>
+    </div>
+  </div>
+
+  <div id="cc" class="overlay" hidden>
+    <div class="slab mgp">
+      <div class="mgh"><b id="ccTitle">Wer bist du?</b><span>069 City</span></div>
+      <div id="ccEdit">
+        <div class="ccp"><canvas id="ccC" width="192" height="240"></canvas><canvas id="ccF" class="face big" width="16" height="16"></canvas></div>
+        <div id="ccRows" style="display:grid;gap:5px;margin:8px 0"></div>
+        <p class="jh">Die Herkunft deiner Eltern bestimmt, wie die Banden dich am Anfang sehen. Die Heimatwacht duldet nur, wen sie für deutsch hält.</p>
+        <p class="jh" style="margin-top:6px">Keine Lust? Nimm eine Vorlage:</p>
+        <div id="ccPre" class="ccpre"></div>
+      </div>
+      <div id="ccStory" hidden></div>
+      <div class="mgb"><button id="ccRnd" class="btn plain" type="button">Zufall</button><button id="ccGo" class="btn" type="button">Weiter</button><button id="ccStart" class="btn" type="button" hidden>Los geht es</button></div>
     </div>
   </div>
 
@@ -1009,26 +1039,36 @@ const ODEF={mute:false,mus:70,sfx:80,shake:true,wfx:true,run:false,keys:{}};
 let O=Object.assign({},ODEF);try{O=Object.assign(O,JSON.parse(localStorage.getItem('opt069')||'{}'));}catch(e){}
 if(!O.keys||typeof O.keys!=='object')O.keys={};
 const saveO=()=>{try{localStorage.setItem('opt069',JSON.stringify(O));}catch(e){}};
-const KDEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',hit:'Space',use:'KeyE',veh:'KeyR',w1:'Digit1',w2:'Digit2',w3:'Digit3',w0:'KeyH',kit:'Digit4',pee:'KeyP',menu:'KeyM',mute:'KeyN'};
-const KLAB={up:'Hoch',down:'Runter',left:'Links',right:'Rechts',sprint:'Sprinten',hit:'Zuschlagen / Schießen',use:'Reden / Benutzen / Durchsuchen',veh:'Fahrzeug',w1:'Fäuste',w2:'Baseballschläger',w3:'Pistole',w0:'Waffe einstecken',kit:'Verbandskasten',pee:'Pinkeln',menu:'Menü',mute:'Ton an / aus'};
+const KDEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',hit:'Space',use:'KeyE',veh:'KeyR',w1:'Digit1',w2:'Digit2',w3:'Digit3',w0:'KeyH',kit:'Digit4',pee:'KeyP',phone:'KeyT',menu:'KeyM',mute:'KeyN'};
+const KLAB={up:'Hoch',down:'Runter',left:'Links',right:'Rechts',sprint:'Sprinten',hit:'Zuschlagen / Schießen',use:'Reden / Benutzen / Durchsuchen',veh:'Fahrzeug',w1:'Fäuste',w2:'Baseballschläger',w3:'Pistole',w0:'Waffe einstecken',kit:'Verbandskasten',pee:'Pinkeln',phone:'Handy',menu:'Menü',mute:'Ton an / aus'};
 const KALT={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',ShiftRight:'sprint',KeyJ:'hit',KeyF:'use',Enter:'use',Tab:'menu',Escape:'menu'};
 const keyOf=a=>O.keys[a]||KDEF[a];
 function actOf(code){for(const a in KDEF)if(keyOf(a)===code)return a;return KALT[code]||null;}
 const keyName=c=>c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num '+c.slice(6):({Space:'Leertaste',ShiftLeft:'Umschalt',ShiftRight:'Umschalt rechts',ControlLeft:'Strg',ControlRight:'Strg rechts',AltLeft:'Alt',AltRight:'Alt Gr',ArrowUp:'Pfeil hoch',ArrowDown:'Pfeil runter',ArrowLeft:'Pfeil links',ArrowRight:'Pfeil rechts',Enter:'Eingabe',Backspace:'Rücktaste',Comma:',',Period:'.',Minus:'-'}[c]||c);
 let rebind=null,boomFx=null,nearBin=null;const scorch=[],SR={bin:null,t:0};
 const noMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-const P={x:30.5*T,y:17.3*T,fx:0,fy:1,dir:0,walk:0,hp:100,st:100,money:8320,swing:0,cd:0,inv:0,flash:0,kits:3,sugar:0,isP:true,hunger:75,fit:50,fitTr:0,idleT:0,starveT:0,veh:null,vx:0,vy:0,air:0,gun:0,wep:3,pee:20,energy:100,wet:0,peeT:0,peeR:0,swT:.34,jab:1,wl:{f:0,b:0,g:0},bottles:0,drunk:0,drinks:[],ibuf:[],atkQ:0,fan:false,jersey:false,shootCd:0,moving:false,tired:false,kx:0,ky:0,calm:0,hitDone:true,
+const P={x:30.5*T,y:17.3*T,fx:0,fy:1,dir:0,walk:0,hp:100,st:100,money:8320,swing:0,cd:0,inv:0,flash:0,kits:3,sugar:0,isP:true,sex:0,par:0,hunger:75,fit:50,fitTr:0,idleT:0,starveT:0,veh:null,vx:0,vy:0,air:0,gun:0,wep:3,pee:20,energy:100,wet:0,peeT:0,peeR:0,swT:.34,jab:1,wl:{f:0,b:0,g:0},bottles:0,drunk:0,drinks:[],ibuf:[],atkQ:0,fan:false,jersey:false,shootCd:0,moving:false,tired:false,kx:0,ky:0,calm:0,hitDone:true,
   look:{skin:'#e0ac7e',hair:'#3a2616',hs:0,beard:2,glasses:0,shirt:'#5b4632',top:1,inner:'#2a2d35',pants:'#2b3350',bot:3,shoes:'#1c1c20',acc:0,accC:'#444',bw:.5,h:1,hat:null,hatT:0}};
 const npcs=[],cars=[],pickups=[],parts=[],floats=[];let crates=[];
 const W={lvl:0,cd:0,unseen:0,radio:9,last:{x:0,y:0},lf:null,bust:0,hits:[],spawnT:0,copSees:false,sir:0};
-const S={kos:0,heat:0,busts:0,portions:0,esc:0,carsStolen:0,bikesStolen:0,rap:0,robbed:0,jailT:0,pfand:0,bins:0,boom:0,prob:0,dep:0,viol:false,bails:0,quizOk:0,goodOut:0,given:0,rides:0,alms:0,pants:0,pees:0,peedOn:0,naps:0};
+const S={kos:0,heat:0,busts:0,portions:0,esc:0,carsStolen:0,bikesStolen:0,rap:0,robbed:0,jailT:0,pfand:0,bins:0,boom:0,jobs:0,jobDay:-1,jobName:'',heimIn:0,heimNo:0,prob:0,dep:0,viol:false,bails:0,quizOk:0,goodOut:0,given:0,rides:0,alms:0,pants:0,pees:0,peedOn:0,naps:0};
 const puddles=[],BUSY={t:0,k:''};
 /* Sozialhilfe: Regelbedarf Stufe 1 (563 € im Monat, Stand 2026), ohne Unterkunftskosten, als Tagessatz von einem Dreißigstel */
-const SOZ={reg:563,day:563/30,payDay:-1,total:0,last:null,jobPaid:0,n:0,t0:14};
+const SOZ={reg:563,day:563/30,payDay:-1,total:0,last:null,jobPaid:0,inc:0,mon:0,mInc:0,mCut:0,n:0,t0:14};
+const ST={ch:0},PH={log:[],pend:null,pendT:0,next:rnd(50,80),unread:0,cd:0,hi:0};let BRO='Jonas';
+/* Anrechnung wie in § 11b SGB II, pro Kalendermonat (hier: 30 Spieltage): 100 € frei, darüber bleiben 20 % bis 520 €, 30 % bis 1.000 €, 10 % bis 1.200 € frei */
+function sozFree(m){return Math.min(m,100)+.2*clamp(m-100,0,420)+.3*clamp(m-520,0,480)+.1*clamp(m-1000,0,200);}
+const sozDue=inc=>Math.max(0,Math.round((inc-sozFree(inc)-SOZ.mCut)*100)/100);
+function sozMonth(){const mo=Math.floor(ENV.day/30);if(mo!==SOZ.mon){SOZ.mon=mo;SOZ.mInc=0;SOZ.mCut=0;}}
 function sozPay(){
-  const earn=S.portions-SOZ.jobPaid;SOZ.jobPaid=S.portions;const cut=Math.round(Math.max(0,earn-100/30)*.8*100)/100,pay=Math.max(0,Math.round((SOZ.day-cut)*100)/100);
-  SOZ.last={earn,cut,pay};SOZ.payDay=ENV.day;SOZ.total+=pay;SOZ.n++;P.money+=pay;sfx.coin();toast(`Sozialhilfe: Tagessatz von ${fmt(pay)} € ausgezahlt.`+(SOZ.n===1?' Die Rechnung steht im Menü unter „Arbeit“.':cut>0?` Vom gemeldeten Lohn wurden ${fmt(cut)} € angerechnet.`:''));
+  sozMonth();const earn=SOZ.inc+(S.portions-SOZ.jobPaid);SOZ.jobPaid=S.portions;SOZ.inc=0;SOZ.mInc+=earn;
+  const due=sozDue(SOZ.mInc),cut=Math.min(Math.round(SOZ.day*100)/100,due),pay=Math.max(0,Math.round((SOZ.day-cut)*100)/100);SOZ.mCut+=cut;
+  SOZ.last={earn,cut,pay,rest:Math.round((due-cut)*100)/100};SOZ.payDay=ENV.day;SOZ.total+=pay;SOZ.n++;P.money+=pay;sfx.coin();toast(pay>0?`Sozialhilfe: Tagessatz von ${fmt(pay)} € ausgezahlt.`+(SOZ.n===1?' Die Rechnung steht im Menü unter „Arbeit“.':cut>0?` Vom gemeldeten Lohn wurden ${fmt(cut)} € angerechnet.`:''):'Sozialhilfe: Heute gibt es nichts – dein gemeldeter Lohn wurde angerechnet.');
 }
+const JOBS=[['Flyer verteilen am Hauptbahnhof',2,12,8,0],['Grünanlagen im Parkring säubern',3,20,13,1],['Umzugshelfer im Bonzenviertel',4,32,20,4]],WAGE=13.9;
+function jobStart(i){const j=JOBS[i];BUSY.t=5;BUSY.k='job';BUSY.j=j;S.jobDay=ENV.day;P.vx=P.vy=0;P.swing=0;toast(`Du arbeitest: ${j[0]} (${j[1]} Stunden).`);}
+function jobDone(){const j=BUSY.j,pay=Math.round(j[1]*WAGE*100)/100,oh=ENV.h;ENV.h=(oh+j[1])%24;if(ENV.h<oh)ENV.day++;P.energy=Math.max(0,P.energy-j[2]);P.hunger=Math.max(0,P.hunger-j[3]);P.pee=Math.min(95,P.pee+15);P.fit=Math.min(100,P.fit+j[4]);
+  P.money+=pay;SOZ.inc+=pay;S.jobs++;S.jobName=j[0];sfx.win();toast(`Feierabend: ${fmt(pay)} € bar auf die Hand. ${sozDue(SOZ.mInc+SOZ.inc)>0?'Das Amt rechnet einen Teil auf deine nächsten Tagessätze an.':'Der Lohn liegt noch im Freibetrag.'}`);}
 function updSoz(dt){if(SOZ.payDay<0){SOZ.t0-=dt;if(SOZ.t0<=0)sozPay();}else if(ENV.day>SOZ.payDay&&ENV.h>=8)sozPay();}
 const WLV=[0,8,20,40,70],WNAME={f:'Fäuste',b:'Baseballschläger',g:'Pistole'};
 const wlv=k=>{let l=1;for(let i=1;i<WLV.length;i++)if(P.wl[k]>=WLV[i])l=i+1;return l;},wmul=k=>1+.1*(wlv(k)-1);
@@ -1041,6 +1081,7 @@ const GANGS={
  kaiser:{name:'Kaiser-Clique',col:'#d8343a',rep:10,turf:[16,24,28,16],where:'Bahnhofsviertel',barks:['Falsches Viertel, Kollege!','Das ist Kaiser-Revier!']},
  hafen:{name:'Hafen-Crew',col:'#2f7de0',rep:-30,turf:[0,58,44,14],where:'Wursthafen',barks:['Der Hafen ist dicht für dich!','Schnappt ihn euch!']},
  turm:{name:'Turm-Syndikat',col:'#e8c23a',rep:0,turf:[80,24,16,16],where:'Bonzenviertel',barks:['Das wird teuer für Sie.','Sicherheitsdienst!']},
+ heim:{name:'Heimatwacht',col:'#b08a52',rep:-10,barks:['Verschwinde aus unserem Viertel!','Hier hast du nichts verloren!']},
  solo:{name:'Brenners Leute',col:'#999',rep:-100,hidden:true,barks:['Hau ab, Laufbursche!','Der gehört uns!']},
  crim:{name:'Kriminelle',col:'#888',rep:-100,hidden:true,barks:['Hey! Stehen bleiben!','Na, wen haben wir denn da?','Der läuft uns nicht weg!']}};
 const SKIN=['#f6d7bd','#f0c9a0','#e3b088','#d09a6a','#b97f52','#96623c','#70462a','#4f3120'],HAIR=['#17130f','#2a1d14','#4a2f1b','#6b4423','#8a5a2b','#b98a4a','#d9bb7a','#a23b22','#8a8a8f','#d8d8dc'],
@@ -1073,7 +1114,8 @@ const LOOKS={
  kaiser:()=>mkLook({shirt:'#c0282d',top:pick([0,1,2,5]),pants:pick(['#1f2430','#16161a','#3a3f4a']),acc:pick([0,0,3]),accC:'#16161a'}),
  hafen:()=>mkLook({shirt:'#2a62b8',top:pick([0,2,5]),pants:pick(['#3a3f4a','#2b3350','#5a4a3a']),hat:'#1a2a40',hatT:pick([1,2]),acc:0}),
  turm:()=>mkLook({shirt:'#23252d',top:6,pants:'#23252d',bot:0,tie:'#e8c23a',shoes:'#1c1c20',hat:null,hatT:0,acc:0,beard:pick([0,0,1,3]),hs:pick([0,1,6,7])}),
- solo:()=>mkLook({shirt:'#2d2f36',top:pick([1,2]),pants:'#3a3f4a',bot:0,acc:0})};
+ solo:()=>mkLook({shirt:'#2d2f36',top:pick([1,2]),pants:'#3a3f4a',bot:0,acc:0}),
+ heim:()=>mkLook({shirt:pick(['#2f3a2a','#23252d','#3a3a2a']),top:1,inner:'#e9e4d6',pants:pick(['#3a3f4a','#2b3350']),bot:0,shoes:'#1c1c20',hs:pick([6,6,0]),beard:pick([0,0,1]),hat:null,hatT:0,acc:0,glasses:0})};
 const FOOD={PIZZA:'ein Stück Pizza',DOENER:'einen Döner',BACKSTUBE:'eine Brezel',CAFE:'ein Stück Kuchen',KIOSK:'eine Bockwurst',EBBELWOI:'Handkäs mit Musik'},spots=[];let nearSpot=null;
 function populate2(){
   for(const b of BUILD){if(!FOOD[b[5]])continue;const x=(b[0]+b[2]/2)*T,y=(b[1]+b[3])*T+7;if(!blocked(x,y))spots.push({x,y,name:b[5],item:FOOD[b[5]]});}
@@ -1112,6 +1154,7 @@ function populate(){
   gm('kaiser',24.5,38.6);gm('kaiser',34.5,39.3,1);gm('kaiser',36.5,24.6);gm('kaiser',16.6,33.5);
   gm('hafen',10.5,61.5,1);gm('hafen',17.5,62.5);gm('hafen',38.5,60.6);gm('hafen',-30.5,61.5);gm('hafen',-12.5,63.2,1);
   gm('turm',88.5,30.5);gm('turm',89,34.5,1);gm('turm',84.5,33.6);
+  gm('heim',58.5,-13.5);gm('heim',62.5,-13.5);gm('heim',68.5,-13.5);gm('heim',52.5,-13.5);
   mk('npc',35.3,11.6,{id:'kalle',name:'Kalle „Der Fuchs“',role:'Informant · Hbf',sits:true,sit:true,fixed:true,look:{skin:'#d9a57c',hair:'#8a8378',hs:0,beard:2,shirt:'#5a4a36',top:3,pants:'#3f3a34',hat:'#6b6b3a',hatT:2,acc:3,accC:'#7a2f2f'},state:'idle'});
   mk('npc',39.6,15.7,{id:'henni',name:'Henni',role:'Imbisswirtin · Hbf',fixed:true,look:{skin:'#f0c9a0',hair:'#c9a15a',hs:8,shirt:'#a8322d',pants:'#2b3350',apron:true},state:'idle'});
   mk('npc',41.5,38.7,{id:'kaiserin',name:'Die Kaiserin',role:'Chefin der Kaiser-Clique',fixed:true,hp:3,look:{skin:'#c68c5a',hair:'#16161a',hs:2,shirt:'#c0282d',top:1,inner:'#16161a',pants:'#16161a',glasses:2,h:1},state:'idle'});
@@ -1133,8 +1176,9 @@ function sOut(){if(!SG){SG=AC.createGain();SG.gain.value=O.sfx/100;SG.connect(AC
 function setMute(v){mute=O.mute=!!v;saveO();if(!v)audioOn();else if(ENV.rainG)try{ENV.rainG.gain.value=0;}catch(e){}}
 function audioOn(){if(AC||mute)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
 /* Eigene Komposition: düsterer 16-Bit-Beat in f-Moll, ruhig im Alltag, treibend bei Fahndung */
-const MU={on:true,step:0,next:0,g:null,nb:null};
-const NF={F1:43.65,C2:65.41,Db2:69.3,F2:87.31,Ab2:103.83,C3:130.81,Db3:138.59,E3:164.81,F3:174.61,G3:196,Ab3:207.65,Bb3:233.08,C4:261.63,Db4:277.18,Eb4:311.13,F4:349.23,G4:392,Ab4:415.3,C5:523.25};
+const MU={on:true,step:0,next:0,g:null,nb:null,st:0};
+const NF={F1:43.65,C2:65.41,Db2:69.3,F2:87.31,Ab2:103.83,C3:130.81,Db3:138.59,E3:164.81,F3:174.61,G3:196,Ab3:207.65,Bb3:233.08,C4:261.63,Db4:277.18,Eb4:311.13,F4:349.23,G4:392,Ab4:415.3,C5:523.25,Eb2:77.78,Bb2:116.54,Eb3:155.56};
+const RADIO=['Stadtklang – passt sich der Lage an','Radio 069 – Beats','Mein-Welle – Oldies','Radio aus'],OLD=[{b:'Ab2',c:['Ab3','C4','Eb4']},{b:'F2',c:['Ab3','C4','F4']},{b:'Db2',c:['F3','Ab3','Db4']},{b:'Eb2',c:['G3','Bb3','Eb4']}];
 const MBAR=[{b:'F2',c:['Ab3','C4','F4']},{b:'F2',c:['Ab3','C4','Eb4']},{b:'Db2',c:['F3','Ab3','Db4']},{b:'C2',c:['E3','G3','C4']}];
 const MMEL=[[[0,'C4',3],[6,'Ab3',2],[8,'Bb3',2],[12,'F3',4]],[[12,'Ab3',2],[14,'C4',2]],[[0,'Db4',3],[6,'C4',2],[8,'Ab3',2],[12,'F3',4]],[[0,'G3',4],[8,'E3',4],[14,'G3',2]]];
 function mNote(f,t,d,type,vol,to){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MU.g);o.start(t);o.stop(t+d+.03);}
@@ -1144,7 +1188,7 @@ function musicTick(){
   try{
     if(!MU.g){MU.g=AC.createGain();MU.g.gain.value=.55*O.mus/100;MU.g.connect(AC.destination);const n=AC.sampleRate*.4|0;MU.nb=AC.createBuffer(1,n,AC.sampleRate);const a=MU.nb.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;MU.next=AC.currentTime+.1;}
     const now=AC.currentTime;if(MU.next<now-.3)MU.next=now+.05;
-    const chase=W.lvl>0&&mode==='play',hot=W.lvl>=3,sl=60/(chase?(hot?152:138):84)/4;
+    const chase=W.lvl>0&&mode==='play',hot=W.lvl>=3,sl=60/(chase?(hot?152:138):MU.st===1?98:MU.st===2?112:84)/4;
     while(MU.next<now+.18){const t=MU.next,st=MU.step&15,bar=(MU.step>>4)&3,B=MBAR[bar],bf=NF[B.b];
       if(chase){
         if((st&3)===0||st===14)mNote(120,t,.12,'sine',.11,40);
@@ -1153,6 +1197,18 @@ function musicTick(){
         mNote(((st&3)===3?bf*2:bf),t,sl*.9,'sawtooth',.03);
         if((st&1)===0)mNote(NF[B.c[(st>>1)%3]]*((st&8)?2:1),t,sl*1.6,'square',.018);
         if(st===0&&W.lvl>=2)mNote(NF.C5,t,sl*6,'square',.014,NF.F4);
+      }else if(MU.st===3){
+      }else if(MU.st===1){
+        if(st===0||st===6||st===10)mNote(115,t,.15,'sine',.1,38);
+        if(st===4||st===12){mNoise(t,.11,.045,1000);mNote(180,t,.05,'triangle',.03,110);}
+        if((st&1)===0)mNoise(t,.03,.011,6500);
+        if(st===0||st===3||st===6||st===11)mNote(bf,t,sl*1.6,'sawtooth',.028);
+        if(st===8)mNote(NF[B.c[2]],t,sl*3,'square',.014);if(st===14)mNote(NF[B.c[1]],t,sl*1.5,'square',.012);
+      }else if(MU.st===2){const Q=OLD[bar],qb=NF[Q.b];
+        if((st&3)===0)mNote((st&4)?qb*1.5:qb,t,sl*2.2,'triangle',.06);
+        if((st&3)===2){for(const c of Q.c)mNote(NF[c],t,sl*1.4,'triangle',.016);mNoise(t,.03,.008,6000);}
+        if(st===0||st===8)mNote(100,t,.12,'sine',.06,45);
+        if(st===4||st===6||st===12||st===15)mNote(NF[Q.c[(st>>1)%3]]*2,t,sl*1.8,'square',.012);
       }else{
         if(st===0||st===10)mNote(110,t,.16,'sine',.09,38);
         if(st===8)mNoise(t,.12,.03,1200);
@@ -1849,14 +1905,14 @@ function drawScreen(g,x,y){
 /* ================= BANDENKRIEGE: Wer kontrolliert welches Viertel ================= */
 const DNAMES=['Gockel','Hbf','Messer','Bösleut','Bahnhofsviertel','Parkring','Bonzenviertel','Bösleutviertel','Innenstadt','Skypleite Plaza','Wursthafen','Meinufer','Dribbdebach','Wild-Westend','Osterend','Nordpol'];
 const DPT={Gockel:[6,18.5],Hbf:[30,18],Messer:[62,17],'Bösleut':[10,38.5],Bahnhofsviertel:[30,38.5],Parkring:[62,38.5],Bonzenviertel:[88,24.6],'Bösleutviertel':[30,54.6],Innenstadt:[62,54.6],'Skypleite Plaza':[88,54.6],Wursthafen:[20,61.5],Meinufer:[70,61.5],Dribbdebach:[60,82.5],'Wild-Westend':[-10,38.5],Osterend:[104,38.5],Nordpol:[60,-13.5]};
-const TURF={Bahnhofsviertel:'kaiser','Bösleut':'kaiser',Wursthafen:'hafen','Bösleutviertel':'hafen',Bonzenviertel:'turm','Skypleite Plaza':'turm'},HQ={kaiser:'Bahnhofsviertel',hafen:'Wursthafen',turm:'Bonzenviertel'};
+const TURF={Bahnhofsviertel:'kaiser','Bösleut':'kaiser',Wursthafen:'hafen','Bösleutviertel':'hafen',Bonzenviertel:'turm','Skypleite Plaza':'turm',Nordpol:'heim'},HQ={kaiser:'Bahnhofsviertel',hafen:'Wursthafen',turm:'Bonzenviertel',heim:'Nordpol'};
 const ADJ={};let turfCv=null;
 (function(){for(const d of DNAMES)ADJ[d]=new Set();for(let y=Y0+2;y<Y1-4;y+=2)for(let x=X0+2;x<X1-4;x+=2){const a=district(x,y);for(const b of [district(x+2,y),district(x,y+2)])if(a!==b&&ADJ[a]&&ADJ[b]){ADJ[a].add(b);ADJ[b].add(a);}}})();
 const WAR={next:rnd(110,170),act:false,d:'',att:'',def:null,t:0,end:0,sq:[],sim:false,log:[]};
 function turfOf(tx,ty){const d=district(tx,ty);return d==='Präsidium'?'cop':TURF[d]||null;}
 function turfPaint(){turfCv=mkc(MW,MH);const g=turfCv.getContext('2d');for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const k=TURF[district(x,y)];if(!k)continue;const t=tiles[I(x,y)];if(t===WA||t===FR)continue;g.fillStyle=GANGS[k].col;g.fillRect(x+OX,y+OY,1,1);}}
 function warStart(){
-  const gs=['kaiser','hafen','turm'].sort(()=>Math.random()-.5);let att=null,d=null;
+  const gs=['kaiser','hafen','turm','heim'].sort(()=>Math.random()-.5);let att=null,d=null;
   for(const g of gs){const cand=new Set();for(const o of DNAMES)if(TURF[o]===g)for(const a of ADJ[o])if(TURF[a]!==g&&DPT[a]&&HQ[TURF[a]]!==a)cand.add(a);const c=[...cand];if(c.length){att=g;d=pick(c);break;}}
   if(!att){WAR.next=60;return;}
   let def=TURF[d]||null;if(!def&&Math.random()<.55){const o=gs.find(g=>g!==att&&[...ADJ[d]].some(a=>TURF[a]===g));if(o)def=o;}
@@ -2285,6 +2341,7 @@ function updPlayer(dt){
   if(BUSY.t>0){BUSY.t-=dt;P.inv=.3;P.moving=false;P.act=0;
     if(BUSY.t<=0){BUSY.t=0;const k=BUSY.k;BUSY.k='';
       if(k==='wc'){P.pee=0;P.wet=0;toast('Erleichtert.');tone(420,.25,'sine',.02,200);}
+      else if(k==='job')jobDone();
       else{P.energy=100;P.st=stMax();P.hunger=Math.max(5,P.hunger-8);P.pee=Math.min(95,P.pee+18);S.naps++;const oh=ENV.h;ENV.h=(oh+3)%24;if(ENV.h<oh)ENV.day++;
         let msg='Ausgeschlafen. Drei Stunden sind vergangen.';if(ENV.dark>.6&&P.money>10&&Math.random()<.15){const q=Math.min(20,Math.max(2,Math.round(P.money*.02)));P.money-=q;msg+=` Jemand hat dir im Schlaf ${fmt(q)} € aus der Tasche gezogen.`;}toast(msg);}}
     return;}
@@ -2352,10 +2409,13 @@ function updPlayer(dt){
 /* ================= MISSIONS ================= */
 const MS={m1:{title:'Offene Rechnungen',who:'Henni',where:'Imbiss am Hauptbahnhof',pay:1500,txt:'Viktor Brenner schuldet Henni 15.000 €. Finde ihn und treibe das Geld ein.'},
   m2:{title:'Lieferung am Wursthafen',who:'Die Kaiserin',where:'Kaiserstraße, Ecke Gockelanlage',pay:2000,txt:'Die Hafen-Crew hat eine Kiste der Kaiser-Clique abgefangen. Hol sie vom Pier zurück.'},
-  m3:{title:'Mia in Not',who:'Mia',where:'Wasserhäuschen am Parkring',pay:800,txt:'Das Turm-Syndikat will Schutzgeld von Mias Wasserhäuschen. Vertreibe die Eintreiber.'}};
-let A=null;const done={m1:false,m2:false,m3:false};
+  m3:{title:'Mia in Not',who:'Mia',where:'Wasserhäuschen am Parkring',pay:800,txt:'Das Turm-Syndikat will Schutzgeld von Mias Wasserhäuschen. Vertreibe die Eintreiber.'},
+  m4:{title:'Bruderherz',who:'Die Kaiserin',where:'Skypleite Plaza',pay:2500,txt:'Das Turm-Syndikat hält deinen Bruder im Skypleite Plaza fest, bis seine Schulden bezahlt sind. Hol ihn raus.'}};
+let A=null;const done={m1:false,m2:false,m3:false,m4:false};
 const by=id=>npcs.find(n=>n.id===id),by0=by;
 function startM(id,opt){A=Object.assign({id,step:0,kos:0},opt);toast('Neuer Auftrag: '+MS[id].title);sfx.quest();
+  if(id==='m4'){A.boss=mk('gang',89.5,55.2,{gang:'turm',mission:'m4',boss:true,hot:false,hp:4,dmg:10,look:mkLook({shirt:'#23252d',top:6,tie:'#e8c23a',pants:'#23252d',bot:0,skin:'#f0c9a0',hair:'#8a8a8f',hs:7,beard:0,glasses:1,hat:null,hatT:0,acc:0,h:1}),state:'idle',sight:110,leash:420,name:'Der Notar',bark:'Die Schulden Ihres Bruders sind jetzt Ihre. Meine Herren!'});
+    [[86.5,55.4,0],[92.5,55.4,1],[89.5,56.6,0]].forEach(q=>mk('gang',q[0],q[1],{gang:'turm',mission:'m4',hot:false,armed:!!q[2],hp:2,look:LOOKS.turm(),state:'idle',sight:110,leash:420,name:'Sicherheitsdienst'}));}
   if(id==='m2'){crates=[[21,67],[24,68],[28,67],[31,68],[32,66]].map(c=>({x:c[0],y:c[1],broken:false}));for(const c of crates)solid[I(c.x,c.y)]=1;A.need=2+(Math.random()*3|0);A.broke=0;A.pkg=false;
     [[23,66],[27.5,67.5],[30.5,66.5],[22.5,64.5]].forEach((p,i)=>mk('gang',p[0],p[1],{gang:'hafen',mission:'m2',hot:true,armed:i===3,hp:2,look:LOOKS.hafen(),state:'idle',sight:80,leash:420,name:'Wache',bark:pick(GANGS.hafen.barks)}));}
   if(id==='m3'){[[58.5,39.3],[59.5,38.6],[61,39.3]].forEach((p,i)=>{const e=mk('gang',p[0],p[1],{gang:'turm',mission:'m3',hot:true,hp:2,look:LOOKS.turm(),state:'fight',leash:600,name:'Eintreiber',said:i?1:0});e.target=P;if(!i)say(e,'Zahltag am Wasserhäuschen!',3);});
@@ -2371,12 +2431,14 @@ function endM(ok,msg){
   for(let i=pickups.length-1;i>=0;i--)if(pickups[i].m===id)pickups.splice(i,1);
   if(id==='m2'){for(const c of crates)solid[I(c.x,c.y)]=0;crates=[];}
   A=null;
-  if(ok){done[id]=true;P.money+=MS[id].pay;banner('AUFTRAG ERLEDIGT  +'+fmt(MS[id].pay)+' €');sfx.win();if(done.m1&&done.m2&&done.m3)setTimeout(()=>toast('Alle drei Aufträge der Demo erledigt. 069 City gehört dir – vorerst.'),4500);}
-  else{toast('Auftrag gescheitert: '+msg+' Hol ihn dir neu ab.',true);}
+  if(ok){done[id]=true;P.money+=MS[id].pay;banner('AUFTRAG ERLEDIGT  +'+fmt(MS[id].pay)+' €');sfx.win();if(id!=='m4'&&done.m1&&done.m2&&done.m3)setTimeout(()=>toast('Alle drei Aufträge erledigt. Das Viertel redet über dich.'),4500);}
+  else{toast('Auftrag gescheitert: '+msg+' Hol ihn dir neu ab.',true);if(id==='m4'){ST.ch=2;const b=by('bro');if(b)b.gone=true;}}
 }
 const failM=msg=>endM(false,msg);
 function onKO(v){
   if(!A||v.mission!==A.id)return;
+  if(A.id==='m4'&&v.boss){A.step=2;for(const e of npcs)if(e.mission==='m4'&&!e.boss&&e.ko<=0){e.hot=false;e.state='return';e.target=null;say(e,'Der Notar liegt! Rückzug!',2.4);}
+    mk('npc',88.5,54.7,{id:'bro',name:BRO,role:'Dein Bruder',fixed:true,look:fixLook(Object.assign({},P.look,{shirt:'#3a6ea5',top:2,hat:null,hatT:0,acc:0,beard:P.sex===1?0:1,hs:P.sex===1?7:P.look.hs===6?0:P.look.hs})),state:'idle'});toast(`Der Notar ist erledigt. ${BRO} kommt aus dem Plaza – sprich mit ihm.`);}
   if(A.id==='m1'&&v.boss){pickups.push({x:v.x+6,y:v.y+4,type:'bag',m:'m1'});toast('Brenner liegt. Schnapp dir den Geldkoffer.');}
   if(A.id==='m2'&&!v.counted){v.counted=true;A.kos++;}
   if(A.id==='m3'){
@@ -2397,6 +2459,7 @@ function onPickup(p){
 function updMission(dt){
   for(let i=npcs.length-1;i>=0;i--){const e=npcs[i];if(e.gone||(e.despawn&&dist(e,P)>300))npcs.splice(i,1);}
   if(!A)return;
+  if(A.id==='m4'&&A.step===0&&Math.hypot(P.x-89.5*T,P.y-56.5*T)<120){A.step=1;for(const e of npcs)if(e.mission==='m4')e.hot=true;}
   if(A.id==='m2'){if(A.step===0&&P.x<44*T&&P.y>58.5*T)A.step=1;if(A.step===1&&A.kos>=4&&A.pkg){A.step=2;toast('Alles erledigt. Zurück zur Kaiserin.');}}
   if(A.id==='m3'&&A.step===1){const b=A.boss;if(b.ko<=0&&(b.arrived||Math.hypot(b.x-92.5*T,b.y-35.5*T)<14))failM('Der Makler ist in den Turm entkommen.');}
 }
@@ -2405,6 +2468,7 @@ function objectives(){
   if(!A)return null;
   if(A.id==='m1')return [['Finde Hinweise zu Viktor Brenner',A.step>0],['Treibe 15.000 € ein',A.step>1],['Bring das Geld zu Henni',false]];
   if(A.id==='m2')return [['Gehe zum Hafen'+(A.step===0?' ('+km(Math.hypot(P.x-27*T,P.y-62*T))+')':''),A.step>0],[`Schalte die Wachen aus (${A.kos}/4)`,A.kos>=4],['Zerschlage Kisten, finde die Lieferung',!!A.pkg],['Bring die Lieferung zur Kaiserin',false]];
+  if(A.id==='m4')return [['Geh zum Skypleite Plaza'+(A.step===0?' ('+km(Math.hypot(P.x-89.5*T,P.y-56.5*T))+')':''),A.step>0],['Schalte den Notar aus',A.step>1],['Sprich mit '+BRO,false]];
   return [[`Vertreibe die Eintreiber (${Math.min(3,A.kos)}/3)`,A.kos>=3||A.step>1],['Stoppe den Makler vor dem Turm',A.step>1],['Sprich mit Mia',false]];
 }
 function nearest(list){let b=null,bd=1e9;for(const e of list){const d=dist(e,P);if(d<bd){bd=d;b=e;}}return b;}
@@ -2414,6 +2478,7 @@ function target(){
   if(A.id==='m2'){if(A.step===0)return {x:27*T,y:62*T};if(A.step===2)return by('kaiserin');
     const g=nearest(npcs.filter(n=>n.mission==='m2'&&!n.counted));if(g)return g;const p=pickups.find(q=>q.type==='pkg');if(p)return p;
     const c=nearest(crates.filter(c=>!c.broken).map(c=>({x:c.x*T+8,y:c.y*T+8})));return c||by('kaiserin');}
+  if(A.id==='m4')return A.step===0?{x:89.5*T,y:56.5*T}:A.step===1?A.boss:by('bro');
   if(A.step===0)return nearest(npcs.filter(n=>n.mission==='m3'&&!n.boss&&n.ko<=0))||A.boss;if(A.step===1)return A.boss;return Mia.e;
 }
 
@@ -2435,9 +2500,15 @@ const sayL=(e,t)=>say(e,t,1.8+t.length*.045);
 const gangHostile=e=>e.kind==='gang'&&(e.state==='fight'||!!e.flee||e.aggro>0||(e.mission?e.hot:GANGS[e.gang].rep<=-20));
 function chat(e){
   if(e.chatCd>0)return;e.chatCd=.8;sfx.ui();
+  if(e.kind==='gang'&&e.gang==='heim'&&!e.mission&&!e.war&&!P.par&&!S.heimIn&&!S.heimNo&&!gangHostile(e)){e.name=e.name||'Heimatwacht';e.role='Rechtsextremer Schläger';
+    return dlg(e,'Lauernd',[['Heimatwacht','Du bist doch von hier. Deutsche Eltern, oder? Solche wie dich suchen wir. Lauf mit uns, dann gehört dir der Nordpol mit.']],[
+      {t:'Mit Nazis lauf ich nicht.',s:'Die Heimatwacht wird dein Feind · im Viertel spricht sich das herum',f:()=>{closeDlg();S.heimNo=1;GANGS.heim.rep=-50;GANGS.kaiser.rep=Math.min(100,GANGS.kaiser.rep+5);Mia.rel=Math.min(100,Mia.rel+3);say(e,'Dann verschwinde. Sofort.',2.4);}},
+      {t:'Ich lauf mit.',s:'Beitritt · Mia verlässt dich, Kaiser-Clique und Hafen-Crew werden zu Feinden',f:()=>{closeDlg();GANGS.heim.rep=40;}},
+      bye('Ich überleg es mir.','Du gehst weiter.')]);}
   const own=e.kind==='gang'&&TALK[e.gang]?e.gang:null,pool=e.pool?e.pool:e.kind==='civ'&&e.kiez?'kiez':e.kind==='cop'?'cop':e.kind==='fan'?(e.team==='m'?'fans':'pass'):own||(e.kind==='gang'?'pass':'stand');
   if(!TALK.kiez){TALK.kiez=['Bruder, der Döner bei Baba ist stabil. Wallah.','Yallah, ich muss los, die S-Bahn wartet nicht. Na ja. Doch. Immer.','Ey Gude! Alles fit bei dir, Bruder?','Lan, hast du gesehen, was der Kaffee im Skypleite Plaza kostet? Haram.','Mashallah, schöner Abend heute, oder?','Meine Oma sagt immer: Erst essen, dann reden. Hast du schon gegessen?','Wallah, die Meintracht holt dieses Jahr was. Inshallah.','Abi, pass auf dein Handy auf hier. Nur gut gemeint.','Tamam, tamam, ich komm ja schon … Sorry, Telefon.','Hajde, schönen Tag dir noch!','Bruder, ich schwör, ich hab die Bahn nur um eine Sekunde verpasst.','Kein Para, kein Problem. Hauptsache gesund, sag ich immer.','Habibi, du siehst müde aus. Trink einen Çay.','Im Gockel bin ich aufgewachsen. Beste Ecke, lass dir nix erzählen.','Vallah, die Mieten hier. Mein Cousin zieht jetzt nach Ochsenbach.','Mein Vater hat dreißig Jahre am Flughafen gearbeitet. Ehrenmann.','Moruk, früher war hier alles billiger. Aber auch nicht besser.','Chabo, lass den Schläger stecken, die Polizei guckt schon.','Bei K.Tran die Suppe, Bruder. Die heilt alles.','Ich lern gerade für die Meisterprüfung. Drück mir die Daumen, ja?','Çüş, hast du das Auto da gesehen? Eines Tages, inshallah.','Meine Schwester studiert Jura. Die verklagt euch alle, wallah.','Safe, Bruder. Man sieht sich.','Khalas, genug gearbeitet für heute.','Kennst du Aldo? Der macht Pizza wie in Neapel. Der ist ja auch aus Neapel.','Ei Gude wie? Klar sag ich das, ich bin Frankfurter, Bruder.','Mein Onkel hat den Kiosk an der Ecke. Sag einen Gruß von mir.','Helal verdient, helal ausgegeben. So läuft das.','Der Babo vom Viertel? Das ist meine Mutter. Wallah.','Ein Tipp: Am Bahnhof nie die Geschichte mit der Fahrkarte glauben.','Abla, komm, wir verpassen die Bahn! … Sorry, meine Schwester.','Kardeş, die Toilette am Bahnhof kostet fünfzig Cent. Fünfzig!'];
     TALK.kiezp=['Keine Zeit, Bruder!','Yallah, yallah!','Später, Abi!','Sorry, lan, muss los.','Wallah, ich bin spät dran.','Tamam, tschüss!','Hajde, ciao!','Nicht jetzt, Habibi.','Bin am Telefon, Bruder.','Gude! Muss weiter.'];}
+  if(!TALK.heim)TALK.heim=['Was willst du?','Wir passen hier auf.','Geh weiter.','Nordpol bleibt, wie es ist.','Keine Fragen.','Du kennst hier keinen. Merk dir das.'];
   if(!TALK.door)TALK.door=['Heute nur für Stammgäste.','Du kommst hier nicht rein.','Schuhe? Nein. Jacke? Nein. Gesicht? Auch nein.','Der Laden gehört der Kaiserin. Benimm dich.','Der Schläger bleibt draußen.','Geh weiter, Kollege.','Mittwochs ist Ruhetag. Heute ist Mittwoch. Immer.','Ich mach hier nur die Tür.'];
   if(!TALK.fans)TALK.fans=['Heute holen wir die drei Punkte!','Schwarz, Weiß, Rot – ein Leben lang.','Warst du schon im Fanshop in der Innenstadt?','Der Schiri ist gekauft, sag ich dir.','Public Viewing im Ostpark, da musst du hin.','Ich war bei jedem Heimspiel. Jedem.','Wenn die Gästefans kommen, wird es laut.','Meintracht bis zum Schluss!'];
   if(e.talk){if(e.talk.ph===1)sayL(e,talkLine(pool));return;}
@@ -2470,7 +2541,7 @@ function talk(n){
   if(n.id==='henni'){
     if(A&&A.id==='m1'&&A.step===2)return dlg(n,'Zufrieden',[['Henni','Der Koffer! Und Brenner?'],['Du','Schläft. Etwa eine Minute.'],['Henni','Fünfzehn Riesen, alles da. Hier, dein Anteil – und die nächste Wurst geht aufs Haus.']],[{t:'Geld übergeben.',s:'Auftrag abschließen · +1.500 €',f:()=>{closeDlg();endM(true);P.hp=Math.min(100,P.hp+35);}}]);
     if(A&&A.id==='m1')return dlg(n,'Ungeduldig',[['Henni','Na, hast du mein Geld schon? Kalle sitzt drüben am Eingang.']],[wurst(n),bye('Bin dran.')]);
-    if(!A&&!done.m1)return dlg(n,'Geschäftig',[['Henni','Na, mein Junge. Currywurst – oder suchst du Arbeit?'],['Henni','Viktor Brenner schuldet mir 15.000 Euro. Seit Wochen lässt er sich hier nicht mehr blicken.'],['Henni','Kalle drüben am Eingang kriegt alles mit. Frag ihn. Und nimm deinen Schläger mit – Brenner zahlt nicht freiwillig.']],
+    if(!A&&!done.m1)return dlg(n,'Geschäftig',[['Henni',`Na, ${P.sex===1?'mein Mädchen':P.sex===2?'mein Schatz':'mein Junge'}. Currywurst – oder suchst du Arbeit?`],['Henni','Viktor Brenner schuldet mir 15.000 Euro. Seit Wochen lässt er sich hier nicht mehr blicken.'],['Henni','Kalle drüben am Eingang kriegt alles mit. Frag ihn. Und nimm deinen Schläger mit – Brenner zahlt nicht freiwillig.']],
       [{t:'Ich hol dein Geld.',s:'Auftrag annehmen · Lohn 1.500 €',f:()=>{closeDlg();startM('m1');}},wurst(n),bye('Später.','Du lässt den Auftrag liegen.')]);
     return dlg(n,'Geschäftig',[['Henni',done.m1?'Mein bester Geldeintreiber! Was darf\'s sein?':'Du hast zu tun, seh ich. Hunger?']],[wurst(n),bye()]);
   }
@@ -2485,7 +2556,7 @@ function talk(n){
         return o;};
       return dlg(n,'Misstrauisch',[['Kalle','Ey, Chef … haste vielleicht zwei Euro? Muss noch was besorgen.'],['Du','Ich suche Viktor Brenner. Man sagt, du weißt, wo er steckt.'],['Kalle','Brenner? Kenn ich nicht. Und selbst wenn … Informationen kosten, verstehste? Hier draußen gibt\'s nichts umsonst.'],['Du','Er schuldet meinem Auftraggeber 15.000 Euro. Ich brauche eine Adresse.'],['Kalle','Fünfzig Euro. Dann sag ich dir, wo du suchen musst. Aber meinen Namen haste nie gehört, klar?']],opts(true));
     }
-    return dlg(n,'Müde',[['Kalle','Ey, Chef … haste vielleicht zwei Euro?']],[{t:'2 € geben.',s:'Kalle merkt sich Gesichter.',off:P.money<2,f:()=>{pay(2);dlg(n,'Dankbar',[['Kalle','Bist ein Guter. Tipp: Am Hbf steht immer Polizei rum. Wenn du schon zuschlägst, dann nicht hier.']],[bye('Merk ich mir.')],true);}},bye('Heute nicht.')]);
+    return dlg(n,'Müde',[['Kalle','Ey, Chef … haste vielleicht zwei Euro?']],(ST.ch===0?[{t:`Hast du ${BRO} gesehen? Meinen Bruder.`,s:'Hauptmission',f:()=>{ST.ch=1;dlg(n,'Ernst',[['Du',`Ich suche ${BRO}. Der ist seit drei Wochen weg.`],['Kalle',`Deinen Bruder? Der hat sich Geld vom Turm-Syndikat geliehen. Zwanzig Riesen, sagt man. Seitdem hat ihn keiner gesehen.`],['Kalle','Wenn einer weiß, wo die Anzugträger ihre Leute hinbringen, dann die Kaiserin. Aber die redet nur mit Leuten, die was fürs Viertel tun. Henni und Mia kennen dich – fang da an.']],[bye('Danke, Fuchs.')],true);}}]:[]).concat([{t:'2 € geben.',s:'Kalle merkt sich Gesichter.',off:P.money<2,f:()=>{pay(2);dlg(n,'Dankbar',[['Kalle','Bist ein Guter. Tipp: Am Hbf steht immer Polizei rum. Wenn du schon zuschlägst, dann nicht hier.']],[bye('Merk ich mir.')],true);}},bye('Heute nicht.')]));
   }
   if(n.id==='manni'){
     const shop=line=>dlg(n,MG.fired?'Skeptisch':'Festlich',[line],[
@@ -2501,6 +2572,12 @@ function talk(n){
       [{t:'Fahrrad kaufen (1.200 €).',s:'Dein eigenes Rad. Es steht dann vor dem Laden.',off:P.money<1200,f:()=>{pay(1200);bikes.push({kind:'bike',x:-8.2*T,y:32.6*T,ang:0,col:'#e2262d',locked:false,stolen:false,mine:true});sfx.coin();dlg(n,'Zufrieden',[['Rudi','Gute Wahl. Es steht draußen. Mit R steigst du auf und wieder ab.']],[bye('Danke, Rudi.')],true);}},
        {t:'Und wenn ich kein Geld habe?',s:'Rudi hält nichts von Dieben.',f:()=>dlg(n,'Säuerlich',[['Rudi','An jeder Ecke stehen welche rum. Aber wer Schlösser knackt und dabei von der Polizei gesehen wird, sollte rennen können. Und bei einer Ausweiskontrolle ist so ein Rad sofort weg.']],[bye('Verstanden.')],true)},
        bye()]);}
+  if(n.id==='bro'){
+    const fin=(pay)=>()=>{closeDlg();if(pay){P.money-=20000;GANGS.turm.rep=Math.min(100,GANGS.turm.rep+25);}else GANGS.turm.rep=Math.max(-100,GANGS.turm.rep-40);GANGS.kaiser.rep=Math.min(100,GANGS.kaiser.rep+15);endM(true);ST.ch=5;n.fixed=false;n.despawn=true;n.id='';n.home={x:30.5*T,y:17*T};n.hf=null;
+      setTimeout(()=>{if(mode==='play')fadeScreen('BRUDERHERZ',pay?`Die Schulden sind bezahlt, ${BRO} ist frei. Das Turm-Syndikat lässt euch in Ruhe – vorerst. Ende des Prototyps, die Stadt bleibt offen.`:`${BRO} ist frei, die Schulden bleiben offen. Das Turm-Syndikat vergisst das nicht. Ende des Prototyps, die Stadt bleibt offen.`,()=>{});},5200);};
+    return dlg(n,'Erleichtert',[[BRO,'Du bist echt gekommen. Ich dachte, ich sortier da drin Akten, bis ich grau bin.'],['Du','Zwanzigtausend, Mann. Was hast du dir dabei gedacht?'],[BRO,'Ich wollte das Wasserhäuschen von Papa zurückkaufen. Für uns. Der Notar hat mir das Geld geradezu aufgedrängt … Und jetzt?']],
+      [{t:'Wir zahlen die 20.000 € zurück.',s:P.money<20000?'So viel hast du nicht.':'Schuldenfrei · das Turm-Syndikat gibt Ruhe',off:P.money<20000,f:fin(true)},{t:'Die sehen keinen Cent.',s:'Das Turm-Syndikat wird dein Feind',f:fin(false)}]);
+  }
   if(n.id==='baba'||n.id==='sato'||n.id==='aldo'||n.id==='tran'){
     const M={baba:['Herzlich','Baba Cem','Hoş geldin, Bruder! Mit allem und mit scharf?',[['Döner im Brot',8,40,0,0,0,'Mit allem, mit scharf. Afiyet olsun!'],['Dürüm',9,45,0,0,0,'Frisch gerollt. Lass es dir schmecken, Abi.'],['Ayran',2.5,6,'Getränk · satt +6',2,()=>{P.pee=Math.min(99,P.pee+10);},'Eiskalt. Gut gegen scharf.']],'Görüşürüz, Baba.'],
       sato:['Formvollendet','Frau Sato','Irasshaimase. Das Kabuki ist ein Luxusrestaurant: Sie zahlen für Qualität, nicht für Menge.',[['Bento Ume',18,40,'Luxus · satt +40 · +15 Leben',15,0,'Lachs, Reis, eingelegtes Gemüse. Guten Appetit.'],['Bento Take',28,50,'Luxus · satt +50 · +25 Leben',25,0,'Mit Tempura und Thunfisch. Eine gute Wahl.'],['Bento Matsu',45,60,'Luxus · satt +60 · +40 Leben',40,()=>{if(Mia.follow&&Mia.e.ko<=0&&dist(Mia.e,P)<130){Mia.rel=Math.min(100,Mia.rel+6);say(Mia.e,'Du lädst mich ins Kabuki ein? Wow.',3);}},'Wagyu, Aal und Sashimi. Die beste Box des Hauses.']],'Arigatō.'],
@@ -2513,6 +2590,8 @@ function talk(n){
     const o=line=>dlg(n,'Unbeweglich',[line],[
       {t:'Ich will rein.',s:'Du versuchst es einfach.',f:()=>o(['Ronny',pick(['Nur mit Termin.','Termin? Nein? Dann nein.','Ohne Termin kommt hier keiner rein. Nicht mal der Chef.'])])},
       {t:'Wo bekomme ich einen Termin?',s:'Eine berechtigte Frage.',f:()=>o(['Ronny',pick(['Drinnen. Am Schalter.','Termine vergibt die Anmeldung. Die ist drinnen. Und rein kommst du nur mit Termin.','Online. Die Seite ist seit 2019 in Wartung.'])])},
+      {t:'Gibt es Arbeit für heute?',s:'Tagesjobs vom Aushang',f:()=>{if(S.jobDay===ENV.day)return o(['Ronny','Für heute ist alles vergeben. Komm morgen wieder.']);if(P.energy<15)return o(['Ronny','So müde, wie du aussiehst, nimmt dich keiner. Schlaf erst mal.']);
+        dlg(n,'Unbeweglich',[['Ronny',`Am Aushang hängen drei Tagesjobs. Mindestlohn, ${fmt(WAGE)} € die Stunde, bar auf die Hand. Dafür brauchst du keinen Termin. Das Amt erfährt es trotzdem.`]],JOBS.map((j,i)=>({t:`${j[0]}.`,s:`${j[1]} Stunden · ${fmt(j[1]*WAGE)} € · macht müde und hungrig`,f:()=>{closeDlg();jobStart(i);}})).concat([bye('Heute nicht.')]),true);}},
       {t:'Wann kommt mein Geld?',s:'Sozialhilfe',f:()=>o(['Ronny',`Jeden Morgen um acht, ${fmt(SOZ.day)} € Tagessatz. Dafür brauchst du keinen Termin. Für alles andere schon.`])},
       {t:'Bescheid ansehen.',s:'Öffnet die Rubrik „Arbeit“',f:()=>{closeDlg();openMenu(6);}},
       bye('Schönen Tag noch.')],true);
@@ -2545,6 +2624,7 @@ function talk(n){
     D=null;return shop(['Kim','Hallo! Pfandflaschen kannst du hier abgeben, 25 Cent das Stück. Ich zahl dir den Bon gleich aus.']);
   }
   if(n.id==='kaiserin'){
+    if(ST.ch===2&&!A)return dlg(n,'Ernst',[['Die Kaiserin',`Du hast geliefert. Also hör zu: ${BRO} sitzt im Skypleite Plaza. Der Notar vom Turm-Syndikat lässt ihn dort Akten sortieren, bis die zwanzigtausend bezahlt sind – also für immer.`],['Die Kaiserin','Der Notar hat Sicherheitsleute dabei, einer ist bewaffnet. Nimm deinen Schläger mit. Und wenn du es schaffst, schuldet mir deine Familie einen Gefallen.']],[{t:`Ich hol ${BRO} da raus.`,s:'Hauptmission · Skypleite Plaza im Südosten',f:()=>{closeDlg();ST.ch=3;startM('m4');}},bye('Noch nicht.','Du bereitest dich erst vor.')]);
     if(A&&A.id==='m2'&&A.step===2)return dlg(n,'Beeindruckt',[['Die Kaiserin','Stempel 069. Nichts fehlt.'],['Die Kaiserin','Ab jetzt läufst du im Bahnhofsviertel unter unserem Schutz. Wer dich hier anfasst, kriegt es mit der Clique zu tun.']],[{t:'Lieferung übergeben.',s:'Auftrag abschließen · +2.000 € · Kaiser-Clique wird Verbündeter',f:()=>{closeDlg();GANGS.kaiser.rep=Math.min(100,GANGS.kaiser.rep+35);GANGS.hafen.rep=Math.max(-100,GANGS.hafen.rep-20);endM(true);}}]);
     if(A&&A.id==='m2')return dlg(n,'Kühl',[['Die Kaiserin','Die Kiste liegt am Pier im Wursthafen. Was stehst du noch hier?']],[bye('Bin unterwegs.')]);
     if(!A&&!done.m2)return dlg(n,'Abwartend',[['Die Kaiserin','Du bist der mit dem Schläger. Gut. Ich hab was für dich.'],['Die Kaiserin','Die Hafen-Crew hat unsere Lieferung abgefangen. Eine Kiste, Stempel 069. Die liegt irgendwo auf ihrem Pier am Wursthafen.'],['Die Kaiserin','Räum die Wachen ab, schlag die Kisten auf, bring mir das Paket. Zweitausend Euro – und die Clique steht hinter dir.']],
@@ -2677,7 +2757,7 @@ mgC.addEventListener('pointerleave',()=>{MG.lastA=null;});
 $('mgQuit').addEventListener('click',mgClose);
 
 /* ================= MENU ================= */
-let tabI=0;const TABS=['Karte','Aufträge','Banden','Stadt','Hilfe','Optionen','Arbeit'];
+let tabI=0;const TABS=['Karte','Aufträge','Banden','Stadt','Hilfe','Optionen','Arbeit','Handy'];
 function openMenu(i){if(mode!=='play'&&mode!=='menu')return;mode='menu';K.hit=false;$('menu').hidden=false;tabI=i;renderMenu();}
 function closeMenu(){rebind=null;$('menu').hidden=true;if(mode==='menu')mode='play';}
 const tab=d=>{tabI=(tabI+d+TABS.length)%TABS.length;sfx.ui();renderMenu();};
@@ -2687,7 +2767,7 @@ const statHTML=()=>cityStats().map(s=>`<div class="stat"><span>${s[0]}</span><di
 function renderMenu(){
   const tb=$('tabs');tb.innerHTML='';TABS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(i===tabI)b.className='on';b.addEventListener('click',()=>{tabI=i;renderMenu();});tb.appendChild(b);});
   const m=$('mbody');
-  if(tabI===0){m.innerHTML='<canvas id="bigmap" width="576" height="384"></canvas><div class="legend"><span><i style="background:#fff"></i>Du</span><span><i style="background:#f6c531"></i>Auftrag</span><span><i style="background:#ea6ad9"></i>Mia</span><span><i style="background:#d8343a"></i>Kaiser-Clique</span><span><i style="background:#2f7de0"></i>Hafen-Crew</span><span><i style="background:#e8c23a"></i>Turm-Syndikat</span><span><i style="background:#f08a2e"></i>Essen</span><span><i style="background:#7fd0ff"></i>Toilette</span><span>Farbige Flächen: Viertel der Banden</span></div>';
+  if(tabI===0){m.innerHTML='<canvas id="bigmap" width="576" height="384"></canvas><div class="legend"><span><i style="background:#fff"></i>Du</span><span><i style="background:#f6c531"></i>Auftrag</span><span><i style="background:#ea6ad9"></i>Mia</span><span><i style="background:#d8343a"></i>Kaiser-Clique</span><span><i style="background:#2f7de0"></i>Hafen-Crew</span><span><i style="background:#e8c23a"></i>Turm-Syndikat</span><span><i style="background:#b08a52"></i>Heimatwacht</span><span><i style="background:#f08a2e"></i>Essen</span><span><i style="background:#7fd0ff"></i>Toilette</span><span>Farbige Flächen: Viertel der Banden</span></div>';
     const g=$('bigmap').getContext('2d'),K=3,bx=x=>(x/T+OX)*K,by=y=>(y/T+OY)*K;g.imageSmoothingEnabled=false;g.drawImage(miniBase,0,0,MW*K,MH*K);
     if(!turfCv)turfPaint();g.globalAlpha=.3;g.drawImage(turfCv,0,0,MW*K,MH*K);g.globalAlpha=1;
     [['HBF',26,3],['MESSER',55,3],['POLIZEI',83,14],['BAHNHOFSVIERTEL',16,31],['PARK',58,29],['BONZEN',84,37],['WURSTHAFEN',2,61],['MEINUFER',58,61],['MEIN',40,67],['WILD-WESTEND',-44,8],['RADLADEN',-15,24],['NORDPOL',60,-22],['GLEISFELD',22,-22],['OSTEREND',118,8],['PUBLIC VIEWING',112,23],['ÄPPELWEI',44,72],['RIESENRAD',66,72],['KAISERSTRASSE',16,41],['ESSEN',56,9],['JOB-CENTER',-1,8],['FANSHOP',67,43],['069 SHOP',44,43],['DRIBBDEBACH',40,78]].forEach(l=>{const tw=pw(l[0]);g.fillStyle='rgba(10,12,16,.6)';g.fillRect((l[1]+OX)*K-2,(l[2]+OY)*K-2,tw+4,9);ptext(g,l[0],(l[1]+OX)*K,(l[2]+OY)*K,'#e8ebef');});
@@ -2696,21 +2776,59 @@ function renderMenu(){
     for(const q of markers()){g.fillStyle='#000';g.fillRect(bx(q.x)-4,by(q.y)-4,8,8);g.fillStyle='#f6c531';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);}
     g.fillStyle='#000';g.fillRect(bx(Mia.e.x)-3,by(Mia.e.y)-3,6,6);g.fillStyle='#ea6ad9';g.fillRect(bx(Mia.e.x)-2,by(Mia.e.y)-2,4,4);
     g.fillStyle='#000';g.fillRect(bx(P.x)-4,by(P.y)-4,8,8);g.fillStyle='#fff';g.fillRect(bx(P.x)-3,by(P.y)-3,6,6);
-  }else if(tabI===1){m.innerHTML=Object.keys(MS).map(id=>{const q=MS[id],st=done[id]?['erledigt','d']:A&&A.id===id?['aktiv','a']:['offen',''];
+  }else if(tabI===1){m.innerHTML=`<div class="card"><span class="st ${ST.ch>=5?'d':'a'}">${ST.ch>=5?'erledigt':'Hauptmission'}</span><b style="font-weight:400;color:var(--gold)">Bruderherz</b><p>Dein Bruder ${BRO} hat sich 20.000 € beim Turm-Syndikat geliehen und ist verschwunden. Die Anzugträger halten sich jetzt an dich und an Mia.</p><p>${['Frag Kalle am Hauptbahnhof nach '+BRO+'.','Die Kaiserin redet nur mit Leuten, die etwas für das Viertel tun: Erledige die Aufträge von Henni, der Kaiserin und Mia.','Die Kaiserin will dich sehen.','Hol '+BRO+' aus dem Skypleite Plaza.','Sprich mit '+BRO+'.','Ihr habt es geschafft. Das Ende des Prototyps – die Stadt bleibt offen.'][Math.min(ST.ch,5)]}</p></div>`+Object.keys(MS).filter(id=>id!=='m4'||ST.ch>=3).map(id=>{const q=MS[id],st=done[id]?['erledigt','d']:A&&A.id===id?['aktiv','a']:['offen',''];
       const ob=A&&A.id===id?'<p>'+objectives().map(o=>(o[1]?'☑ ':'☐ ')+o[0]).join('<br>')+'</p>':'';
       return `<div class="card"><span class="st ${st[1]}">${st[0]}</span><b style="font-weight:400;color:var(--gold)">${q.title}</b><p>${q.txt}</p><p>Auftraggeber: ${q.who} · ${q.where} · Lohn ${fmt(q.pay)} €</p>${ob}</div>`;}).join('');
-  }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm'].map(k=>{const G=GANGS[k],r=G.rep,st=r<=-20?'Feindlich – greift dich im Revier an':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe';
+  }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm','heim'].map(k=>{const G=GANGS[k],r=G.rep,st=(r<=-20?'Feindlich – greift dich im Revier an':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe')+(k==='heim'?' · Rechtsextreme Schläger: Sie dulden nur, wen sie für deutsch halten'+(P.par?', und dich halten sie nicht dafür.':'. Wer sich mit ihnen einlässt, verliert Mia und den Rückhalt im Viertel.'):'');
       const l=r<0?50+r/2:50,w=Math.abs(r)/2;return `<div class="card rep"><b style="font-weight:400;color:${G.col}">${G.name}</b><span>${r>0?'+':''}${r|0}</span><div class="bar"><i style="left:${l}%;width:${w}%;background:${G.col}"></i></div><p style="grid-column:1/3">Viertel: ${DNAMES.filter(n=>TURF[n]===k).join(', ')||'keine'} · ${st}</p></div>`;}).join('')+`<div class="card"><h3>Wem gehört welches Viertel</h3>${WAR.act?`<p style="color:#ff9a9a">Gerade umkämpft: ${WAR.d} – ${GANGS[WAR.att].name}${WAR.def?' gegen '+GANGS[WAR.def].name:' rückt ein'}</p>`:''}<div class="turfs">${DNAMES.map(n=>{const k=TURF[n];return `<span><i style="background:${k?GANGS[k].col:'#6b7480'}"></i>${n}: ${k?GANGS[k].name:'neutral'}</span>`;}).join('')}<span><i style="background:#4a8fe0"></i>Präsidium: Polizei</span></div><p>Du bist gerade in: ${district(Math.floor(P.x/T),Math.floor(P.y/T))}.${WAR.log.length?'<br>'+WAR.log.join('<br>'):''}</p></div>`+'<p style="margin:0;color:var(--dim)">Die Bandenführungen entscheiden selbst, wann sie ein Nachbarviertel angreifen. Die Stammviertel sind sicher. Wer ein Bandenmitglied schlägt, verliert Respekt bei dessen Bande – wer in einem Bandenkrieg der Siegerseite hilft, gewinnt dort Respekt.</p>';
   }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div><div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Waffenstufen: Fäuste ${wlv('f')}, Schläger ${wlv('b')}, Pistole ${wlv('g')} · Verschenkte Flaschen: ${S.given} · Almosen: ${fmt(S.alms)} € · In die Hose gemacht: ${S.pants} · Nickerchen: ${S.naps} · Sozialhilfe bisher: ${fmt(SOZ.total)} € · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
   }else if(tabI===4){m.innerHTML=helpHTML();}
   else if(tabI===5){m.innerHTML=optHTML();optBind(m);}
-  else m.innerHTML=workHTML();
+  else if(tabI===6)m.innerHTML=workHTML();
+  else{m.innerHTML=phoneHTML();phoneBind(m);}
+}
+const MIA_IN=[
+ {t:'Wo steckst du? Ich mach gleich Pause.',r:[['Bin in fünf Minuten da.',3,'Ich warte. Aber nicht ewig.'],['Hab zu tun.',-2,'Wie immer.'],['Wer ist da?',-4,'Sehr witzig.']]},
+ {t:'Ein Kunde hat mir gerade erzählt, dass am Bahnhof wieder einer mit Baseballschläger rumläuft. Du nicht, oder?',r:[['Ich? Niemals.',-1,'Du lügst so schlecht.'],['Ich pass auf mich auf. Versprochen.',2,'Das will ich hoffen.'],['Kommt drauf an, wer fragt.',-2,'Ich frage. Deine Freundin.']]},
+ {t:'Bringst du mir nachher was zu essen mit?',r:[['Döner von Baba, mit scharf?',3,'Du kennst mich.'],['Hab kein Geld.',-1,'Dann halt Brötchen vom 069 Shop.'],['Hol dir selbst was.',-4,'Charmant.']]},
+ {t:'Die Anzugträger vom Turm standen heute wieder vor dem Wasserhäuschen. Haben nur geguckt.',r:[['Ich komm vorbei.',3,'Danke. Mit dir ist mir wohler.'],['Ruf die Polizei.',0,'Die kommt nie, wenn man sie braucht.'],['Wird schon nichts sein.',-3,'Du nimmst das nicht ernst.']]},
+ {t:'Meine Mutter fragt, wann du mal wieder zum Essen kommst.',r:[['Sonntag? Ich bring Kuchen mit.',3,'Sie freut sich. Ich mich auch.'],['Bald.',0,'Das sagst du seit Wochen.'],['Lieber nicht.',-3,'Sag ich ihr so.']]},
+ {t:'Hast du schon gegessen heute? Und geschlafen? Auf einer Bank zählt nicht.',r:[['Mir geht es gut. Ehrlich.',1,'Ich glaub dir nur halb.'],['Auf einer Bank zählt sehr wohl.',1,'Du bist unmöglich.'],['Kümmer dich um deinen Kram.',-4,'Okay. Verstanden.']]},
+ {t:'Heute Abend am Mein? Der Weihnachtsmarkt hat ein Riesenrad.',r:[['Ich hol dich ab.',4,'Ich zieh was Warmes an.'],['Mal sehen.',-1,'Mal sehen heißt nein.'],['Riesenräder sind was für Touristen.',-2,'Dann frag ich eben Kim.']]},
+ {t:'Im Viertel sagen sie, du arbeitest jetzt für die Kaiserin. Stimmt das?',r:[['Nur ein Gefallen.',0,'Aus einem Gefallen werden da schnell zehn.'],['Ich mach das für uns.',2,'Dann pass auf, dass es dabei bleibt.'],['Geht dich nichts an.',-4,'Doch. Tut es.']]},
+ {t:'Mir ist langweilig. Erzähl mir was Schönes.',r:[['Du bist das Schönste an dieser Stadt.',3,'Kitsch. Aber okay.'],['Die Meintracht hat gewonnen.',1,'Das ist für dich schön.'],['Hab gerade keine Zeit.',-2,'Na dann.']]},
+ {t:'Pass auf dich auf, ja? Ich hab ein komisches Gefühl heute.',r:[['Mir passiert nichts.',1,'Das sagen alle.'],['Ich meld mich später.',2,'Mach das wirklich.'],['Du und deine Gefühle.',-3,'Vergiss es.']]}];
+const MIA_OUT=[['Denk gerade an dich.',2,'Ich auch an dich. Komm vorbei.'],['Hast du Hunger? Ich bring dir was mit.',3,'Döner von Baba. Mit scharf. Du bist ein Schatz.'],['Kannst du mir Geld leihen?',-3,'Ernsthaft? Frag das Amt.'],['Alles ruhig am Wasserhäuschen?',1,'Bis jetzt ja.'],['Heute Abend Riesenrad?',3,'Am Meinufer? Ja! Hol mich ab.'],['Sorry wegen neulich.',2,'Schon gut. Hau einfach niemanden vor meinen Augen um.'],['Gute Nacht.',1,'Schlaf gut. Nicht auf der Bank, wenn es geht.'],['Was machst du gerade?',1,'Flaschen einräumen. Glamour pur.']];
+function phoneIn(t,who){PH.log.push({w:who||'mia',t});if(PH.log.length>30)PH.log.shift();if(!who||who==='mia'){PH.unread++;if(mode==='play'){toast('Mia schreibt: „'+t+'“');tone(1180,.06,'sine',.03);setTimeout(()=>tone(1480,.08,'sine',.03),90);}}}
+function miaOK(){return Mia.rel>=15&&Mia.e.ko<=0&&!S.heimIn;}
+function updPhone(dt){
+  if(PH.cd>0)PH.cd-=dt;
+  if(!PH.hi){PH.next-=dt;if(PH.next<=0){PH.hi=1;PH.next=rnd(110,180);phoneIn('Du bist wieder in der Stadt? Komm am Wasserhäuschen vorbei. Und schreib mir mal.');}return;}
+  if(PH.pend){PH.pendT-=dt;if(PH.pendT<=0){PH.pend=null;Mia.rel=Math.max(0,Mia.rel-3);phoneIn('Okay. Dann eben nicht.');}return;}
+  PH.next-=dt;if(PH.next<=0){PH.next=rnd(120,200);if(miaOK()&&!Mia.follow&&dist(Mia.e,P)>160&&mode==='play'){const m=pick(MIA_IN);PH.pend=m;PH.pendT=120;phoneIn(m.t);}}
+}
+function phoneHTML(){
+  PH.unread=0;const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let h=`<div class="card"><h3>Radio</h3><p>Läuft über die Kopfhörer – bei einer Fahndung übernimmt der Polizeifunk-Beat.</p><div class="mgb" style="margin-top:6px">${RADIO.map((r,i)=>`<button class="btn${MU.st===i?'':' plain'}" type="button" data-rad="${i}" style="font-size:19px;padding:2px 10px">${r}</button>`).join('')}</div></div>`;
+  h+=`<div class="card"><h3>Nachrichten · Mia</h3><div class="sms" id="sms">${PH.log.length?PH.log.map(m=>`<div class="${m.w==='me'?'me':''}">${esc(m.t)}</div>`).join(''):'<small>Noch keine Nachrichten.</small>'}</div>`;
+  if(PH.pend)h+=`<p style="margin-top:6px">Antworten (noch ${Math.max(1,Math.ceil(PH.pendT))} s):</p><div class="qa">${PH.pend.r.map((r,i)=>`<button class="btn plain" type="button" data-rep="${i}">${esc(r[0])}</button>`).join('')}</div>`;
+  else if(!miaOK())h+='<p style="margin-top:6px;color:#ff9a9a">Mia antwortet dir gerade nicht.</p>';
+  else if(PH.cd>0)h+=`<p style="margin-top:6px">Lass ihr ein bisschen Zeit. Neue Nachricht in ${Math.ceil(PH.cd)} s.</p>`;
+  else{if(!PH.opts)PH.opts=MIA_OUT.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);h+=`<p style="margin-top:6px">Schreib ihr – was du schreibst, verändert eure Beziehung (${Mia.rel|0} von 100):</p><div class="qa">${PH.opts.map(i=>`<button class="btn plain" type="button" data-out="${i}">${esc(MIA_OUT[i][0])}</button>`).join('')}</div>`;}
+  return h+'</div>';
+}
+function phoneBind(m){
+  const sm=$('sms');if(sm)sm.scrollTop=sm.scrollHeight;
+  m.querySelectorAll('[data-rad]').forEach(b=>b.addEventListener('click',()=>{MU.st=+b.dataset.rad;sfx.ui();renderMenu();}));
+  m.querySelectorAll('[data-rep]').forEach(b=>b.addEventListener('click',()=>{const r=PH.pend.r[+b.dataset.rep];PH.pend=null;PH.log.push({w:'me',t:r[0]});Mia.rel=clamp(Mia.rel+r[1],0,100);PH.log.push({w:'mia',t:r[2]});PH.cd=40;(r[1]>0?sfx.coin:r[1]<0?sfx.bad:sfx.ui)();renderMenu();}));
+  m.querySelectorAll('[data-out]').forEach(b=>b.addEventListener('click',()=>{const r=MIA_OUT[+b.dataset.out];PH.opts=null;PH.log.push({w:'me',t:r[0]});Mia.rel=clamp(Mia.rel+r[1],0,100);PH.log.push({w:'mia',t:r[2]});PH.cd=75;(r[1]>0?sfx.coin:r[1]<0?sfx.bad:sfx.ui)();renderMenu();}));
 }
 function workHTML(){
-  const L=SOZ.last,row=(a,b)=>`<div class="orow"><span>${a}</span><em style="width:auto;white-space:nowrap">${b}</em></div>`,h=ENV.h,nx=SOZ.payDay<0?'in wenigen Sekunden':ENV.day>SOZ.payDay?'heute um 8 Uhr':'morgen um 8 Uhr';
-  return `<div class="card"><h3>Arbeit</h3><p>${S.portions>0?'Aushilfe auf Zuruf: Mandelbrenner an Mannis Weihnachtsstand, 1 € pro Portion. Eine feste Stelle hast du nicht.':'Du hast keinen Job.'} Du bist ohne festen Wohnsitz gemeldet und beziehst Sozialhilfe.</p></div>`
-  +`<div class="card"><h3>Bescheid vom Job-Center 069 City</h3>${row('Regelbedarf Stufe 1 (alleinstehend)','563,00 € im Monat')}${row('Kosten der Unterkunft','0,00 € · keine Wohnung')}${row('Mehrbedarfe','0,00 €')}${row('Monatsanspruch','563,00 €')}${row('Tagessatz (ein Dreißigstel)',fmt(SOZ.day)+' €')}<p>Gemeldeter Lohn wird angerechnet: 3,33 € am Tag bleiben frei (100 € im Monat), vom Rest zieht das Amt 80 % ab. Was du dem Amt nicht meldest, taucht in der Rechnung nicht auf.</p></div>`
-  +`<div class="card"><h3>Auszahlung</h3>${L?(L.jail?'<p>Letzter Zahltag: keine Auszahlung – in Haft ruht der Anspruch.</p>':row('Gemeldeter Lohn seit dem letzten Zahltag',fmt(L.earn)+' €')+row('Davon angerechnet','− '+fmt(L.cut)+' €')+row('Zuletzt ausgezahlt',fmt(L.pay)+' €')):''}${row('Bisher erhalten',fmt(SOZ.total)+' €')}${row('Nächste Auszahlung',nx)}<p>Das Geld kommt jeden Tag, nicht erst am Monatsende. Ins Job-Center im Gockel kommst du trotzdem nicht: Der Türsteher lässt nur Leute mit Termin rein.</p></div>`;
+  sozMonth();const L=SOZ.last,row=(a,b)=>`<div class="orow"><span>${a}</span><em style="width:auto;white-space:nowrap">${b}</em></div>`,nx=SOZ.payDay<0?'in wenigen Sekunden':ENV.day>SOZ.payDay?'heute um 8 Uhr':'morgen um 8 Uhr',open=SOZ.inc+(S.portions-SOZ.jobPaid),mi=SOZ.mInc+open,due=sozDue(mi);
+  return `<div class="card"><h3>Arbeit</h3><p>${S.jobs?`Tagelöhner über das Job-Center. Letzter Einsatz: ${S.jobName}. `:''}${S.portions>0?'Aushilfe auf Zuruf: Mandelbrenner an Mannis Weihnachtsstand, 1 € pro Portion. ':''}${S.jobs||S.portions?'Eine feste Stelle hast du nicht.':'Du hast keinen Job.'} Du bist ohne festen Wohnsitz gemeldet und beziehst Sozialhilfe. Tagesjobs gibt es beim Türsteher am Job-Center: ${fmt(WAGE)} € Mindestlohn pro Stunde, bar auf die Hand, höchstens ein Job am Tag.</p></div>`
+  +`<div class="card"><h3>Bescheid vom Job-Center 069 City</h3>${row('Regelbedarf Stufe 1 (alleinstehend)','563,00 € im Monat')}${row('Kosten der Unterkunft','0,00 € · keine Wohnung')}${row('Mehrbedarfe','0,00 €')}${row('Monatsanspruch','563,00 €')}${row('Tagessatz (ein Dreißigstel)',fmt(SOZ.day)+' €')}<p>Gemeldeter Lohn wird nach den Regeln der Grundsicherung angerechnet, pro Monat (30 Tage): Die ersten 100 € bleiben frei. Darüber bleiben 20 % bis 520 €, 30 % bis 1.000 € und 10 % bis 1.200 € frei. Der Rest wird von den nächsten Tagessätzen abgezogen, bis er ausgeglichen ist. Was du dem Amt nicht meldest, taucht in der Rechnung nicht auf.</p></div>`
+  +`<div class="card"><h3>Dieser Monat · Tag ${ENV.day%30+1} von 30</h3>${row('Gemeldeter Lohn',fmt(mi)+' €')}${row('Davon frei',fmt(sozFree(mi))+' €')}${row('Anzurechnen',fmt(Math.max(0,mi-sozFree(mi)))+' €')}${row('Bereits abgezogen','− '+fmt(SOZ.mCut)+' €')}${row('Noch offen',fmt(due)+' €')}</div>`
+  +`<div class="card"><h3>Auszahlung</h3>${L?(L.jail?'<p>Letzter Zahltag: keine Auszahlung – in Haft ruht der Anspruch.</p>':row('Zuletzt angerechnet','− '+fmt(L.cut)+' €')+row('Zuletzt ausgezahlt',fmt(L.pay)+' €')):''}${row('Voraussichtlicher nächster Tagessatz',fmt(Math.max(0,SOZ.day-Math.min(SOZ.day,due)))+' €')}${row('Bisher erhalten',fmt(SOZ.total)+' €')}${row('Nächste Auszahlung',nx)}<p>Das Geld kommt jeden Tag, nicht erst am Monatsende. Ins Job-Center im Gockel kommst du trotzdem nicht: Der Türsteher lässt nur Leute mit Termin rein.</p></div>`;
 }
 function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3>${h}</h3><p>${t}</p></div>`;
   return `<dl class="keys"><dt>${k('up')} ${k('left')} ${k('down')} ${k('right')} / Pfeile</dt><dd>Laufen</dd><dt>${k('sprint')}</dt><dd>Sprinten (blaue Leiste)</dd><dt>${k('hit')} / Klick</dt><dd>Zuschlagen oder schießen</dd><dt>${k('w1')} / ${k('w2')} / ${k('w3')} / ${k('w0')}</dt><dd>Fäuste / Baseballschläger / Pistole / alles wegstecken</dd><dt>${k('use')}</dt><dd>Reden, kaufen, Mülltonnen durchsuchen</dd><dt>${k('veh')}</dt><dd>Fahrrad oder Auto: auf-, ab-, einsteigen, Schloss knacken</dd><dt>${k('kit')}</dt><dd>Verbandskasten (+40 Leben)</dd><dt>${k('pee')}</dt><dd>Pinkeln, wo du gerade stehst</dd><dt>${k('menu')} / Tab</dt><dd>Menü · Q und E blättern · ${k('mute')} schaltet den Ton</dd></dl>`
@@ -2733,6 +2851,9 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Essen','Überall gilt: 1 € macht 5 Punkte satt, teureres Essen sättigt also mehr. Einzige Ausnahme ist das Kabuki am Messer – ein Luxusrestaurant, das mehr kostet, ohne mehr zu sättigen, dafür aber Leben zurückgibt. Daneben stehen Döner Baba, Aldos Pizza und K.Tran.')
   +c('Arbeit und Sozialhilfe','Du hast keinen Job und keine Wohnung und bekommst deshalb Sozialhilfe: den Regelbedarf von 563 € im Monat, ausgezahlt als Tagessatz von 18,77 € jeden Morgen um 8 Uhr. Die Rechnung steht im Reiter Arbeit. Das Job-Center steht im Gockel, westlich vom Hauptbahnhof.')
   +c('Kaiserstraße und Hauptbahnhof','Die Kaiserstraße im Bahnhofsviertel ist das Rotlichtviertel der Stadt und gehört der Kaiser-Clique. Am Hauptbahnhof sprechen dich Abhängige an und erzählen eine Geschichte, warum sie Geld brauchen – ob du etwas gibst, entscheidest du. Räuber schlagen nicht an belebten Plätzen zu und auch nicht, wenn Polizei in der Nähe ist. Schüsse und Schlägereien hörst du nur noch, wenn du in der Nähe bist.')
+  +c('Tagesarbeit','Der Türsteher am Job-Center vermittelt Tagesjobs vom Aushang: zwei bis vier Stunden zum Mindestlohn von 13,90 €, bar auf die Hand, höchstens ein Job am Tag. Der Lohn wird wie im echten Recht auf die Sozialhilfe angerechnet: 100 € im Monat bleiben frei, darüber nur ein Teil. Die Rechnung steht im Reiter Arbeit.')
+  +c('Hauptmission und Handy','Die Hauptmission „Bruderherz“ steht oben im Reiter Aufträge. Das Handy öffnest du mit '+k('phone')+' oder über den Knopf im HUD: Dort wählst du den Radiosender und schreibst mit Mia. Was du antwortest – und ob du überhaupt antwortest –, verändert eure Beziehung.')
+  +c('Herkunft und Heimatwacht','Bei der Charaktererstellung legst du fest, ob deine Eltern beide deutsch sind oder eine Migrationsgeschichte haben. Danach richten sich die Anfangsbeziehungen zu den Banden. Die Heimatwacht im Nordpol sind rechtsextreme Schläger: Sie dulden nur, wen sie für deutsch halten. Wer sich mit ihnen verbündet, verliert Mia und macht sich Kaiser-Clique und Hafen-Crew zu Feinden.')
   +c('Passanten und HUD','Du kannst jeden ansprechen. HUD-Fenster: Antippen klappt ein Fenster ein oder aus, lange halten und ziehen verschiebt es. Ton, Lautstärke und Tasten stellst du im Reiter Optionen ein.');
 }
 function optHTML(){
@@ -2746,7 +2867,7 @@ function optBind(m){
   m.querySelectorAll('[data-r]').forEach(r=>{r.addEventListener('input',()=>{const k=r.dataset.r;O[k]=+r.value;r.nextElementSibling.textContent=r.value;saveO();try{if(k==='mus'&&MU.g)MU.g.gain.value=.55*O.mus/100;if(k==='sfx'&&SG)SG.gain.value=O.sfx/100;}catch(e){}});r.addEventListener('change',()=>sfx.coin());});
   m.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{rebind=b.dataset.k;renderMenu();}));
 }
-function markers(){const r=[];if(!A){if(!done.m1)r.push(by('henni'));if(!done.m2)r.push(by('kaiserin'));if(!done.m3)r.push(Mia.e);}else{const t=target();if(t)r.push(t);}return r.filter(Boolean);}
+function markers(){const r=[];if(!A){if(ST.ch===0)r.push(by('kalle'));if(ST.ch===2)r.push(by('kaiserin'));if(!done.m1)r.push(by('henni'));if(!done.m2)r.push(by('kaiserin'));if(!done.m3)r.push(Mia.e);}else{const t=target();if(t)r.push(t);}return r.filter(Boolean);}
 
 /* ================= RENDER ================= */
 const world=$('world'),fx=$('fx'),wctx=world.getContext('2d'),fctx=fx.getContext('2d'),mctx=$('mini').getContext('2d');
@@ -2969,7 +3090,7 @@ function render(){
   for(const b of bins)if(vis(b.x,b.y))list.push([b.y+3,6,b]);
   if(vis(WHEEL.x,WHEEL.y-30,60))list.push([WHEEL.y+3,7,WHEEL]);
   for(const e of npcs)if(vis(e.x,e.y))list.push([e.ko>0?e.y-8:e.y,0,e]);
-  if(mode!=='fade'&&!(RIDE.t>0)&&BUSY.k!=='wc')list.push([P.y,4,P]);
+  if(mode!=='fade'&&!(RIDE.t>0)&&BUSY.k!=='wc'&&BUSY.k!=='job')list.push([P.y,4,P]);
   list.sort((a,b)=>a[0]-b[0]);
   for(const it of list){const o=it[2];
     if(it[1]===0){const sx=r2(o.x-cx),sy=r2(o.y-cy);
@@ -3011,7 +3132,7 @@ function render(){
   g.globalAlpha=1;
   if(FB.ph==='match'){const x=125*T-cx,y=28*T-cy;if(x<vw+20&&x+116>0&&y<vh+30&&y+60>0){g.fillStyle='rgba(120,255,160,.07)';g.fillRect(x-12,y-24,120,84);g.fillRect(x-2,y-18,100,60);}}
   {const x=WHEEL.x-cx,y=WHEEL.y-cy-36;if(x>-60&&x<vw+60&&y>-60&&y<vh+70){const k=.5+.5*Math.sin(time*3),gr=g.createRadialGradient(x,y,8,x,y,52);gr.addColorStop(0,`rgba(${255-150*k|0},${90+110*k|0},${180+60*k|0},.26)`);gr.addColorStop(1,'rgba(255,90,180,0)');g.fillStyle=gr;g.fillRect(x-52,y-52,104,104);}}
-  if(BUSY.k==='sleep'){g.globalCompositeOperation='source-over';g.fillStyle='rgba(4,6,16,.5)';g.fillRect(0,0,vw,vh);g.globalCompositeOperation='lighter';}
+  if(BUSY.k==='sleep'||BUSY.k==='job'){g.globalCompositeOperation='source-over';g.fillStyle='rgba(4,6,16,.5)';g.fillRect(0,0,vw,vh);g.globalCompositeOperation='lighter';}
   if(boomFx){const a=boomFx.t/.5,x=boomFx.x-cx,y=boomFx.y-cy;g.fillStyle=`rgba(255,${190+(a*50|0)},120,${(.5*a).toFixed(2)})`;g.fillRect(x-70,y-66,140,128);g.fillRect(x-40,y-40,80,76);g.fillStyle=`rgba(255,255,230,${(.5*a).toFixed(2)})`;g.fillRect(x-22,y-24,44,42);}
   g.globalCompositeOperation='source-over';drawPrecip(g);
   if(P.drunk>0&&!noMotion&&mode!=='fade'){const lv=clamp(P.drunk/45,.4,1),o=Math.round((3+Math.sin(time*2.3)*3)*lv*Z);g.setTransform(1,0,0,1,0,0);g.globalAlpha=.28;g.drawImage(world,o,0);g.globalAlpha=1;g.setTransform(Z,0,0,Z,0,0);}
@@ -3079,6 +3200,7 @@ function hud(dt){
   if(cache.hk!==hk){cache.hk=hk;$('bHit').textContent=hk;}
   if(cache.vk!==vk){cache.vk=vk;const b=$('bVeh');b.hidden=!vk;b.textContent=vk;b.classList.toggle('ready',!!nearV);}
   const gk=P.wep+(P.gun>0?10:0);if(cache.gk!==gk){cache.gk=gk;$('slotGun').classList.toggle('lock',!P.gun);$('slotGun').classList.toggle('on',P.wep===1);$('slotBat').classList.toggle('on',P.wep===0);$('slotFist').classList.toggle('on',P.wep===2);$('bWep').textContent=P.wep===2?'Faust':P.wep===0?'Keule':P.wep===1?'Pistole':'Leer';}
+  {const pk=PH.unread;if(cache.phn!==pk){cache.phn=pk;const el=$('phBtn');el.textContent=pk?'Handy · '+pk:'Handy';el.classList.toggle('new',!!pk);}}
   setT('ammo',P.gun>0?P.gun:'');setT('btl',P.bottles);
   {const dk=P.drunk>0?Math.ceil(P.drunk):0;if(cache.dk!==dk){cache.dk=dk;const el=$('drunk');el.hidden=!dk;el.textContent='Besoffen · '+dk+' s';}{const pk=S.prob>0?Math.ceil(S.prob):0;if(cache.pk!==pk){cache.pk=pk;const el=$('prob');el.hidden=!pk;el.textContent='Auflagen · '+mmss(pk);}}if(cache.pf!==P.bottles){cache.pf=P.bottles;const el=$('pf');el.hidden=!P.bottles;el.textContent='Pfand: '+P.bottles;}}
   const cool=W.lvl>0&&W.unseen>5;if(cache.cool!==cool){cache.cool=cool;$('stars').classList.toggle('cool',cool);}
@@ -3106,7 +3228,10 @@ function update(dt){
   for(const e of npcs.slice())updNPC(e,dt);
   separate();for(const c of cars)updCar(c,dt);updBullets(dt);
   envUpdate(dt);
-  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);}
+  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);
+    if(ST.ch===1&&done.m1&&done.m2&&done.m3){ST.ch=2;toast('Die Kaiserin will dich sehen. Es geht um deinen Bruder.',true);phoneIn('Die Kaiserin hat nach dir fragen lassen. Was hast du mit der zu schaffen?');}
+    if(P.par&&GANGS.heim.rep>-40)GANGS.heim.rep=-40;
+    if(GANGS.heim.rep>=30&&!S.heimIn){S.heimIn=1;Mia.rel=0;Mia.follow=false;GANGS.kaiser.rep=Math.min(GANGS.kaiser.rep,-40);GANGS.hafen.rep=Math.min(GANGS.hafen.rep,-40);toast('Du läufst jetzt mit der Heimatwacht. Mia will nichts mehr von dir wissen, und im Viertel hat sich das herumgesprochen.',true);}}
   for(const b of bins)if(b.cd>0)b.cd-=dt;for(let i=puddles.length-1;i>=0;i--){puddles[i].t-=dt;if(puddles[i].t<=0)puddles.splice(i,1);}if(boomFx){boomFx.t-=dt;if(boomFx.t<=0)boomFx=null;}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g!==0)p.vy+=160*dt;if(p.t<=0)parts.splice(i,1);}
   for(let i=floats.length-1;i>=0;i--){floats[i].t-=dt;if(floats[i].t<=0)floats.splice(i,1);}
@@ -3115,8 +3240,35 @@ function update(dt){
   if(P.drunk>0&&!noMotion){const lv=clamp(P.drunk/45,.4,1);cam.x=clamp(cam.x+Math.sin(time*1.1)*9*lv,WX0,WX1-vw);cam.y=clamp(cam.y+Math.cos(time*.8)*6*lv,WY0,WY1-vh);}
 }
 let last=0;
-function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title')update(dt);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='jail')jailUpdate(dt);musicTick();render();hud(dt);requestAnimationFrame(frame);}
-function startGame(){if(mode!=='title')return;audioOn();$('title').hidden=true;mode='play';sfx.quest();toast('Henni am Imbiss, die Kaiserin an der Kaiserstraße und Mia am Wasserhäuschen haben Arbeit für dich.');setTimeout(()=>toast('Du startest mit leeren Händen: Taste 1 hebt die Fäuste, 2 zieht den Schläger, H steckt alles weg. Mülltonnen lassen sich durchsuchen, Optionen stehen im Menü.'),9200);setTimeout(()=>toast('Neu am Hauptbahnhof: Mannis Weihnachtsstand – Naschkram und ein Job am Mandelkessel.'),4600);}
+function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title'||mode==='cc')update(dt);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='jail')jailUpdate(dt);musicTick();render();hud(dt);requestAnimationFrame(frame);}
+const SKIN10=['#f8dfc8','#f6d7bd','#f0c9a0','#e3b088','#d09a6a','#b97f52','#96623c','#7d4f30','#5f3a22','#4a2c1a'];
+const HEAD_M=[{hair:'#3a2616',hs:0,beard:2},{hair:'#17130f',hs:0,beard:0},{hair:'#17130f',hs:7,beard:3},{hair:'#6b4423',hs:5,beard:0},{hair:'#b98a4a',hs:0,beard:1},{hair:'#8a8a8f',hs:7,beard:2},{hair:'#17130f',hs:6,beard:2},{hair:'#a23b22',hs:1,beard:0},{hair:'#2a1d14',hs:1,beard:1,glasses:1},{hair:'#17130f',hs:4,beard:0,glasses:2}];
+const HEAD_F=[{hair:'#3a2616',hs:2},{hair:'#17130f',hs:3},{hair:'#b98a4a',hs:2},{hair:'#a23b22',hs:8},{hair:'#17130f',hs:8,glasses:1},{hair:'#6b4423',hs:4},{hair:'#d9bb7a',hs:3},{hair:'#17130f',hs:5},{hair:'#c0508f',hs:2},{hair:'#8a8a8f',hs:3,glasses:1}];
+const BODY10=[{shirt:'#5b4632',top:1,inner:'#2a2d35',pants:'#2b3350',bot:3,bw:.5,h:1},{shirt:'#2f3440',top:2,pants:'#1f2430',bot:0,bw:0,h:1},{shirt:'#b8413a',top:0,pants:'#2b3350',bot:3,bw:0,h:.5},{shirt:'#3a6ea5',top:5,inner:'#e9e4d6',pants:'#3a3f4a',bot:0,bw:.5,h:1.5},{shirt:'#4c8a4a',top:3,pants:'#5a4a3a',bot:0,bw:0,h:1},{shirt:'#d9d2c0',top:0,pants:'#4a5a7a',bot:3,bw:-.5,h:.5},{shirt:'#23252d',top:6,tie:'#8f1f27',pants:'#23252d',bot:0,bw:0,h:1.5},{shirt:'#d6a43a',top:4,inner:'#2a2d35',pants:'#1f2430',bot:1,bw:0,h:0},{shirt:'#6a4c8a',top:2,pants:'#3a3f4a',bot:0,bw:.5,h:.5},{shirt:'#c96f9a',top:0,pants:'#2b3350',bot:2,bw:-.5,h:.5}];
+const CC={sex:0,skin:4,head:0,body:0,par:0,page:0},CCP=[[0,4,0,0,0],[1,2,0,5,0],[0,5,2,1,1],[1,5,1,9,1],[0,1,4,3,0],[1,7,7,2,1],[0,8,6,8,1],[2,3,3,7,0],[1,3,4,6,1],[0,2,8,4,0]],SEXN=['männlich','weiblich','divers'];
+function ccLook(){const hd=(CC.sex===1?HEAD_F:CC.sex===0?HEAD_M:(CC.head&1?HEAD_F:HEAD_M))[CC.head];return fixLook(Object.assign({skin:SKIN10[CC.skin],glasses:0,beard:0,inner:'#e9e4d6',shoes:'#1c1c20',acc:0,accC:'#444',hat:null,hatT:0},hd,BODY10[CC.body]));}
+function ccDraw(){
+  const L=ccLook(),g=$('ccC').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,192,240);const bg=g.createLinearGradient(0,0,0,240);bg.addColorStop(0,'#3d4557');bg.addColorStop(1,'#222631');g.fillStyle=bg;g.fillRect(0,0,192,240);
+  g.setTransform(8,0,0,8,96,212);g.imageSmoothingEnabled=false;drawPerson(g,{look:L,dir:0,walk:0,moving:false,ko:0,flash:0,wind:0},0,0);drawFace($('ccF'),L);
+  const row=(k,l,v)=>`<div class="ccrow"><span>${l}</span><button class="btn plain" type="button" data-cc="${k}" data-d="-1">‹</button><em>${v}</em><button class="btn plain" type="button" data-cc="${k}" data-d="1">›</button></div>`;
+  $('ccRows').innerHTML=row('sex','Geschlecht',SEXN[CC.sex])+row('skin','Hautfarbe',(CC.skin+1)+' von 10')+row('head','Kopf',(CC.head+1)+' von 10')+row('body','Körper',(CC.body+1)+' von 10')+row('par','Eltern',CC.par?'eingewandert':'beide deutsch');
+  if(!$('ccPre').children.length)$('ccPre').innerHTML=CCP.map((_,i)=>`<button class="btn plain" type="button" data-pre="${i}">${i+1}</button>`).join('');
+}
+function openCC(){if(mode!=='title')return;audioOn();mode='cc';CC.page=0;$('title').hidden=true;$('cc').hidden=false;$('ccEdit').hidden=false;$('ccStory').hidden=true;$('ccGo').hidden=false;$('ccRnd').hidden=false;$('ccStart').hidden=true;ccDraw();}
+function ccNext(){
+  if(mode!=='cc')return;
+  if(CC.page===0){CC.page=1;P.look=ccLook();P.sex=CC.sex;P.par=CC.par;BRO=CC.par?'Deniz':'Jonas';drawFace($('pP'),P.look);
+    GANGS.kaiser.rep=CC.par?15:5;GANGS.heim.rep=CC.par?-70:-10;
+    $('ccTitle').textContent='Bruderherz';$('ccEdit').hidden=true;$('ccGo').hidden=true;$('ccRnd').hidden=true;$('ccStart').hidden=false;const st=$('ccStory');st.hidden=false;
+    st.innerHTML=`<p>Seit drei Wochen bist du wieder in 069 City. Die Wohnung ist weg, der Job auch. Das Amt zahlt dir den Tagessatz, Mia hält am Wasserhäuschen zu dir.</p><p>Dein Bruder ${BRO} hat sich 20.000 € beim Turm-Syndikat geliehen – bei den Anzugträgern, denen bald das halbe Viertel gehört. Seitdem ist er verschwunden. Jetzt wollen sie das Geld von dir. Oder von Mia.</p><p>Finde ${BRO}. Fang bei Kalle am Hauptbahnhof an: Der Fuchs kriegt alles mit.</p><p class="jh">${CC.par?'Im Bahnhofsviertel kennt man deine Familie; die Kaiser-Clique ist dir etwas gewogener. Die Heimatwacht im Nordpol ist dir feindlich gesinnt.':'Die Heimatwacht im Nordpol lässt dich in Ruhe und würde dich aufnehmen – zu einem Preis, den Mia und das Viertel nicht verzeihen.'}</p>`;sfx.ui();return;}
+  startGame();
+}
+$('cc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cc){const k=b.dataset.cc,n=k==='sex'?3:k==='par'?2:10;CC[k]=(CC[k]+(+b.dataset.d)+n)%n;sfx.ui();ccDraw();}
+  else if(b.dataset.pre){const q=CCP[+b.dataset.pre];CC.sex=q[0];CC.skin=q[1];CC.head=q[2];CC.body=q[3];CC.par=q[4];sfx.ui();ccDraw();}
+  else if(b.id==='ccRnd'){CC.sex=Math.random()*3|0;CC.skin=Math.random()*10|0;CC.head=Math.random()*10|0;CC.body=Math.random()*10|0;CC.par=Math.random()*2|0;sfx.ui();ccDraw();}
+  else if(b.id==='ccGo'||b.id==='ccStart')ccNext();});
+function startGame(){if(mode!=='title'&&mode!=='cc')return;audioOn();$('title').hidden=true;$('cc').hidden=true;mode='play';sfx.quest();toast('Henni am Imbiss, die Kaiserin an der Kaiserstraße und Mia am Wasserhäuschen haben Arbeit für dich.');setTimeout(()=>toast('Du startest mit leeren Händen: Taste 1 hebt die Fäuste, 2 zieht den Schläger, H steckt alles weg. Mülltonnen lassen sich durchsuchen, Optionen stehen im Menü.'),9200);setTimeout(()=>toast('Neu am Hauptbahnhof: Mannis Weihnachtsstand – Naschkram und ein Job am Mandelkessel.'),4600);}
 
 /* ================= INPUT ================= */
 window.addEventListener('keydown',e=>{
@@ -3127,7 +3279,8 @@ window.addEventListener('keydown',e=>{
   if(e.code==='Space'||e.code==='Tab')e.preventDefault();
   if(e.repeat)return;audioOn();
   if(mode==='mini'){miniKey(e);return;}
-  if(mode==='title'){if(e.code==='Enter'||e.code==='Space')startGame();return;}
+  if(mode==='title'){if(e.code==='Enter'||e.code==='Space')openCC();return;}
+  if(mode==='cc'){if(e.code==='Enter')ccNext();return;}
   if(mode==='dialog'){const n=parseInt(e.key,10);if(n>=1&&n<=9)choose(n-1);else if(e.code==='Escape'&&D&&D.choices.length){choose(D.choices.length-1);}return;}
   if(mode==='menu'){if(e.code==='Escape'||a==='menu')closeMenu();else if(e.code==='KeyQ')tab(-1);else if(e.code==='KeyE')tab(1);return;}
   if(a==='mute'&&(mode==='play'||mode==='jail')){setMute(!mute);toast(mute?'Ton aus.':'Ton an.');return;}
@@ -3138,6 +3291,7 @@ window.addEventListener('keydown',e=>{
   else if(a==='veh')useVehicle();
   else if(a==='w1')setWep(2);else if(a==='w2')setWep(0);else if(a==='w3')setWep(1);else if(a==='w0')setWep(3);
   else if(a==='pee')peeStart();
+  else if(a==='phone')openMenu(7);
   else if(a==='use')interact();
   else if(a==='kit')useKit();
   else if(a==='menu'||e.code==='KeyQ')openMenu(tabI);
@@ -3163,9 +3317,9 @@ $('pkBtn').addEventListener('pointerdown',e=>{e.preventDefault();pickTry();});$(
 hold('bRun',()=>{K.sprint=true;},()=>{K.sprint=false;});
 hold('bUse',()=>interact());hold('bPee',()=>peeStart());hold('bKit',()=>useKit());
 $('slotKit').addEventListener('click',useKit);
-$('menuBtn').addEventListener('click',()=>openMenu(tabI));
+$('menuBtn').addEventListener('click',()=>openMenu(tabI));$('phBtn').addEventListener('click',()=>{audioOn();openMenu(7);});
 $('mclose').addEventListener('click',closeMenu);
-$('start').addEventListener('click',startGame);
+$('start').addEventListener('click',openCC);
 document.querySelectorAll('.mb').forEach(b=>b.addEventListener('click',()=>{audioOn();openMenu(+b.dataset.tab);}));
 
 /* ================= HUD-FENSTER: einklappen und verschieben ================= */
@@ -3201,7 +3355,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
