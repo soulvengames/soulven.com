@@ -74,6 +74,22 @@ body.touch .kb .btn{min-width:4.5em;padding:2px 6px}
 #jail{background:rgba(5,6,10,.86);display:grid;place-items:center}
 #jlC{display:block;width:100%;max-width:calc(44vh*176/132);margin:0 auto;aspect-ratio:176/132;image-rendering:crisp-edges;image-rendering:pixelated;border:2px solid #3b414d}
 #jlInfo{min-height:2.1em}
+#jail.sub #jlC{max-width:calc(24vh*176/132)}
+#jail.sub #jlHint{display:none}
+.jh{margin:0;color:var(--dim);font-size:18px}
+.qq{margin:2px 0;font-size:22px;line-height:1.1}
+.qa{display:grid;gap:5px}
+.qa .btn{text-align:left;font-size:20px;padding:4px 10px}
+.qa .btn:disabled{opacity:.75;cursor:default}
+.qa .ok{border-color:var(--green);color:var(--green);opacity:1 !important}
+.qa .no{border-color:var(--red);color:#ff9a9a}
+.jcue{font:18px/1.5 var(--disp);text-align:center;color:var(--gold);min-height:1.5em}
+.jbar{position:relative;height:16px;background:#0b0d12;border:2px solid #3b414d;border-radius:3px;overflow:hidden}
+.jbar i{position:absolute;top:0;bottom:0;background:rgba(111,207,79,.55)}
+.jbar b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff}
+.jbar u{position:absolute;left:0;top:0;bottom:0;background:var(--gold);opacity:.85}
+#jlSub{display:flex;flex-direction:column;gap:6px}
+#jlSub:empty{display:none}
 #jlTime{font:16px/1.3 var(--disp);color:var(--gold)}
 .money{color:var(--gold);font-size:25px;letter-spacing:1px}
 #miaState{color:var(--dim);font-size:17px}
@@ -255,7 +271,7 @@ body.touch #mid{top:auto;bottom:226px}
           <div class="bar" title="Beziehung"><i id="rel" class="p"></i></div>
         </div>
       </div>
-      <div class="acts"><div id="eye" class="chip">Keine Zeugen</div><div id="alert" class="chip warn" hidden>Polizei ist auf der Hut</div><div id="drunk" class="chip warn" hidden>Besoffen</div><div id="pf" class="chip" hidden>Pfand: 0</div><button id="menuBtn" class="btn plain" type="button">Menü</button></div>
+      <div class="acts"><div id="eye" class="chip">Keine Zeugen</div><div id="alert" class="chip warn" hidden>Polizei ist auf der Hut</div><div id="drunk" class="chip warn" hidden>Besoffen</div><div id="prob" class="chip warn" hidden>Auflagen</div><div id="pf" class="chip" hidden>Pfand: 0</div><button id="menuBtn" class="btn plain" type="button">Menü</button></div>
     </div>
     <div id="tr">
       <div class="slab map hw" data-w="map" data-tab="Karte">
@@ -351,9 +367,12 @@ body.touch #mid{top:auto;bottom:226px}
       <div class="mgh"><b>Zelle 069 · Polizeipräsidium</b><span id="jlTime">0:30</span></div>
       <canvas id="jlC" width="352" height="264"></canvas>
       <div class="stat"><span>Reststrafe</span><div class="bar"><i id="jlBar" class="y"></i></div></div>
+      <div class="stat"><span>Ausdauer</span><div class="bar"><i id="jlSt" class="b"></i></div></div>
+      <div class="stat"><span>Fitness</span><div class="bar"><i id="jlFit" class="g"></i></div></div>
       <div id="jlInfo"></div>
-      <div class="mgb"><button id="jlSport" class="btn" type="button">Sport</button><button id="jlPee" class="btn plain" type="button">Pinkeln</button><button id="jlSleep" class="btn plain" type="button">Schlafen</button></div>
-      <p id="jlHint" style="margin:0;color:var(--dim);font-size:18px">Die Strafe läuft in Echtzeit ab. Liegestütze machen dich fitter, Schlaf bringt Leben zurück.</p>
+      <div id="jlSub"></div>
+      <div class="mgb" id="jlMain"><button id="jlSport" class="btn" type="button">Sport</button><button id="jlQuiz" class="btn" type="button">Quiz</button><button id="jlPee" class="btn plain" type="button">Pinkeln</button><button id="jlSleep" class="btn plain" type="button">Schlafen</button></div>
+      <p id="jlHint" style="margin:0;color:var(--dim);font-size:18px">Die Strafe läuft in Echtzeit ab. Sport macht dich fitter, Schlaf bringt Leben zurück. Wer das Quiz besteht, kommt wegen guter Führung sofort raus.</p>
     </div>
   </div>
 
@@ -905,7 +924,7 @@ const P={x:30.5*T,y:17.3*T,fx:0,fy:1,dir:0,walk:0,hp:100,st:100,money:8320,swing
   look:{skin:'#e0ac7e',hair:'#3a2616',hs:0,beard:2,glasses:0,shirt:'#5b4632',top:1,inner:'#2a2d35',pants:'#2b3350',bot:3,shoes:'#1c1c20',acc:0,accC:'#444',bw:.5,h:1,hat:null,hatT:0}};
 const npcs=[],cars=[],pickups=[],parts=[],floats=[];let crates=[];
 const W={lvl:0,cd:0,unseen:0,radio:9,last:{x:0,y:0},lf:null,bust:0,hits:[],spawnT:0,copSees:false,sir:0};
-const S={kos:0,heat:0,busts:0,portions:0,esc:0,carsStolen:0,bikesStolen:0,rap:0,robbed:0,jailT:0,pfand:0,bins:0,boom:0};
+const S={kos:0,heat:0,busts:0,portions:0,esc:0,carsStolen:0,bikesStolen:0,rap:0,robbed:0,jailT:0,pfand:0,bins:0,boom:0,prob:0,dep:0,viol:false,bails:0,quizOk:0,goodOut:0};
 const stMax=()=>40+P.fit*.6;
 const bikes=[],bullets=[];let nearV=null;
 const Mia={rel:55,follow:false,e:null};
@@ -1084,10 +1103,10 @@ function icons(){
 }
 
 /* ================= TAG, NACHT, WETTER ================= */
-const ENV={h:18.5,wx:0,to:0,k:0,next:75,flash:0,thT:6,dark:.4,vis:1,rainG:null};
+const ENV={day:0,h:18.5,wx:0,to:0,k:0,next:75,flash:0,thT:6,dark:.4,vis:1,rainG:null};
 const WXN=['klar','bewölkt','Regen','Gewitter','Nebel','Schnee'];
 function envUpdate(dt){
-  ENV.h=(ENV.h+dt/20)%24;const h=ENV.h;ENV.dark=h<5?1:h<7.5?1-(h-5)/2.5:h<17?0:h<21?(h-17)/4:1;
+  {const oh=ENV.h;ENV.h=(ENV.h+dt/20)%24;if(ENV.h<oh)ENV.day++;}const h=ENV.h;ENV.dark=h<5?1:h<7.5?1-(h-5)/2.5:h<17?0:h<21?(h-17)/4:1;
   ENV.next-=dt;if(ENV.next<=0){ENV.next=rnd(55,130);const r=Math.random()*100;ENV.to=r<34?0:r<56?1:r<76?2:r<83?3:r<92?4:5;}
   if(ENV.wx!==ENV.to){ENV.k-=dt/6;if(ENV.k<=0){ENV.k=0;ENV.wx=ENV.to;if(mode==='play'&&ENV.wx>1)toast(['','','Es fängt an zu regnen.','Ein Gewitter zieht auf.','Nebel legt sich über die Stadt.','Es schneit.'][ENV.wx]);}}
   else if(ENV.wx!==0)ENV.k=Math.min(1,ENV.k+dt/8);
@@ -1158,57 +1177,297 @@ function updMug(dt){
   if(npcs.some(c=>c.kind==='cop'&&c.ko<=0&&dist(c,P)<170))return;if(Math.random()<p)mugSpawn();
 }
 
-/* ================= KNAST ================= */
-const JL={t:0,total:30,act:'',at:0,reps:0,peeCd:0,x:88,dir:1,msg:''};
+/* ================= KNAST: Kaution, Sport, Quiz ================= */
+const JL={t:0,total:30,act:'',at:0,reps:0,peeCd:0,x:88,dir:1,msg:'',ui:'',lvl:0,qok:0,good:false,pts:0};
+const EX={k:'',pos:0,dir:1,spd:1,z0:.4,z1:.6,hold:false,pw:0,rate:1,cue:'',cueT:0,cueMax:1,gap:0,combo:0,n:0};
+const QZ={day:-1,used:0,cur:null,t:0,fb:0,pick:-1,seen:[{},{},{}]};
+const QLV=['leicht','mittel','schwer'],QTIME=14;
+/* Fragenkatalog zur Bundesrepublik Deutschland: [Frage, richtig, falsch, falsch] */
+const QUIZ=[[
+ ['Wie heißt die Hauptstadt der Bundesrepublik Deutschland?','Berlin','Bonn','München'],
+ ['Welche Farben hat die deutsche Flagge?','Schwarz, Rot, Gold','Schwarz, Weiß, Rot','Rot, Weiß, Blau'],
+ ['Wie viele Bundesländer hat Deutschland?','16','14','18'],
+ ['Wie heißt die Verfassung der Bundesrepublik?','Grundgesetz','Bundesverfassung','Reichsverfassung'],
+ ['Welches Tier zeigt das Bundeswappen?','Adler','Löwe','Bär'],
+ ['Wann ist der Tag der Deutschen Einheit?','3. Oktober','9. November','1. Mai'],
+ ['Wie heißt das deutsche Parlament?','Bundestag','Volkskammer','Nationalrat'],
+ ['Mit welcher Währung bezahlt man in Deutschland?','Euro','D-Mark','Franken'],
+ ['Wer wählt den Bundeskanzler?','der Bundestag','das Volk direkt','der Bundesrat'],
+ ['In welcher Stadt steht das Brandenburger Tor?','Berlin','Potsdam','Dresden'],
+ ['Wie oft wird der Bundestag in der Regel gewählt?','alle 4 Jahre','alle 5 Jahre','alle 6 Jahre'],
+ ['Ab welchem Alter darf man bei der Bundestagswahl wählen?','18','16','21'],
+ ['Welches Bundesland hat die meisten Einwohner?','Nordrhein-Westfalen','Bayern','Baden-Württemberg'],
+ ['Welches Bundesland hat die größte Fläche?','Bayern','Niedersachsen','Nordrhein-Westfalen'],
+ ['Wie heißt das Staatsoberhaupt der Bundesrepublik?','Bundespräsident','Bundeskanzler','Bundestagspräsident'],
+ ['Welcher Fluss fließt durch Frankfurt?','Main','Rhein','Neckar'],
+ ['Wie heißt die Hauptstadt von Bayern?','München','Nürnberg','Augsburg'],
+ ['Wie heißt die Hauptstadt von Hessen?','Wiesbaden','Frankfurt am Main','Kassel'],
+ ['Wie heißt der höchste Berg Deutschlands?','Zugspitze','Watzmann','Feldberg'],
+ ['An welches Meer grenzt Deutschland?','Nordsee','Mittelmeer','Schwarzes Meer'],
+ ['In welchem Jahr fiel die Berliner Mauer?','1989','1961','1990'],
+ ['In welcher Stadt sitzt die Bundesregierung?','Berlin','Bonn','Frankfurt am Main'],
+ ['Welche Stadt ist die größte in Deutschland?','Berlin','Hamburg','München'],
+ ['Wie viele Nachbarstaaten hat Deutschland?','9','7','11'],
+ ['Wofür steht die Abkürzung BRD?','Bundesrepublik Deutschland','Bundesrat Deutschland','Bund der Regionen Deutschlands'],
+ ['Welches dieser Bundesländer ist ein Stadtstaat?','Hamburg','Hessen','Sachsen'],
+ ['Wie heißt die Hauptstadt von Nordrhein-Westfalen?','Düsseldorf','Köln','Dortmund'],
+ ['Welche Staatsform hat Deutschland?','Republik','Monarchie','Fürstentum'],
+ ['Welcher Fluss fließt durch Köln?','Rhein','Elbe','Donau'],
+ ['Welcher Fluss fließt durch Hamburg?','Elbe','Weser','Oder'],
+ ['Welches Land ist KEIN Nachbar Deutschlands?','Italien','Polen','Dänemark'],
+ ['Wie heißt die Hauptstadt von Sachsen?','Dresden','Leipzig','Chemnitz'],
+ ['Unter welcher Nummer erreicht man den Polizeinotruf?','110','112','115'],
+ ['Wie heißt die Hauptstadt von Baden-Württemberg?','Stuttgart','Karlsruhe','Mannheim'],
+ ['In welchem Jahr wurde Deutschland wiedervereinigt?','1990','1989','1991'],
+ ['Wie heißen die Streitkräfte der Bundesrepublik?','Bundeswehr','Reichswehr','Bundesheer'],
+ ['Welches Gebirge liegt im Süden Deutschlands?','Alpen','Harz','Eifel'],
+ ['Wie heißt die Hauptstadt von Niedersachsen?','Hannover','Braunschweig','Oldenburg'],
+ ['Wie heißt die Hauptstadt von Rheinland-Pfalz?','Mainz','Koblenz','Trier'],
+ ['Welche Telefonvorwahl hat Frankfurt am Main?','069','030','089'],
+ ['Welches Autokennzeichen hat Frankfurt am Main?','F','FF','FRA'],
+ ['Auf welchem Kontinent liegt Deutschland?','Europa','Asien','Amerika'],
+ ['Welches ist das kleinste Bundesland nach Fläche?','Bremen','Saarland','Hamburg'],
+ ['Welche Stadt war bis 1990 Regierungssitz der Bundesrepublik?','Bonn','Hamburg','Stuttgart']
+],[
+ ['In welchem Jahr trat das Grundgesetz in Kraft?','1949','1945','1955'],
+ ['Wie heißt die Vertretung der Länder auf Bundesebene?','Bundesrat','Bundestag','Bundesversammlung'],
+ ['Wer wählt den Bundespräsidenten?','die Bundesversammlung','der Bundestag allein','das Volk direkt'],
+ ['Wie lange dauert eine Amtszeit des Bundespräsidenten?','5 Jahre','4 Jahre','6 Jahre'],
+ ['Wo hat das Bundesverfassungsgericht seinen Sitz?','Karlsruhe','Leipzig','Berlin'],
+ ['Was steht in Artikel 1 des Grundgesetzes?','Die Würde des Menschen ist unantastbar.','Alle Staatsgewalt geht vom Volke aus.','Eigentum verpflichtet.'],
+ ['Wer war der erste Bundeskanzler?','Konrad Adenauer','Ludwig Erhard','Willy Brandt'],
+ ['Wer war der erste Bundespräsident?','Theodor Heuss','Heinrich Lübke','Gustav Heinemann'],
+ ['In welchem Jahr wurde die Berliner Mauer gebaut?','1961','1953','1949'],
+ ['Wie hoch ist die Sperrklausel bei der Bundestagswahl?','5 Prozent','3 Prozent','10 Prozent'],
+ ['Wie heißt die Hauptstadt von Schleswig-Holstein?','Kiel','Lübeck','Flensburg'],
+ ['Wie heißt die Hauptstadt von Sachsen-Anhalt?','Magdeburg','Halle','Dessau'],
+ ['Wie heißt die Hauptstadt von Mecklenburg-Vorpommern?','Schwerin','Rostock','Stralsund'],
+ ['Wie heißt die Hauptstadt von Brandenburg?','Potsdam','Cottbus','Frankfurt (Oder)'],
+ ['Wie heißt die Hauptstadt von Thüringen?','Erfurt','Weimar','Jena'],
+ ['Wie heißt die Hauptstadt des Saarlandes?','Saarbrücken','Saarlouis','Neunkirchen'],
+ ['Wie viele Stadtstaaten gibt es in Deutschland?','3','2','4'],
+ ['Wer ernennt die Bundesminister?','der Bundespräsident auf Vorschlag des Kanzlers','der Bundestag','der Bundesrat'],
+ ['Welche Institution hat ihren Sitz in Frankfurt am Main?','Europäische Zentralbank','Europäischer Gerichtshof','Europäisches Parlament'],
+ ['Wo hat die Deutsche Bundesbank ihren Sitz?','Frankfurt am Main','Berlin','Bonn'],
+ ['Welcher ist der größte See, der ganz in Deutschland liegt?','Müritz','Bodensee','Chiemsee'],
+ ['Welche ist die größte deutsche Insel?','Rügen','Sylt','Usedom'],
+ ['Wie heißt der Regierungschef eines Flächenlandes?','Ministerpräsident','Landrat','Oberbürgermeister'],
+ ['Was geschah am 17. Juni 1953?','Volksaufstand in der DDR','Bau der Berliner Mauer','Gründung der Bundesrepublik'],
+ ['Seit welchem Jahr gibt es den Euro als Bargeld?','2002','1999','2005'],
+ ['Wie viele Sterne hat die Europaflagge?','12','15','27'],
+ ['Welches Bundesland grenzt an Dänemark?','Schleswig-Holstein','Niedersachsen','Mecklenburg-Vorpommern'],
+ ['In welchem Bundesland entspringt die Donau?','Baden-Württemberg','Bayern','Hessen'],
+ ['Was wählt man mit der Zweitstimme bei der Bundestagswahl?','eine Partei','eine Person im Wahlkreis','den Bundeskanzler'],
+ ['Was steht über dem Portal des Reichstagsgebäudes?','Dem deutschen Volke','Einigkeit und Recht und Freiheit','Für Freiheit und Demokratie'],
+ ['Wo trat 1848 die Nationalversammlung in der Paulskirche zusammen?','Frankfurt am Main','Weimar','Berlin'],
+ ['In welchem Gebäude tagt der Bundestag?','Reichstagsgebäude','Schloss Bellevue','Bundeskanzleramt'],
+ ['Wo hat der Bundespräsident seinen ersten Amtssitz?','Schloss Bellevue','Schloss Charlottenburg','Reichstagsgebäude'],
+ ['Welche Strophe des Liedes der Deutschen ist die Nationalhymne?','die dritte','die erste','die zweite'],
+ ['Wer schrieb den Text der Nationalhymne?','Hoffmann von Fallersleben','Johann Wolfgang von Goethe','Friedrich Schiller'],
+ ['Wer komponierte die Melodie der Nationalhymne?','Joseph Haydn','Ludwig van Beethoven','Johann Sebastian Bach'],
+ ['Welche Artikel des Grundgesetzes enthalten die Grundrechte?','Artikel 1 bis 19','Artikel 1 bis 10','Artikel 20 bis 37'],
+ ['Welches ist das höchste Gericht für Zivil- und Strafsachen?','Bundesgerichtshof','Bundesverfassungsgericht','Bundesarbeitsgericht'],
+ ['Welcher Fluss bildet einen Teil der Grenze zu Polen?','Oder','Elbe','Weser'],
+ ['Was besagt Artikel 3 des Grundgesetzes?','Alle Menschen sind vor dem Gesetz gleich.','Eigentum verpflichtet.','Die Wohnung ist unverletzlich.'],
+ ['Wer war Bundeskanzler bei der Wiedervereinigung 1990?','Helmut Kohl','Helmut Schmidt','Willy Brandt'],
+ ['Wer kann in Deutschland eine Partei verbieten?','das Bundesverfassungsgericht','der Bundestag','die Bundesregierung'],
+ ['Wie nennt man die Kreditgrenze im Grundgesetz?','Schuldenbremse','Stabilitätsanker','Haushaltsdeckel'],
+ ['Wie heißt der höchste deutsche Berg außerhalb der Alpen?','Feldberg im Schwarzwald','Brocken','Wasserkuppe']
+],[
+ ['An welchem Tag wurde das Grundgesetz verkündet?','23. Mai 1949','8. Mai 1949','7. Oktober 1949'],
+ ['Wo tagte 1948 und 1949 der Parlamentarische Rat?','Bonn','Frankfurt am Main','Herrenchiemsee'],
+ ['Was ist ein konstruktives Misstrauensvotum?','Der Bundestag wählt einen neuen Kanzler und löst so den alten ab.','Der Bundesrat entlässt einen Minister.','Das Volk wählt den Kanzler ab.'],
+ ['Wo steht die Ewigkeitsklausel des Grundgesetzes?','Artikel 79 Absatz 3','Artikel 20 Absatz 4','Artikel 146'],
+ ['Was legt Artikel 20 des Grundgesetzes fest?','Demokratie, Sozialstaat und Bundesstaat','das Asylrecht','die Pressefreiheit'],
+ ['Wie viele Stimmen hat der Bundesrat insgesamt?','69','61','79'],
+ ['Wie viele Stimmen hat ein Land im Bundesrat mindestens?','3','1','2'],
+ ['Wie viele Richter hat das Bundesverfassungsgericht?','16','12','9'],
+ ['Wie lange dauert die Amtszeit eines Verfassungsrichters?','12 Jahre','8 Jahre','auf Lebenszeit'],
+ ['Welcher Kanzler kniete 1970 in Warschau nieder?','Willy Brandt','Konrad Adenauer','Helmut Schmidt'],
+ ['Welcher Vertrag regelte 1990 die äußeren Aspekte der Einheit?','Zwei-plus-Vier-Vertrag','Élysée-Vertrag','Vertrag von Maastricht'],
+ ['In welchem Jahr trat die Bundesrepublik der NATO bei?','1955','1949','1961'],
+ ['In welchem Jahr wurden beide deutsche Staaten UNO-Mitglieder?','1973','1955','1990'],
+ ['Wer wählt die Richter des Bundesverfassungsgerichts?','je zur Hälfte Bundestag und Bundesrat','der Bundespräsident','die Bundesregierung'],
+ ['Wie heißt der Antrag des Kanzlers nach Artikel 68?','Vertrauensfrage','Misstrauensvotum','Normenkontrolle'],
+ ['Welche Mehrheit braucht eine Änderung des Grundgesetzes?','zwei Drittel in Bundestag und Bundesrat','einfache Mehrheit im Bundestag','eine Volksabstimmung'],
+ ['Wer gehört der Bundesversammlung an?','die Bundestagsabgeordneten und ebenso viele Ländervertreter','Bundestag und Bundesrat','alle Ministerpräsidenten'],
+ ['Wer vertritt den Bundespräsidenten, wenn er verhindert ist?','der Präsident des Bundesrates','der Bundeskanzler','der Bundestagspräsident'],
+ ['Welcher Artikel garantiert die Versammlungsfreiheit?','Artikel 8','Artikel 5','Artikel 12'],
+ ['Welcher Artikel garantiert Meinungs- und Pressefreiheit?','Artikel 5','Artikel 3','Artikel 14'],
+ ['Was schützt Artikel 13 des Grundgesetzes?','die Unverletzlichkeit der Wohnung','das Eigentum','das Briefgeheimnis'],
+ ['Wo hat das Bundesarbeitsgericht seinen Sitz?','Erfurt','Kassel','Leipzig'],
+ ['Wo hat das Bundessozialgericht seinen Sitz?','Kassel','Erfurt','München'],
+ ['Wo hat das Bundesverwaltungsgericht seinen Sitz?','Leipzig','Karlsruhe','Kassel'],
+ ['Wo hat der Bundesfinanzhof seinen Sitz?','München','Kassel','Erfurt'],
+ ['Wo hat das Bundeskriminalamt seinen Hauptsitz?','Wiesbaden','Berlin','Köln'],
+ ['Wo hat das Kraftfahrt-Bundesamt seinen Sitz?','Flensburg','Wolfsburg','Stuttgart'],
+ ['Wo hat das Bundesamt für Verfassungsschutz seinen Sitz?','Köln','Berlin','Pullach'],
+ ['Wo hat die Bundesagentur für Arbeit ihren Sitz?','Nürnberg','Bonn','Berlin'],
+ ['In welchem Jahr beschloss der Bundestag den Umzug nach Berlin?','1991','1990','1999'],
+ ['Seit welchem Jahr tagt der Bundestag im Reichstagsgebäude?','1999','1990','2005'],
+ ['Welches Land trat der Bundesrepublik 1957 bei?','Saarland','Baden-Württemberg','Schleswig-Holstein'],
+ ['In welchem Jahr entstand das Land Baden-Württemberg?','1952','1949','1957'],
+ ['Wer war von 1974 bis 1982 Bundeskanzler?','Helmut Schmidt','Willy Brandt','Helmut Kohl'],
+ ['Wer folgte 1963 auf Konrad Adenauer als Kanzler?','Ludwig Erhard','Kurt Georg Kiesinger','Willy Brandt'],
+ ['Wie heißt das Wahlsystem zum Bundestag?','personalisierte Verhältniswahl','reine Mehrheitswahl','Zensuswahl'],
+ ['Wie alt muss man mindestens sein, um Bundespräsident zu werden?','40 Jahre','35 Jahre','50 Jahre'],
+ ['Wie oft ist die anschließende Wiederwahl des Bundespräsidenten zulässig?','einmal','gar nicht','beliebig oft'],
+ ['Welcher Artikel regelt das Asylrecht?','Artikel 16a','Artikel 1','Artikel 21'],
+ ['Welche Stadt unterlag 1949 Bonn bei der Wahl des Regierungssitzes?','Frankfurt am Main','München','Hamburg'],
+ ['Was regelt Artikel 21 des Grundgesetzes?','die Parteien','die Bundeswehr','die Hauptstadt'],
+ ['Welcher Gemeinschaft gehörte die Bundesrepublik 1957 als Gründungsmitglied an?','Europäische Wirtschaftsgemeinschaft','NATO','Vereinte Nationen']
+]];
 const jlC=$('jlC'),jlx=jlC.getContext('2d');
+const mmss=v=>{v=Math.max(0,Math.ceil(v));return Math.floor(v/60)+':'+('0'+v%60).slice(-2);};
+const KRAUSE={look:null,name:'Wachtmeisterin Krause',role:'Polizeipräsidium · Haftsache'};
 function sentence(why,extra){
-  const pts=Math.round(S.rap+W.lvl*4+S.esc*5+(extra||0)),secs=clamp(30+pts*4,30,300),fine=Math.min(P.money,100+pts*15);S.busts++;sfx.bad();if(PK.on)pickEnd();
-  fadeScreen(why,`Strafmaß: ${pts} Punkte. Urteil: ${Math.floor(secs/60)}:${('0'+secs%60).slice(-2)} Minuten Haft und ${fmt(fine)} € Geldstrafe.`,()=>{
-    P.money-=fine;loseStolen();S.esc=0;S.rap=0;P.x=88.5*T;P.y=14.5*T;P.hp=Math.max(P.hp,40);calmAll();if(A)failM('Du sitzt ein.');
-    Object.assign(JL,{t:secs,total:secs,act:'',at:0,reps:0,peeCd:0,x:88,dir:1,msg:'Die Tür fällt ins Schloss.'});S.jailT+=secs;mode='jail';$('jail').hidden=false;});
+  const viol=!!S.viol,pts=Math.round(S.rap+W.lvl*4+S.esc*5+(extra||0)+(viol?8:0)),secs=clamp(30+pts*4,30,300),fine=Math.min(P.money,100+pts*15),dep=Math.min(5000,150+pts*50),bail=fine+dep,prob=clamp(90+pts*8,90,420);
+  S.busts++;sfx.bad();if(PK.on)pickEnd();
+  fadeScreen(why,viol?'Verstoß gegen die Kautionsauflagen. Diesmal gibt es keine Kaution.':'Die Polizei bringt dich aufs Präsidium.',()=>{
+    loseStolen();P.x=88.5*T;P.y=14.5*T;P.hp=Math.max(P.hp,40);calmAll();if(A)failM('Du wurdest festgenommen.');S.prob=0;S.dep=0;
+    if(!KRAUSE.look)KRAUSE.look=fixLook({skin:'#e3b088',hair:'#6b4423',hs:8,shirt:'#1f3a6b',top:7,pants:'#1a2440',hat:'#14264a',hatT:4,glasses:1});
+    const cell=()=>{closeDlg();P.money-=Math.min(P.money,fine);S.esc=0;S.rap=0;S.viol=false;
+      Object.assign(JL,{t:secs,total:secs,act:'',at:0,reps:0,peeCd:0,x:88,dir:1,msg:'Die Tür fällt ins Schloss.',ui:'',lvl:pts<6?0:pts<16?1:2,qok:0,good:false,pts});QZ.cur=null;S.jailT+=secs;mode='jail';$('jail').hidden=false;jlUI();};
+    dlg(KRAUSE,viol?'Streng':'Sachlich',[['Krause',`Strafmaß: ${pts} Punkte. Das macht ${mmss(secs)} Minuten Zelle und ${fmt(fine)} € Geldstrafe.`],
+      ['Krause',viol?'Sie haben gegen Ihre Auflagen verstoßen. Kaution gibt es für Sie nicht mehr.':`Oder Sie hinterlegen ${fmt(bail)} € Kaution. Dann gilt ${mmss(prob)} Minuten lang: keine Straftat, wenn Polizei in der Nähe ist. Halten Sie sich daran, bekommen Sie ${fmt(dep)} € zurück. Sonst holen wir Sie ab – ohne Kaution und mit Aufschlag.`]],
+      viol?[{t:'In die Zelle gehen.',s:`${mmss(secs)} Minuten absitzen · ${fmt(fine)} € Geldstrafe`,f:cell}]
+          :[{t:`Kaution zahlen (${fmt(bail)} €).`,s:P.money<bail?'Dafür reicht dein Geld nicht.':`Sofort frei · ${mmss(prob)} Minuten Auflagen · ${fmt(dep)} € gibt es danach zurück`,off:P.money<bail,f:()=>{closeDlg();P.money-=bail;S.dep=dep;S.prob=prob;S.esc=0;S.bails++;IDC.cd=30;MUG.cd=60;sfx.coin();toast(`Auf Kaution frei. ${mmss(prob)} Minuten lang keine Straftat in Polizeinähe – sonst geht es ohne Kaution in die Zelle.`,true);}},
+            {t:'In die Zelle gehen.',s:`${mmss(secs)} Minuten absitzen · ${fmt(fine)} € Geldstrafe`,f:cell}]);
+  });
+}
+function violate(){if(!(S.prob>0))return;S.prob=0;S.dep=0;S.viol=true;S.rap+=4;toast('Verstoß gegen die Kautionsauflagen – die Kaution ist weg, die Polizei holt dich zurück.',true);banner('AUFLAGEN VERLETZT – DIE POLIZEI JAGT DICH!');if(W.lvl<2)addWanted(2-W.lvl,'Verstoß gegen die Kautionsauflagen',true);}
+function probCheck(){if(S.prob>0&&npcs.some(c=>c.kind==='cop'&&c.ko<=0&&dist(c,P)<260))violate();}
+function updProb(dt){if(!(S.prob>0))return;S.prob-=dt;if(S.prob<=0){const r=S.dep;S.prob=0;S.dep=0;S.rap=0;P.money+=r;sfx.coin();toast(`Auflagen erfüllt. Die Akte ist zu, ${fmt(r)} € Kaution sind zurück.`);}}
+/* ---------- Zelle: Sport als Minispiele ---------- */
+function jlUI(){
+  let h='';
+  if(JL.ui==='sport')h='<p class="jh">Jede saubere Wiederholung macht dich fitter und kostet Ausdauer. Mehr Fitness heißt draußen mehr Ausdauer.</p><div class="mgb"><button class="btn" type="button" data-j="push">Liegestütze</button><button class="btn" type="button" data-j="pull">Klimmzüge</button><button class="btn" type="button" data-j="box">Schattenboxen</button><button class="btn plain" type="button" data-j="back">Zurück</button></div>';
+  else if(JL.ui==='ex'){
+    if(EX.k==='push')h='<p class="jh">Liegestütze: Drück, wenn der Strich im grünen Feld steht. Mittig getroffen zählt mehr.</p><div class="jbar"><i id="exZ"></i><b id="exM"></b></div><div class="mgb"><button class="btn" type="button" data-j="go">Drücken (Leertaste)</button><button class="btn plain" type="button" data-j="back">Aufhören</button></div>';
+    else if(EX.k==='pull')h='<p class="jh">Klimmzüge: Halten zum Hochziehen, im grünen Feld loslassen. Wer überzieht, rutscht ab.</p><div class="jbar"><i id="exZ"></i><u id="exP"></u></div><div class="mgb"><button class="btn" type="button" data-hold="1">Ziehen (Leertaste halten)</button><button class="btn plain" type="button" data-j="back">Aufhören</button></div>';
+    else h='<p class="jh">Schattenboxen: Schlag auf die angezeigte Seite, bevor der Balken leer ist. Vier Treffer am Stück sind eine Runde.</p><div class="jcue" id="exC">…</div><div class="jbar"><u id="exP"></u></div><div class="mgb"><button class="btn" type="button" data-j="L">« Links (A)</button><button class="btn" type="button" data-j="R">Rechts (D) »</button><button class="btn plain" type="button" data-j="back">Aufhören</button></div>';
+  }else if(JL.ui==='quiz')h=quizHTML();
+  $('jlSub').innerHTML=h;$('jlMain').hidden=!!JL.ui;$('jail').classList.toggle('sub',!!JL.ui);exZone();
+}
+function exZone(){const z=$('exZ');if(z){z.style.left=EX.z0*100+'%';z.style.width=(EX.z1-EX.z0)*100+'%';}}
+function exNext(){
+  if(EX.k==='push'){const w=Math.max(.14,.24-EX.n*.008),a=rnd(.08,.92-w);EX.z0=a;EX.z1=a+w;EX.spd=Math.min(1.7,.9+EX.n*.04);}
+  else if(EX.k==='pull'){EX.z0=.7;EX.z1=.92;EX.rate=rnd(.6,1.05);EX.pw=0;}
+  exZone();
+}
+function exStart(k){Object.assign(EX,{k,n:0,combo:0,hold:false,pw:0,cue:'',gap:.7,pos:0,dir:1});exNext();JL.ui='ex';JL.act='ex';JL.at=0;JL.msg={push:'Hände auf den Boden.',pull:'Du greifst nach der Stange über der Tür.',box:'Deckung hoch.'}[k];jlUI();}
+function exTired(c){if(P.st>=c)return false;JL.msg='Du bist platt. Erst mal durchatmen – oder eine Runde schlafen.';return true;}
+function exRep(fit,cost,msg){P.st=Math.max(0,P.st-cost);P.fit=Math.min(100,P.fit+fit);P.fitTr=1;P.hunger=Math.max(0,P.hunger-.4);JL.reps++;EX.n++;JL.at=.5;JL.msg=msg+` Fitness ${P.fit|0} von 100.`;tone(520+Math.min(EX.n,12)*30,.06,'square',.03);exNext();}
+function exFail(cost,msg){P.st=Math.max(0,P.st-cost);JL.msg=msg;noise(.07,.05);}
+function exGo(){
+  if(EX.k!=='push'||JL.ui!=='ex'||JL.at>.25||exTired(6))return;
+  if(EX.pos>=EX.z0&&EX.pos<=EX.z1){const pf=Math.abs(EX.pos-(EX.z0+EX.z1)/2)<(EX.z1-EX.z0)*.2;exRep(pf?2.1:1.5,6,pf?`Sauber! Liegestütz ${EX.n+1}.`:`Liegestütz ${EX.n+1}.`);}
+  else exFail(3,EX.pos<EX.z0?'Zu früh.':'Zu spät.');
+}
+function exHold(on){
+  if(EX.k!=='pull'||JL.ui!=='ex')return;
+  if(on){if(!EX.hold&&!exTired(9))EX.hold=true;}
+  else if(EX.hold){EX.hold=false;if(EX.pw>=EX.z0&&EX.pw<=EX.z1)exRep(2.4,9,`Klimmzug ${EX.n+1}.`);else exFail(3,EX.pw<EX.z0?'Zu früh losgelassen.':'Zu lange gehalten.');EX.pw=0;}
+}
+function exPunch(sd){
+  if(EX.k!=='box'||JL.ui!=='ex'||!EX.cue||exTired(2.5))return;P.st=Math.max(0,P.st-2.5);JL.dir=sd==='L'?-1:1;JL.at=.22;
+  if(sd===EX.cue){EX.combo++;tone(300+EX.combo*90,.05,'square',.035);
+    if(EX.combo>=4){EX.combo=0;EX.n++;JL.reps++;P.fit=Math.min(100,P.fit+3);P.fitTr=1;P.hunger=Math.max(0,P.hunger-.6);JL.msg=`Runde ${EX.n} sitzt. Fitness ${P.fit|0} von 100.`;sfx.coin();}else JL.msg=`Treffer ${EX.combo} von 4.`;}
+  else{EX.combo=0;JL.msg='Falsche Seite.';noise(.07,.05);}
+  EX.cue='';EX.gap=.28;
+}
+function exUpdate(dt){
+  if(EX.k==='push'){EX.pos+=EX.dir*EX.spd*dt;if(EX.pos>1){EX.pos=1;EX.dir=-1;}else if(EX.pos<0){EX.pos=0;EX.dir=1;}const m=$('exM');if(m)m.style.left=EX.pos*100+'%';}
+  else if(EX.k==='pull'){if(EX.hold){EX.pw+=EX.rate*dt;if(EX.pw>=1){EX.hold=false;EX.pw=0;exFail(5,'Abgerutscht!');}}else EX.pw=Math.max(0,EX.pw-3*dt);const u=$('exP');if(u)u.style.width=EX.pw*100+'%';}
+  else{if(!EX.cue){EX.gap-=dt;if(EX.gap<=0&&P.st>=2.5){EX.cue=Math.random()<.5?'L':'R';EX.cueT=EX.cueMax=Math.max(.5,1.05-EX.n*.05);}}
+    else{EX.cueT-=dt;if(EX.cueT<=0){EX.cue='';EX.gap=.4;EX.combo=0;JL.msg='Zu langsam.';}}
+    const c=$('exC'),u=$('exP');if(c){const t=EX.cue==='L'?'« LINKS':EX.cue==='R'?'RECHTS »':'…';if(c.textContent!==t)c.textContent=t;}if(u)u.style.width=(EX.cue?EX.cueT/EX.cueMax*100:0)+'%';}
+}
+/* ---------- Zelle: Quiz für gute Führung ---------- */
+function quizHTML(){
+  const left=3-QZ.used,need=2-JL.qok;
+  if(QZ.cur){const q=QZ.cur;return `<p class="jh">Frage ${QZ.used} von 3 heute · ${QLV[JL.lvl]} · richtig: ${JL.qok} von nötigen 2</p><p class="qq">${q.q}</p><div class="jbar"><u id="exP"></u></div><div class="qa">${q.o.map((o,i)=>`<button class="btn plain${QZ.fb>0?(i===q.c?' ok':i===QZ.pick?' no':''):''}" type="button" data-j="a${i}"${QZ.fb>0?' disabled':''}>${i+1}. ${o}</button>`).join('')}</div>`;}
+  const can=left>0&&left>=need;
+  return `<p class="jh">Gute Führung: Wer zwei von höchstens drei Fragen zur Bundesrepublik Deutschland richtig beantwortet, kommt sofort raus. Heute noch ${left} ${left===1?'Frage':'Fragen'} · Schwierigkeit nach Strafmaß: ${QLV[JL.lvl]} · ${QTIME} Sekunden pro Frage.</p>${can?'':`<p class="jh" style="color:#ff9a9a">${left>0?'Das reicht heute nicht mehr für zwei richtige Antworten.':'Für heute sind alle drei Fragen verbraucht.'} Ab Mitternacht gibt es neue.</p>`}<div class="mgb">${can?'<button class="btn" type="button" data-j="q">Frage stellen</button>':''}<button class="btn plain" type="button" data-j="back">Zurück</button></div>`;
+}
+function quizAsk(){
+  if(QZ.used>=3||3-QZ.used<2-JL.qok)return;const L=QUIZ[JL.lvl],seen=QZ.seen[JL.lvl];let ids=L.map((_,i)=>i).filter(i=>!seen[i]);if(!ids.length){QZ.seen[JL.lvl]={};ids=L.map((_,i)=>i);}
+  const id=pick(ids),e=L[id];QZ.seen[JL.lvl][id]=1;const o=[e[1],e[2],e[3]].map((t,i)=>[t,i,Math.random()]).sort((a,b)=>a[2]-b[2]);
+  QZ.cur={q:e[0],o:o.map(x=>x[0]),c:o.findIndex(x=>x[1]===0)};QZ.t=QTIME;QZ.fb=0;QZ.pick=-1;QZ.used++;JL.msg='Die Uhr läuft.';sfx.ui();jlUI();
+}
+function quizAns(i){
+  if(!QZ.cur||QZ.fb>0)return;const q=QZ.cur;QZ.pick=i;QZ.fb=1.9;
+  if(i===q.c){JL.qok++;S.quizOk++;JL.msg='Richtig.';sfx.coin();}else{JL.msg=(i<0?'Zeit abgelaufen. ':'Falsch. ')+`Richtig ist: ${q.o[q.c]}`;sfx.bad();}
+  jlUI();
+}
+function quizUpdate(dt){
+  if(QZ.day!==ENV.day){QZ.day=ENV.day;if(!QZ.cur){const was=QZ.used;QZ.used=0;if(was&&JL.ui==='quiz'){JL.msg='Ein neuer Tag: drei neue Fragen.';jlUI();}}else QZ.used=1;}
+  if(!QZ.cur||JL.ui!=='quiz')return;
+  if(QZ.fb>0){QZ.fb-=dt;if(QZ.fb<=0){
+      if(JL.qok>=2){JL.good=true;JL.t=0;QZ.cur=null;return;}
+      if(QZ.used<3&&3-QZ.used>=2-JL.qok)quizAsk();else{QZ.cur=null;JL.msg='Das war es für heute mit dem Quiz.';jlUI();}}
+    return;}
+  QZ.t-=dt;const u=$('exP');if(u)u.style.width=clamp(QZ.t/QTIME,0,1)*100+'%';if(QZ.t<=0)quizAns(-1);
+}
+function jailCmd(c){
+  if(mode!=='jail')return;
+  if(c==='push'||c==='pull'||c==='box'){sfx.ui();exStart(c);}
+  else if(c==='back'){sfx.ui();EX.hold=false;EX.k='';QZ.cur=null;JL.ui='';JL.act='';JL.msg='';jlUI();}
+  else if(c==='go')exGo();else if(c==='L'||c==='R')exPunch(c);
+  else if(c==='q')quizAsk();else if(c[0]==='a')quizAns(+c[1]);
 }
 function jailAct(a){
   if(mode!=='jail')return;sfx.ui();
-  if(a==='sport'){if(JL.act==='pee')return;if(P.st<7){JL.msg='Du bist platt. Erst mal durchatmen.';JL.act='';return;}JL.act='sport';JL.at=.55;JL.reps++;P.st-=7;P.fit=Math.min(100,P.fit+1.3);P.fitTr=1;P.hunger=Math.max(0,P.hunger-.4);JL.msg=`Liegestütz Nummer ${JL.reps}. Fitness ${P.fit|0} von 100.`;}
+  if(a==='sport'){if(JL.act==='pee')return;JL.act='';JL.ui='sport';JL.msg='Womit hältst du dich fit?';jlUI();}
+  else if(a==='quiz'){if(JL.act==='pee')return;JL.act='';JL.ui='quiz';JL.msg='Wachtmeisterin Krause schiebt einen Fragebogen durch die Klappe.';jlUI();}
   else if(a==='pee'){if(JL.peeCd>0){JL.msg='Schon wieder? Da kommt nichts.';return;}JL.act='pee';JL.at=3;JL.peeCd=25;JL.msg='…';}
-  else{if(JL.act==='sleep'){JL.act='';JL.msg='Du setzt dich auf. Die Pritsche knarzt.';}else{JL.act='sleep';JL.msg='Du schläfst. Leben kommt langsam zurück.';}}
+  else{if(JL.act==='sleep'){JL.act='';JL.msg='Du setzt dich auf. Die Pritsche knarzt.';}else{JL.act='sleep';JL.msg='Du schläfst. Leben und Ausdauer kommen zurück.';}}
+}
+function jailKey(e){
+  const c=e.code;
+  if(c==='Escape'){if(JL.ui)jailCmd('back');return;}
+  if(JL.ui==='ex'){if(c==='Space'){if(EX.k==='push')exGo();else if(EX.k==='pull')exHold(true);}else if(c==='KeyA'||c==='ArrowLeft')exPunch('L');else if(c==='KeyD'||c==='ArrowRight')exPunch('R');}
+  else if(JL.ui==='quiz'){const n=parseInt(e.key,10);if(n>=1&&n<=3)quizAns(n-1);else if((c==='Space'||c==='Enter')&&!QZ.cur)quizAsk();}
 }
 function jailUpdate(dt){
-  JL.t-=dt;envUpdate(dt);if(JL.peeCd>0)JL.peeCd-=dt;P.hunger=Math.max(35,P.hunger-dt*.05);
-  if(JL.act==='sport'){JL.at-=dt;if(JL.at<=0)JL.act='';}
-  else if(JL.act==='pee'){JL.at-=dt;if(JL.at<=0){JL.act='';JL.msg=pick(['Erleichtert.','Besser.','Die Spülung geht nicht. Natürlich nicht.']);}}
-  else if(JL.act==='sleep'){P.hp=Math.min(100,P.hp+1.2*dt);P.st=Math.min(stMax(),P.st+6*dt);}
-  else{P.st=Math.min(stMax(),P.st+9*dt);JL.x+=JL.dir*14*dt;if(JL.x>118){JL.x=118;JL.dir=-1;}if(JL.x<70){JL.x=70;JL.dir=1;}}
-  const r=Math.max(0,Math.ceil(JL.t));setT('jlTime',Math.floor(r/60)+':'+('0'+r%60).slice(-2));setW('jlBar',100*(1-JL.t/JL.total));setT('jlInfo',JL.msg);
+  JL.t-=dt;envUpdate(dt);if(JL.peeCd>0)JL.peeCd-=dt;if(JL.at>0)JL.at-=dt;P.hunger=Math.max(35,P.hunger-dt*.05);
+  if(JL.ui==='ex'){exUpdate(dt);P.st=Math.min(stMax(),P.st+2.5*dt);}
+  else if(JL.act==='pee'){if(JL.at<=0){JL.act='';JL.msg=pick(['Erleichtert.','Besser.','Die Spülung geht nicht. Natürlich nicht.']);}}
+  else if(JL.act==='sleep'){P.hp=Math.min(100,P.hp+1.2*dt);P.st=Math.min(stMax(),P.st+12*dt);}
+  else{P.st=Math.min(stMax(),P.st+9*dt);if(!JL.ui){JL.x+=JL.dir*14*dt;if(JL.x>118){JL.x=118;JL.dir=-1;}if(JL.x<70){JL.x=70;JL.dir=1;}}}
+  quizUpdate(dt);
+  setT('jlTime',mmss(JL.t));setW('jlBar',100*(1-JL.t/JL.total));setW('jlSt',P.st);setW('jlFit',P.fit);setT('jlInfo',JL.msg);
   jailDraw();
-  if(JL.t<=0){$('jail').hidden=true;mode='play';P.x=88.5*T;P.y=14.5*T;IDC.cd=30;MUG.cd=60;PF=field(Math.floor(P.x/T),Math.floor(P.y/T),PF);toast('Entlassen. Die Akte ist sauber – vorerst.');sfx.quest();}
+  if(JL.t<=0){$('jail').hidden=true;mode='play';JL.ui='';JL.act='';EX.hold=false;EX.k='';QZ.cur=null;P.x=88.5*T;P.y=14.5*T;IDC.cd=30;MUG.cd=60;PF=field(Math.floor(P.x/T),Math.floor(P.y/T),PF);
+    if(JL.good){S.goodOut++;toast('Entlassung wegen guter Führung. Krause nickt dir zu.');sfx.win();}else{toast('Entlassen. Die Akte ist sauber – vorerst.');sfx.quest();}}
 }
 function jailDraw(){
   const g=jlx,U=.5,F=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};g.setTransform(2,0,0,2,0,0);
   F('#4a4d55',0,0,176,132);for(let y=0;y<84;y+=8)for(let x=((y/8)&1)*8-8;x<176;x+=16){F('#555962',x+U,y+U,15,7);F('#60646e',x+U,y+U,15,U);}
   F('#3a3c42',0,84,176,48);for(let x=0;x<176;x+=22)F('#33353b',x,84,U,48);for(let y=96;y<132;y+=12)F('#33353b',0,y,176,U);F('#2a2c31',0,84,176,1.5);
-  // window with sky
   const c=skyTint(),d=ENV.dark,sky=`rgb(${90-70*d|0},${150-118*d|0},${215-150*d|0})`;F('#22252b',118,12,40,30);F(sky,120,14,36,26);
   if(c[3]>.01){g.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${(c[3]*.8).toFixed(2)})`;g.fillRect(120,14,36,26);}
   if(d>.6){F('#f4f0d8',146,18,4,4);F(sky,147,18,3,3);}else if(d<.3)F('#ffe07a',146,18,5,5);
-  if(ENV.wx===2||ENV.wx===3){g.fillStyle='rgba(200,220,245,.6)';for(let i=0;i<14;i++)g.fillRect(120+(i*7.3+JL.t*-9)%36,14+(i*5.1+(JL.total-JL.t)*60)%24,U,3);}
+  if(ENV.wx===2||ENV.wx===3){g.fillStyle='rgba(200,220,245,.6)';for(let i=0;i<14;i++)g.fillRect(120+(i*7.3+JL.t*-9+3600)%36,14+(i*5.1+(JL.total-JL.t)*60)%24,U,3);}
   if(ENV.wx===5){g.fillStyle='#fff';for(let i=0;i<12;i++)g.fillRect(120+(i*6.7+Math.sin(JL.t+i)*2+36)%36,14+(i*4.3+(JL.total-JL.t)*9)%25,1,1);}
   if(ENV.wx===4||ENV.wx===1){g.fillStyle=`rgba(170,178,190,${(.5*ENV.k).toFixed(2)})`;g.fillRect(120,14,36,26);}
   for(let x=124;x<156;x+=6)F('#16181d',x,13,1.5,28);F('#16181d',119,26,38,1.5);
-  // bunk, toilet, door
   F('#16181d',8,62,58,30);F('#6b6f78',9,63,56,4);F('#8a8f98',9,63,56,1);F('#3d5a7a',9,67,56,10);F('#4d6e92',9,67,56,2);F('#d9dde2',10,64,14,7);F('#f1f2f4',10,64,14,2);F('#2a2c31',10,77,3,14);F('#2a2c31',60,77,3,14);
   F('#16181d',142,62,24,30);F('#d9dde2',144,70,20,20);F('#f1f2f4',144,70,20,2);F('#b9bec6',146,64,16,7);F('#8fb8d0',148,74,12,10);F('#aaced9',148,74,12,2);F('#8a8f98',163,66,2,3);
   F('#16181d',76,10,30,56);F('#2f3238',78,12,26,54);for(let x=81;x<103;x+=5)F('#8a8f98',x,12,2,54);F('#8a8f98',78,36,26,2);F('#d9b25a',99,38,3,4);
-  ptext(g,'069',12,40,'#3a3d44',2);for(let i=0;i<5;i++)F('#3a3d44',40+i*3,46-(i===4?0:0),1,7);F('#3a3d44',39,49,15,1);
-  // prisoner
-  const e={look:P.look,dir:0,walk:JL.total-JL.t,moving:false,ko:0,flash:0,wind:0};let px=JL.x,py=112;
-  g.save();
-  if(JL.act==='sleep'){g.translate(38,70);g.scale(2.6,2.6);e.ko=1;drawPerson(g,e,0,0);g.restore();ptext(g,'Z',58,52-((JL.t*6|0)%8),'#cfe6fa');ptext(g,'Z',64,44-((JL.t*6|0)%8),'#9fb8cc');g.fillStyle='rgba(8,10,30,.35)';g.fillRect(0,0,176,132);return;}
-  if(JL.act==='sport'){const b=Math.sin((1-JL.at/.55)*Math.PI)*2.4;g.translate(92,116-b*2.6);g.scale(2.6,2.6);e.ko=1;drawPerson(g,e,0,0);g.restore();F('rgba(0,0,0,.3)',70,117,48,2.5);return;}
-  if(JL.act==='pee'){g.translate(154,96);g.scale(2.6,2.6);e.dir=3;drawPerson(g,e,0,0);g.restore();if((JL.t*8|0)&1)F('#e8d86a',153.5,84,1,6);return;}
-  g.translate(px,py);g.scale(2.6,2.6);e.dir=JL.dir>0?2:1;e.moving=true;drawPerson(g,e,0,0);g.restore();
+  ptext(g,'069',12,40,'#3a3d44',2);for(let i=0;i<5;i++)F('#3a3d44',40+i*3,46,1,7);F('#3a3d44',39,49,15,1);
+  const e={look:P.look,dir:0,walk:JL.total-JL.t,moving:false,ko:0,flash:0,wind:0},P2=(x,y,f)=>{g.save();g.translate(x,y);g.scale(2.6,2.6);f();drawPerson(g,e,0,0);g.restore();};
+  if(JL.act==='sleep'){P2(38,70,()=>{e.ko=1;});ptext(g,'Z',58,52-((JL.t*6|0)%8),'#cfe6fa');ptext(g,'Z',64,44-((JL.t*6|0)%8),'#9fb8cc');g.fillStyle='rgba(8,10,30,.35)';g.fillRect(0,0,176,132);return;}
+  if(JL.act==='pee'){P2(154,96,()=>{e.dir=3;});if((JL.t*8|0)&1)F('#e8d86a',153.5,84,1,6);return;}
+  if(JL.ui==='ex'&&EX.k==='push'){const b=JL.at>0?Math.sin((1-JL.at/.5)*Math.PI)*2.6:0;F('rgba(0,0,0,.3)',70,117,48,2.5);P2(92,116-b*2.4,()=>{e.ko=1;});return;}
+  if(JL.ui==='ex'&&EX.k==='pull'){F('#16181d',70,8,42,3.5);F('#8a8f98',70.5,8.5,41,2);const up=EX.pw*13+(JL.at>0?Math.sin((1-JL.at/.5)*Math.PI)*4:0);F('rgba(0,0,0,.25)',82,117,18,2.5);P2(91,74-up,()=>{e.dir=3;});F('#16181d',85,10.5,2.5,Math.max(2,20-up));F('#16181d',94.5,10.5,2.5,Math.max(2,20-up));F(P.look.skin,85.5,10.5,1.5,Math.max(1,19-up));F(P.look.skin,95,10.5,1.5,Math.max(1,19-up));return;}
+  if(JL.ui==='ex'&&EX.k==='box'){P2(92+(JL.at>0?JL.dir*4:0),112,()=>{e.dir=JL.dir>0?2:1;e.wind=JL.at>0?1:0;e.moving=!EX.cue;});return;}
+  if(JL.ui){P2(92,112,()=>{e.dir=0;});return;}
+  P2(JL.x,112,()=>{e.dir=JL.dir>0?2:1;e.moving=true;});
 }
-$('jlSport').addEventListener('click',()=>jailAct('sport'));$('jlPee').addEventListener('click',()=>jailAct('pee'));$('jlSleep').addEventListener('click',()=>jailAct('sleep'));
+$('jlSport').addEventListener('click',()=>jailAct('sport'));$('jlQuiz').addEventListener('click',()=>jailAct('quiz'));$('jlPee').addEventListener('click',()=>jailAct('pee'));$('jlSleep').addEventListener('click',()=>jailAct('sleep'));
+$('jlSub').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;e.preventDefault();if(b.dataset.hold)exHold(true);else if(b.dataset.j)jailCmd(b.dataset.j);});
+window.addEventListener('pointerup',()=>exHold(false));window.addEventListener('pointercancel',()=>exHold(false));
 
 /* ================= MÜLLTONNEN UND PFAND ================= */
 const JUNK=['Bananenschale','Kaffeebecher','Nasse Zeitung','Dönerpapier','Kaputter Regenschirm','Pizzakarton','Ein einzelner Socken','Kaugummi. Benutzt.','Leere Chipstüte','Alte Fahrkarte','Kassenzettel','Taubenfeder','Zerknüllter Flyer','Apfelbutzen','Kaputtes Feuerzeug'];
@@ -1340,6 +1599,7 @@ function updWar(dt){
 /* ================= WANTED ================= */
 function addWanted(n,why,force){
   if(W.cd>0&&!force)return;const o=W.lvl;W.lvl=Math.min(4,W.lvl+n);W.cd=1.5;W.unseen=0;W.radio=0;W.last={x:P.x,y:P.y};W.lf=null;
+  if(W.lvl>o&&S.prob>0)violate();
   if(W.lvl>o){toast('Fahndung: '+why,true);sfx.bad();if(o===0)for(const c of npcs)if(c.kind==='cop'&&c.ko<=0&&dist(c,P)<200)say(c,pick(['Stehen bleiben! Polizei!','Hände hoch! Polizei!','Hey! Sie da!']));}
 }
 function copSeesMe(){return npcs.some(c=>c.kind==='cop'&&c.ko<=0&&dist(c,P)<135*ENV.vis&&los(c,P));}
@@ -1354,7 +1614,7 @@ function witnesses(v,lines,callLine){
 function crime(v,selfDef){
   S.heat=Math.min(90,S.heat+(selfDef?2:7));
   if(v.kind==='cop'){S.rap+=6;addWanted(2,'Angriff auf einen Polizisten',true);return;}
-  if(!selfDef)S.rap+=v.kind==='gang'?1:2;
+  if(!selfDef){S.rap+=v.kind==='gang'?1:2;probCheck();}
   if(copSeesMe())addWanted(1,'Ein Polizist hat dich gesehen');
   if(selfDef)return;
   if(witnesses(v,['Hilfe!',P.wep===0?'Der hat einen Schläger!':'Der schlägt um sich!','Weg hier!','Polizei!','Bist du wahnsinnig?!'],'Polizei? Hier schlägt einer um sich!')>=5)addWanted(1,'Zu viele Zeugen – das war mitten in der Öffentlichkeit');
@@ -1362,6 +1622,7 @@ function crime(v,selfDef){
   if(W.hits.length>=3){addWanted(1,'Zu viele Angriffe in kurzer Zeit');W.hits.length=0;}
 }
 function propCrime(why){
+  probCheck();
   S.heat=Math.min(90,S.heat+4);S.rap+=why==='Autodiebstahl'?5:why==='Fahrraddiebstahl'?3:1;if(copSeesMe()){addWanted(1,why+' – ein Polizist hat es gesehen');return;}
   if(witnesses(null,['Der macht das kaputt!','Hey! Lass das!','Ich ruf die Polizei!','Das gibt Ärger!'],'Polizei? Hier randaliert einer!')>=5)addWanted(1,why+' vor aller Augen');
 }
@@ -1463,7 +1724,7 @@ function fire(){
   for(const n of npcs){if(n.ko>0)continue;const d=dist(n,P);if(d>bd)continue;let da=Math.atan2(n.y-P.y,n.x-P.x)-a;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));if(da<.32&&los(n,P)){bd=d;best=n;}}
   if(best)a=Math.atan2(best.y-P.y,best.x-P.x);
   bullets.push({x:P.x+Math.cos(a)*8,y:P.y+Math.sin(a)*8,vx:Math.cos(a)*430,vy:Math.sin(a)*430,t:.5,dmg:2,by:P});sfx.shot();if(!noMotion)shake=2;
-  parts.push({x:P.x+Math.cos(a)*9,y:P.y-8+Math.sin(a)*9,vx:0,vy:0,t:.06,star:true});S.heat=Math.min(90,S.heat+10);S.rap+=3;
+  parts.push({x:P.x+Math.cos(a)*9,y:P.y-8+Math.sin(a)*9,vx:0,vy:0,t:.06,star:true});S.heat=Math.min(90,S.heat+10);S.rap+=3;probCheck();
   for(const n of npcs)if(n.kind==='civ'&&!n.drv&&n.ko<=0&&(n.state==='wander'||n.state==='idle')&&dist(n,P)<190){n.talk=null;n.state='flee';n.t=rnd(6,10);if(Math.random()<.25)say(n,pick(['Schüsse!','Runter!','Der schießt!']));}
   if(npcs.some(c=>c.kind==='cop'&&c.ko<=0&&dist(c,P)<340)){if(W.lvl<2)addWanted(2-W.lvl,'Schüsse gemeldet',true);else W.unseen=0;}
   if(P.gun<=0){P.wep=2;toast('Magazin leer – zurück zu den Fäusten.');}
@@ -2079,7 +2340,7 @@ function renderMenu(){
       return `<div class="card"><span class="st ${st[1]}">${st[0]}</span><b style="font-weight:400;color:var(--gold)">${q.title}</b><p>${q.txt}</p><p>Auftraggeber: ${q.who} · ${q.where} · Lohn ${fmt(q.pay)} €</p>${ob}</div>`;}).join('');
   }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm'].map(k=>{const G=GANGS[k],r=G.rep,st=r<=-20?'Feindlich – greift dich im Revier an':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe';
       const l=r<0?50+r/2:50,w=Math.abs(r)/2;return `<div class="card rep"><b style="font-weight:400;color:${G.col}">${G.name}</b><span>${r>0?'+':''}${r|0}</span><div class="bar"><i style="left:${l}%;width:${w}%;background:${G.col}"></i></div><p style="grid-column:1/3">Viertel: ${DNAMES.filter(n=>TURF[n]===k).join(', ')||'keine'} · ${st}</p></div>`;}).join('')+`<div class="card"><h3>Wem gehört welches Viertel</h3>${WAR.act?`<p style="color:#ff9a9a">Gerade umkämpft: ${WAR.d} – ${GANGS[WAR.att].name}${WAR.def?' gegen '+GANGS[WAR.def].name:' rückt ein'}</p>`:''}<div class="turfs">${DNAMES.map(n=>{const k=TURF[n];return `<span><i style="background:${k?GANGS[k].col:'#6b7480'}"></i>${n}: ${k?GANGS[k].name:'neutral'}</span>`;}).join('')}<span><i style="background:#4a8fe0"></i>Präsidium: Polizei</span></div><p>Du bist gerade in: ${district(Math.floor(P.x/T),Math.floor(P.y/T))}.${WAR.log.length?'<br>'+WAR.log.join('<br>'):''}</p></div>`+'<p style="margin:0;color:var(--dim)">Die Bandenführungen entscheiden selbst, wann sie ein Nachbarviertel angreifen. Die Stammviertel sind sicher. Wer ein Bandenmitglied schlägt, verliert Respekt bei dessen Bande – wer in einem Bandenkrieg der Siegerseite hilft, gewinnt dort Respekt.</p>';
-  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div><div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
+  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div><div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
   }else if(tabI===4){m.innerHTML=helpHTML();}
   else{m.innerHTML=optHTML();optBind(m);}
 }
@@ -2087,7 +2348,8 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   return `<dl class="keys"><dt>${k('up')} ${k('left')} ${k('down')} ${k('right')} / Pfeile</dt><dd>Laufen</dd><dt>${k('sprint')}</dt><dd>Sprinten (blaue Leiste)</dd><dt>${k('hit')} / Klick</dt><dd>Zuschlagen oder schießen</dd><dt>${k('w1')} / ${k('w2')} / ${k('w3')}</dt><dd>Fäuste / Baseballschläger / Pistole</dd><dt>${k('use')}</dt><dd>Reden, kaufen, Mülltonnen durchsuchen</dd><dt>${k('veh')}</dt><dd>Fahrrad oder Auto: auf-, ab-, einsteigen, Schloss knacken</dd><dt>${k('kit')}</dt><dd>Verbandskasten (+40 Leben)</dd><dt>${k('menu')} / Tab</dt><dd>Menü · Q und E blättern · ${k('mute')} schaltet den Ton</dd></dl>`
   +c('Waffen und Polizei','Du startest mit den Fäusten: Sie sind schwächer, reichen kürzer und öffnen weder Kisten noch beschädigen sie Autos. Wer den Baseballschläger offen trägt, wird von jedem Polizisten in Sichtweite gestoppt. Du hast fünf Sekunden, ihn wegzustecken, danach folgt eine Ausweiskontrolle. Behältst du ihn, will dich die Polizei festnehmen – wer abhaut und außer Sicht kommt, entgeht der Maßnahme. Eine gezogene Pistole löst sofort eine Fahndung aus.')
   +c('So tickt die Stadt','Wer getroffen wird, liegt 60 Sekunden ohnmächtig am Boden. Die Polizei sucht dich, wenn ein Polizist zusieht, wenn fünf oder mehr Leute zuschauen, wenn ein Zeuge telefoniert oder wenn du drei Leute in 15 Sekunden umhaust. Außer Sicht bleiben lässt die Sterne verschwinden.')
-  +c('Ausweiskontrollen und Knast',`Polizisten können dich anhalten – an Bahnhof, Messer und im Bonzenviertel öfter. Wer mehrfach gesucht wurde und jedes Mal entkommen ist, fliegt dabei auf. Offene Fahndungen in den Akten: ${S.esc}. Wer verhaftet wird, sitzt mindestens 30 Sekunden, bei schweren Taten bis zu fünf Minuten. Aktuelles Strafmaß: ${Math.round(S.rap+S.esc*5)} Punkte.`)
+  +c('Ausweiskontrollen und Knast',`Polizisten können dich anhalten – an Bahnhof, Messer und im Bonzenviertel öfter. Wer mehrfach gesucht wurde und jedes Mal entkommen ist, fliegt dabei auf. Offene Fahndungen in den Akten: ${S.esc}. Aktuelles Strafmaß: ${Math.round(S.rap+S.esc*5)} Punkte.`)
+  +c('Festnahme, Kaution und Zelle','Nach einer Festnahme wählst du: Zelle oder Kaution. Die Zelle dauert mindestens 30 Sekunden, bei schweren Taten bis zu fünf Minuten. Mit Kaution bist du sofort frei, darfst aber für einige Minuten keine Straftat begehen, wenn Polizei in der Nähe ist – sonst ist die Kaution weg und es geht ohne Wahl in die Zelle. In der Zelle trainierst du mit Liegestützen, Klimmzügen und Schattenboxen deine Fitness. Beim Quiz zur Bundesrepublik gibt es höchstens drei Fragen pro Tag; zwei richtige Antworten bringen dich wegen guter Führung sofort raus. Je schwerer die Tat, desto schwerer die Fragen.')
   +c('Autos','Autos überfahren dich, wenn du ihnen vor die Haube läufst. Schläge mit dem Schläger, Schüsse und Unfälle beschädigen sie: erst Kratzer und Beulen, dann Rauch, dann Feuer. Ein brennender Wagen explodiert nach wenigen Sekunden und reißt alles in der Nähe mit – auch andere Autos. Wer auf ein Auto einschlägt, lernt den Fahrer kennen.')
   +c('Fahrräder','Fahrräder gibt es beim Radladen im Wild-Westend oder mit geknacktem Schloss von der Straße. Sieht dich ein Polizist beim Knacken, ist Schluss.')
   +c('Hunger, Fitness, Tag und Nacht',`Die orange Leiste ist dein Hunger. Ist sie leer, verlierst du Leben und hast keine Ausdauer. Deine Fitness (${P.fit|0} von 100) bestimmt, wie viel Ausdauer du hast: Die helle Marke in der blauen Leiste zeigt die Obergrenze, der kleine Pfeil daneben die Richtung. Ein Tag dauert acht Minuten; nachts und bei Nebel sehen Zeugen schlechter, aber Räuber sind unterwegs.`)
@@ -2423,7 +2685,7 @@ function hud(dt){
   if(cache.vk!==vk){cache.vk=vk;const b=$('bVeh');b.hidden=!vk;b.textContent=vk;b.classList.toggle('ready',!!nearV);}
   const gk=P.wep+(P.gun>0?10:0);if(cache.gk!==gk){cache.gk=gk;$('slotGun').classList.toggle('lock',!P.gun);$('slotGun').classList.toggle('on',P.wep===1);$('slotBat').classList.toggle('on',P.wep===0);$('slotFist').classList.toggle('on',P.wep===2);$('bWep').textContent=P.wep===2?'Faust':P.wep===0?'Keule':'Pistole';}
   setT('ammo',P.gun>0?P.gun:'');setT('btl',P.bottles);
-  {const dk=P.drunk>0?Math.ceil(P.drunk):0;if(cache.dk!==dk){cache.dk=dk;const el=$('drunk');el.hidden=!dk;el.textContent='Besoffen · '+dk+' s';}if(cache.pf!==P.bottles){cache.pf=P.bottles;const el=$('pf');el.hidden=!P.bottles;el.textContent='Pfand: '+P.bottles;}}
+  {const dk=P.drunk>0?Math.ceil(P.drunk):0;if(cache.dk!==dk){cache.dk=dk;const el=$('drunk');el.hidden=!dk;el.textContent='Besoffen · '+dk+' s';}{const pk=S.prob>0?Math.ceil(S.prob):0;if(cache.pk!==pk){cache.pk=pk;const el=$('prob');el.hidden=!pk;el.textContent='Auflagen · '+mmss(pk);}}if(cache.pf!==P.bottles){cache.pf=P.bottles;const el=$('pf');el.hidden=!P.bottles;el.textContent='Pfand: '+P.bottles;}}
   const cool=W.lvl>0&&W.unseen>5;if(cache.cool!==cool){cache.cool=cool;$('stars').classList.toggle('cool',cool);}
   setT('miaState',Mia.e.ko>0?'ohnmächtig':Mia.follow?'folgt dir':dist(Mia.e,Mia.e.home)>8?'geht zurück':'am Wasserhäuschen');
   hudT-=dt;if(hudT>0)return;hudT=.25;
@@ -2449,11 +2711,11 @@ function update(dt){
   for(const e of npcs.slice())updNPC(e,dt);
   separate();for(const c of cars)updCar(c,dt);updBullets(dt);
   envUpdate(dt);
-  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);}
+  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);}
   for(const b of bins)if(b.cd>0)b.cd-=dt;if(boomFx){boomFx.t-=dt;if(boomFx.t<=0)boomFx=null;}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g!==0)p.vy+=160*dt;if(p.t<=0)parts.splice(i,1);}
   for(let i=floats.length-1;i>=0;i--){floats[i].t-=dt;if(floats[i].t<=0)floats.splice(i,1);}
-  S.heat=Math.max(0,S.heat-dt*.5);if(W.lvl===0)S.rap=Math.max(0,S.rap-dt*.05);
+  S.heat=Math.max(0,S.heat-dt*.5);if(W.lvl===0&&!(S.prob>0))S.rap=Math.max(0,S.rap-dt*.05);
   cam.x=clamp(P.x-vw/2,WX0,WX1-vw);cam.y=clamp(P.y-vh/2-8+(touch?vh*.07:0),WY0,WY1-vh);
   if(P.drunk>0&&!noMotion){const lv=clamp(P.drunk/45,.4,1);cam.x=clamp(cam.x+Math.sin(time*1.1)*9*lv,WX0,WX1-vw);cam.y=clamp(cam.y+Math.cos(time*.8)*6*lv,WY0,WY1-vh);}
 }
@@ -2474,6 +2736,7 @@ window.addEventListener('keydown',e=>{
   if(mode==='dialog'){const n=parseInt(e.key,10);if(n>=1&&n<=9)choose(n-1);else if(e.code==='Escape'&&D&&D.choices.length){choose(D.choices.length-1);}return;}
   if(mode==='menu'){if(e.code==='Escape'||a==='menu')closeMenu();else if(e.code==='KeyQ')tab(-1);else if(e.code==='KeyE')tab(1);return;}
   if(a==='mute'&&(mode==='play'||mode==='jail')){setMute(!mute);toast(mute?'Ton aus.':'Ton an.');return;}
+  if(mode==='jail'){jailKey(e);return;}
   if(mode!=='play')return;
   if(PK.on&&e.code==='Escape'){pickEnd();return;}
   if(a==='hit'){K.hit=true;attack();}
@@ -2483,7 +2746,7 @@ window.addEventListener('keydown',e=>{
   else if(a==='kit')useKit();
   else if(a==='menu'||e.code==='KeyQ')openMenu(tabI);
 });
-window.addEventListener('keyup',e=>{const a=actOf(e.code);if(a==='up'||a==='down'||a==='left'||a==='right')K[a]=false;else if(a==='sprint'){if(!O.run)K.sprint=false;}else if(a==='hit')K.hit=false;});
+window.addEventListener('keyup',e=>{const a=actOf(e.code);if(a==='up'||a==='down'||a==='left'||a==='right')K[a]=false;else if(a==='sprint'){if(!O.run)K.sprint=false;}else if(a==='hit')K.hit=false;if(e.code==='Space'&&mode==='jail')exHold(false);});
 window.addEventListener('blur',()=>{for(const k in K)K[k]=false;joy.x=joy.y=0;});
 window.addEventListener('resize',resize);
 const setTouch=()=>{if(!touch){touch=true;document.body.classList.add('touch');}};
@@ -2542,7 +2805,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
