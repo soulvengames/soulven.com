@@ -624,7 +624,7 @@ function randCiv(x0,y0,w,h){for(let k=0;k<200;k++){const x=x0+(Math.random()*w|0
 let CIVN=0;
 function populate(){
   const zones=[[16,11,28,9,13],[50,26,24,12,8],[48,11,28,9,5],[46,60,48,4,6],[0,0,MW,60,22]];
-  for(const z of zones)for(let k=0;k<z[4];k++){const p=randCiv(z[0],z[1],z[2],z[3]);mk('civ',p[0],p[1],{brave:Math.random()<.08});CIVN++;}
+  for(const z of zones)for(let k=0;k<z[4];k++){const p=randCiv(z[0],z[1],z[2],z[3]);mk('civ',p[0],p[1],{brave:Math.random()<.08,hurry:Math.random()<.35});CIVN++;}
   [[26,13.5],[33,17.5],[60.5,14.5],[88.5,14.5],[70.5,61.5]].forEach(p=>mk('cop',p[0],p[1],{hp:2,look:LOOKS.cop(),speed:28}));
   const gm=(g,x,y)=>mk('gang',x,y,{gang:g,hp:2,look:LOOKS[g](),state:'idle',speed:18});
   gm('kaiser',24.5,38.6);gm('kaiser',34.5,39.3);gm('kaiser',36.5,24.6);gm('kaiser',16.6,33.5);
@@ -733,7 +733,7 @@ function knockedOut(){const fee=Math.min(P.money,200);sfx.bad();
 function hitNPC(v,by,dmg){
   if(v.ko>0)return;const pl=by===P,kb=pl?235:150;v.hp-=dmg;v.flash=pl?.17:.12;const a=Math.atan2(v.y-by.y,v.x-by.x);v.kx=Math.cos(a)*kb;v.ky=Math.sin(a)*kb;
   burst(v.x,v.y-9,null,pl);sfx.hit();if(pl&&v.hp>0)floatTxt(v.x,v.y-20,pick(['WUMM!','KRACH!','ZACK!']),'#fff');
-  if(v.hp<=0){v.ko=60;v.state='ko';v.target=null;v.wind=0;v.tgt=null;v.sit=false;v.say=null;sfx.ko();floatTxt(v.x,v.y-20,'K.O.','#ffd75a');if(by===P)S.kos++;onKO(v);}
+  if(v.hp<=0){v.ko=60;v.state='ko';v.target=null;v.wind=0;v.tgt=null;v.sit=false;v.say=null;v.talk=null;sfx.ko();floatTxt(v.x,v.y-20,'K.O.','#ffd75a');if(by===P)S.kos++;onKO(v);}
 }
 function hurtPlayer(d,by){
   if(P.inv>0||mode!=='play')return;P.hp-=d;P.flash=.15;P.inv=.3;P.calm=0;if(!noMotion)shake=3;const a=Math.atan2(P.y-by.y,P.x-by.x);P.kx=Math.cos(a)*110;P.ky=Math.sin(a)*110;sfx.hurt();burst(P.x,P.y-9,'#ff6a6a');
@@ -814,7 +814,11 @@ function updNPC(e,dt){
   if(e.flash>0)e.flash-=dt;if(e.say){e.say.t-=dt;if(e.say.t<=0)e.say=null;}
   if(e.kx||e.ky){moveEnt(e,e.kx*dt,e.ky*dt);const f=Math.pow(.002,dt);e.kx*=f;e.ky*=f;if(Math.abs(e.kx)+Math.abs(e.ky)<4)e.kx=e.ky=0;}
   if(e.ko>0){e.ko-=dt;if(e.ko<=0)wake(e);return;}
-  if(e.atkCd>0)e.atkCd-=dt;if(e.fear>0)e.fear-=dt;e.moving=false;
+  if(e.atkCd>0)e.atkCd-=dt;if(e.fear>0)e.fear-=dt;if(e.chatCd>0)e.chatCd-=dt;e.moving=false;
+  if(e.talk){
+    if(e.state==='flee'||e.state==='call'||e.state==='fight'||gangHostile(e)||(e.kind==='cop'&&W.lvl>0)||mode!=='play')e.talk=null;
+    else{face(e,P);if(e.talk.ph===0){e.talk.t-=dt;if(e.talk.t<=0){e.talk.ph=1;sayL(e,talkLine(e.talk.pool));}}else if(dist(e,P)>52){e.talk=null;e.tgt=null;}return;}
+  }
   if(e.kind==='civ')aiCiv(e,dt);else if(e.kind==='cop')aiCop(e,dt);else if(e.kind==='gang')aiGang(e,dt);else aiNamed(e,dt);
   if(e.moving)e.walk+=dt;
 }
@@ -822,9 +826,9 @@ function separate(){
   const n=npcs.length;
   for(let i=0;i<n;i++){const a=npcs[i];if(a.ko>0)continue;
     let dx=a.x-P.x,dy=a.y-P.y,d=dx*dx+dy*dy;
-    if(d<64&&d>.01){d=Math.sqrt(d);const p=(8-d)/2;if(a.fixed)moveEnt(P,-dx/d*p*2,-dy/d*p*2);else{moveEnt(a,dx/d*p,dy/d*p);moveEnt(P,-dx/d*p*.5,-dy/d*p*.5);}}
+    if(d<64&&d>.01){d=Math.sqrt(d);const p=(8-d)/2;if(a.fixed||a.talk)moveEnt(P,-dx/d*p*2,-dy/d*p*2);else{moveEnt(a,dx/d*p,dy/d*p);moveEnt(P,-dx/d*p*.5,-dy/d*p*.5);}}
     for(let j=i+1;j<n;j++){const b=npcs[j];if(b.ko>0)continue;dx=a.x-b.x;if(dx>7||dx<-7)continue;dy=a.y-b.y;d=dx*dx+dy*dy;
-      if(d<49&&d>.01){d=Math.sqrt(d);const p=(7-d)/2;if(!a.fixed)moveEnt(a,dx/d*p,dy/d*p);if(!b.fixed)moveEnt(b,-dx/d*p,-dy/d*p);}}}
+      if(d<49&&d>.01){d=Math.sqrt(d);const p=(7-d)/2;if(!a.fixed&&!a.talk)moveEnt(a,dx/d*p,dy/d*p);if(!b.fixed&&!b.talk)moveEnt(b,-dx/d*p,-dy/d*p);}}}
 }
 function updCar(c,dt){
   const r=c.route,a=r[c.seg],b=r[(c.seg+1)%r.length],dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);c.dx=dx;c.dy=dy;
@@ -859,6 +863,7 @@ function updPlayer(dt){
   if(P.swing>0){P.swing-=dt;const p=1-P.swing/SW;if(!P.lunged&&p>.22){P.lunged=true;P.kx+=P.fx*55;P.ky+=P.fy*55;}if(!P.hitDone&&p>=.46){P.hitDone=true;doHit();}}
   carPush();
   near=null;let bd=30;for(const e of npcs)if(e.id&&e.ko<=0){const d=dist(e,P);if(d<bd){bd=d;near=e;}}
+  if(!near){bd=24;for(const e of npcs)if(!e.id&&e.ko<=0&&!(e.kind==='cop'&&W.lvl>0)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}}
   for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];if(Math.hypot(p.x-P.x,p.y-P.y)<12){pickups.splice(i,1);sfx.coin();onPickup(p);}}
 }
 
@@ -925,6 +930,31 @@ function target(){
     const g=nearest(npcs.filter(n=>n.mission==='m2'&&!n.counted));if(g)return g;const p=pickups.find(q=>q.type==='pkg');if(p)return p;
     const c=nearest(crates.filter(c=>!c.broken).map(c=>({x:c.x*T+8,y:c.y*T+8})));return c||by('kaiserin');}
   if(A.step===0)return nearest(npcs.filter(n=>n.mission==='m3'&&!n.boss&&n.ko<=0))||A.boss;if(A.step===1)return A.boss;return Mia.e;
+}
+
+/* ================= PASSANTEN ANSPRECHEN (100 Antworten) ================= */
+const TALK={
+ stand:['Der Zug hat wieder vierzig Minuten Verspätung. Wie jeden Tag.','Entschuldigung, wissen Sie, wo es zum Wursthafen geht?','Schöner Schläger. Spielen Sie im Verein?','Die Mieten im Bonzenviertel sind der eigentliche Überfall hier.','Ich wohne seit dreißig Jahren in 069 City. Früher war mehr Lametta.','Mannis Mandeln sind die besten. Sagen Sie ihm das aber nicht.','Haben Sie auch das Gefühl, hier schauen einem alle zu?','Am Meinufer ist es abends am schönsten. Wenn keiner schreit.','Ich warte auf meinen Cousin. Seit Dienstag.','Der Messerturm? Einfach geradeaus, den kann man nicht verfehlen.',
+  'Hennis Currywurst hat mir schon zweimal das Leben gerettet.','Passen Sie im Bahnhofsviertel auf Ihre Taschen auf.','Im Hinterhof an der Kaiserschmarrnstraße geht was vor, hab ich gehört.','Die Hafen-Crew? Um die mache ich einen großen Bogen.','Heute schon Apfelschorle getrunken? Mia macht die beste.','Die Tauben hier sind besser organisiert als die Stadtverwaltung.','Wenn Sie mich fragen: zu viele Baustellen, zu wenig Bänke.','Ich bin nur zum Umsteigen hier. Seit drei Stunden.','Kalle am Eingang weiß alles. Wirklich alles.','Die Polente steht hier an jeder Ecke. Beruhigend, oder?',
+  'Im Skypleite Plaza kostet ein Kaffee mehr als mein Stundenlohn.','Bitte nicht hauen, ich hatte heute schon genug Stress.','Sie sehen aus, als hätten Sie einen langen Tag hinter sich.','Früher stand hier eine Telefonzelle. Da habe ich meine Frau kennengelernt.','Der Park am Parkring ist nett. Nur der Brunnen spritzt.','Kennen Sie die Kaiserin? Nein? Besser so.','Ich sammle Fahrpläne. Dieser Bahnhof ist ein Traum.','Die Anzugträger vom Turm grüßen nie zurück.','Mein Schrebergarten ist das einzig Ruhige in dieser Stadt.','Riechen Sie das? Gebrannte Mandeln. Es weihnachtet.',
+  'Ich habe die Bahn verpasst, weil ich die Bahn fotografiert habe.','Handkäs mit Musik – und der Tag ist gerettet.','Sagen Sie, ist das hier Gleis 6 oder Gleis 9?','Bei dem Verkehr ist man zu Fuß schneller. Sag ich ja immer.','Mein Hund würde Sie mögen. Er mag jeden mit Stock.','Die Stadt schläft nie. Ich leider auch nicht.','Am Wursthafen stapeln sie nachts Kisten. Fragen Sie nicht, welche.','Ich suche das Wasserhäuschen. Mir wurde eine Schorle versprochen.','Schon wieder Sie? Ach nein, Verwechslung.','Das Wetter hält. Mehr kann man nicht verlangen.',
+  'Ich arbeite im Turm. Ich darf nicht sagen, in welchem.','Wer hier parkt, hat die Kontrolle über sein Leben verloren.','Grüne Soße gibt es bei mir jeden Donnerstag. Tradition.','Mein Neffe sagt, hier wird ein Spiel gedreht. Stimmt das?','Die Taxifahrer kennen jede Abkürzung. Und jeden Umweg.','Ich bin neu in der Stadt. Ist das hier immer so?','Letzte Woche lag hier einer eine Minute lang auf dem Pflaster. Einfach so.','Wenn es brenzlig wird, renne ich. Nur damit Sie Bescheid wissen.','Zum Bonzenviertel? Immer dem Geld nach.','Ich hatte im Lotto drei Richtige. Leider die von letzter Woche.',
+  'Der Rhythmus dieser Stadt? Stau, Sirene, Stau.','Ein Euro für eine Portion Mandeln rühren? Das ist doch Ausbeutung.','Schauen Sie mal hoch. Die Türme leuchten heute besonders.','Ich zähle Polizeiautos. Heute schon vier.','Mein Bus kommt in zwei Minuten. Sagt die Anzeige seit zehn Minuten.','Bleiben Sie anständig. Hier hat jeder ein Handy.','Auf der Kaiserschmarrnstraße bekommt man alles. Außer Kaiserschmarrn.','Ich mag die Stadt sonntags um sechs am liebsten. Da ist sie still.','Wissen Sie, wie spät es ist? Die Bahnhofsuhr geht nach dem Mond.','Schönen Abend noch. Und halten Sie den Schläger unten.'],
+ pass:['Keine Zeit!','Sorry, mein Zug!','Nicht jetzt.','Ich kaufe nichts.','Später vielleicht.','Sprechen Sie mit meinem Anwalt.','Hab es eilig!','Nein, danke.','Bin spät dran!','Kein Kleingeld, tut mir leid.','Ich muss weiter.','Fragen Sie wen anders.','Heute nicht, Kollege.','Ohne mich.','Mein Bus!','Lassen Sie mich durch.'],
+ cop:['Guten Abend. Alles in Ordnung bei Ihnen?','Den Schläger bitte nur zum Sport benutzen.','Weitergehen, hier gibt es nichts zu sehen.','Wir haben hier alles im Blick. Wirklich alles.','Wenn Sie etwas Verdächtiges sehen: Wache am Präsidium.','Schöne Stadt, wenn sich alle benehmen.','Ausweise kontrolliere ich heute nicht. Glück gehabt.','Bei Ärger am Bahnhof sind wir in einer Minute da.'],
+ kaiser:['Das Viertel gehört der Clique. Benimm dich.','Die Kaiserin sieht alles. Vergiss das nicht.','Wenn du Arbeit suchst: Ecke Gockelanlage.','Die vom Hafen haben hier nichts verloren.','Netter Schläger. Lass ihn hier stecken.'],
+ hafen:['Am Hafen stellt man keine Fragen.','Die Kisten gehen dich nichts an.','Verlauf dich nicht auf unseren Pier.','Die Clique soll bleiben, wo der Kaiserschmarrn wächst.','Du riechst nach Bahnhof. Geh zurück.'],
+ turm:['Haben Sie einen Termin?','Zeit ist Geld. Sie kosten mich gerade beides.','Das Syndikat investiert nur in Gewinner.','Der Makler regelt hier alles. Diskret.','Sehr sportlich, der Schläger. Sehr … unversichert.','Schutz hat seinen Preis. Fragen Sie am Wasserhäuschen.']},bags={};
+function talkLine(k){let b=bags[k];if(!b||!b.length){b=bags[k]=TALK[k].slice();for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0,t=b[i];b[i]=b[j];b[j]=t;}}return b.pop();}
+const sayL=(e,t)=>say(e,t,1.8+t.length*.045);
+const gangHostile=e=>e.kind==='gang'&&(e.state==='fight'||!!e.flee||e.aggro>0||(e.mission?e.hot:GANGS[e.gang].rep<=-20));
+function chat(e){
+  if(e.chatCd>0)return;e.chatCd=.8;sfx.ui();
+  const own=e.kind==='gang'&&TALK[e.gang]?e.gang:null,pool=e.kind==='cop'?'cop':own||(e.kind==='gang'?'pass':'stand');
+  if(e.talk){if(e.talk.ph===1)sayL(e,talkLine(pool));return;}
+  if(gangHostile(e)||e.state==='flee'||e.state==='call'||e.state==='fight'||e.fear>0){sayL(e,talkLine(own||'pass'));return;}
+  if(Math.random()<(e.hurry?.85:.15)){sayL(e,talkLine(e.kind==='civ'?'pass':pool));e.chatCd=2;return;}
+  e.talk={ph:0,t:.55,pool};e.tgt=null;e.idle=0;say(e,'…',.6);
 }
 
 /* ================= DIALOG ================= */
@@ -996,7 +1026,7 @@ function talk(n){
     return dlg(n,mood,[['Mia',Mia.rel>=70?'Na, mein Held. Wohin geht\'s?':'Hey. Alles ruhig heute – bisher.']],[fol,drink,bye()]);
   }
 }
-function interact(){if(mode==='play'&&near)talk(near);}
+function interact(){if(mode!=='play'||!near)return;if(near.id)talk(near);else chat(near);}
 
 /* ================= MINISPIEL: MANDELN BRENNEN ================= */
 const MG={prog:0,burn:0,vel:0,acc:0,th:-1.57,tth:-1.57,quad:0,rot:0,t:0,surge:0,nextSurge:8,portions:0,shift:0,state:'idle',lastA:null,warn:0,fired:false,nuts:[],sugar:[],blobs:[],smoke:[]};
@@ -1118,7 +1148,7 @@ function renderMenu(){
   }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm'].map(k=>{const G=GANGS[k],r=G.rep,st=r<=-20?'Feindlich – greift dich im Revier an':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe';
       const l=r<0?50+r/2:50,w=Math.abs(r)/2;return `<div class="card rep"><b style="font-weight:400;color:${G.col}">${G.name}</b><span>${r>0?'+':''}${r|0}</span><div class="bar"><i style="left:${l}%;width:${w}%;background:${G.col}"></i></div><p style="grid-column:1/3">Revier: ${G.where} · ${st}</p></div>`;}).join('')+'<p style="margin:0;color:var(--dim)">Wer ein Bandenmitglied schlägt, verliert Respekt bei dessen Bande. Aufträge bringen Respekt.</p>';
   }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div><div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
-  }else{m.innerHTML=`<dl class="keys"><dt>WASD / Pfeile</dt><dd>Laufen</dd><dt>Umschalt</dt><dd>Sprinten (blaue Leiste)</dd><dt>Leertaste / Klick</dt><dd>Baseballschläger schwingen</dd><dt>E</dt><dd>Mit Personen reden</dd><dt>3</dt><dd>Verbandskasten (+40 Leben)</dd><dt>M / Tab</dt><dd>Menü · Q und E blättern</dd></dl><div class="card"><h3>So tickt die Stadt</h3><p>Wer getroffen wird, liegt genau 60 Sekunden ohnmächtig am Boden. Die Polizei sucht dich, wenn ein Polizist zusieht, wenn fünf oder mehr Leute zuschauen, wenn ein Zeuge telefoniert oder wenn du drei Leute in 15 Sekunden umhaust. Außer Sicht bleiben lässt die Sterne verschwinden.</p></div><div><button id="snd" class="btn plain" type="button">Ton: ${mute?'aus':'an'}</button></div>`;
+  }else{m.innerHTML=`<dl class="keys"><dt>WASD / Pfeile</dt><dd>Laufen</dd><dt>Umschalt</dt><dd>Sprinten (blaue Leiste)</dd><dt>Leertaste / Klick</dt><dd>Baseballschläger schwingen</dd><dt>E</dt><dd>Mit Personen reden – auch mit jedem Passanten</dd><dt>3</dt><dd>Verbandskasten (+40 Leben)</dd><dt>M / Tab</dt><dd>Menü · Q und E blättern</dd></dl><div class="card"><h3>So tickt die Stadt</h3><p>Wer getroffen wird, liegt genau 60 Sekunden ohnmächtig am Boden. Die Polizei sucht dich, wenn ein Polizist zusieht, wenn fünf oder mehr Leute zuschauen, wenn ein Zeuge telefoniert oder wenn du drei Leute in 15 Sekunden umhaust. Außer Sicht bleiben lässt die Sterne verschwinden.</p></div><div class="card"><h3>Passanten</h3><p>Du kannst jeden ansprechen. Manche haben es eilig und laufen einfach weiter, andere bleiben stehen, hören zu, antworten – und warten, bis du wieder weggehst.</p></div><div><button id="snd" class="btn plain" type="button">Ton: ${mute?'aus':'an'}</button></div>`;
     $('snd').addEventListener('click',()=>{mute=!mute;if(!mute)audioOn();renderMenu();});}
 }
 function markers(){const r=[];if(!A){if(!done.m1)r.push(by('henni'));if(!done.m2)r.push(by('kaiserin'));if(!done.m3)r.push(Mia.e);}else{const t=target();if(t)r.push(t);}return r.filter(Boolean);}
@@ -1238,6 +1268,13 @@ function render(){
 function label(f,x,y,text,o){o=o||{};const sz=o.size||Math.max(14,5.4*scale);f.font=`${sz}px VT323, "Courier New", monospace`;const w=f.measureText(text).width+10,h=sz+3;
   f.fillStyle=o.bg||'rgba(10,12,16,.85)';f.fillRect(x-w/2,y-h,w,h);if(o.border){f.strokeStyle=o.border;f.lineWidth=1.5;f.strokeRect(x-w/2+.5,y-h+.5,w-1,h-1);}
   f.fillStyle=o.col||'#f1f2f4';f.fillText(text,x,y-h*.27);return h;}
+function bubble(f,x,y,text){
+  const sz=Math.max(14,5.4*scale),lh=sz+1,maxW=Math.min(cssW-28,Math.max(150,scale*72));f.font=`${sz}px VT323, "Courier New", monospace`;
+  const lines=[];let cur='';for(const w of text.split(' ')){const t=cur?cur+' '+w:w;if(cur&&f.measureText(t).width>maxW){lines.push(cur);cur=w;}else cur=t;}lines.push(cur);
+  let w=0;for(const l of lines)w=Math.max(w,f.measureText(l).width);w+=12;const h=lines.length*lh+5,bx=clamp(x,w/2+5,Math.max(w/2+5,cssW-w/2-5));
+  f.fillStyle='#14161b';f.fillRect(bx-w/2-2,y-h-2,w+4,h+4);f.fillRect(x-3,y+1,6,3);f.fillStyle='#f1f2f4';f.fillRect(bx-w/2,y-h,w,h);f.fillRect(x-1,y,2,2);
+  f.fillStyle='#14161b';lines.forEach((l,i)=>f.fillText(l,bx,y-h+lh*(i+1)-1));return h+2;
+}
 const SIGNS=[['Am Hauptbahnhof',17.3,19.4],['Kaiserschmarrnstraße',17.3,39.4],['Meinkai',49.5,55.4],['Gockelanlage',49.4,24.6],['Wursthafen',17.3,59.9],['Meinufer',80.5,60.4],['Bonzenviertel',81.4,24.6],['Messer',49.4,19.4]];
 function renderFx(){
   const f=fctx;f.setTransform(dpr,0,0,dpr,0,0);f.clearRect(0,0,cssW,cssH);f.textAlign='center';f.textBaseline='alphabetic';
@@ -1247,9 +1284,9 @@ function renderFx(){
   for(const e of npcs){const x=X(e.x),y=Y(e.y);if(!on(x,y))continue;let ty=y-scale*(e.ko>0?10:21);
     if(e.ko>0){label(f,x,ty,'zZ '+Math.ceil(e.ko)+' s',{col:'#b9c2cd'});continue;}
     if(e.name&&(e.id||e.boss||dist(e,P)<70)){ty-=label(f,x,ty,e.name,{col:e.id?'#f6c531':e.mission?'#ff9a9a':'#f1f2f4'})+2;}
-    if(e===near&&mode==='play'){ty-=label(f,x,ty,touch?'E antippen: Reden':'[E] Reden',{bg:'#2a2410',border:'#f6c531',col:'#f6c531'})+2;}
+    if(e===near&&mode==='play'){const vb=e.id?'Reden':'Ansprechen';ty-=label(f,x,ty,touch?'E antippen: '+vb:'[E] '+vb,{bg:'#2a2410',border:'#f6c531',col:'#f6c531'})+2;}
     if(e.state==='call'){const w=scale*14;f.fillStyle='#111';f.fillRect(x-w/2-1,ty-7,w+2,7);f.fillStyle='#e2262d';f.fillRect(x-w/2,ty-6,w*(1-e.t/4),5);ty-=9;ty-=label(f,x,ty,'ruft die Polizei',{col:'#ffb3b3'})+2;}
-    if(e.say)ty-=label(f,x,ty,e.say.text,{bg:'#f1f2f4',col:'#14161b'})+2;
+    if(e.say)ty-=bubble(f,x,ty,e.say.text)+2;
     if(mk.indexOf(e)>=0){const b=Math.sin(time*5)*scale,s=scale*6;f.fillStyle='#14161b';f.fillRect(x-s/2-2,ty-s-4+b-2,s+4,s+6);f.fillStyle='#f6c531';f.fillRect(x-s/2,ty-s-4+b,s,s+2);f.fillStyle='#14161b';f.font=`${s*1.1}px VT323, monospace`;f.fillText('!',x,ty-5+b);}
   }
   for(const t of floats){const x=X(t.x),y=Y(t.y)-(1.4-t.t)*scale*12;f.font=`${Math.max(16,7*scale)}px VT323, monospace`;f.fillStyle='#000';f.fillText(t.text,x+1.5,y+1.5);f.fillStyle=t.col;f.fillText(t.text,x,y);}
@@ -1358,7 +1395,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
