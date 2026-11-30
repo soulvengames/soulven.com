@@ -151,6 +151,10 @@ textarea.inp{font-size:14px;height:70px;color:#cfd6df;font-family:monospace}
 #toast{display:flex;flex-direction:column;gap:5px;align-items:center}
 #toast .t{background:rgba(10,12,16,.92);border:1px solid var(--line);padding:4px 12px;border-radius:3px;font-size:20px;max-width:min(92vw,560px);text-align:center;text-wrap:balance}
 #toast .t.warn{border-color:var(--red);color:#ffd9da}
+#toast .t{pointer-events:auto;cursor:pointer}
+#hudT{position:absolute;left:50%;top:max(4px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;font-size:16px;padding:0 9px;opacity:.8;pointer-events:auto}
+#hud.nohud .hw{display:none!important}
+.legend span[data-mf]{cursor:pointer;border:1px solid transparent;border-radius:3px;padding:0 3px}.legend span.off{opacity:.35;text-decoration:line-through}
 #banner{font:clamp(13px,3.4vw,24px)/1.5 var(--disp);color:var(--gold);text-align:center;text-shadow:3px 3px 0 #000;opacity:0;transition:opacity .3s}
 #banner.on{opacity:1}
 .overlay{position:absolute;inset:0;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -477,9 +481,22 @@ const BUILD=[
  [82,26,6,7,'glass'],[90,26,6,9,'glass2'],[82,35,6,3,'stone','KLINIK'],
  [0,46,9,8,'ware'],[18,46,11,8,'ware'],[31,46,11,8,'brick'],[50,46,7,8,'shop','069 SHOP'],[67,46,7,8,'fan','MEINTRACHT'],[82,46,14,8,'mall','SKYPLEITE PLAZA'],
  [48,11,5,3,'eat','DÖNER BABA'],[54,11,5,3,'eat','KABUKI'],[60,11,5,3,'eat','ALDOS PIZZA'],[66,11,5,3,'eat','K.TRAN'],
- [-14,26,8,5,'bike','RADLADEN'],[71,11,4,3,'stone','ZOO SHOP'],[25,12,5,3,'eat','KILIMANJARO'],[59,46,6,3,'stone','ALEX COMEDY'],[49,64,9,4,'appel','ÄPPELWEI'],[63,64,3,2,'stall','GLÜHWEIN'],[67,64,3,2,'stall','LEBKUCHEN'],
+ [-14,26,8,5,'bike','RADLADEN'],[71,11,4,3,'stone','ZOO SHOP'],[59,46,6,3,'stone','ALEX COMEDY'],[49,64,9,4,'appel','ÄPPELWEI'],[63,64,3,2,'stall','GLÜHWEIN'],[67,64,3,2,'stall','LEBKUCHEN'],
 ];
 const CONT=[[2,61,4,2,'#b5482f'],[36,62,4,2,'#2f6fb5'],[5,66,4,2,'#3d8a5a'],[26,64,4,2,'#c9a02c'],[-40,61,4,2,'#b5482f'],[-31,62,4,2,'#3d8a5a'],[-12,61,4,2,'#2f6fb5'],[-43,65,4,2,'#c9a02c'],[-14,65,4,2,'#8a4a8a']];
+const PLOTS=[[81,-23,5,3,'eat','KILIMANJARO',-15]];
+const SHOPDEF=[['MAISON MEIN','c2',85,33],['BLOCKWEAR','c1',5,8],['BURGER BARON','burger',120,22],['BURGER BARON','burger',-30,50],['BURGER BARON','burger',60,88],['KAFFEEKÜSTE','coffee',100,30],['KAFFEEKÜSTE','coffee',-20,22],['KAFFEEKÜSTE','coffee',20,88],['KAFFEEKÜSTE','coffee',-5,-20],
+ ['KRUSTENKÖNIG','bakery',-35,10],['KRUSTENKÖNIG','bakery',100,60],['KRUSTENKÖNIG','bakery',120,-20],['KAUFKORB','market',-30,88],['KAUFKORB','market',118,50],['KAUFKORB','market',60,-22],['KNUSPERHAHN','chicken',100,88],['KNUSPERHAHN','chicken',-8,45],
+ ['TAVERNA NIKOS','r0',100,10],['CURRY PALAST','r1',-35,30],['TAQUERIA SOL','r2',30,88],['SUSHI KOI','r3',118,35],['PIEROGI BAR','r4',-10,-22],['SCHNITZELHAUS','r5',90,90],
+ ['KLEIDERKISTE','c0',-30,42],['KLEIDERKISTE','c0',104,45],['BLOCKWEAR','c1',120,60]];
+const SHOPCOL={burger:['#d62718','#ffc72c','#ffffff'],coffee:['#0b5a3c','#f1ece2','#f1ece2'],bakery:['#e07b1e','#5a3418','#fff1c9'],market:['#c8102e','#f1ece2','#ffffff'],chicken:['#a81c1c','#f1ece2','#ffffff'],r:['#2f5d8a','#f6c531','#ffffff'],c0:['#3a6ea5','#f1ece2','#ffffff'],c1:['#14161b','#f6e04a','#f6e04a'],c2:['#16161a','#c9a24a','#e8d39a']};
+const SHOPS=[],HOUSES=[];
+function shopInit(){
+  const ok=(x,y)=>inb(x,y)&&!solid[I(x,y)]&&(tiles[I(x,y)]===WK||tiles[I(x,y)]===PZ),RS={old:4,brick:5,stone:4,neon:3,glass:9,glass2:9},FL=[[36,54],[4,38],[93,35]],cand=[];
+  for(const b of BUILD){if(b[5]!==undefined||!RS[b[4]])continue;const cx=b[0]+(b[2]>>1),fy=b[1]+b[3];if(!ok(cx,fy)||FL.some(q=>Math.abs(q[0]-cx)<5&&Math.abs(q[1]-fy)<3))continue;cand.push({b,cx,fy,use:0});}
+  for(const d of SHOPDEF){let best=null,bd=1e9;for(const c of cand){if(c.use)continue;const q=Math.hypot(c.cx-d[2],c.fy-d[3]);if(q<bd){bd=q;best=c;}}if(!best||bd>44)continue;best.use=1;SHOPS.push({name:d[0],type:d[1],x:(best.cx+.5)*T,y:best.fy*T+9,b:best.b});}
+  for(const c of cand){if(c.use)continue;const b=c.b;HOUSES.push({x:(c.cx+.5)*T,y:c.fy*T+8,cap:Math.round(b[2]*b[3]*RS[b[4]]*.42),n:0});}
+}
 const trees=[],lamps=[],barriers=[],bins=[],WCS=[],benches=[],treeAt=new Map();
 (function buildMap(){
   tiles.fill(WK);
@@ -527,6 +544,9 @@ const trees=[],lamps=[],barriers=[],bins=[],WCS=[],benches=[],treeAt=new Map();
     for(const xr of splitR(bx[0],bx[1],0,95))for(const yr of splitR(by[0],by[1],0,63))pack(xr[0],yr[0],xr[1],yr[1]);}));
   fill(121,28,14,8,PZ); // Public-Viewing-Platz im Ostpark
   for(const hy of HR)for(let x=X0+5;x<X1-4;x+=9){const y=hy-2;if(x>=-1&&x<=96&&y>=0&&y<=63)continue;if(inb(x,y)&&tiles[I(x,y)]===WK&&tiles[I(x,hy)]===RD&&tiles[I(x,y+1)]===WK)tr.push([x,y]);}
+  for(const b of BUILD)if(b[0]<-26&&b[1]<-14&&(b[4]==='ware'||b[4]==='hall')){b[4]=(b[0]&1)?'brick':'old';if(b[5]&&(b[0]&2))b[5]=undefined;}
+  for(const q of PLOTS){const x0=q[0]-1,x1=q[0]+q[2],y0=q[1]-1,y1=q[6];for(let i=BUILD.length-1;i>=0;i--){const b=BUILD[i];if(b[0]<=x1&&b[0]+b[2]>x0&&b[1]<=y1&&b[1]+b[3]>y0)BUILD.splice(i,1);}
+    fill(x0,y0,x1-x0+1,y1-y0+1,PZ);for(let i=tr.length-1;i>=0;i--)if(tr[i][0]>=x0&&tr[i][0]<=x1&&tr[i][1]>=y0&&tr[i][1]<=y1)tr.splice(i,1);BUILD.push(q.slice(0,6));}
   for(const b of BUILD){fill(b[0],b[1],b[2],b[3],BL);block(b[0],b[1],b[2],b[3],1);}
   for(let i=0;i<tiles.length;i++)if(tiles[i]===WA)solid[i]=1;
   for(const c of CONT)block(c[0],c[1],c[2],c[3],1);
@@ -550,6 +570,7 @@ const trees=[],lamps=[],barriers=[],bins=[],WCS=[],benches=[],treeAt=new Map();
     for(let x=47;x<X1-4;x+=4){const bx=x*T+20;if(!rd(Math.floor(bx/T),61)&&!rd(Math.floor((bx+12)/T),61))benches.push([bx,61*T+2]);}
     for(let x=X0+6;x<X1-4;x+=5){const bx=x*T+22;if(pz(Math.floor(bx/T),74)&&pz(Math.floor((bx+12)/T),74)&&!solid[I(Math.floor(bx/T),74)])benches.push([bx,74*T+4]);}
     benches.push([59*T+2,50*T],[63*T,52*T]);for(let i=trees.length-1;i>=0;i--){const t=trees[i];if(BUILD.some(b=>t[0]>=b[0]&&t[0]<b[0]+b[2]&&t[1]>=b[1]&&t[1]<b[1]+b[3]))trees.splice(i,1);}trees.forEach(t=>treeAt.set(I(t[0],t[1]),t));}
+  shopInit();
   // öffentliche Toiletten
   [[17,16],[74,16],[58,35],[65,47],[45,61],[88,61],[136,31],[40,73],[100,73],[-4,24],[95,13],[100,25],[-30,45],[60,-14],[10,45]].forEach(q=>{const x=q[0],y=q[1];if(!inb(x,y)||solid[I(x,y)]||solid[I(x,y+1)])return;const k=tiles[I(x,y)];if(k!==WK&&k!==PZ&&k!==GR&&k!==PA)return;WCS.push(q);block(x,y,1,1,0);for(let i=bins.length-1;i>=0;i--)if(Math.hypot(bins[i].x-(x+.5)*T,bins[i].y-(y+.8)*T)<16)bins.splice(i,1);});
 })();
@@ -669,6 +690,16 @@ function paintStatic(g,L,x0,y0,x1,y1){
   const bench=(bx,by)=>{g.fillStyle='rgba(0,0,0,.25)';g.fillRect(bx+1,by+3.5,13,1.5);g.fillStyle='#3a2a1e';g.fillRect(bx,by,13,4);g.fillStyle='#7a5a42';g.fillRect(bx+U,by+U,12,1);g.fillRect(bx+U,by+2,12,1);g.fillStyle='#9a7656';g.fillRect(bx+U,by+U,12,U);g.fillStyle='#22252b';g.fillRect(bx+1,by+3.5,1,1);g.fillRect(bx+11,by+3.5,1,1);};
   if(vis(58*T,49*T,120,20)){const x=66*T+2,y=49*T+1;g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x-1,y+13,14,2);g.fillStyle='#14161b';g.fillRect(x,y,12,14);g.fillStyle='#2a1030';g.fillRect(x+U,y+U,11,13);g.fillStyle='#ff5ad1';g.fillRect(x+1,y+1,10,1);g.fillRect(x+1,y+12,10,1);g.fillStyle='#f6e04a';g.fillRect(x+5,y+3,2,4);g.fillRect(x+4.5,y+2.5,3,2);g.fillStyle='#e9edf2';g.fillRect(x+5.5,y+7,1,3);g.fillRect(x+4,y+10,4,1);
     for(let i=0;i<7;i++){g.fillStyle=i&1?'#ff5ad1':'#f6e04a';g.fillRect(59*T+6+i*13,49*T-1,2,2);}}
+  for(const q of SHOPS){const w=pw(q.name)+10,x=Math.round(q.x-w/2),y=q.y-13;if(!vis(x-2,y-2,w+4,22))continue;const c=SHOPCOL[q.type]||SHOPCOL[q.type[0]]||SHOPCOL.r;
+    g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+1,y+11,w,2);g.fillStyle='#14161b';g.fillRect(x-1,y-1,w+2,11);g.fillStyle=c[0];g.fillRect(x,y,w,9);for(let i=0;i<w;i+=4){g.fillStyle=(i>>2)&1?c[0]:c[1];g.fillRect(x+i,y+9,Math.min(4,w-i),2);}
+    g.fillStyle=c[1];g.fillRect(x+1,y+1,3,7);ptext(g,q.name,x+6,y+2,c[2]);g.fillStyle='#3a2a1e';g.fillRect(q.x-5,q.y-1,10,3);}
+  for(const q of CAMPS){const x=q[0]*T,y=q[1]*T;if(!vis(x-12,y-10,26,20))continue;g.fillStyle='rgba(0,0,0,.2)';g.fillRect(x-9,y+3,20,2);g.fillStyle='#8a6a42';g.fillRect(x-9,y-5,18,8);g.fillStyle='#a8845a';g.fillRect(x-8,y-4,16,2);g.fillStyle='#4a5a7a';g.fillRect(x-7,y-3,11,5);g.fillStyle='#2f3a55';g.fillRect(x-7,y-3,11,1);g.fillStyle='#3a3f48';g.fillRect(x+5,y-7,5,6);g.fillStyle='#14161b';g.fillRect(x+10,y+2,6,3);g.fillStyle='#2a2d35';g.fillRect(x+11,y+2,4,2);g.fillStyle='#f6c531';g.fillRect(x+12,y+2,1,1);g.fillRect(x+13,y+3,1,1);}
+  if(FEST.on){const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);},sx=64*T,sy=26*T+4;if(vis(sx-4,sy-4,150,190)){
+    F('rgba(0,0,0,.25)',sx+2,sy+26,92,4);F('#14161b',sx-1,sy-1,94,28);F('#3a2a1e',sx,sy+14,92,12);F('#5a4130',sx,sy+14,92,2);F('#2a1030',sx,sy,92,14);for(let i=0;i<6;i++)F(['#ff5ad1','#f6e04a','#5fd08a','#39e0ff'][i&3],sx+6+i*15,sy+1,4,3);F('#14161b',sx+6,sy+8,8,12);F('#14161b',sx+78,sy+8,8,12);
+    for(const q of [[28,'#b8413a'],[44,'#3a6ea5'],[60,'#4c8a4a']]){F('#f0c9a0',sx+q[0],sy+4,4,4);F(q[1],sx+q[0]-1,sy+8,6,7);F('#1f2430',sx+q[0],sy+15,4,3);}F('#c9a26a',sx+24,sy+10,3,6);F('#8a8f98',sx+47,sy+7,1,8);F('#5a4130',sx+56,sy+12,12,5);
+    ptext(g,'STADTFEST',sx+28,sy+20,'#f6e04a');
+    FESTS.forEach((q,i)=>{const x=q.x-13,y=q.y-22;F('rgba(0,0,0,.25)',x+1,y+19,26,3);F('#14161b',x-1,y-1,28,20);F(['#b8413a','#e07b1e','#7a3a6a'][i],x,y,26,7);for(let k=0;k<26;k+=4)F((k>>2)&1?'#f1ece2':['#b8413a','#e07b1e','#7a3a6a'][i],x+k,y+7,Math.min(4,26-k),2);F('#5a4130',x,y+9,26,9);F('#7a5a42',x,y+9,26,2);ptext(g,q.sg,x+13-pw(q.sg)/2,y+1,'#fff');});
+    for(let i=0;i<9;i++){F(['#ff5ad1','#f6e04a','#5fd08a','#39e0ff'][i&3],66*T+i*13,33*T+2+((i&1)?2:0),3,3);}}}
   for(const q of BSTOPS){const x=q.x,y=q.y;if(!vis(x-30,y-26,60,40))continue;const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);};
     if(q.hz){const sy=q.by<q.y?y+6:y-12;F('rgba(0,0,0,.22)',x-20,sy+6,42,2);F('#14161b',x-21,sy-3,42,3);F('#5d6470',x-20,sy-2.5,40,2);F('rgba(143,208,234,.45)',x-20,sy,40,6);F('#14161b',x-21,sy,1,7);F('#14161b',x+20,sy,1,7);F('#7a5a42',x-14,sy+4,28,1.5);}
     else{const sx=q.bx<q.x?x+6:x-12;F('rgba(0,0,0,.22)',sx+5,y-18,2,40);F('#14161b',sx-1,y-21,8,3);F('#5d6470',sx-U,y-20.5,7,2);F('rgba(143,208,234,.45)',sx,y-18,6,38);F('#14161b',sx-1,y+20,8,1);F('#7a5a42',sx+2,y-12,2,26);}
@@ -1080,14 +1111,16 @@ const S={kos:0,heat:0,busts:0,portions:0,esc:0,carsStolen:0,bikesStolen:0,rap:0,
 const puddles=[],BUSY={t:0,k:''};
 /* Sozialhilfe: Regelbedarf Stufe 1 (563 € im Monat, Stand 2026), ohne Unterkunftskosten, als Tagessatz von einem Dreißigstel */
 const SOZ={reg:563,day:563/30,payDay:-1,total:0,last:null,jobPaid:0,inc:0,mon:0,mInc:0,mCut:0,n:0,t0:14};
+const HSEC=12,DAY0=4;let DSTART=DAY0;
 const WD=['Mo','Di','Mi','Do','Fr','Sa','So'],WDL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],wd=()=>ENV.day%7,workday=()=>wd()<5,addH=h=>{const o=ENV.h;ENV.h=(o+h)%24;if(ENV.h<o)ENV.day++;};
-const PINS=[];let medic=null,MEDT=0,ROUTES=[];
+const CAMPS=[[16.6,2.5],[16.6,6.5],[42.6,2.5],[42.6,6.5],[16.6,-5.5],[42.6,-6.5],[10.5,9.6],[46.5,9.6],[16.6,-12.6],[43.4,-13.4]],FEST={on:false,today:false,day:-1,bt:0,st:0},FESTS=[{x:66.5*T,y:35.6*T,sg:'WURST',price:5,hun:25,item:'eine Bratwurst im Brötchen'},{x:69.5*T,y:35.6*T,sg:'CREPE',price:4,hun:20,item:'einen Crêpe mit Zimt und Zucker'},{x:72.3*T,y:35.6*T,sg:'PUNSCH',price:4,item:'einen Apfelpunsch',wine:1}];let FAM=null;
+const PINS=[],MAPF={names:1,turf:1,food:1,wc:1,taxi:1,bus:1,pins:1,shop:1,home:1},MAPK={'Essen':'food','Toilette':'wc','Deine Markierung':'pins','Taxi':'taxi','Bus':'bus','Kaiser-Clique':'turf','Hafen-Crew':'turf','Turm-Syndikat':'turf','Heimatwacht':'turf','Farbige Flächen: Viertel der Banden':'turf'};let medic=null,MEDT=0,ROUTES=[];
 /* ---------- Taxi, Bus, Wohnung, Haustier, Beruf: Grunddaten ---------- */
 const TAXI=[],TAXIDEF=[['Hauptbahnhof',39,24,0],['Bonzenviertel · Klinik',86,39,1],['Skypleite Plaza',90,60,0],['Meinufer · Riesenrad',66,60,0],['Wursthafen',20,55,1],['Dribbdebach',60,83,1],['Osterend · Public Viewing',124,39,1],['Wild-Westend · Radladen',-10,39,1],['Nordpol',60,-13,1]];
 const BSTOPS=[['Hauptbahnhof Süd',30.5,24.6,30.5,23,1],['Parkring Nord',60.5,24.6,60.5,23,1],['Parkring Ost',75.4,30.5,77,30.5,0],['Fanshop',75.4,48.5,77,48.5,0],['Innenstadt',58.5,55.4,58.5,57,1],['Bösleutviertel',24.5,55.4,24.5,57,1],['Hafenstraße',16.6,48.5,15,48.5,0],['Kaiserstraße West',16.6,30.5,15,30.5,0]].map(q=>({name:q[0],x:q[1]*T,y:q[2]*T,bx:q[3]*T,by:q[4]*T,hz:q[5],since:rnd(20,80),want:3+(Math.random()*3|0),f:null}));
 const BUSRANT=['Der Bus kommt wieder nicht.','Zwölf Minuten Verspätung. Jeden Tag.','Laut App ist er vor fünf Minuten gefahren. Ich steh aber hier!','Linie 69: kommt nie, und wenn, dann zu zweit.','Ich lauf gleich. Ich schwör.','Für 3,80 € könnten die wenigstens pünktlich sein.','Mein Chef glaubt mir das schon lange nicht mehr.','Wallah, zu Fuß wär ich schon da.','Da! … Nee. Müllabfuhr.','Fällt aus. Fällt aus. Fällt aus. Was fährt hier eigentlich?','Seit zwanzig Minuten steht da „sofort“.','Ich schreib dem MeinVV. Wieder mal.'];
 const FLATS=[{name:'1-Zimmer-Apartment im Bösleutviertel',short:'1-Zimmer-Apartment',rent:20,d:[36.5,54.5],txt:'28 m², möbliert, Blick auf den Hof. Bett, Kochnische, Duschbad.'},{name:'2-Zimmer-Altbau im Bösleut',short:'2-Zimmer-Altbau',rent:38,d:[4.5,38.5],txt:'54 m², möbliert, Dielenboden, hohe Decken. Wohnküche und ein eigenes Schlafzimmer.'},{name:'Loft im Glasturm, Bonzenviertel',short:'Loft im Glasturm',rent:75,d:[93,35.5],txt:'95 m², Designmöbel, Panoramafenster über die Stadt, Regendusche.'}];
-const FLAT={k:-1,owe:0,miss:0},PET={k:-1,owe:0,miss:0,petDay:-1},DAY={bill:0,save:0};
+const FLAT={k:-1,owe:0,miss:0},PET={k:-1,owe:0,miss:0,petDay:-1},DAY={bill:4,save:0};
 const PETS=[{name:'Katze',one:'eine Katze',buy:120,day:3,min:0,nm:'Mimi',txt:'Wohnungskatze aus dem Tierheim, kastriert und gechippt. Kratzbaum, Katzenklo und Fensterplatz sind dabei.'},{name:'Wellensittiche',one:'zwei Wellensittiche',buy:80,day:1.5,min:0,nm:'Hansi und Fiete',txt:'Wellensittiche sind Schwarmvögel und werden nur zu zweit abgegeben. Große Voliere und täglicher Freiflug im Zimmer.'},{name:'Zwergkaninchen',one:'zwei Zwergkaninchen',buy:110,day:2.5,min:1,nm:'Hoppel und Mohrle',txt:'Kaninchen leben nie allein und brauchen Platz zum Hoppeln: nur zu zweit und erst ab der 2-Zimmer-Wohnung.'}];
 const JOB={cur:-1,since:0,ask:-1,sick:0,log:[],miss:0,pend:null,offer:-1,worked:0};
 /* ---------- Bewohner: echte Leute mit Tagesablauf und Geschichte ---------- */
@@ -1190,7 +1223,9 @@ function cityExtras(){
   [[86.5,13.5],[90.5,13.6],[93.5,14.5],[84.5,16.5],[88.5,17.5],[92.5,17.4],[82.5,14.5],[96.5,10.5],[87.5,19.4]].forEach(q=>{const f=freeNear(q[0],q[1]);mk('cop',f[0],f[1],{hp:6,look:LOOKS.cop(),speed:28,post:{x:88.5*T,y:15*T,r:150}});});
   [[24.5,18.5],[36.5,17.5]].forEach(q=>{const f=freeNear(q[0],q[1]);mk('cop',f[0],f[1],{hp:6,look:LOOKS.cop(),speed:28,post:{x:30*T,y:16*T,r:190}});});
   mk('npc',73,14.7,{id:'zoo',name:'Frau Wagner',role:'ZOO Shop am Messer · Tiere aus dem Tierheim',fixed:true,look:{skin:'#f0c9a0',hair:'#6b4423',hs:4,shirt:'#3d7a5a',top:0,pants:'#3a3f4a',apron:true,glasses:1},state:'idle'});
-  mk('npc',27.5,15.7,{id:'maik',name:'Maik',role:'Kilimanjaro · eritreische Küche',fixed:true,look:{skin:'#7d4f30',hair:'#3a3a3f',hs:7,beard:2,shirt:'#f1ece2',top:0,pants:'#3a3f4a',apron:true,glasses:0,h:1},state:'idle'});
+  { let ci=0;for(const e of npcs)if(e.kind==='hobo'&&!e.addict&&ci<CAMPS.length){const q=CAMPS[ci++],f=freeNear(q[0],q[1]+.6);e.camp={x:f[0]*T,y:f[1]*T};e.x=e.camp.x;e.y=e.camp.y;e.home={x:e.x,y:e.y};spots.push({x:q[0]*T+13,y:q[1]*T+3,cap:e});} }
+  SHOPS.forEach((q,i)=>spots.push({x:q.x,y:q.y,shop:i}));for(const q of FESTS)spots.push(Object.assign({fest:1,name:q.sg},q));
+  mk('npc',83.5,-19.3,{id:'maik',name:'Maik',role:'Kilimanjaro · eritreische Küche',fixed:true,look:{skin:'#7d4f30',hair:'#3a3a3f',hs:7,beard:2,shirt:'#f1ece2',top:0,pants:'#3a3f4a',apron:true,glasses:0,h:1},state:'idle'});
   mk('npc',62,49.8,{id:'alexc',name:'Alex',role:'Alex Comedy · Comedian, Sohn von Maik',fixed:true,look:{skin:'#7d4f30',hair:'#17130f',hs:6,beard:1,shirt:'#16161a',top:2,pants:'#2b3350',bot:3,acc:3,accC:'#f6c531',glasses:0,h:1.5},state:'idle'});
   // Bewohner
   for(const r of RES){for(const k in r.raw){let f=freeNear(r.raw[k][0],r.raw[k][1]);if(npcs.some(n=>n.fixed&&Math.hypot(n.x-f[0]*T,n.y-f[1]*T)<26))f=freeNear(f[0]+2,f[1]+1.5);r.pos[k]=f;}const sl=resSlot(r),q=r.pos[sl[1]];
@@ -1205,7 +1240,7 @@ function cityExtras(){
   crowdInit();
 }
 
-const CS={act:false,need:0,done:0,until:0},HOSP={n:0,last:-1e9,win:1440},DATE={},DT={t:0,m:0,u:0,p:0};
+const CS={act:false,need:0,done:0,until:0},HOSP={n:0,last:-1e9,win:72*12},DATE={},DT={t:0,m:0,u:0,p:0};
 const ST={ch:0},PH={log:[],pend:null,pendT:0,next:rnd(50,80),unread:0,cd:0,hi:0};let BRO='Jonas';
 /* Anrechnung wie in § 11b SGB II, pro Kalendermonat (hier: 30 Spieltage): 100 € frei, darüber bleiben 20 % bis 520 €, 30 % bis 1.000 €, 10 % bis 1.200 € frei */
 function sozFree(m){return Math.min(m,100)+.2*clamp(m-100,0,420)+.3*clamp(m-520,0,480)+.1*clamp(m-1000,0,200);}
@@ -1353,17 +1388,39 @@ function audioOn(){if(AC||mute)return;try{AC=new (window.AudioContext||window.we
 /* Eigene Komposition: düsterer 16-Bit-Beat in f-Moll, ruhig im Alltag, treibend bei Fahndung */
 const MU={on:true,step:0,next:0,g:null,nb:null,st:0};
 const NF={F1:43.65,C2:65.41,Db2:69.3,F2:87.31,Ab2:103.83,C3:130.81,Db3:138.59,E3:164.81,F3:174.61,G3:196,Ab3:207.65,Bb3:233.08,C4:261.63,Db4:277.18,Eb4:311.13,F4:349.23,G4:392,Ab4:415.3,C5:523.25,Eb2:77.78,Bb2:116.54,Eb3:155.56};
-const RADIO=['Stadtklang – passt sich der Lage an','Radio 069 – Beats','Mein-Welle – Oldies','Radio aus'],OLD=[{b:'Ab2',c:['Ab3','C4','Eb4']},{b:'F2',c:['Ab3','C4','F4']},{b:'Db2',c:['F3','Ab3','Db4']},{b:'Eb2',c:['G3','Bb3','Eb4']}];
+const RST=[['Stadtklang','passt sich der Lage an'],['8-Bit FM','Gaming',['Pixelregen','Endgegner am Mein','Münzschacht','Level 069']],['Blockbeat 069','Hip-Hop',['Kaiserstraße bei Nacht','Pfandflaschen-Flow','Bruderherz','Null Sechs Neun']],['Bunker Radio','Techno',['Gleis 13','Stahlbeton','Nachtschicht im Hafen','Vier Uhr früh']],['Mein-Welle','Pop',['Riesenrad','Sommer am Ufer','Schreib mir mal','Wasserhäuschen-Liebe']],['Rockhafen','Rock',['Wursthafen brennt','Linie 69 kommt nie','Kautionsblues','Laternen aus']],['Kiez Lo-Fi','Lo-Fi',['Regen auf Blech','Bank am Park','Halb vier, Kiosk zu','Tauben']],['Äppler-Welle','Schlager',['Ein Schoppen geht noch','Mei Bembel','Tanz in Dribbdebach','Handkäs-Polka']],['Radio Sahara','Orient-Pop',['Mitternacht in der Kaiserstraße','Berbere','Wüstenwind über dem Mein','Yalla 069']],['Neon 84','Synthwave',['Skypleite Drive','Chromhimmel','Glasturm','Nachtfahrt Ost']],['Kaiser Jazz','Jazz',['Blue Bembel','Viertel nach Mein','Kontrabass im Hinterhof','Späte Linie']],['Radio aus','']],RADIO=RST.map(q=>q[0]+(q[1]?' · '+q[1]:'')),
+ RSTY=[{b:[150,168,140,160],sc:[0,2,4,5,7,9,11],bw:'square',lw:'square',d:.55},{b:[88,92,84,96],sc:[0,2,3,5,7,8,10],bw:'sine',lw:'triangle',d:.3},{b:[128,132,126,136],sc:[0,2,3,5,7,8,10],bw:'sawtooth',lw:'square',d:.25},{b:[112,118,104,122],sc:[0,2,4,5,7,9,11],bw:'triangle',lw:'triangle',d:.5},{b:[132,144,120,150],sc:[0,2,3,5,7,8,10],bw:'sawtooth',lw:'sawtooth',d:.45},{b:[72,76,68,80],sc:[0,2,3,5,7,9,10],bw:'sine',lw:'sine',d:.3},{b:[120,126,116,132],sc:[0,2,4,5,7,9,11],bw:'triangle',lw:'triangle',d:.6},{b:[100,108,96,112],sc:[0,1,4,5,7,8,10],bw:'triangle',lw:'sawtooth',d:.6},{b:[100,96,104,92],sc:[0,2,3,5,7,8,10],bw:'sawtooth',lw:'square',d:.4},{b:[116,132,104,124],sc:[0,2,3,5,7,9,10],bw:'triangle',lw:'triangle',d:.35}],
+ RPR=[[0,5,3,4],[0,3,4,3],[0,4,5,3],[5,3,0,4],[0,2,3,4],[0,5,1,4]],RSTA=RST.map(()=>({k:0,pos:0})),OLD=[{b:'Ab2',c:['Ab3','C4','Eb4']},{b:'F2',c:['Ab3','C4','F4']},{b:'Db2',c:['F3','Ab3','Db4']},{b:'Eb2',c:['G3','Bb3','Eb4']}];
 const MBAR=[{b:'F2',c:['Ab3','C4','F4']},{b:'F2',c:['Ab3','C4','Eb4']},{b:'Db2',c:['F3','Ab3','Db4']},{b:'C2',c:['E3','G3','C4']}];
 const MMEL=[[[0,'C4',3],[6,'Ab3',2],[8,'Bb3',2],[12,'F3',4]],[[12,'Ab3',2],[14,'C4',2]],[[0,'Db4',3],[6,'C4',2],[8,'Ab3',2],[12,'F3',4]],[[0,'G3',4],[8,'E3',4],[14,'G3',2]]];
 function mNote(f,t,d,type,vol,to){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MU.g);o.start(t);o.stop(t+d+.03);}
 function mNoise(t,d,vol,hp){const sN=AC.createBufferSource(),g=AC.createGain();sN.buffer=MU.nb;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);if(hp){const fl=AC.createBiquadFilter();fl.type='highpass';fl.frequency.value=hp;sN.connect(fl);fl.connect(g);}else sN.connect(g);g.connect(MU.g);sN.start(t);sN.stop(t+d+.02);}
+/* Zehn Sender, je vier Titel. Jeder Sender merkt sich Titel und Stelle und spielt dort weiter, wenn man zurückschaltet. */
+function radioStep(si,t,sl){
+  const Y=RSTY[si-1],S2=RSTA[si],k=S2.k,pos=S2.pos++,bar=pos>>4,st=pos&15,sec=(bar>>2)&3,pr=RPR[(si*3+k*5)%RPR.length],cd=pr[bar&3],key=40+((si*5+k*7)%12);
+  if(S2.pos>=16*24){S2.pos=0;S2.k=(k+1)%4;}
+  const hz=(deg,oc)=>440*Math.pow(2,(key+Y.sc[((deg%7)+7)%7]+12*Math.floor(deg/7)+12*(oc||0)-69)/12),rn=(a,b)=>{let x=Math.sin((si*131+k*71+a*17+b*7.3))*43758.5453;return x-Math.floor(x);};
+  const kick=(v)=>mNote(118,t,.15,'sine',v||.1,40),sn=(v)=>{mNoise(t,.11,v||.04,1100);mNote(190,t,.05,'triangle',.03,120);},hat=(v)=>mNoise(t,.03,v||.01,6800),fill4=sec===3&&(bar&3)===3&&st>=12;
+  if(si===1){if(st===0||st===8)kick(.08);if(st===4||st===12)mNoise(t,.06,.03,2500);if((st&1)===0)mNote(hz(cd,0),t,sl*.9,'square',.035);if(st%4===2)mNote(hz(cd+4,0),t,sl*.9,'square',.03);}
+  else if(si===2){if(st===0||st===7||st===10)kick(.12);if(st===4||st===12)sn(.045);if((st&1)===0||st===15)hat(.012);if(st===0||st===7)mNote(hz(cd,-1),t,sl*5,'sine',.11,hz(cd,-1)*.94);}
+  else if(si===3){if((st&3)===0)kick(.13);if((st&3)===2)hat(.02);if(st===4||st===12)mNoise(t,.08,.03,1800);if((st&3)!==0)mNote(hz(cd,-1),t,sl*.8,'sawtooth',.03);if(sec>=2&&(st&1))mNote(hz(cd+2,1),t,sl*.5,'square',.012);}
+  else if(si===4){if(st===0||st===8||st===10)kick(.1);if(st===4||st===12)sn();if((st&1)===0)hat();if(st===0||st===6||st===12)for(const o of [0,2,4])mNote(hz(cd+o,0),t,sl*2.4,'triangle',.02);if((st&3)===0)mNote(hz(cd,-1),t,sl*2,'triangle',.06);}
+  else if(si===5){if(st===0||st===8||st===11)kick(.12);if(st===4||st===12)sn(.06);if((st&1)===0)hat(.014);if((st&1)===0){mNote(hz(cd,-1),t,sl*1.6,'sawtooth',.03);mNote(hz(cd+4,-1),t,sl*1.6,'sawtooth',.022);}}
+  else if(si===6){if(st===0||st===10)kick(.08);if(st===4||st===12)sn(.025);if(st%4===2)hat(.006);if(st===0)for(const o of [0,2,4,6])mNote(hz(cd+o,0),t,sl*13,'sine',.022);if(st===0||st===8)mNote(hz(cd,-1),t,sl*6,'sine',.07);if(rn(pos,9)<.05)mNoise(t,.02,.006,3000);}
+  else if(si===7){if((st&3)===0){kick(.09);mNote(hz((st&4)?cd+4:cd,-1),t,sl*2,'triangle',.07);}if((st&3)===2){hat(.012);for(const o of [0,2,4])mNote(hz(cd+o,0),t,sl*1.2,'triangle',.018);}if(st===4||st===12)sn(.03);}
+  else if(si===8){if(st===0||st===8)mNote(95,t,.14,'sine',.11,50);if(st===3||st===4||st===11||st===12||st===14)mNoise(t,.04,.03,3800);if(st===6)mNote(140,t,.09,'sine',.07,70);if((st&3)===0)mNote(hz(cd,-1),t,sl*3,'triangle',.06);}
+  else if(si===9){if((st&3)===0)kick(.11);if(st===4||st===12){mNoise(t,.22,.05,900);}if((st&1)===0)mNote(hz(cd,-1),t,sl*1.5,'sawtooth',.035);mNote(hz(cd+[0,2,4,7][st&3],1),t,sl*.8,'square',.012);}
+  else{const sw=(st&1)?sl*.3:0;if(st===0||st===4||st===8||st===12)mNote(hz(cd+[0,2,4,5][st>>2]+(bar&1),-1),t,sl*3.2,'triangle',.07);if(st%4===0||st%4===3)mNoise(t+sw,.05,.012,7500);if(st===3||st===11)for(const o of [2,4,6])mNote(hz(cd+o,0),t+sw,sl*1.6,'sine',.02);}
+  // Melodie: aus Sender, Titel und Abschnitt abgeleitet, damit jeder Titel sein eigenes Motiv hat
+  const ph=st+((bar&1)<<4),r=rn(ph,sec&1);if(sec>0||si===1||si===7){if(r<Y.d&&(si!==3||sec>1)){const deg=cd+[0,2,4,7,9,4,2][Math.floor(rn(ph,3+(sec>>1))*7)];mNote(hz(deg,1),t+((si===10||si===2)&&(st&1)?sl*.3:0),sl*(si===6||si===10?3:1.7),Y.lw,si===1?.03:.022);}}
+  if(fill4)mNoise(t,.05,.03,2000+st*300);
+}
 function musicTick(){
   if(!AC||mute||!MU.on)return;
   try{
     if(!MU.g){MU.g=AC.createGain();MU.g.gain.value=.55*O.mus/100;MU.g.connect(AC.destination);const n=AC.sampleRate*.4|0;MU.nb=AC.createBuffer(1,n,AC.sampleRate);const a=MU.nb.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;MU.next=AC.currentTime+.1;}
     const now=AC.currentTime;if(MU.next<now-.3)MU.next=now+.05;
-    const chase=W.lvl>0&&mode==='play',hot=W.lvl>=3,sl=60/(chase?(hot?152:138):MU.st===1?98:MU.st===2?112:84)/4;
+    const chase=W.lvl>0&&mode==='play',hot=W.lvl>=3,sl=60/(chase?(hot?152:138):MU.st>=1&&MU.st<=10?RSTY[MU.st-1].b[RSTA[MU.st].k]:84)/4;
     while(MU.next<now+.18){const t=MU.next,st=MU.step&15,bar=(MU.step>>4)&3,B=MBAR[bar],bf=NF[B.b];
       if(chase){
         if((st&3)===0||st===14)mNote(120,t,.12,'sine',.11,40);
@@ -1372,18 +1429,8 @@ function musicTick(){
         mNote(((st&3)===3?bf*2:bf),t,sl*.9,'sawtooth',.03);
         if((st&1)===0)mNote(NF[B.c[(st>>1)%3]]*((st&8)?2:1),t,sl*1.6,'square',.018);
         if(st===0&&W.lvl>=2)mNote(NF.C5,t,sl*6,'square',.014,NF.F4);
-      }else if(MU.st===3){
-      }else if(MU.st===1){
-        if(st===0||st===6||st===10)mNote(115,t,.15,'sine',.1,38);
-        if(st===4||st===12){mNoise(t,.11,.045,1000);mNote(180,t,.05,'triangle',.03,110);}
-        if((st&1)===0)mNoise(t,.03,.011,6500);
-        if(st===0||st===3||st===6||st===11)mNote(bf,t,sl*1.6,'sawtooth',.028);
-        if(st===8)mNote(NF[B.c[2]],t,sl*3,'square',.014);if(st===14)mNote(NF[B.c[1]],t,sl*1.5,'square',.012);
-      }else if(MU.st===2){const Q=OLD[bar],qb=NF[Q.b];
-        if((st&3)===0)mNote((st&4)?qb*1.5:qb,t,sl*2.2,'triangle',.06);
-        if((st&3)===2){for(const c of Q.c)mNote(NF[c],t,sl*1.4,'triangle',.016);mNoise(t,.03,.008,6000);}
-        if(st===0||st===8)mNote(100,t,.12,'sine',.06,45);
-        if(st===4||st===6||st===12||st===15)mNote(NF[Q.c[(st>>1)%3]]*2,t,sl*1.8,'square',.012);
+      }else if(MU.st>=11){
+      }else if(MU.st>=1){radioStep(MU.st,t,sl);
       }else{
         if(st===0||st===10)mNote(110,t,.16,'sine',.09,38);
         if(st===8)mNoise(t,.12,.03,1200);
@@ -1402,7 +1449,7 @@ const sfx={swing:()=>{tone(260,.2,'triangle',.04,70);noise(.14,.035);},hit:()=>{
   coin:()=>seq([880,1320]),quest:()=>seq([523,659,784]),win:()=>seq([523,659,784,1047,1319]),bad:()=>tone(200,.45,'sawtooth',.045,80),crate:()=>noise(.16,.15),siren:hi=>tone(hi?740:560,.3,'sine',.016),ui:()=>tone(660,.05,'square',.025),shot:()=>{noise(.09,.22);tone(240,.08,'square',.06,70);},clang:()=>{noise(.07,.16);tone(520,.12,'triangle',.06,210);tone(1300,.05,'square',.03);},crash:()=>{noise(.3,.28);tone(90,.3,'sawtooth',.09,35);},boom:()=>{noise(.8,.5);tone(72,.75,'sawtooth',.16,24);tone(150,.25,'square',.08,40);}};
 
 /* ================= UI HELPERS ================= */
-function toast(msg,warn){const el=$('toast'),d=document.createElement('div');d.className='t'+(warn?' warn':'');d.textContent=msg;el.appendChild(d);while(el.children.length>3)el.removeChild(el.firstChild);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},4200);}
+function toast(msg,warn){const el=$('toast'),d=document.createElement('div');d.className='t'+(warn?' warn':'');d.textContent=msg;d.addEventListener('click',()=>{if(d.parentNode)d.parentNode.removeChild(d);});el.appendChild(d);while(el.children.length>3)el.removeChild(el.firstChild);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},4200);}
 let banT=0;function banner(msg){const b=$('banner');b.textContent=msg;b.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>b.classList.remove('on'),4200);}
 function say(e,text,t){e.say={text,t:t||2.4};}
 function floatTxt(x,y,text,col){floats.push({x,y,text,col:col||'#fff',t:1.4});}
@@ -1462,10 +1509,10 @@ function icons(){
 }
 
 /* ================= TAG, NACHT, WETTER ================= */
-const ENV={day:0,h:18.5,wx:0,to:0,k:0,next:75,flash:0,thT:6,dark:.4,vis:1,rainG:null};
+const ENV={day:4,h:15.5,wx:0,to:0,k:0,next:75,flash:0,thT:6,dark:.4,vis:1,rainG:null};
 const WXN=['klar','bewölkt','Regen','Gewitter','Nebel','Schnee'];
 function envUpdate(dt){
-  {const oh=ENV.h;ENV.h=(ENV.h+dt/20)%24;if(ENV.h<oh)ENV.day++;}const h=ENV.h;ENV.dark=h<5?1:h<7.5?1-(h-5)/2.5:h<17?0:h<21?(h-17)/4:1;
+  {const oh=ENV.h;ENV.h=(ENV.h+dt/HSEC)%24;if(ENV.h<oh)ENV.day++;}const h=ENV.h;ENV.dark=h<5?1:h<7.5?1-(h-5)/2.5:h<17?0:h<21?(h-17)/4:1;
   ENV.next-=dt;if(ENV.next<=0){ENV.next=rnd(55,130);const r=Math.random()*100;ENV.to=r<34?0:r<56?1:r<76?2:r<83?3:r<92?4:5;}
   if(ENV.wx!==ENV.to){ENV.k-=dt/6;if(ENV.k<=0){ENV.k=0;ENV.wx=ENV.to;if(mode==='play'&&ENV.wx>1)toast(['','','Es fängt an zu regnen.','Ein Gewitter zieht auf.','Nebel legt sich über die Stadt.','Es schneit.'][ENV.wx]);}}
   else if(ENV.wx!==0)ENV.k=Math.min(1,ENV.k+dt/8);
@@ -1846,7 +1893,7 @@ window.addEventListener('pointerup',()=>exHold(false));window.addEventListener('
 
 /* ================= HARNDRANG UND MÜDIGKEIT ================= */
 /* Wer bei null Wachheit weitermacht, schwankt erst und kippt dann um. Die Klinik zahlt die Kasse nur beim ersten Mal. */
-const DOC={name:'Dr. Aydın',role:'Ärztin · Klinik im Bonzenviertel',look:null},HCOST=350,CSN=10,CSDL=480;
+const DOC={name:'Dr. Aydın',role:'Ärztin · Klinik im Bonzenviertel',look:null},HCOST=350,CSN=10,CSDL=24*12*1.6;
 function collapse(){
   if(W.lvl>0){busted();return;}
   const again=time-HOSP.last<HOSP.win;HOSP.n++;HOSP.last=time;S.hosp++;sfx.bad();
@@ -1880,7 +1927,7 @@ function updCS(dt){
     Object.assign(JL,{t:secs,total:secs,act:'',at:0,reps:0,peeCd:0,x:88,dir:1,msg:'Versäumte Sozialstunden sitzt man ab.',ui:'',lvl:0,qok:0,good:false,pts:0});QZ.cur=null;S.jailT+=secs;mode='jail';$('jail').hidden=false;jlUI();});
 }
 /* ================= GEMEINSAM MIT MIA ================= */
-const DATES=[['rad','eine Runde Riesenrad am Meinufer'],['essen','zusammen essen gehen'],['markt','Glühwein, Lebkuchen oder Zuckerwatte teilen'],['bummel','über den Weihnachtsmarkt am Mein bummeln'],['ufer','am Meinufer spazieren'],['bank','zusammen auf einer Bank sitzen'],['wein','ein Schoppen beim Äppelwei'],['pv','Public Viewing, wenn die Meintracht spielt'],['comedy','ein Abend bei Alex Comedy in der Innenstadt']];
+const DATES=[['rad','eine Runde Riesenrad am Meinufer'],['essen','zusammen essen gehen'],['markt','Glühwein, Lebkuchen oder Zuckerwatte teilen'],['bummel','über den Weihnachtsmarkt am Mein bummeln'],['ufer','am Meinufer spazieren'],['bank','zusammen auf einer Bank sitzen'],['wein','ein Schoppen beim Äppelwei'],['pv','Public Viewing, wenn die Meintracht spielt'],['fest','aufs Stadtfest im Parkring gehen, wenn eins ist'],['comedy','ein Abend bei Alex Comedy in der Innenstadt']];
 function miaWith(r){return Mia.follow&&Mia.e&&Mia.e.ko<=0&&dist(Mia.e,P)<(r||130);}
 function dateDo(k,amt,line,label){
   if(!miaWith()||DATE[k]===ENV.day)return false;DATE[k]=ENV.day;Mia.rel=Math.min(100,Mia.rel+amt);S.dates++;if(line)say(Mia.e,line,3.2);floatTxt(Mia.e.x,Mia.e.y-28,'Mia +'+amt,'#ff8fb0');
@@ -1891,9 +1938,11 @@ function updDates(dt){
   DT.t-=dt;if(DT.t>0)return;DT.t=.5;if(mode!=='play'||!miaWith(90))return;const tx=P.x/T,ty=P.y/T;
   if(tx>=62&&tx<74&&ty>=64&&ty<71){DT.m+=.5;if(DT.m>=5)dateDo('bummel',3,'Schau mal, die Lichter!','ein Bummel über den Weihnachtsmarkt');}else DT.m=0;
   if(ty>=60&&ty<64&&tx>=44&&P.moving){DT.u+=.5;if(DT.u>=14){DT.u=0;dateDo('ufer',3,'Am Wasser ist es am schönsten.','ein Spaziergang am Meinufer');}}
+  if(FEST.on&&tx>=62&&tx<75&&ty>=26&&ty<38)dateDo('fest',5,'Ein Stadtfest! Komm, wir holen uns was vom Stand.','ein Bummel über das Stadtfest');
   if(FB.ph&&tx>=121&&tx<135&&ty>=28&&ty<37){DT.p+=.5;if(DT.p>=6)dateDo('pv',5,'Hast du das gesehen?! Was für ein Spiel!','Public Viewing');}else DT.p=0;
 }
 function spotInfo(q){
+  if(q.shop!==undefined)return {two:false,pr:0,t:SHOPS[q.shop].name.split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ')+' betreten'};if(q.cap)return {two:false,pr:0,t:'1 € in die Mütze legen'};if(q.kid)return {two:false,pr:0,t:'Euer altes Zuhause'};
   if(q.fl!==undefined)return {two:false,pr:0,t:'Wohnung betreten'};if(q.bus)return {two:false,pr:0,t:'Bus Linie 69 · '+q.bus.name};
   const two=miaWith()&&!q.wc&&!q.sleep,pr=(q.price||8)*(two?2:1);let t;
   if(q.wc)t=q.lab;else if(q.sleep)t=miaWith()&&DATE.bank!==ENV.day?'Mit Mia auf die Bank setzen':q.lab;
@@ -1960,8 +2009,8 @@ const AD_STORY=[
  'Ich muss zur Substitution nach Höchst und hab keine Fahrkarte. Wenn ich die verpasse, war die ganze Woche umsonst.',
  'Mein Handy ist leer und ich muss meiner Tochter schreiben, dass ich lebe. Zwei Euro fürs Internetcafé.'];
 /* Abhängige am Hauptbahnhof: wie Obdachlose, bleiben aber am Bahnhof und fragen nach Geld statt nach Flaschen. */
-function addictSpawn(){[[20.5,17.5],[27.5,12.6],[31.5,16.5],[37.5,12.8],[42.5,17.5]].forEach((p,i)=>{const q=freeNear(p[0],p[1]);
-  mk('hobo',q[0],q[1],{addict:true,name:AD_N[i],role:'lebt am Hauptbahnhof',hp:1,dmg:6,speed:rnd(24,32),grudge:0,gT:0,friend:0,begCd:rnd(8,30),beg:0,hotP:0,stash:0,pkT:0,asked:0,brk:rnd(6,18),
+function addictSpawn(){[[20.5,17.5],[22.5,18.6],[41.5,17.5],[40.5,18.6],[26,38.6],[34,38.6],[8,24.6],[54,24.6]].forEach((p,i)=>{const q=freeNear(p[0],p[1]);
+  mk('hobo',q[0],q[1],{addict:true,name:AD_N[i%AD_N.length]+(i>=AD_N.length?' der Zweite':''),role:'lebt am Hauptbahnhof',hp:1,dmg:6,speed:rnd(24,32),grudge:0,gT:0,friend:0,begCd:rnd(8,30),beg:0,hotP:0,stash:0,pkT:0,asked:0,brk:rnd(6,18),
     look:mkLook({top:2,shirt:pick(['#3a3f4a','#4a3f52','#2f3a36','#52484a']),pants:pick(['#2b2f38','#3a3a36','#3d3540']),bot:0,hs:pick([5,1,7,2]),beard:pick([0,0,1]),skin:pick(['#f6d7bd','#f0c9a0','#e3b088']),bw:-.5,h:pick([0,.5,1]),hat:null,hatT:0,acc:0,glasses:0})});});}
 function addictTalk(e){
   if(e.hotP>0)return;sfx.ui();e.beg=0;if(!e.bag||!e.bag.length)e.bag=AD_STORY.map((_,i)=>i).sort(()=>Math.random()-.5);
@@ -1983,7 +2032,7 @@ function hoboSaw(n){
 }
 function aiHobo(e,dt){
   const d=dist(e,P);if(e.hotP>0)e.hotP-=dt;if(e.begCd>0)e.begCd-=dt*.5;if(e.gT>0){e.gT-=dt;if(e.gT<=0&&e.grudge>0){e.grudge--;e.gT=30;}}
-  if(e.hotP>0&&mode==='play'&&d<200){e.target=P;e.fst=1;fight(e,P,dt,58);return;}
+  if(e.hotP>0&&mode==='play'&&d<200){e.target=P;e.fst=1;if(!e.say&&Math.random()<dt*.3)say(e,pick(['Verpiss dich, du Pisser!','Das sind MEINE Flaschen, du Hund!','Komm her, du Arschloch!','Wichser! Lass meine Sachen!']),2);fight(e,P,dt,58);return;}
   if(e.fst){e.fst=0;e.target=null;e.wind=0;}
   const want=e.addict?P.money>=2:P.bottles>0;
   if(e.addict){e.brk-=dt;if(e.brk<=0){e.brk=rnd(12,26);if(!e.say&&!e.beg&&npcs.some(c=>c.kind==='civ'&&c.ko<=0&&dist(c,e)<34))say(e,pick(AD_BARK),2.4);}}
@@ -1991,7 +2040,12 @@ function aiHobo(e,dt){
     if(d>22){if(walkable(e,P))steer(e,P.x,P.y,46,dt);else if(!followField(e,PF,46,dt))steer(e,P.x,P.y,46,dt);}else face(e,P);
     if(e.beg<=0){e.begCd=70;say(e,pick(['Na dann nicht.','Schönen Tag noch.','Kein Herz, die Leute.']),2.2);}return;}
   if(mode==='play'&&e.begCd<=0&&want&&W.lvl===0&&!P.veh&&!(RIDE.t>0)&&d<120&&d>20&&!MUG.act&&los(e,P)&&npcs.filter(q=>q.kind==='hobo'&&q.beg>0).length<2&&!chased()){e.beg=9;e.tgt=null;say(e,pick(e.addict?AD_OPEN:['Haste mal eine Pfandflasche für mich?','Entschuldigung … eine Flasche übrig?','Ey Chef, gib mir eine Pfandflasche. Bitte.']),3);return;}
-  if(e.addict){wander(e,dt,(x,y)=>civOK(x,y)&&Math.abs(x*T+8-e.home.x)<220&&Math.abs(y*T+8-e.home.y)<110,e.speed);return;}
+  if(e.addict){e.acT=(e.acT===undefined?rnd(0,110):e.acT)-dt;if(e.acT<=0){e.rest=!e.rest;e.acT=e.rest?rnd(90,170):rnd(60,120);}
+    if(e.rest){e.begCd=Math.max(e.begCd,8);e.brk=Math.max(e.brk||0,6);const dh=dist(e,e.home);if(dh>12){e.sit=false;if(!e.hf2)e.hf2=field(Math.floor(e.home.x/T),Math.floor(e.home.y/T));if(!followField(e,e.hf2,e.speed,dt))steer(e,e.home.x,e.home.y,e.speed,dt);}else{e.sit=true;e.dir=0;}return;}
+    e.sit=false;wander(e,dt,(x,y)=>civOK(x,y)&&Math.abs(x*T+8-e.home.x)<88&&Math.abs(y*T+8-e.home.y)<64,e.speed);return;}
+  if(e.camp){e.toT=(e.toT===undefined?rnd(20,200):e.toT)-dt;if(e.toT<=0){e.tour=!e.tour;e.toT=e.tour?rnd(55,95):rnd(130,260);}
+    if(e.tour){e.sit=false;const tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);if(tx>16&&tx<44&&ty>23&&ty<40)wander(e,dt,(x,y)=>civOK(x,y)&&x>16&&x<44&&y>23&&y<40,e.speed);else if(!followField(e,fieldAt(30,25),e.speed+6,dt))steer(e,30*T,25*T,e.speed,dt);return;}
+    const dc=Math.hypot(e.camp.x-e.x,e.camp.y-e.y);if(dc>9){e.sit=false;if(!e.cf)e.cf=field(Math.floor(e.camp.x/T),Math.floor(e.camp.y/T));if(!followField(e,e.cf,e.speed+6,dt))steer(e,e.camp.x,e.camp.y,e.speed,dt);}else{e.sit=true;e.dir=0;}return;}
   e.pkT-=dt;if(e.pkT<=0){e.pkT=1.5;e.pk=null;let bd=70;for(const q of pickups)if(q.type==='bottle'){const k=Math.hypot(q.x-e.x,q.y-e.y);if(k<bd&&ray(e.x,e.y,q.x,q.y,solid)){bd=k;e.pk=q;}}}
   if(e.pk){const q=e.pk,i=pickups.indexOf(q);if(i<0)e.pk=null;else if(Math.hypot(q.x-e.x,q.y-e.y)<7){pickups.splice(i,1);e.stash++;e.pk=null;e.idle=.6;}else{steer(e,q.x,q.y,e.speed+8,dt);return;}}
   wander(e,dt,civOK,e.speed);
@@ -2114,7 +2168,7 @@ function updGangCar(dt){
 }
 /* ---------- Stadtleben: Persönlichkeiten, Berufsverkehr, Werktag und Wochenende ---------- */
 const INDOOR=[],GARAGE=[],PFLD=new Map();let CRT=2,PICKT=60;
-const TOUR=[[67,66.5],[67,66.5],[67,66.5],[55,61.5],[55,61.5],[54.5,69.6],[54.5,69.6],[62,33],[62,33],[30.5,17.5],[70.5,55],[127,33],[55,12.5],[62,50.6]],WPOI=[[30.5,12.4],[55,11.5],[88,38.4],[89,55.5],[4.6,18.4],[20,60.5],[60.5,24.6],[58.5,55.4],[84,13]];
+const TOUR=[[67,66.5],[67,66.5],[67,66.5],[55,61.5],[55,61.5],[54.5,69.6],[54.5,69.6],[62,33],[62,33],[30.5,17.5],[70.5,55],[127,33],[55,12.5],[62,50.6]],WPOI=[[30.5,12.4],[55.5,13.9],[85,38],[89,55.5],[4.6,18.4],[20,60.5],[60.5,24.6],[58.5,55.4],[84,13]];
 const PERS=[['norm',34,1],['biz',14,1],['eilig',10,1],['petze',6,1],['held',4,1],['angst',6,1],['rentner',8,0],['tourist',5,0],['jogger',3,0],['gaffer',4,0],['poebler',3,0],['dieb',3,0]];
 const PTALK={biz:['Keine Zeit, ich hab um neun ein Meeting im Turm.','Wissen Sie, was eine Stunde von mir kostet?','Die Linie 69 kostet mich jeden Tag eine halbe Stunde.'],eilig:['Sorry, ich bin spät dran!','Später, ja? Mein Bus!','Ich muss los, Schicht fängt an.'],petze:['Ich seh alles. Und ich merk mir Gesichter.','Das Ordnungsamt hat meine Nummer auf Kurzwahl.','Benimm dich, hier wohnen anständige Leute.'],held:['Wenn hier einer Ärger macht, stell ich mich dazwischen.','Ich guck nicht weg. Hab ich noch nie.'],angst:['Bitte tun Sie mir nichts.','Ich geh abends nicht mehr allein raus.','Ist das hier sicher?'],rentner:['Früher fuhr hier noch die Straßenbahn.','Ich hab Zeit. Das ist das Schöne an der Rente.','Die Tauben kennen mich schon.'],tourist:['Excuse me, where is the Riesenrad?','Wir sind nur übers Wochenende hier. Tolle Skyline!','Ist Äppelwei wirklich so sauer?','Scusi, dov\'è la stazione?'],jogger:['Zehn Kilometer vor der Arbeit. Und du?','Nicht stehen bleiben, der Puls!'],gaffer:['Hast du das eben gesehen? Ich hab alles auf Video.','Hier ist immer was los. Besser als Fernsehen.'],poebler:['Was willst du denn?','Guck woanders hin.','Alles Verbrecher hier.'],dieb:['Schönes Wetter heute, was?','Entschuldigung, wie spät ist es? … Danke.','Volle Straße heute. Gefällt mir.']};
 function fieldAt(x,y){const k=Math.floor(x)+','+Math.floor(y);let f=PFLD.get(k);if(!f){const q=freeNear(x,y);f=field(Math.floor(q[0]),Math.floor(q[1]));PFLD.set(k,f);}return f;}
@@ -2122,12 +2176,14 @@ function persInit(e,forceWk){let r=Math.random()*100,p=PERS[0];for(const q of PE
   if(p[0]==='biz'||p[0]==='eilig'){e.hurry=true;e.speed=rnd(38,44);}else if(p[0]==='rentner'){e.speed=20;e.hurry=false;}else if(p[0]==='jogger')e.speed=62;else if(p[0]==='held')e.brave=true;}
 const rush=()=>workday()&&((ENV.h>=6.5&&ENV.h<9)||(ENV.h>=16&&ENV.h<18.5));
 function civWant(e){const h=ENV.h,t=e.th;
+  if(e.ext===2){if(!workday())return h>=10+t*2&&h<19+t*2?'poi':'home';return (t<.35&&h>=11&&h<17)||(FEST.on&&t<.8)?'poi':'home';}if(e.ext===1&&!workday())return 'home';
   if(!e.wk){if(h<7+t*2||h>=21+t*2)return 'home';return e.pers==='tourist'||e.pers==='rentner'||e.pers==='jogger'?'poi':'out';}
   if(workday()){if(h<6.5+t*2)return t<.06?'out':'home';if(h<16+t*2.3)return h>=12&&h<13.6&&t<.5?'lunch':'work';if(h<19+t*4)return 'out';return 'home';}
   if(h<8+t*2)return t<.06?'out':'home';if(h<19+t*3)return 'poi';return t<.5?'out':'home';}
-function civOut(e,x,y,door){if(!door&&Math.hypot(x-P.x,y-P.y)<340)return false;const i=INDOOR.indexOf(e);if(i>=0)INDOOR.splice(i,1);Object.assign(e,{x,y,ko:0,hp:e.maxhp,state:'wander',target:null,fear:0,scram:0,kx:0,ky:0,say:null,talk:null,tgt:null,gone:false,goal:null,inNow:0,down:0,medOn:0,koAt:undefined,bs:null});if(npcs.indexOf(e)<0)npcs.push(e);return true;}
+function civOut(e,x,y,door){if(!door&&Math.hypot(x-P.x,y-P.y)<340)return false;{const tx=Math.floor(x/T),ty=Math.floor(y/T);if(!inb(tx,ty)||solid[I(tx,ty)]){const f=freeNear(x/T,y/T);x=f[0]*T;y=f[1]*T;}}const i=INDOOR.indexOf(e);if(i>=0)INDOOR.splice(i,1);Object.assign(e,{x,y,ko:0,hp:e.maxhp,state:'wander',target:null,fear:0,scram:0,kx:0,ky:0,say:null,talk:null,tgt:null,gone:false,goal:null,inNow:0,down:0,medOn:0,koAt:undefined,bs:null});if(npcs.indexOf(e)<0)npcs.push(e);return true;}
 function civIn(e,cs){const i=npcs.indexOf(e);if(i>=0)npcs.splice(i,1);if(INDOOR.indexOf(e)<0)INDOOR.push(e);e.cs=cs;e.goal=null;e.inNow=0;}
-function poiGoal(e){const L=e.pers==='rentner'?[[62,33],[55,61.5],[60,30]]:e.pers==='jogger'?[[52,32],[72,34],[58,37],[66,29]]:TOUR,q=pick(L);return {x:q[0]*T+rnd(-46,46),y:q[1]*T+rnd(-24,24),r:e.pers==='jogger'?18:46,k:'poi',until:time+(e.pers==='jogger'?rnd(6,14):rnd(70,200)),f:fieldAt(q[0],q[1])};}
+function poiGoal(e){if(FEST.on&&e.pers!=='jogger'&&Math.random()<.6)return {x:68*T+rnd(-50,60),y:31*T+rnd(-20,60),r:50,k:'poi',until:time+rnd(60,160),f:fieldAt(68,32)};
+  const L=e.pers==='rentner'?[[62,33],[55,61.5],[60,30]]:e.pers==='jogger'?[[52,32],[72,34],[58,37],[66,29]]:TOUR,q=pick(L);return {x:q[0]*T+rnd(-46,46),y:q[1]*T+rnd(-24,24),r:e.pers==='jogger'?18:46,k:'poi',until:time+(e.pers==='jogger'?rnd(6,14):rnd(70,200)),f:fieldAt(q[0],q[1])};}
 function updCrowd(dt){
   CRT-=dt;if(CRT>0)return;CRT=1;const ru=rush(),far0=ru?760:430,night=ENV.h<5.5||ENV.h>=23;
   for(let i=INDOOR.length-1;i>=0;i--){const e=INDOOR[i],w=civWant(e),wx=e.wp[0]*T,wy=e.wp[1]*T;
@@ -2137,13 +2193,13 @@ function updCrowd(dt){
       if(w==='lunch'){e.cs='lunch';e.goal={x:wx+rnd(-50,50),y:wy+rnd(10,46),r:44,k:'lunch',f:fieldAt(e.wp[0],e.wp[1])};}
       else{e.cs='out';e.goal={x:e.home.x,y:e.home.y,k:'ret',f:e.hf||(e.hf=field(Math.floor(e.home.x/T),Math.floor(e.home.y/T)))};}}
     else{if(w==='work'&&Math.hypot(e.home.x-P.x,e.home.y-P.y)>far0){e.cs='work';continue;}
-      if(civOut(e,e.home.x,e.home.y,false))e.cs='out';}}
+      if(civOut(e,e.home.x,e.home.y,!!e.hd))e.cs='out';}}
   for(let i=npcs.length-1;i>=0;i--){const e=npcs[i];if(e.kind!=='civ'||e.res||e.drv||e.id)continue;if(e.pers===undefined)persInit(e);
     if(e.inNow){civIn(e,e.goal&&(e.goal.k==='work')?'work':'home');continue;}
     if(e.ko>0||e.state!=='wander'||e.fear>0||e.bs||e.wantT>time||e.loot)continue;
-    const w=civWant(e),far=Math.hypot(e.x-P.x,e.y-P.y)>far0,g=e.goal;
+    const w0=civWant(e),w=FEST.on&&w0==='out'&&e.th<.6?'poi':w0,far=Math.hypot(e.x-P.x,e.y-P.y)>far0,g=e.goal;
     if(w==='work'||(w==='lunch'&&e.cs!=='lunch'&&!(g&&g.k==='lunch'))){if(w==='work'){if(far){civIn(e,'work');continue;}if(!(g&&g.k==='work')){e.goal={x:e.wp[0]*T,y:e.wp[1]*T,in:1,door:1,k:'work',f:fieldAt(e.wp[0],e.wp[1])};e.cs='out';}}}
-    else if(w==='home'){if(far){civIn(e,'home');continue;}if(!(g&&g.k==='home'))e.goal={x:e.home.x,y:e.home.y,in:1,k:'home',f:e.hf||(e.hf=field(Math.floor(e.home.x/T),Math.floor(e.home.y/T)))};}
+    else if(w==='home'){if(far){civIn(e,'home');continue;}if(!(g&&g.k==='home'))e.goal={x:e.home.x,y:e.home.y,in:1,door:e.hd?1:0,k:'home',f:e.hf||(e.hf=field(Math.floor(e.home.x/T),Math.floor(e.home.y/T)))};}
     else if(w==='poi'){if(!(g&&g.k==='poi')||time>g.until)e.goal=poiGoal(e);}
     else if(w==='out'){if(g&&(g.k==='work'||g.k==='home'||g.k==='poi'||g.k==='lunch'))e.goal=null;}}
   // Verkehr: Berufsverkehr bringt mehr Autos, nachts fahren weniger
@@ -2173,9 +2229,82 @@ function persAct(e,dt,dp){
     let n=0;for(const q of npcs)if(q.kind==='civ'&&Math.abs(q.x-P.x)<90&&Math.abs(q.y-P.y)<90)n++;if(n>=4&&los(e,P)){steer(e,P.x,P.y,e.speed+12,dt);return true;}}
   return false;
 }
+const BKEYS=['skin','hair','hs','beard','glasses','shirt','top','inner','tie','pants','bot','bw','h','shoes','acc','accC','hat','hatT','apron'];
+const SHOPM={
+ burger:['Schnellrestaurant','Willkommen beim Baron. Zum Hieressen oder zum Mitnehmen?',[['Baron-Burger',7.5,{h:38}],['Doppelter Baron',10.5,{h:52}],['Pommes rot-weiß',3.5,{h:16}],['Menü mit Limo',12,{h:60,p:10}]]],
+ coffee:['Kaffeekette','Hi! Welche Größe darf es sein: groß, größer oder Eimer?',[['Filterkaffee',3.2,{e:30,p:8}],['Karamell-Latte',4.8,{e:34,h:6,p:8}],['Blaubeer-Muffin',3.5,{h:16}]]],
+ bakery:['Bäckereikette','Guten Tag! Was darf es sein?',[['Belegtes Brötchen',4,{h:20}],['Laugenbrezel',1.8,{h:9}],['Streuselkuchen',3,{h:15}],['Kaffee zum Mitnehmen',2.2,{e:24,p:8}]]],
+ market:['Supermarkt','Sammeln Sie Treuepunkte? Nein? Macht nichts.',[['Banane und Müsliriegel',2,{h:12}],['Sandwich aus dem Kühlregal',3,{h:16}],['Energydrink',2,{e:20,p:8}],['Verbandskasten',38,{k:1}],['Pfandflaschen abgeben',0,{pf:1}]]],
+ chicken:['Hähnchenbraterei','Knusprig oder extra knusprig?',[['Knusper-Eimer',9,{h:45}],['Chicken-Wrap',6.5,{h:33}],['Scharfe Wings',5,{h:25}]]],
+ r0:['Griechische Taverne','Kalispera! Setz dich, der Ouzo geht aufs Haus – im Geiste.',[['Gyros-Teller',12,{h:60}],['Souvlaki mit Tzatziki',10,{h:50}],['Bauernsalat',7,{h:35}]]],
+ r1:['Indische Küche','Namaste! Scharf, sehr scharf oder indisch scharf?',[['Butter Chicken mit Reis',12.5,{h:62}],['Dal Tadka',9,{h:45}],['Samosas',5,{h:25}]]],
+ r2:['Mexikanische Taqueria','¡Hola! Drei Tacos sind eine Mahlzeit, sechs sind ein Fest.',[['Drei Tacos al Pastor',9,{h:45}],['Burrito',10.5,{h:52}],['Nachos mit Guacamole',6,{h:30}]]],
+ r3:['Sushi-Bar','Irasshaimase! Frisch gerollt, keine Luxuspreise.',[['Maki-Set',9,{h:45}],['Lachs-Bowl',12,{h:60}],['Miso-Suppe',4,{h:20,p:6}]]],
+ r4:['Polnische Küche','Dzień dobry! Bei uns wird keiner dünn.',[['Pierogi ruskie',8,{h:40}],['Bigos',10,{h:50}],['Żurek im Brot',9,{h:45}]]],
+ r5:['Gutbürgerlich','Gude! Schnitzel hängt über den Tellerrand, so gehört sich das.',[['Schnitzel mit Grüner Soße',13,{h:65}],['Rippchen mit Kraut',12,{h:60}],['Handkäs mit Musik',6,{h:30}]]],
+ c0:['Mode für jeden Tag','Schauen Sie sich ruhig um. Die Umkleide ist hinten links.',[['Jeans und T-Shirt',35,{l:{shirt:'#d9d2c0',top:0,pants:'#4a5a7a',bot:3}}],['Kapuzenpulli',45,{l:{shirt:'#4c8a4a',top:2}}],['Hemd und Chino',60,{l:{shirt:'#3a6ea5',top:5,inner:'#e9e4d6',pants:'#5a4a3a',bot:0}}],['Winterjacke',85,{l:{shirt:'#5b4632',top:1,inner:'#2a2d35'}}],['Kopfbedeckung ablegen',0,{l:{hat:null,hatT:0}}]]],
+ c1:['Streetwear und Hip-Hop','Yo. Neue Ware ist da, limitiert. Alles ist limitiert.',[['Trainingsanzug',120,{l:{shirt:'#14161b',top:3,pants:'#14161b',bot:1}}],['Oversize-Hoodie',140,{l:{shirt:'#b8413a',top:2,pants:'#1f2430',bot:1}}],['Bomberjacke',190,{l:{shirt:'#2f4a2f',top:1,inner:'#e07b39'}}],['Cap',60,{l:{hat:'#14161b',hatT:1}}],['Goldkette',260,{l:{acc:3,accC:'#f6c531'}}]]],
+ c2:['Luxusmode','Guten Tag. Preise nennen wir ungern, aber Sie haben ja gefragt.',[['Seidenhemd',450,{l:{shirt:'#f1ece2',top:5,inner:'#c9a24a'}}],['Maßanzug',950,{l:{shirt:'#23252d',top:6,tie:'#8f1f27',pants:'#23252d',bot:0}}],['Kaschmirmantel',1400,{l:{shirt:'#c9b79a',top:1,inner:'#23252d',pants:'#23252d',bot:0}}],['Designer-Sonnenbrille',380,{l:{glasses:2}}]]]};
+function shopDlg(i){
+  const S2=SHOPS[i],M=SHOPM[S2.type],col=(SHOPCOL[S2.type]||SHOPCOL[S2.type[0]]||SHOPCOL.r)[0],who={look:S2.lk||(S2.lk=mkLook({shirt:col,top:0,hat:null,hatT:0,acc:0})),name:S2.name.split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' '),role:M[0]+' · '+district(Math.floor(S2.x/T),Math.floor(S2.y/T))};
+  const open=(line,keep)=>dlg(who,'',[['Bedienung',line]],M[2].map(it=>{const e=it[2],pr=it[1];return {t:e.pf?it[0]+'.':`${it[0]} (${fmt(pr)} €).`,s:e.pf?(P.bottles?`${P.bottles} Flaschen · ${fmt(P.bottles*.25)} €`:'Du hast keine Flaschen dabei.'):e.l?'Du ziehst es gleich an.':e.k?`Heilt 40 Leben · du hast ${P.kits} von 5`:(e.h?'satt +'+e.h:'')+(e.e?(e.h?' · ':'')+'wach +'+e.e:''),
+    off:P.money<pr||(e.pf&&!P.bottles)||(e.k&&P.kits>=5)||(e.h>10&&P.hunger>=96),f:()=>{
+      if(e.pf){const m=P.bottles*.25;P.money+=m;S.pfand+=m;P.bottles=0;sfx.coin();return open('Der Automat piept. Hier ist Ihr Pfandbon – schon eingelöst.',true);}
+      pay(pr);sfx.coin();if(e.h)eat(e.h,Math.round(e.h/6));if(e.e)P.energy=Math.min(100,P.energy+e.e);if(e.p)P.pee=Math.min(99,P.pee+e.p);if(e.k)P.kits++;
+      if(e.l){const L={};for(const k of BKEYS)if(P.look[k]!==undefined)L[k]=P.look[k];P.look=fixLook(Object.assign(L,e.l));P.style=S2.type;drawFace($('pP'),P.look);S.clothes=(S.clothes||0)+1;return open(pick(['Steht dir. Wirklich.','Wie für dich gemacht.','Das behältst du gleich an, oder?']),true);}
+      open(pick(['Bitte sehr. Darf es noch etwas sein?','Guten Appetit!','Hier, frisch gemacht.']),true);}};}).concat([bye('Danke, das war es.')]),keep);
+  open(M[1]);
+}
+/* ---------- Gespräche auf der Straße: Stadt, Land und Welt, frei nach den Schlagzeilen ---------- */
+const DEB=[
+ ['Das Bahnhofsviertel kriegt eine eigene Polizeiwache. Wurde auch Zeit.','Eine Wache heilt keine Sucht. Die Leute brauchen Hilfe, keine Streife.','Hilfe und Streife. Meine Tochter traut sich abends nicht mehr über die Kaiserstraße.','Dann macht mehr Licht und mehr Sozialarbeit. Die Streetworker können nicht alles allein stemmen.'],
+ ['Hast du gelesen? Die Stadt plant ein Rauschmuseum im Bahnhofsviertel.','Ein Museum über Drogen, mitten im Elend? Das ist doch Hohn.','Oder ehrlich. Das Viertel hat nun mal diese Geschichte. Verstecken hilft auch nicht.','Erst Schlafplätze, dann Museum. In der Reihenfolge.'],
+ ['Der MeinVV will die Linie 69 ausdünnen. Noch weniger Busse!','Die finden keine Fahrer. Sollen sie zaubern?','Besser zahlen, dann fährt auch wieder einer.','Und wer zahlt das? Du, mit dem Ticket für 3,80.'],
+ ['Im Bösleut kostet ein Zimmer jetzt zwanzig Euro am Tag. Am Tag!','Dann muss mehr gebaut werden. Angebot und Nachfrage.','Gebaut wird doch. Glastürme fürs Bonzenviertel.','Stimmt auch wieder. Sozialwohnungen seh ich keine.'],
+ ['Das neue Bündnis im Rathaus hat einen dicken Koalitionsvertrag vorgelegt.','Papier ist geduldig. Die letzten haben auch viel versprochen.','Gib ihnen ein Jahr. Schulen und Radwege stehen ganz oben.','Ich glaub es, wenn die Schultoilette von meinem Sohn repariert ist.'],
+ ['Die wollen das Meinufer wieder für Autos sperren.','Endlich! Am Wasser will ich spazieren, nicht Abgase atmen.','Und der Verkehr steht dann in Dribbdebach. Frag mal die Leute da.','Die sitzen am Wochenende doch selbst am Ufer.'],
+ ['In Berlin streiten sie wieder über den Haushalt. Milliarden hier, Milliarden da.','Wenn die Brücken bröckeln, muss man eben Schulden machen.','Und unsere Kinder zahlen die Zinsen.','Die zahlen auch, wenn die Brücke einstürzt.'],
+ ['Ein Riesenpaket für die Verteidigung. Mir ist nicht wohl dabei.','Mir ist nicht wohl, wenn wir uns nicht verteidigen können.','Das Geld fehlt dann bei Schulen und Kliniken.','Beides muss gehen. Fragt sich nur, wie.'],
+ ['Das Bürgergeld heißt jetzt Grundsicherung, und strenger soll es werden.','Find ich richtig. Wer arbeiten kann, soll arbeiten.','Hast du mal versucht, beim Job-Center einen Termin zu kriegen?','Ich nicht. Aber mein Schwager. Der wartet seit März.'],
+ ['Mindestlohn 13,90. Klingt viel, reicht hier für nichts.','Für den Bäcker an der Ecke ist das viel. Der hat schon zwei Leute entlassen.','Dann sind die Mieten das Problem, nicht der Lohn.','Da sind wir uns ausnahmsweise einig.'],
+ ['Im Messerturm ersetzen sie die halbe Buchhaltung durch KI.','Maschinen haben schon immer Arbeit übernommen. Dafür kommt neue.','Sag das dem Buchhalter mit fünfundfünfzig.','Dem muss man eine Umschulung zahlen. Das ist der Punkt.'],
+ ['Wieder ein Klimagipfel, wieder große Worte.','Immerhin reden sie. Ohne Gipfel passiert gar nichts.','Und fliegen dafür mit tausend Jets hin.','Dann fahr du halt Rad. Ich mach das seit Jahren.'],
+ ['Die neuen Zölle treffen die Messe und den Flughafen, sagt mein Chef.','Vielleicht kaufen die Leute dann wieder mehr von hier.','Von hier? Hier wird doch nur noch gehandelt, nichts mehr gebaut.','Äppelwei wird noch gemacht. Darauf einen Schoppen.'],
+ ['Die Meintracht will das Stadion ausbauen. Auf Stadtkosten!','Der Verein bringt Geld in die Stadt. Jedes Heimspiel ist Umsatz.','Dann soll er es selbst zahlen.','Aber zum Public Viewing gehst du trotzdem.'],
+ ['Am Bahnhof wird seit Jahren gebaut. Wird das noch fertig, bevor ich in Rente gehe?','Großbaustellen dauern. Dafür hält es dann hundert Jahre.','Die Rolltreppe im Plaza hält keine Woche.','Die hat aber auch dieselbe Firma gebaut.'],
+ ['Der Weihnachtsmarkt ist dieses Jahr schon wieder teurer. Vier Euro der Glühwein!','Die Standmieten sind gestiegen, sagen die Händler.','Dann bleib ich zu Hause und koch mir selbst einen.','Tust du nicht. Du stehst morgen wieder hier.']];
+const CONV=[];let DBT=6,debN=0;
+function updDebate(dt){
+  for(let i=CONV.length-1;i>=0;i--){const c=CONV[i],a=c.a,b=c.b,bad=e=>e.ko>0||npcs.indexOf(e)<0||e.state!=='wander'||e.fear>0||e.scram>0||e.cv!==c;
+    if(bad(a)||bad(b)||dist(a,b)>70||c.i>c.L.length){a.cv===c&&(a.cv=null);b.cv===c&&(b.cv=null);CONV.splice(i,1);continue;}
+    c.t-=dt;if(c.t<=0){if(c.i>=c.L.length){c.i++;c.t=.4;}else{const sp=c.i&1?b:a;say(sp,c.L[c.i],3.6);c.i++;c.t=3.9;}}}
+  DBT-=dt;if(DBT>0||CONV.length>=2||mode!=='play')return;DBT=5;
+  const near=npcs.filter(e=>e.kind==='civ'&&!e.drv&&!e.cv&&e.ko<=0&&e.state==='wander'&&!(e.fear>0)&&!e.talk&&!(e.goal&&e.goal.in)&&Math.abs(e.x-P.x)<250&&Math.abs(e.y-P.y)<170);
+  for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++){const a=near[i],b=near[j];if(Math.abs(a.x-b.x)<34&&Math.abs(a.y-b.y)<28){const c={a,b,i:0,t:.6,L:DEB[(debN++*7+3)%DEB.length]};a.cv=b.cv=c;CONV.push(c);return;}}
+}
+function updFest(dt){
+  if(FEST.day!==ENV.day&&ENV.h>=6){FEST.day=ENV.day;FEST.today=wd()===5||Math.random()<.22;}
+  const on=FEST.today&&ENV.h>=13&&ENV.h<22&&FEST.day===ENV.day;
+  if(on!==FEST.on){FEST.on=on;for(let y=26;y<38;y+=4)for(let x=62;x<76;x+=4)dirty(x*T,y*T);if(on&&mode==='play')toast('Heute ist Stadtfest im Parkring: Bühne, Musik und Essensstände bis 22 Uhr.',true);}
+  if(!on)return;FEST.bt-=dt;if(FEST.bt<=0){FEST.bt=.3;const st=FEST.st++&15,x=67*T,y=27*T,n=[196,247,294,330,392,330,294,247];at(x,y,()=>{if((st&3)===0)tone(110,.12,'sine',.07,50);if((st&3)===2)noise(.04,.03);if(st%2===0)tone(n[(st>>1)&7]*(FEST.st&64?1.5:1),.22,'triangle',.035);},420);}
+}
+function popHTML(){
+  const dn={};let tot=0;for(const h of HOUSES){const k=district(Math.floor(h.x/T),Math.floor(h.y/T)-1);dn[k]=(dn[k]||0)+h.cap;tot+=h.cap;}
+  const fx=npcs.concat(INDOOR).filter(e=>e.kind==='civ'&&!e.ext&&!e.drv&&!e.id&&!e.res).length+RES.length,c1=npcs.concat(INDOOR).filter(e=>e.ext===1),c2=npcs.concat(INDOOR).filter(e=>e.ext===2),inC=a=>a.filter(e=>npcs.indexOf(e)>=0||e.cs==='work').length;
+  return `<div class="card"><h3>Bevölkerung von 069 City</h3><p>In ${HOUSES.length} Wohnhäusern leben rechnerisch rund ${Math.round(tot/100)*100} Menschen. ${Object.keys(dn).sort((a,b)=>dn[b]-dn[a]).slice(0,7).map(k=>`${k}: ${dn[k]}`).join(' · ')}.</p><p>Davon laufen ${fx} als feste Einwohner mit eigener Adresse, eigenem Tagesablauf und eigener Art durch die Stadt – ihnen begegnest du immer wieder. Dazu kommen ${c1.length} Pendler von außerhalb (gerade in der Stadt: ${inC(c1)}) und ${c2.length} sonstige Besucher (gerade da: ${inC(c2)}), die über den Hauptbahnhof, die Haltestellen und die Ausfallstraßen kommen und wieder gehen.</p></div>`;
+}
+const KIDL=[()=>'Wow, bist du groß geworden! Ich hab dich noch im Kinderwagen durch den Hof geschoben.',()=>'Wie geht es deinen Eltern? Deine Mutter hat mir immer Suppe rübergebracht, wenn ich krank war.',()=>`Du und ${BRO}, ihr habt mir damals die Scheibe eingeschossen. Mit dem Fußball. Den Ball hab ich noch.`,()=>'Ihr habt im dritten Stock gewohnt, die Tür mit dem Kranz. Im Treppenhaus riecht es heute noch nach dem Essen von deiner Mutter, ich schwör.',()=>'Als Kind hast du hier jeden Hund gestreichelt. Sogar den bissigen vom alten Schröder.',()=>`${P.name}? Das Kind mit dem Dreirad, das immer die Einfahrt blockiert hat? Ich werd verrückt.`,()=>'Dein Vater hat mir das Fahrradfahren beigebracht, weil meiner nie Zeit hatte. Grüß ihn von mir.',()=>'Ich hab gehört, ihr musstet die Wohnung aufgeben. Das tut mir leid. Der Block ist nicht mehr derselbe ohne euch.',()=>'Weißt du noch, das Hoffest jedes Jahr im August? Du hast immer die Tombola gewonnen. Verdächtig oft.',()=>`Wenn du ${BRO} siehst: Er schuldet mir noch zwanzig Euro. Von 2014. Ach, grüß ihn einfach.`,()=>'Deine Mutter und ich haben jeden Sonntag auf der Bank im Hof gesessen. Sag ihr, die Bank steht noch.',()=>'Du hast als Kind immer bei uns geklingelt und bist weggerannt. Ich hab es gewusst. Ich hab nie was gesagt.'];
 function crowdInit(){
   const base=npcs.filter(e=>e.kind==='civ'&&!e.res&&!e.drv&&!e.id&&!e.bs);for(const e of base)persInit(e);
   for(let k=0;k<30;k++){const o=pick(base),f=freeNear(o.x/T+rnd(-4,4),o.y/T+rnd(-3,3)),c=mk('civ',f[0],f[1],{brave:false,hurry:Math.random()<.4,btl:Math.random()<.4,btlT:rnd(5,90),btlN:rnd(20,120)}),L=c.look;c.name=pick([2,3,4,8].indexOf(L.hs)>=0&&!L.beard?NAME_F:NAME_M);c.kiez=o.kiez;persInit(c,true);}
+  { // feste Wohnorte: jeder Einwohner bekommt eine Haustür, verteilt nach der Größe der Häuser
+    const fix=npcs.filter(e=>e.kind==='civ'&&!e.res&&!e.drv&&!e.id),tot=HOUSES.reduce((a,h)=>a+h.cap,0)||1;
+    for(const e of fix){let b=null,bd=1e9;for(const h of HOUSES){if(h.n>=Math.max(1,Math.round(h.cap/tot*fix.length*1.4)))continue;const d=Math.hypot(h.x-e.x,h.y-e.y);if(d<bd){bd=d;b=h;}}if(b){b.n++;e.home={x:b.x,y:b.y};e.hd=1;e.hf=null;}}
+    let blk=HOUSES.filter(h=>h.x<-26*T&&h.y<-13*T);if(blk.length<2)blk=HOUSES.slice().sort((a,b)=>Math.hypot(a.x+40*T,a.y+24*T)-Math.hypot(b.x+40*T,b.y+24*T)).slice(0,4);FAM=blk.slice().sort((a,b)=>Math.hypot(a.x+40*T,a.y+24*T)-Math.hypot(b.x+40*T,b.y+24*T))[0]||null;
+    if(FAM){spots.push({x:FAM.x,y:FAM.y,kid:1});fix.filter(e=>!e.bs).sort((a,b)=>Math.hypot(a.x-FAM.x,a.y-FAM.y)-Math.hypot(b.x-FAM.x,b.y-FAM.y)).slice(0,12).forEach((e,i)=>{const h=blk[i%blk.length];e.home={x:h.x,y:h.y};e.hd=1;e.hf=null;e.kid=i;const f=freeNear(h.x/T+rnd(-1.2,1.2),h.y/T+rnd(.2,1));e.x=f[0]*T;e.y=f[1]*T;});}
+    const ent=[[30.5,12.4],[30.5,12.4],[30.5,12.4],[30.5,12.4]];for(const hy of HR){ent.push([X0+3.5,hy-.5],[X1-4.5,hy-.5]);}for(const vx of VR)ent.push([vx-.5,Y0+3.5]);for(const q of BSTOPS)ent.push([q.x/T,q.y/T]);
+    for(let k=0;k<68;k++){const q=ent[(k*5+1)%ent.length],f=freeNear(q[0],q[1]),c=mk('civ',f[0],f[1],{brave:false,hurry:k<44,btl:false}),L=c.look;c.name=pick([2,3,4,8].indexOf(L.hs)>=0&&!L.beard?NAME_F:NAME_M);persInit(c,true);c.ext=k<44?1:2;c.hd=1;c.home={x:f[0]*T,y:f[1]*T};civIn(c,'home');}
+  }
   const cols=['#b33a34','#4a4d55','#2f5d8a','#c9c9c9','#7a5a3a','#3d7a5a','#1f2430','#d8d2c0'];
   for(let k=0;k<14;k++){const r=ROUTES[k%ROUTES.length],seg=(k*3+1)%4,a=r[seg],b=r[(seg+1)%4],f=.55+.03*k;GARAGE.push({id:500+k,route:r,seg,x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,dx:1,dy:0,v:0,speed:rnd(46,60),col:pick(cols),type:'car',wait:0,ghost:0,kind:'car',st:'drive',hp:6,driver:null,rush:1});}
   let n=0;for(const c of cars)if(c.type==='car'&&c.route&&c.st==='drive'&&!c.bus&&(n++%3)===0)c.day=1;
@@ -2652,13 +2781,14 @@ function useKit(){if(mode!=='play')return;if(P.kits<=0){toast('Kein Verbandskast
 
 /* ================= AI ================= */
 let PF=new Int16Array(MW*MH),pfT=0;
+const ROUGH=['Du Wichser! Das kriegst du zurück!','Arschloch! Ich weiß, wo du rumläufst!','Pisser! Nächstes Mal bist du dran!','Du Hund! Lauf, solange du noch kannst!','Verpiss dich, du Arschloch!','Wichser! Dich find ich wieder!'];
 function wake(e){e.ko=0;e.hp=e.maxhp;e.kx=e.ky=0;e.tgt=null;
   if(e.kind==='civ'){e.state='wander';e.fear=90;say(e,pick(['Ohh … mein Schädel …','Was … war das?','Mein Kopf …']));if(e.drv){e.drv.ph='back';e.fear=0;}}
   else if(e.kind==='gang')e.state='idle';else e.state='idle';
   // Wer wieder aufsteht, reagiert verschieden: Die einen hauen schimpfend ab, die anderen wollen es noch einmal wissen.
   if(e.koP&&!e.id&&!e.fixed&&!e.drv&&e.kind!=='cop'&&e.kind!=='svc'&&e.kind!=='med'&&!(e.mission&&e.mission!=='mug')&&mode==='play'&&dist(e,P)<280){
     if(e.kind==='civ'||Math.random()<.55){e.scram=rnd(6,9);e.target=null;e.aggro=0;e.hotP=0;if(e.kind==='civ'){e.state='wander';if(Math.random()<.5){say(e,pick(['Ohh … mein Schädel …','Hilfe! Der ist irre!']),2.4);return;}}
-      say(e,pick(['Das zahl ich dir heim, du Lappen!','Du Vollpfosten! Dich merk ich mir!','Hast du sie noch alle, du Honk?!','Nächstes Mal bring ich Freunde mit, du Pflaume!','Spinner! Das gibt eine Anzeige!','Feigling! Von hinten kann jeder!']),2.8);}
+      say(e,pick(e.kind==='civ'?['Das zahl ich dir heim, du Lappen!','Du Vollpfosten! Dich merk ich mir!','Hast du sie noch alle, du Honk?!','Spinner! Das gibt eine Anzeige!','Feigling! Von hinten kann jeder!']:ROUGH),2.8);}
     else{say(e,pick(['Das war noch nicht alles!','Runde zwei!','Jetzt bist du dran!','Einmal reicht mir nicht!']),2.4);if(e.kind==='gang'){e.aggro=25;e.noChase=0;}else e.hotP=20;}}}
 function aiCiv(e,dt){
   if(e.drv)return aiDriver(e,dt);
@@ -2668,6 +2798,8 @@ function aiCiv(e,dt){
   if(e.state==='flee'){e.t-=dt;if(e.t<=0)e.state='wander';else{if(!followField(e,PF,76,dt,true))steer(e,e.x*2-P.x,e.y*2-P.y,76,dt);return;}}
   if(P.wet>0&&dp<38&&mode==='play'&&e.state==='wander'){e.state='flee';e.t=2.5;if(!e.say&&Math.random()<.5)say(e,pick(['Iiih!','Der riecht ja …','Abstand, bitte!']),1.8);return;}
   if(e.fear>0&&dp<46&&mode==='play'){e.state='flee';e.t=3;if(!e.say)say(e,pick(['Nicht schon wieder!','Bleib bloß weg!']));return;}
+  if(e.cv){face(e,e.cv.a===e?e.cv.b:e.cv.a);return;}
+  if(e.kid!==undefined&&dp<46&&mode==='play'&&!(e.grT>time)&&!e.say&&los(e,P)){e.grT=time+75;face(e,P);say(e,pick([`Ach, ${P.name}!`,`Na, ${P.name}? Lange nicht gesehen!`,'Guck an, wer wieder im Viertel ist!',`Grüß dich, ${P.name}!`,'Du hier? Das freut mich!']),2.2);}
   if(e.pers&&!e.res&&persAct(e,dt,dp))return;
   if(e.bs)return aiWait(e,dt);if(e.res)return aiRes(e,dt);if(e.goal)return aiGoal(e,dt);
   if(binRun(e,dt))return;
@@ -2829,7 +2961,7 @@ function updPlayer(dt){
   if(P.air>0){P.air-=dt;ix=iy=m=0;}
   if(P.st<=0)P.tired=true;else if(P.st>18)P.tired=false;
   { // Hunger und Fitness
-    const act=P.act||0,oh=P.hunger,of=P.fit;P.hunger=Math.max(0,P.hunger-dt*(.13+(act>=1?.1:act>0?.03:0)));
+    const act=P.act||0,oh=P.hunger,of=P.fit;P.hunger=Math.max(0,P.hunger-dt*(P.idleT>60?.25:1)*(.13+(act>=1?.1:act>0?.03:0)));
     if(oh>=25&&P.hunger<25)toast('Dein Magen knurrt. Iss etwas – sonst erholt sich deine Ausdauer nur noch halb so schnell.');
     if(oh>0&&P.hunger<=0)toast('Du hungerst: Du verlierst Leben und hast keine Ausdauer mehr.',true);
     if(act>0){P.fit=Math.min(100,P.fit+dt*(act>=1?.9:act>=.6?.5:.22));P.idleT=0;}else{P.idleT+=dt;if(P.idleT>12)P.fit=Math.max(10,P.fit-dt*.035);}
@@ -2838,7 +2970,7 @@ function updPlayer(dt){
     if(P.hunger<=0){P.st=Math.max(0,P.st-15*dt);P.starveT+=dt;if(P.starveT>=2){P.starveT=0;P.hp-=1;P.flash=.08;if(P.hp<=0){P.hp=0;knockedOut();return;}}}
     if(P.st>stMax())P.st=Math.max(stMax(),P.st-10*dt);
     // Harndrang füllt sich in gut zehn Minuten, Wachheit reicht etwa genauso lang
-    const op=P.pee,oe=P.energy;P.pee=Math.min(100,P.pee+dt*(.13+(act>=1?.025:0)));P.energy=Math.max(0,P.energy-dt*(.15+(act>=1?.06:0)));if(P.wet>0)P.wet-=dt;
+    const op=P.pee,oe=P.energy;P.pee=Math.min(100,P.pee+dt*(P.idleT>60?.25:1)*(.13+(act>=1?.025:0)));P.energy=Math.max(0,P.energy-dt*(P.idleT>60?.25:1)*(.15+(act>=1?.06:0)));if(P.wet>0)P.wet-=dt;
     if(op<70&&P.pee>=70)toast(touch?'Du musst mal. Such eine Toilette (WC) – oder nimm den Knopf „Pipi“.':`Du musst mal. Such eine Toilette (WC) – oder pinkel mit ${keyName(keyOf('pee'))} einfach los.`);
     if(op<90&&P.pee>=90)toast('Es wird dringend!',true);
     if(oe>20&&P.energy<=20)toast('Du wirst müde. Schlaf auf einer Bank oder trink einen Kaffee im 069 Shop.');
@@ -2877,7 +3009,8 @@ function updPlayer(dt){
   if(!P.veh&&!PK.on){let bd=30;for(const e of npcs)if(e.id&&e.ko<=0&&!(e===Mia.e&&Mia.follow)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}
     if(!near){bd=24;for(const e of npcs)if(!e.id&&e.ko<=0&&!(e.kind==='cop'&&W.lvl>0)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}}
     if(near&&near.bs&&spots.some(q=>q.bus&&Math.hypot(q.x-P.x,q.y-P.y)<20))near=null;
-    if(!near)for(const q of spots)if(Math.hypot(q.x-P.x,q.y-P.y)<(q.sleep?13:20)&&(!q.sleep||((P.energy<=70||(miaWith()&&DATE.bank!==ENV.day))&&!(q.bn&&q.bn[2])))&&(!q.wc||P.pee>=8||P.wet>0)&&(q.fl===undefined||q.fl===FLAT.k)){nearSpot=q;break;}
+    if(near&&!near.id&&spots.some(q=>(q.cap||q.shop!==undefined||q.kid)&&Math.hypot(q.x-P.x,q.y-P.y)<13))near=null;
+    if(!near)for(const q of spots)if(Math.hypot(q.x-P.x,q.y-P.y)<(q.sleep?13:20)&&(!q.sleep||((P.energy<=70||(miaWith()&&DATE.bank!==ENV.day))&&!(q.bn&&q.bn[2])))&&(!q.wc||P.pee>=8||P.wet>0)&&(q.fl===undefined||q.fl===FLAT.k)&&(!q.fest||FEST.on)){nearSpot=q;break;}
     if(!near&&!nearSpot){let bd=16;for(const q of pickups)if(q.type==='bottle'||q.type==='trash'){const k=Math.hypot(q.x-P.x,q.y-P.y);if(k<bd){bd=k;nearBtl=q;}}
       if(!nearBtl)for(const b of bins)if(!b.br&&Math.hypot(b.x-P.x,b.y+2-P.y)<15){nearBin=b;break;}}
     if(!near&&!nearSpot&&!nearBtl&&!nearBin&&Mia.follow&&Mia.e.ko<=0&&dist(Mia.e,P)<30)near=Mia.e;}
@@ -3016,6 +3149,8 @@ const sayL=(e,t)=>say(e,t,1.8+t.length*.045);
 const gangHostile=e=>e.kind==='gang'&&(e.state==='fight'||!!e.flee||e.aggro>0||(e.mission?e.hot:GANGS[e.gang].rep<=-70));
 function chat(e){
   if(e.chatCd>0)return;e.chatCd=.8;sfx.ui();
+  if(e.kid!==undefined&&e.ko<=0&&e.state==='wander'){face(e,P);say(e,KIDL[e.kid%KIDL.length](),4.4);return;}
+  if(e.ext&&e.ko<=0&&e.state==='wander'&&Math.random()<.6){face(e,P);say(e,pick(e.ext===1?['Ich arbeite nur hier. Wohnen kann ich mir in der Stadt nicht leisten.','Jeden Tag anderthalb Stunden rein und wieder raus. Dafür hab ich einen Garten.','Ich komm aus Ochsenbach. Sag nichts.','Wenn der Zug ausfällt, steh ich im Stau. Wenn kein Stau ist, fällt der Zug aus.']:['Wir sind nur zu Besuch. Wo isst man hier gut?','Ich wollte nur mal die Skyline sehen.','Meine Schwester wohnt hier. Ich bleib übers Wochenende.','Ist es hier immer so voll?']),3.2);return;}
   if(e.kind==='civ'&&PTALK[e.pers]&&e.ko<=0&&e.state==='wander'&&Math.random()<.55){face(e,P);say(e,pick(PTALK[e.pers]),3);return;}
   if(e.kind==='gang'&&e.gang==='heim'&&!e.mission&&!e.war&&!P.par&&!S.heimIn&&!S.heimNo&&!gangHostile(e)){e.name=e.name||'Heimatwacht';e.role='Rechtsextremer Schläger';
     return dlg(e,'Lauernd',[['Heimatwacht','Du bist doch von hier. Deutsche Eltern, oder? Solche wie dich suchen wir. Lauf mit uns, dann gehört dir der Nordpol mit.']],[
@@ -3025,6 +3160,7 @@ function chat(e){
   const own=e.kind==='gang'&&TALK[e.gang]?e.gang:null,pool=e.pool?e.pool:e.kind==='civ'&&e.kiez?'kiez':e.kind==='cop'?'cop':e.kind==='fan'?(e.team==='m'?'fans':'pass'):own||(e.kind==='gang'?'pass':'stand');
   if(!TALK.kiez){TALK.kiez=['Bruder, der Döner bei Baba ist stabil. Wallah.','Yallah, ich muss los, die S-Bahn wartet nicht. Na ja. Doch. Immer.','Ey Gude! Alles fit bei dir, Bruder?','Lan, hast du gesehen, was der Kaffee im Skypleite Plaza kostet? Haram.','Mashallah, schöner Abend heute, oder?','Meine Oma sagt immer: Erst essen, dann reden. Hast du schon gegessen?','Wallah, die Meintracht holt dieses Jahr was. Inshallah.','Abi, pass auf dein Handy auf hier. Nur gut gemeint.','Tamam, tamam, ich komm ja schon … Sorry, Telefon.','Hajde, schönen Tag dir noch!','Bruder, ich schwör, ich hab die Bahn nur um eine Sekunde verpasst.','Kein Para, kein Problem. Hauptsache gesund, sag ich immer.','Habibi, du siehst müde aus. Trink einen Çay.','Im Gockel bin ich aufgewachsen. Beste Ecke, lass dir nix erzählen.','Vallah, die Mieten hier. Mein Cousin zieht jetzt nach Ochsenbach.','Mein Vater hat dreißig Jahre am Flughafen gearbeitet. Ehrenmann.','Moruk, früher war hier alles billiger. Aber auch nicht besser.','Chabo, lass den Schläger stecken, die Polizei guckt schon.','Bei K.Tran die Suppe, Bruder. Die heilt alles.','Ich lern gerade für die Meisterprüfung. Drück mir die Daumen, ja?','Çüş, hast du das Auto da gesehen? Eines Tages, inshallah.','Meine Schwester studiert Jura. Die verklagt euch alle, wallah.','Safe, Bruder. Man sieht sich.','Khalas, genug gearbeitet für heute.','Kennst du Aldo? Der macht Pizza wie in Neapel. Der ist ja auch aus Neapel.','Ei Gude wie? Klar sag ich das, ich bin Frankfurter, Bruder.','Mein Onkel hat den Kiosk an der Ecke. Sag einen Gruß von mir.','Helal verdient, helal ausgegeben. So läuft das.','Der Babo vom Viertel? Das ist meine Mutter. Wallah.','Ein Tipp: Am Bahnhof nie die Geschichte mit der Fahrkarte glauben.','Abla, komm, wir verpassen die Bahn! … Sorry, meine Schwester.','Kardeş, die Toilette am Bahnhof kostet fünfzig Cent. Fünfzig!'];
     TALK.kiezp=['Keine Zeit, Bruder!','Yallah, yallah!','Später, Abi!','Sorry, lan, muss los.','Wallah, ich bin spät dran.','Tamam, tschüss!','Hajde, ciao!','Nicht jetzt, Habibi.','Bin am Telefon, Bruder.','Gude! Muss weiter.'];}
+  for(const k of ['kaiser','hafen','turm','heim'])if(GANGS[k]&&k!=='turm')GANGS[k].barks.push('Verpiss dich aus unserem Viertel, du Hund!','Was guckst du, du Pisser?!','Jetzt bist du dran, Arschloch!');
   if(!TALK.heim)TALK.heim=['Was willst du?','Wir passen hier auf.','Geh weiter.','Nordpol bleibt, wie es ist.','Keine Fragen.','Du kennst hier keinen. Merk dir das.'];
   if(!TALK.door)TALK.door=['Heute nur für Stammgäste.','Du kommst hier nicht rein.','Schuhe? Nein. Jacke? Nein. Gesicht? Auch nein.','Der Laden gehört der Kaiserin. Benimm dich.','Der Schläger bleibt draußen.','Geh weiter, Kollege.','Mittwochs ist Ruhetag. Heute ist Mittwoch. Immer.','Ich mach hier nur die Tür.'];
   if(!TALK.fans)TALK.fans=['Heute holen wir die drei Punkte!','Schwarz, Weiß, Rot – ein Leben lang.','Warst du schon im Fanshop in der Innenstadt?','Der Schiri ist gekauft, sag ich dir.','Public Viewing im Ostpark, da musst du hin.','Ich war bei jedem Heimspiel. Jedem.','Wenn die Gästefans kommen, wird es laut.','Meintracht bis zum Schluss!'];
@@ -3249,7 +3385,9 @@ function interact(){if(mode!=='play'||P.veh||PK.on)return;
   if(!near){const q=nearSpot;
     if(!q){if(nearBtl&&nearBtl.type==='trash'){csPick(nearBtl);return;}
       if(nearBtl){const i=pickups.indexOf(nearBtl);if(i>=0){pickups.splice(i,1);P.bottles++;sfx.coin();floatTxt(P.x,P.y-22,'+1 Pfand','#7fd08a');hoboSaw(1);}}else if(nearBin&&!SR.bin){SR.bin=nearBin;SR.t=1.3;noise(.14,.06);}return;}
-    if(q.fl!==undefined){homeOpen();return;}if(q.bus){busDlg(q.bus);return;}
+    if(q.fl!==undefined){homeOpen();return;}if(q.bus){busDlg(q.bus);return;}if(q.shop!==undefined){shopDlg(q.shop);return;}
+    if(q.kid){toast(pick(['Hier habt ihr gewohnt. Dritter Stock, die Tür mit dem Kranz. Jetzt steht ein fremder Name an der Klingel.','Im Hof hast du Fahrradfahren gelernt. Die Schramme an der Mauer ist von dir.','Aus dem Küchenfenster da oben hat deine Mutter immer zum Essen gerufen.']));return;}
+    if(q.cap){const e=q.cap;if(P.money<1){toast('Du hast selbst nichts.');return;}P.money-=1;S.alms++;e.friend=(e.friend||0)+1;e.grudge=0;sfx.coin();floatTxt(q.x,q.y-10,'1 €','#f6c531');if(npcs.indexOf(e)>=0&&e.ko<=0&&dist(e,P)<60)say(e,pick(['Danke. Gott vergelt es.','Bist ein Guter. Vergess ich dir nicht.','Davon gibt es heute was Warmes.']),2.6);else toast('Du legst einen Euro in die Mütze. Der Schlafplatz ist gerade leer.');if(miaWith())Mia.rel=Math.min(100,Mia.rel+1);return;}
     if(q.wc){if(BUSY.t>0)return;if(P.money<.5){toast('Die Toilette kostet 50 Cent. So viel hast du nicht.');return;}P.money-=.5;sfx.coin();BUSY.t=2.4;BUSY.k='wc';P.vx=P.vy=0;P.swing=0;return;}
     if(q.sleep){if(BUSY.t>0)return;if(W.lvl>0){toast('Erst die Polizei abschütteln.',true);return;}
       if(miaWith()&&DATE.bank!==ENV.day){BUSY.t=4;BUSY.k='sit';P.x=q.x;P.y=q.y-5;P.vx=P.vy=0;P.swing=0;say(Mia.e,'Komm, setz dich.',2.2);return;}
@@ -3370,26 +3508,30 @@ const statHTML=()=>cityStats().map(s=>`<div class="stat"><span>${s[0]}</span><di
 function renderMenu(){
   const tb=$('tabs');tb.innerHTML='';TABS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(i===tabI)b.className='on';b.addEventListener('click',()=>{tabI=i;renderMenu();});tb.appendChild(b);});
   const m=$('mbody');
-  if(tabI===0){m.innerHTML='<canvas id="bigmap" width="576" height="384"></canvas><div class="legend"><span><i style="background:#fff"></i>Du</span><span><i style="background:#f6c531"></i>Auftrag</span><span><i style="background:#ea6ad9"></i>Mia</span><span><i style="background:#d8343a"></i>Kaiser-Clique</span><span><i style="background:#2f7de0"></i>Hafen-Crew</span><span><i style="background:#e8c23a"></i>Turm-Syndikat</span><span><i style="background:#b08a52"></i>Heimatwacht</span><span><i style="background:#f08a2e"></i>Essen</span><span><i style="background:#7fd0ff"></i>Toilette</span><span><i style="background:#39e0ff"></i>Deine Markierung</span><span><i style="background:#f6e04a"></i>Taxi</span><span><i style="background:#5fd08a"></i>Bus</span><span>Farbige Flächen: Viertel der Banden</span></div><p class="jh">Tippe auf die Karte, um eine Markierung zu setzen. Ein Tipp auf eine Markierung entfernt sie wieder. Bis zu sechs Markierungen erscheinen auch auf der kleinen Karte im HUD.</p>';
+  if(tabI===0){m.innerHTML='<canvas id="bigmap" width="576" height="384"></canvas><div class="legend"><span><i style="background:#fff"></i>Du</span><span><i style="background:#f6c531"></i>Auftrag</span><span><i style="background:#ea6ad9"></i>Mia</span><span><i style="background:#d8343a"></i>Kaiser-Clique</span><span><i style="background:#2f7de0"></i>Hafen-Crew</span><span><i style="background:#e8c23a"></i>Turm-Syndikat</span><span><i style="background:#b08a52"></i>Heimatwacht</span><span><i style="background:#f08a2e"></i>Essen</span><span><i style="background:#7fd0ff"></i>Toilette</span><span><i style="background:#39e0ff"></i>Deine Markierung</span><span><i style="background:#f6e04a"></i>Taxi</span><span><i style="background:#5fd08a"></i>Bus</span><span>Farbige Flächen: Viertel der Banden</span></div><p class="jh">Tippe auf die Karte, um eine Markierung zu setzen. Ein Tipp auf eine Markierung entfernt sie wieder. Bis zu sechs Markierungen erscheinen auch auf der kleinen Karte im HUD. Ein Tipp auf einen Eintrag der Legende blendet diese Kategorie aus oder wieder ein.</p>';
+    {const lg=m.querySelector('.legend');for(const q of [['Ortsnamen','names','#e9edf2'],['Läden','shop','#c96fe0'],['Wohnen','home','#ffffff']]){const sp=document.createElement('span');sp.innerHTML=`<i style="background:${q[2]}"></i>${q[0]}`;sp.dataset.k=q[1];lg.appendChild(sp);}
+      lg.querySelectorAll('span').forEach(sp=>{const k=sp.dataset.k||MAPK[sp.textContent.trim()];if(!k)return;sp.dataset.mf=k;sp.classList.toggle('off',!MAPF[k]);sp.addEventListener('click',()=>{MAPF[k]=MAPF[k]?0:1;sfx.ui();renderMenu();});});}
     $('bigmap').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*MW-OX)*T,y=((e.clientY-r.top)/r.height*MH-OY)*T,i=PINS.findIndex(q=>Math.hypot(q.x-x,q.y-y)<5*T);if(i>=0)PINS.splice(i,1);else{PINS.push({x,y});if(PINS.length>6)PINS.shift();}sfx.ui();renderMenu();});
     const g=$('bigmap').getContext('2d'),K=3,bx=x=>(x/T+OX)*K,by=y=>(y/T+OY)*K;g.imageSmoothingEnabled=false;g.drawImage(miniBase,0,0,MW*K,MH*K);
-    if(!turfCv)turfPaint();g.globalAlpha=.3;g.drawImage(turfCv,0,0,MW*K,MH*K);g.globalAlpha=1;
-    [['HBF',26,3],['MESSER',55,3],['POLIZEI',83,14],['BAHNHOFSVIERTEL',16,31],['PARK',58,29],['BONZEN',84,37],['WURSTHAFEN',2,61],['MEINUFER',58,61],['MEIN',40,67],['WILD-WESTEND',-44,8],['RADLADEN',-15,24],['NORDPOL',60,-22],['GLEISFELD',22,-22],['OSTEREND',118,8],['PUBLIC VIEWING',112,23],['ÄPPELWEI',44,72],['RIESENRAD',66,72],['KAISERSTRASSE',16,41],['ESSEN',56,9],['JOB-CENTER',-1,8],['FANSHOP',67,43],['069 SHOP',44,43],['DRIBBDEBACH',40,78]].forEach(l=>{const tw=pw(l[0]);g.fillStyle='rgba(10,12,16,.6)';g.fillRect((l[1]+OX)*K-2,(l[2]+OY)*K-2,tw+4,9);ptext(g,l[0],(l[1]+OX)*K,(l[2]+OY)*K,'#e8ebef');});
-    for(const q of spots.concat([by0('henni'),by0('manni'),by0('baba'),by0('sato'),by0('aldo'),by0('tran'),by0('maik')])){if(!q||q.wc||q.sleep||q.ride||q.fl!==undefined||q.bus)continue;g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,5,5);g.fillStyle='#f08a2e';g.fillRect(bx(q.x)-2,by(q.y)-2,3,3);}
-    for(const q of WCS){g.fillStyle='#000';g.fillRect((q[0]+OX)*K-1,(q[1]+OY)*K-1,5,5);g.fillStyle='#7fd0ff';g.fillRect((q[0]+OX)*K,(q[1]+OY)*K,3,3);}
+    if(!turfCv)turfPaint();if(MAPF.turf){g.globalAlpha=.3;g.drawImage(turfCv,0,0,MW*K,MH*K);g.globalAlpha=1;}
+    if(MAPF.names)[['HBF',26,3],['MESSER',55,3],['POLIZEI',83,14],['BAHNHOFSVIERTEL',16,31],['PARK',58,29],['BONZEN',84,37],['WURSTHAFEN',2,61],['MEINUFER',58,61],['MEIN',40,67],['WILD-WESTEND',-44,8],['RADLADEN',-15,24],['NORDPOL',60,-22],['GLEISFELD',22,-22],['OSTEREND',118,8],['PUBLIC VIEWING',112,23],['ÄPPELWEI',44,72],['RIESENRAD',66,72],['KAISERSTRASSE',16,41],['ESSEN',56,9],['JOB-CENTER',-1,8],['FANSHOP',67,43],['069 SHOP',44,43],['DRIBBDEBACH',40,78]].forEach(l=>{const tw=pw(l[0]);g.fillStyle='rgba(10,12,16,.6)';g.fillRect((l[1]+OX)*K-2,(l[2]+OY)*K-2,tw+4,9);ptext(g,l[0],(l[1]+OX)*K,(l[2]+OY)*K,'#e8ebef');});
+    if(MAPF.food)for(const q of spots.concat([by0('henni'),by0('manni'),by0('baba'),by0('sato'),by0('aldo'),by0('tran'),by0('maik')])){if(!q||q.wc||q.sleep||q.ride||q.fl!==undefined||q.bus||q.cap||q.shop!==undefined||q.kid)continue;g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,5,5);g.fillStyle='#f08a2e';g.fillRect(bx(q.x)-2,by(q.y)-2,3,3);}
+    if(MAPF.wc)for(const q of WCS){g.fillStyle='#000';g.fillRect((q[0]+OX)*K-1,(q[1]+OY)*K-1,5,5);g.fillStyle='#7fd0ff';g.fillRect((q[0]+OX)*K,(q[1]+OY)*K,3,3);}
     for(const q of markers()){g.fillStyle='#000';g.fillRect(bx(q.x)-4,by(q.y)-4,8,8);g.fillStyle='#f6c531';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);}
     g.fillStyle='#000';g.fillRect(bx(Mia.e.x)-3,by(Mia.e.y)-3,6,6);g.fillStyle='#ea6ad9';g.fillRect(bx(Mia.e.x)-2,by(Mia.e.y)-2,4,4);
-    for(const q of TAXI){g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);g.fillStyle='#f6e04a';g.fillRect(bx(q.x)-2,by(q.y)-2,4,4);}
-    for(const q of BSTOPS){g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);g.fillStyle='#5fd08a';g.fillRect(bx(q.x)-2,by(q.y)-2,4,4);}
+    if(MAPF.shop)for(const q of SHOPS){g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,5,5);g.fillStyle=q.type[0]==='c'?'#c96fe0':'#f08a2e';g.fillRect(bx(q.x)-2,by(q.y)-2,3,3);}
+    if(MAPF.home&&FAM){const x=bx(FAM.x)|0,y=by(FAM.y)|0;g.fillStyle='#000';g.fillRect(x-5,y-6,11,10);g.fillStyle='#ffd75a';g.fillRect(x-4,y-2,9,5);g.fillRect(x-2,y-5,5,3);ptext(g,'ELTERNHAUS',x+8,y-4,'#ffd75a');}
+    if(MAPF.taxi)for(const q of TAXI){g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);g.fillStyle='#f6e04a';g.fillRect(bx(q.x)-2,by(q.y)-2,4,4);}
+    if(MAPF.bus)for(const q of BSTOPS){g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);g.fillStyle='#5fd08a';g.fillRect(bx(q.x)-2,by(q.y)-2,4,4);}
     if(FLAT.k>=0){const q=FLATS[FLAT.k];g.fillStyle='#000';g.fillRect(bx(q.x)-4,by(q.y)-4,9,9);g.fillStyle='#fff';g.fillRect(bx(q.x)-3,by(q.y)-1,7,5);g.fillRect(bx(q.x)-1,by(q.y)-3,3,2);}
-    PINS.forEach((q,i)=>{const x=bx(q.x)|0,y=by(q.y)|0;g.fillStyle='#000';g.fillRect(x-1,y-11,3,12);g.fillRect(x+1,y-11,9,7);g.fillStyle='#e9edf2';g.fillRect(x,y-10,1,10);g.fillStyle='#39e0ff';g.fillRect(x+1,y-10,7,5);ptext(g,String(i+1),x+3,y-10,'#06202a');});
+    if(MAPF.pins)PINS.forEach((q,i)=>{const x=bx(q.x)|0,y=by(q.y)|0;g.fillStyle='#000';g.fillRect(x-1,y-11,3,12);g.fillRect(x+1,y-11,9,7);g.fillStyle='#e9edf2';g.fillRect(x,y-10,1,10);g.fillStyle='#39e0ff';g.fillRect(x+1,y-10,7,5);ptext(g,String(i+1),x+3,y-10,'#06202a');});
     g.fillStyle='#000';g.fillRect(bx(P.x)-9,by(P.y)-9,18,18);g.fillStyle='#fff';g.fillRect(bx(P.x)-8,by(P.y)-8,16,16);g.drawImage($('pP'),bx(P.x)-7,by(P.y)-7,14,14);
   }else if(tabI===1){m.innerHTML=rankHTML()+`<div class="card"><span class="st ${ST.ch>=5?'d':'a'}">${ST.ch>=5?'erledigt':'Hauptmission'}</span><b style="font-weight:400;color:var(--gold)">Bruderherz</b><p>Dein Bruder ${BRO} hat sich 20.000 € beim Turm-Syndikat geliehen und ist verschwunden. Die Anzugträger halten sich jetzt an dich und an Mia.</p><p>${['Frag Kalle am Hauptbahnhof nach '+BRO+'.','Die Kaiserin redet nur mit Leuten, die etwas für das Viertel tun: Erledige die Aufträge von Henni, der Kaiserin und Mia.','Die Kaiserin will dich sehen.','Hol '+BRO+' aus dem Skypleite Plaza.','Sprich mit '+BRO+'.','Ihr habt es geschafft. Das Ende des Prototyps – die Stadt bleibt offen.'][Math.min(ST.ch,5)]}</p></div>`+Object.keys(MS).filter(id=>id==='c'?!!(A&&A.id==='c'):id!=='m4'||ST.ch>=3).map(id=>{const q=MS[id],st=done[id]?['erledigt','d']:A&&A.id===id?['aktiv','a']:['offen',''];
       const ob=A&&A.id===id?'<p>'+objectives().map(o=>(o[1]?'☑ ':'☐ ')+o[0]).join('<br>')+'</p>':'';
       return `<div class="card"><span class="st ${st[1]}">${st[0]}</span><b style="font-weight:400;color:var(--gold)">${q.title}</b><p>${q.txt}</p><p>Auftraggeber: ${q.who} · ${q.where} · Lohn ${fmt(q.pay)} €</p>${ob}</div>`;}).join('');
   }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm','heim'].map(k=>{const G=GANGS[k],r=G.rep,st=(r<=-70?'Feindlich – greift dich an, wenn keine Polizei in der Nähe ist':r<=-20?'Angespannt – duldet dich, solange du nur durchläufst':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe')+(k==='heim'?' · Rechtsextreme Schläger: Sie dulden nur, wen sie für deutsch halten'+(P.par?', und dich halten sie nicht dafür.':'. Wer sich mit ihnen einlässt, verliert Mia und den Rückhalt im Viertel.'):'');
       const l=r<0?50+r/2:50,w=Math.abs(r)/2;return `<div class="card rep"><b style="font-weight:400;color:${G.col}">${G.name}</b><span>${r>0?'+':''}${r|0}</span><div class="bar"><i style="left:${l}%;width:${w}%;background:${G.col}"></i></div><p style="grid-column:1/3">Viertel: ${DNAMES.filter(n=>TURF[n]===k).join(', ')||'keine'} · ${st}</p></div>`;}).join('')+`<div class="card"><h3>Wem gehört welches Viertel</h3>${WAR.act?`<p style="color:#ff9a9a">Gerade umkämpft: ${WAR.d} – ${GANGS[WAR.att].name}${WAR.def?' gegen '+GANGS[WAR.def].name:' rückt ein'}</p>`:''}<div class="turfs">${DNAMES.map(n=>{const k=TURF[n];return `<span><i style="background:${k?GANGS[k].col:'#6b7480'}"></i>${n}: ${k?GANGS[k].name:'neutral'}</span>`;}).join('')}<span><i style="background:#4a8fe0"></i>Präsidium: Polizei</span></div><p>Du bist gerade in: ${district(Math.floor(P.x/T),Math.floor(P.y/T))}.${WAR.log.length?'<br>'+WAR.log.join('<br>'):''}</p></div>`+'<p style="margin:0;color:var(--dim)">Die Bandenführungen entscheiden selbst, wann sie ein Nachbarviertel angreifen. Die Stammviertel sind sicher. Wer ein Bandenmitglied schlägt, verliert Respekt bei dessen Bande – wer in einem Bandenkrieg der Siegerseite hilft, gewinnt dort Respekt.</p>';
-  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div>${resHTML()}<div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Waffenstufen: Fäuste ${wlv('f')}, Schläger ${wlv('b')}, Pistole ${wlv('g')} · Verschenkte Flaschen: ${S.given} · Almosen: ${fmt(S.alms)} € · In die Hose gemacht: ${S.pants} · Klinik: ${S.hosp} · Sozialstunden: ${S.cs} · Unternehmungen mit Mia: ${S.dates} · Tipps von Kalle: ${S.tips} · Kaputtgemacht: ${S.wrecked} · Nickerchen: ${S.naps} · Sozialhilfe bisher: ${fmt(SOZ.total)} € · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
+  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div>${popHTML()}${resHTML()}<div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Waffenstufen: Fäuste ${wlv('f')}, Schläger ${wlv('b')}, Pistole ${wlv('g')} · Verschenkte Flaschen: ${S.given} · Almosen: ${fmt(S.alms)} € · In die Hose gemacht: ${S.pants} · Klinik: ${S.hosp} · Sozialstunden: ${S.cs} · Unternehmungen mit Mia: ${S.dates} · Tipps von Kalle: ${S.tips} · Kaputtgemacht: ${S.wrecked} · Nickerchen: ${S.naps} · Sozialhilfe bisher: ${fmt(SOZ.total)} € · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
   }else if(tabI===4){m.innerHTML=helpHTML();}
   else if(tabI===5){m.innerHTML=optHTML()+saveHTML();optBind(m);saveBind(m);}
   else if(tabI===6){m.innerHTML=workHTML();jobsBind(m);}
@@ -3419,7 +3561,7 @@ function phoneHTML(){const a=PH.app||'mia',ap=[['mia','Mia und Radio'+(PH.unread
   return `<div class="apps">${ap.map(q=>`<button class="btn${a===q[0]?'':' plain'}" type="button" data-app="${q[0]}">${q[1]}</button>`).join('')}</div>`+(a==='jobs'?jobsHTML():a==='flat'?flatHTML():a==='auf'?aufHTML():phoneMia());}
 function phoneMia(){
   PH.unread=0;const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  let h=`<div class="card"><h3>Radio</h3><p>Läuft über die Kopfhörer – bei einer Fahndung übernimmt der Polizeifunk-Beat.</p><div class="mgb" style="margin-top:6px">${RADIO.map((r,i)=>`<button class="btn${MU.st===i?'':' plain'}" type="button" data-rad="${i}" style="font-size:19px;padding:2px 10px">${r}</button>`).join('')}</div></div>`;
+  let h=`<div class="card"><h3>Radio</h3><p>${MU.st>=1&&MU.st<=10?`Es läuft: „${RST[MU.st][2][RSTA[MU.st].k]}“ (Titel ${RSTA[MU.st].k+1} von 4). Jeder Sender spielt dort weiter, wo du ihn verlassen hast.`:'Zehn Sender mit je vier Titeln.'} Bei einer Fahndung übernimmt der Polizeifunk-Beat.</p><div class="mgb" style="margin-top:6px">${RADIO.map((r,i)=>`<button class="btn${MU.st===i?'':' plain'}" type="button" data-rad="${i}" style="font-size:19px;padding:2px 10px">${r}</button>`).join('')}</div></div>`;
   h+=`<div class="card"><h3>Nachrichten · Mia</h3><div class="sms" id="sms">${PH.log.length?PH.log.map(m=>`<div class="${m.w==='me'?'me':''}">${esc(m.t)}</div>`).join(''):'<small>Noch keine Nachrichten.</small>'}</div>`;
   if(PH.pend)h+=`<p style="margin-top:6px">Antworten (noch ${Math.max(1,Math.ceil(PH.pendT))} s):</p><div class="qa">${PH.pend.r.map((r,i)=>`<button class="btn plain" type="button" data-rep="${i}">${esc(r[0])}</button>`).join('')}</div>`;
   else if(!miaOK())h+='<p style="margin-top:6px;color:#ff9a9a">Mia antwortet dir gerade nicht.</p>';
@@ -3582,12 +3724,12 @@ function flatBind(m){
 function aufHTML(){return rankHTML()+`<div class="card"><h3>Aufträge per Nachricht</h3><p>${A?'Du hast gerade einen Auftrag: '+MS[A.id].title+'.':'Schreib deinen Kontakten, ob es Arbeit gibt.'}</p><div class="mgb"><button class="btn plain" type="button" data-ac="inkasso" ${A||!done.m1?'disabled':''}>Henni: Inkasso (${fmt(cPay('inkasso'))} €)</button><button class="btn plain" type="button" data-ac="kurier" ${A||!done.m2?'disabled':''}>Kaiserin: Kurierfahrt</button><button class="btn plain" type="button" data-ac="auto" ${A||!done.m2?'disabled':''}>Kaiserin: Wagen besorgen (${fmt(cPay('auto'))} €)</button></div><p>${done.m1&&done.m2?'':'Henni und die Kaiserin schreiben erst zurück, wenn du ihren ersten Auftrag erledigt hast.'}</p></div>`;}
 /* ================= SPIELSTAND ================= */
 const SAVEK='save069v1';let NEWG=false,saveOk=true;
-function saveData(){return {v:1,at:Date.now(),P:{x:P.x,y:P.y,money:P.money,hp:P.hp,hunger:P.hunger,fit:P.fit,pee:P.pee,energy:P.energy,gun:P.gun,kits:P.kits,bottles:P.bottles,wl:P.wl,look:P.look,sex:P.sex,par:P.par,name:P.name,fan:!!P.fan,jersey:!!P.jersey},S,env:[ENV.day,ENV.h],rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep,heim:GANGS.heim.rep},turf:TURF,done,ch:ST.ch,bro:BRO,mia:Mia.rel,
+function saveData(){return {v:1,at:Date.now(),P:{x:P.x,y:P.y,money:P.money,hp:P.hp,hunger:P.hunger,fit:P.fit,pee:P.pee,energy:P.energy,gun:P.gun,kits:P.kits,bottles:P.bottles,wl:P.wl,look:P.look,sex:P.sex,par:P.par,name:P.name,fan:!!P.fan,jersey:!!P.jersey},S,env:[ENV.day,ENV.h],d0:DSTART,rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep,heim:GANGS.heim.rep},turf:TURF,done,ch:ST.ch,bro:BRO,mia:Mia.rel,
   soz:{payDay:SOZ.payDay,total:SOZ.total,jobPaid:SOZ.jobPaid,inc:SOZ.inc,mon:SOZ.mon,mInc:SOZ.mInc,mCut:SOZ.mCut,n:SOZ.n,last:SOZ.last},hosp:[HOSP.n,time-HOSP.last],cs:CS.act?[CS.need,CS.done,CS.until-time]:null,pins:PINS,log:PH.log.slice(-14),date:DATE,job:Object.assign({},JOB,{pend:null}),flat:FLAT,pet:PET,day:DAY,res:RES.map(r=>[r.si,r.sday,r.met,r.mad]),radio:MU.st,bike:bikes.some(b=>b.mine&&!b.stolen)||!!(P.veh&&P.veh.kind==='bike'&&!P.veh.stolen)};}
 function saveNow(silent){if(NEWG||mode==='title'||mode==='cc'||mode==='jail'||mode==='fade')return false;try{localStorage.setItem(SAVEK,JSON.stringify(saveData()));saveOk=true;}catch(e){saveOk=false;}if(!silent)toast(saveOk?'Spielstand gespeichert.':'Speichern nicht möglich: Der Browser lässt hier keinen Speicher zu. Sichere den Spielstand als Text.',!saveOk);return saveOk;}
 function loadData(){try{const d=JSON.parse(localStorage.getItem(SAVEK)||'null');return d&&d.v===1&&d.P?d:null;}catch(e){return null;}}
 function applySave(d){
-  Object.assign(P,d.P);fixLook(P.look);P.st=stMax();P.drunk=0;P.ex=0;P.veh=null;P.wep=3;Object.assign(S,d.S);S.prob=0;S.dep=0;S.viol=false;ENV.day=d.env[0];ENV.h=d.env[1];for(const k in d.rep)if(GANGS[k])GANGS[k].rep=d.rep[k];
+  Object.assign(P,d.P);fixLook(P.look);P.st=stMax();P.drunk=0;P.ex=0;P.veh=null;P.wep=3;Object.assign(S,d.S);S.prob=0;S.dep=0;S.viol=false;ENV.day=d.env[0];DSTART=d.d0||0;ENV.h=d.env[1];for(const k in d.rep)if(GANGS[k])GANGS[k].rep=d.rep[k];
   for(const k in TURF)delete TURF[k];Object.assign(TURF,d.turf);turfCv=null;Object.assign(done,d.done);ST.ch=d.ch;BRO=d.bro;Mia.rel=d.mia;Mia.follow=false;Object.assign(SOZ,d.soz);HOSP.n=d.hosp[0];HOSP.last=time-d.hosp[1];
   PINS.length=0;for(const q of d.pins||[])PINS.push(q);PH.log=d.log||[];PH.hi=1;PH.pend=null;PH.unread=0;for(const k in DATE)delete DATE[k];Object.assign(DATE,d.date);Object.assign(JOB,d.job);Object.assign(FLAT,d.flat);Object.assign(PET,d.pet);Object.assign(DAY,d.day);
   (d.res||[]).forEach((q,i)=>{const r=RES[i];if(r){r.si=q[0];r.sday=q[1];r.met=q[2];r.mad=q[3];}});MU.st=d.radio||0;A=null;W.lvl=0;
@@ -3602,9 +3744,10 @@ function saveHTML(){return `<div class="card"><h3>Spielstand</h3><p>Das Spiel sp
 function saveBind(m){m.querySelectorAll('[data-sv]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sv,tx=$('svTxt'),msg=t=>{$('svMsg').textContent=t;};sfx.ui();
   if(k==='save'){const ok=saveNow(true);msg(ok?'Gespeichert.':'Speichern nicht möglich. Nutze die Sicherung als Text.');}
   else if(k==='copy'){tx.value=saveCode();tx.select();const done2=()=>msg('Sicherungstext kopiert. Leg ihn in deinen Notizen ab.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx.value).then(done2,()=>msg('Der Text ist markiert. Kopier ihn von Hand.'));else msg('Der Text ist markiert. Kopier ihn von Hand.');}
-  else if(k==='load'){const d=readCode(tx.value);if(!d)return msg('Das ist kein gültiger Sicherungstext. Er beginnt mit S069.');applySave(d);saveNow(true);closeMenu();toast(`Spielstand von ${P.name} geladen: Tag ${ENV.day+1}, ${fmt(P.money)} €.`,true);}
+  else if(k==='load'){const d=readCode(tx.value);if(!d)return msg('Das ist kein gültiger Sicherungstext. Er beginnt mit S069.');applySave(d);saveNow(true);closeMenu();toast(`Spielstand von ${P.name} geladen: Tag ${ENV.day-DSTART+1}, ${fmt(P.money)} €.`,true);}
   else if(k==='new'){if(b.dataset.sure){NEWG=true;try{localStorage.removeItem(SAVEK);}catch(e){}msg('Spielstand gelöscht. Das Spiel startet neu …');setTimeout(()=>{try{location.reload();}catch(e){}},300);setTimeout(()=>msg('Lade die Seite neu, um das neue Spiel zu beginnen.'),2500);}else{b.dataset.sure='1';b.textContent='Wirklich? Der Spielstand wird gelöscht';}}}));}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow(true);});
+{const b=document.createElement('button');b.id='hudT';b.type='button';b.className='btn plain';let off=false;try{off=localStorage.getItem('hud069')==='0';}catch(e){}const ap=()=>{$('hud').classList.toggle('nohud',off);b.textContent=off?'HUD einblenden':'HUD aus';};b.addEventListener('click',e=>{e.stopPropagation();off=!off;try{localStorage.setItem('hud069',off?'0':'1');}catch(e2){}ap();});$('hud').parentNode.appendChild(b);ap();}
 function workHTML(){
   sozMonth();const L=SOZ.last,row=(a,b)=>`<div class="orow"><span>${a}</span><em style="width:auto;white-space:nowrap">${b}</em></div>`,nx=SOZ.payDay<0?'in wenigen Sekunden':ENV.day>SOZ.payDay?'heute um 8 Uhr':'morgen um 8 Uhr',open=SOZ.inc+(S.portions-SOZ.jobPaid),mi=SOZ.mInc+open,due=sozDue(mi);
   return (JOB.cur>=0||JOB.offer>=0?jobsHTML().split('<div class="card"><h3>Stellenbörse')[0]:'')+`<div class="card"><h3>Arbeit</h3><p>${S.jobs?`Tagelöhner über das Job-Center. Letzter Einsatz: ${S.jobName}. `:''}${S.portions>0?'Aushilfe auf Zuruf: Mandelbrenner an Mannis Weihnachtsstand, 1 € pro Portion. ':''}${JOB.cur>=0?'':S.jobs||S.portions?'Eine feste Stelle hast du nicht. ':'Du hast keinen Job. '}${FLAT.k>=0?'Du bist in deiner Mietwohnung gemeldet':'Du bist ohne festen Wohnsitz gemeldet'} und beziehst Sozialhilfe. Feste Stellen findest du in der Stellenbörse auf dem Handy oder am Job-Center. Tagesjobs gibt es beim Türsteher am Job-Center: ${fmt(WAGE)} € Mindestlohn pro Stunde, bar auf die Hand, höchstens ein Job am Tag.</p></div>`
@@ -3646,10 +3789,13 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Feste Stelle','In der Stellenbörse auf dem Handy oder am Job-Center bewirbst du dich auf sieben Stellen. Gearbeitet wird Montag bis Freitag. Zum Schichtbeginn fragt dein Handy: hingehen, krankmelden, unentschuldigt fehlen oder kündigen. Während der Arbeit sinken die Bedürfnisse nur langsam, der Lohn kommt täglich. Krankmelden geht höchstens drei Tage am Stück; in den ersten vier Wochen zahlt die Krankenkasse 70 % Krankengeld, danach der Arbeitgeber den vollen Lohn. Zweimal unentschuldigt fehlen heißt Kündigung.')
   +c('Wohnung und Haustier','Über die Handy-App „Wohnungen“ mietest du eine von drei möblierten Wohnungen, abgerechnet wird jeden Morgen. Drinnen kannst du schlafen, ins Bad, günstig kochen und Mia zum Filmabend einladen. Vier Tage ohne Miete, und die Wohnung ist weg. Im ZOO Shop am Messer gibt es Katze, Wellensittiche und Zwergkaninchen – nur mit Wohnung, Vögel und Kaninchen nur zu zweit, Kaninchen erst ab zwei Zimmern. Tiere kosten täglich; nach vier unbezahlten Tagen oder ohne Wohnung kommen sie zurück ins Tierheim.')
   +c('Freie Aufträge und Bewohner','Nach ihren ersten Aufträgen vergeben Henni und die Kaiserin immer neue Arbeit: Inkasso, Kurierfahrten auf Zeit, Autos besorgen. Je zwei erledigte Aufträge steigt dein Ruf und damit der Lohn. In der Stadt leben außerdem 16 Bewohner mit festem Tagesablauf. Sprich sie an – ein Fragezeichen über dem Kopf heißt, ihr kennt euch noch nicht. Wer zweimal kurz hintereinander k. o. geht, bleibt liegen, bis der Rettungsdienst kommt.')
-  +c('Kilimanjaro und Alex Comedy','Auf dem Vorplatz des Hauptbahnhofs kocht Maik im Kilimanjaro eritreisch: Zigni, Shiro und Tsebhi Derho. Sein Sohn Alex steht vor seinem Comedy Club in der Innenstadt, zwischen 069 Shop und Fanshop, und hat jedes Mal einen neuen Witz. Eine Karte für die Show kostet 12 € – mit Mia zählt das als gemeinsamer Abend.')
+  +c('Kilimanjaro und Alex Comedy','Im Nordpol, nördlich vom Präsidium, kocht Maik im Kilimanjaro eritreisch: Zigni, Shiro und Tsebhi Derho. Sein Sohn Alex steht vor seinem Comedy Club in der Innenstadt, zwischen 069 Shop und Fanshop, und hat jedes Mal einen neuen Witz. Eine Karte für die Show kostet 12 € – mit Mia zählt das als gemeinsamer Abend.')
   +c('Polizei unterwegs','Vier Streifenwagen fahren Streife und sehen Straftaten wie ein Polizist zu Fuß. Bei einer Fahndung verlassen sie ihre Route, fahren dir nach und halten in deiner Nähe; zwei bewaffnete Polizisten steigen aus. Danach gehen sie zum Wagen zurück und fahren weiter Streife. Wer in einem gestohlenen Auto fünf Sekunden neben einer Streife bleibt, wird erkannt und gejagt. Das gilt auch für Banden, die Autos knacken, für Taschendiebe und Pöbler. Nach einer Festnahme nennt Wachtmeister Krause den Vorwurf; die Kaution zahlst du bei ihm am Schalter im Präsidium oder später aus der Zelle.')
   +c('Stadtleben','Montag bis Freitag gehen die meisten zur Arbeit: Von halb sieben bis neun und von vier bis halb sieben ist Berufsverkehr mit vollen Gehwegen und mehr Autos, dazwischen sind vor allem Rentner, Touristen, Jogger und ein paar zwielichtige Gestalten unterwegs. Am Wochenende zieht es alle an den Mein, zum Riesenrad, in den Park und zum Public Viewing. Passanten haben verschiedene Persönlichkeiten: Eilige, Ängstliche, Helden, Petzen, Gaffer, Pöbler und Taschendiebe.')
   +c('Gedränge','Figuren halten Abstand und weichen einander aus. Steht dir jemand im Weg, etwa vor einem Eingang, lauf einfach gegen ihn: Du schiebst ihn langsam zur Seite. Ladenbesitzer gehen danach an ihren Platz zurück.')
+  +c('Läden, Ketten und Mode','In vielen Häusern sind jetzt Läden im Erdgeschoss, erkennbar an der Markise mit Namen: Restaurants aus aller Welt, die Ketten Burger Baron, Kaffeeküste, Krustenkönig, Kaufkorb und Knusperhahn sowie Modeläden. Kleiderkiste verkauft Alltagskleidung, Blockwear Streetwear, Maison Mein im Bonzenviertel Luxus. Gekaufte Kleidung ziehst du sofort an. Auf der Karte lassen sich Läden wie alle anderen Kategorien über die Legende ein- und ausblenden.')
+  +c('Einwohner, Pendler und dein altes Viertel','Jeder feste Einwohner hat eine Haustür, aus der er kommt und in der er verschwindet. Werktags kommen Pendler von außerhalb dazu, am Wochenende Besucher. Die Zahlen stehen im Reiter Stadt. Ganz im Nordwesten liegt das Haus, in dem deine Familie früher gewohnt hat: Die Nachbarn dort kennen dich noch und grüßen dich. Auf der Straße unterhalten sich Leute über Stadt, Land und Welt.')
+  +c('Radio, Stadtfest und Straße','Das Handy hat zehn Sender mit je vier Titeln; jeder Sender spielt dort weiter, wo du ihn verlassen hast. Samstags und an manchen anderen Tagen ist ab 13 Uhr Stadtfest im Parkring mit Bühne und Ständen. Obdachlose haben feste Schlafplätze rund um den Hauptbahnhof; in die Mütze dort kannst du einen Euro legen. Abhängige teilen sich Reviere und sind nicht alle gleichzeitig unterwegs. Meldungen verschwinden, wenn du sie antippst, und der Knopf „HUD aus“ oben blendet alle Anzeigen aus.')
   +c('Passanten und HUD','Du kannst jeden ansprechen. HUD-Fenster: Antippen klappt ein Fenster ein oder aus, lange halten und ziehen verschiebt es. Ton, Lautstärke und Tasten stellst du im Reiter Optionen ein.');
 }
 function optHTML(){
@@ -4031,7 +4177,7 @@ function update(dt){
   for(const e of npcs.slice())updNPC(e,dt);
   separate(dt);for(const c of cars)updCar(c,dt);updBullets(dt);
   envUpdate(dt);
-  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updMed(dt);updBus(dt);updCrowd(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);
+  if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updMed(dt);updBus(dt);updCrowd(dt);updDebate(dt);updFest(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);
     if(ST.ch===1&&done.m1&&done.m2&&done.m3){ST.ch=2;toast('Die Kaiserin will dich sehen. Es geht um deinen Bruder.',true);phoneIn('Die Kaiserin hat nach dir fragen lassen. Was hast du mit der zu schaffen?');}
     if(P.par&&GANGS.heim.rep>-40)GANGS.heim.rep=-40;
     if(GANGS.heim.rep>=30&&!S.heimIn){S.heimIn=1;Mia.rel=0;Mia.follow=false;GANGS.kaiser.rep=Math.min(GANGS.kaiser.rep,-40);GANGS.hafen.rep=Math.min(GANGS.hafen.rep,-40);toast('Du läufst jetzt mit der Heimatwacht. Mia will nichts mehr von dir wissen, und im Viertel hat sich das herumgesprochen.',true);}}
@@ -4125,8 +4271,8 @@ $('slotKit').addEventListener('click',useKit);
 $('menuBtn').addEventListener('click',()=>openMenu(tabI));$('phBtn').addEventListener('click',()=>{audioOn();openMenu(7);});
 $('mclose').addEventListener('click',closeMenu);
 $('start').addEventListener('click',()=>{const b=$('start');if(loadData()&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Wirklich neu? Der alte Stand wird überschrieben';return;}openCC();});
-$('cont').addEventListener('click',()=>{const d=loadData();if(!d||mode!=='title')return;audioOn();applySave(d);$('title').hidden=true;mode='play';sfx.quest();toast(`Willkommen zurück, ${P.name}. ${WDL[wd()]}, Tag ${ENV.day+1}.`);});
-{const d=loadData();if(d){$('cont').hidden=false;$('start').textContent='Neues Spiel';const i=$('saveInfo');i.hidden=false;i.textContent=`Gespeichert: ${d.P.name||'Alex'} · Tag ${d.env[0]+1} · ${Math.round(d.P.money)} €`;}}
+$('cont').addEventListener('click',()=>{const d=loadData();if(!d||mode!=='title')return;audioOn();applySave(d);$('title').hidden=true;mode='play';sfx.quest();toast(`Willkommen zurück, ${P.name}. ${WDL[wd()]}, Tag ${ENV.day-DSTART+1}.`);});
+{const d=loadData();if(d){$('cont').hidden=false;$('start').textContent='Neues Spiel';const i=$('saveInfo');i.hidden=false;i.textContent=`Gespeichert: ${d.P.name||'Alex'} · Tag ${d.env[0]-(d.d0||0)+1} · ${Math.round(d.P.money)} €`;}}
 document.querySelectorAll('.mb').forEach(b=>b.addEventListener('click',()=>{audioOn();openMenu(+b.dataset.tab);}));
 
 /* ================= HUD-FENSTER: einklappen und verschieben ================= */
@@ -4162,7 +4308,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={get time(){return time;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,updMed,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={freeNear,get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,updMed,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
