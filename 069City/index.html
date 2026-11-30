@@ -1125,7 +1125,7 @@ function updRes(dt){
 function aiRes(e,dt){
   const r=e.res,sl=resSlot(r),k=sl[1],q=r.pos[k];if(r.fk!==k){r.fk=k;r.f=field(Math.floor(q[0]),Math.floor(q[1]));e.arr=null;}
   const tx=q[0]*T,ty=q[1]*T,d=Math.hypot(tx-e.x,ty-e.y);
-  if(e.arr!==k){if(d<14)e.arr=k;else{if(!followField(e,r.f,e.speed+14,dt))steer(e,tx,ty,e.speed+14,dt);return;}}
+  if(e.arr!==k){if(d<14||(d<42&&e.nbT>time))e.arr=k;else{if(!followField(e,r.f,e.speed+14,dt))steer(e,tx,ty,e.speed+14,dt);return;}}
   if(d>70){e.arr=null;return;}
   wander(e,dt,(x,y)=>civOK(x,y)&&Math.abs(x*T+8-tx)<40&&Math.abs(y*T+8-ty)<40,14);
 }
@@ -1146,7 +1146,7 @@ function resHTML(){
 let BUST=0;
 function aiWait(e,dt){
   const q=e.bs,tx=q.x+(q.hz?e.bo:0),ty=q.y+(q.hz?0:e.bo),d=Math.hypot(tx-e.x,ty-e.y);
-  if(d>7){if(d<70&&ray(e.x,e.y,tx,ty,solid))steer(e,tx,ty,e.speed+10,dt);else{if(!q.f)q.f=field(Math.floor(q.x/T),Math.floor(q.y/T));if(!followField(e,q.f,e.speed+10,dt))steer(e,tx,ty,e.speed+10,dt);}return;}
+  if(d>7&&!(d<30&&e.nbT>time)){if(d<70&&ray(e.x,e.y,tx,ty,solid))steer(e,tx,ty,e.speed+10,dt);else{if(!q.f)q.f=field(Math.floor(q.x/T),Math.floor(q.y/T));if(!followField(e,q.f,e.speed+10,dt))steer(e,tx,ty,e.speed+10,dt);}return;}
   e.dir=q.hz?(q.by<q.y?3:0):(q.bx<q.x?1:2);e.bT-=dt;
   if(e.bT<=0){e.bT=rnd(9,24)*(q.since>60?.6:1);if(!e.say&&dist(e,P)<180&&Math.random()<(q.since>45?.85:.4))say(e,pick(BUSRANT),2.8);}
 }
@@ -1193,7 +1193,7 @@ function cityExtras(){
   mk('npc',27.5,15.7,{id:'maik',name:'Maik',role:'Kilimanjaro · eritreische Küche',fixed:true,look:{skin:'#7d4f30',hair:'#3a3a3f',hs:7,beard:2,shirt:'#f1ece2',top:0,pants:'#3a3f4a',apron:true,glasses:0,h:1},state:'idle'});
   mk('npc',62,49.8,{id:'alexc',name:'Alex',role:'Alex Comedy · Comedian, Sohn von Maik',fixed:true,look:{skin:'#7d4f30',hair:'#17130f',hs:6,beard:1,shirt:'#16161a',top:2,pants:'#2b3350',bot:3,acc:3,accC:'#f6c531',glasses:0,h:1.5},state:'idle'});
   // Bewohner
-  for(const r of RES){for(const k in r.raw){const f=freeNear(r.raw[k][0],r.raw[k][1]);r.pos[k]=f;}const sl=resSlot(r),q=r.pos[sl[1]];
+  for(const r of RES){for(const k in r.raw){let f=freeNear(r.raw[k][0],r.raw[k][1]);if(npcs.some(n=>n.fixed&&Math.hypot(n.x-f[0]*T,n.y-f[1]*T)<26))f=freeNear(f[0]+2,f[1]+1.5);r.pos[k]=f;}const sl=resSlot(r),q=r.pos[sl[1]];
     r.e=mk('civ',q[0],q[1],{res:r,name:r.name,brave:false,hurry:false,btl:false,speed:rnd(30,36),arr:sl[1],look:mkLook({hs:r.fem?pick([2,3,4,8]):pick([0,1,5,7]),beard:r.fem?0:pick([0,0,1,2])})});
     if(sl[2]){npcs.splice(npcs.indexOf(r.e),1);r.st='in';r.inK=sl[1];}}
   // Wartende an den Haltestellen und zwei Busse auf dem Ring
@@ -2152,7 +2152,7 @@ function updCrowd(dt){
 }
 function aiGoal(e,dt){
   const q=e.goal,d=Math.hypot(q.x-e.x,q.y-e.y);
-  if(!q.arr){if(d<(q.r?q.r*.7:14))q.arr=1;else{const sp=e.speed+(e.hurry?14:6);if(!followField(e,q.f,sp,dt))steer(e,q.x,q.y,sp,dt);q.st=(q.st||0)+dt;if(q.st>240)q.arr=1;return;}}
+  if(!q.arr){if(d<(q.r?q.r*.7:14)||(d<46&&e.nbT>time))q.arr=1;else{const sp=e.speed+(e.hurry?14:6);if(!followField(e,q.f,sp,dt))steer(e,q.x,q.y,sp,dt);q.st=(q.st||0)+dt;if(q.st>240)q.arr=1;return;}}
   if(q.in){if(q.door||Math.hypot(e.x-P.x,e.y-P.y)>330)e.inNow=1;else wander(e,dt,civOK);return;}
   if(q.k==='ret'){e.goal=null;return;}
   if(d>(q.r||40)+60){q.arr=0;q.st=0;return;}
@@ -2736,6 +2736,7 @@ function aiNamed(e,dt){
   if(e.id==='mia'&&Mia.follow){
     if(W.lvl>=2){Mia.follow=false;Mia.rel=Math.max(0,Mia.rel-5);say(e,'Polizei?! Ich bin raus!');return;}
     const d=dist(e,P);if(d>26){const sp=d>70?104:68;if(d<110&&walkable(e,P))steer(e,P.x,P.y,sp,dt);else if(!followField(e,PF,sp,dt))steer(e,P.x,P.y,sp,dt);}else face(e,P);return;}
+  if(e.pushT>time){e.sit=false;return;}
   if(dist(e,e.home)>5){e.sit=false;if(!e.hf)e.hf=field(Math.floor(e.home.x/T),Math.floor(e.home.y/T));if(!followField(e,e.hf,48,dt))steer(e,e.home.x,e.home.y,48,dt);return;}
   e.sit=!!e.sits;if(dist(e,P)<60)face(e,P);else e.dir=0;
 }
@@ -2755,13 +2756,26 @@ function updNPC(e,dt){
   if(e.kind==='med')aiMed(e,dt);else if(e.kind==='civ')aiCiv(e,dt);else if(e.kind==='cop')aiCop(e,dt);else if(e.kind==='gang')aiGang(e,dt);else if(e.kind==='fan')aiFan(e,dt);else if(e.kind==='hobo')aiHobo(e,dt);else if(e.kind==='svc')aiSvc(e,dt);else aiNamed(e,dt);
   if(e.moving)e.walk+=dt;
 }
-function separate(){
-  const n=npcs.length;
+/* Figuren halten Abstand zueinander. Wer feststeht, weicht nicht – die anderen gehen vollständig um ihn herum.
+   Der Spieler kann andere langsam wegschieben, wenn er gegen sie läuft. */
+function separate(dt){
+  const n=npcs.length,R=9,RP=9,push=15*dt,foot=!P.veh&&mode==='play'&&!(BUSY.t>0)&&!(RIDE.t>0);
   for(let i=0;i<n;i++){const a=npcs[i];if(a.ko>0)continue;
-    let dx=a.x-P.x,dy=a.y-P.y,d=dx*dx+dy*dy;
-    if(d<64&&d>.01){d=Math.sqrt(d);const p=(8-d)/2;if(a.fixed||a.talk)moveEnt(P,-dx/d*p*2,-dy/d*p*2);else{moveEnt(a,dx/d*p,dy/d*p);moveEnt(P,-dx/d*p*.5,-dy/d*p*.5);}}
-    for(let j=i+1;j<n;j++){const b=npcs[j];if(b.ko>0)continue;dx=a.x-b.x;if(dx>7||dx<-7)continue;dy=a.y-b.y;d=dx*dx+dy*dy;
-      if(d<49&&d>.01){d=Math.sqrt(d);const p=(7-d)/2;if(!a.fixed&&!a.talk)moveEnt(a,dx/d*p,dy/d*p);if(!b.fixed&&!b.talk)moveEnt(b,-dx/d*p,-dy/d*p);}}}
+    if(foot){let dx=a.x-P.x,dy=a.y-P.y,d=dx*dx+dy*dy;
+      if(d<RP*RP){if(d<.01){dx=.5;dy=.5;}d=Math.hypot(dx,dy);const ov=RP-d,ux=dx/d,uy=dy/d,into=P.moving?P.fx*ux+P.fy*uy:0;let mv=0;const ox=a.x,oy=a.y;
+        if(into>.25&&!a.arrT){if(a.fixed&&a.px0===undefined){a.px0=a.x;a.py0=a.y;}moveEnt(a,ux*Math.min(ov,push),uy*Math.min(ov,push));if(a.x===ox&&a.y===oy)moveEnt(a,-uy*push*(i&1?1:-1),ux*push*(i&1?1:-1));a.pushT=time+.6;}
+        else if(!a.fixed&&!a.talk)moveEnt(a,ux*ov,uy*ov);
+        mv=Math.hypot(a.x-ox,a.y-oy);if(ov-mv>.01)moveEnt(P,-ux*(ov-mv),-uy*(ov-mv));}}
+    // Weggeschobene Ladenbesitzer und Posten gehen an ihren Platz zurück
+    if(a.px0!==undefined&&!(a.pushT>time)&&a.fixed&&!(a===Mia.e&&Mia.follow)){const hx=a.px0-a.x,hy=a.py0-a.y,hd=Math.hypot(hx,hy);if(hd<.7){a.x=a.px0;a.y=a.py0;a.px0=undefined;}else{const st=Math.min(hd,24*dt);moveEnt(a,hx/hd*st,hy/hd*st);}}
+    const af=a.fixed||a.talk;
+    for(let j=i+1;j<n;j++){const b=npcs[j];if(b.ko>0)continue;let dx=a.x-b.x;if(dx>R||dx<-R)continue;let dy=a.y-b.y;if(dy>R||dy<-R)continue;let d=dx*dx+dy*dy;if(d>=R*R)continue;
+      if(d<.01){dx=(i&1)?.5:-.5;dy=(j&1)?.5:-.5;}d=Math.hypot(dx,dy);const ov=R-d,ux=dx/d,uy=dy/d,bf=b.fixed||b.talk;a.nbT=b.nbT=time+.45;if(af&&bf)continue;
+      const tx=-uy*.35,ty=ux*.35; // leicht seitlich: wer frontal zusammenstößt, kommt aneinander vorbei
+      if(!af){const w=bf?1:.5,ox=a.x,oy=a.y;moveEnt(a,(ux+tx)*ov*w,(uy+ty)*ov*w);if(a.x===ox&&a.y===oy&&ov>.8)moveEnt(a,-uy*ov,ux*ov);}
+      if(!bf){const w=af?1:.5,ox=b.x,oy=b.y;moveEnt(b,(-ux-tx)*ov*w,(-uy-ty)*ov*w);if(b.x===ox&&b.y===oy&&ov>.8)moveEnt(b,uy*ov,-ux*ov);}}
+    // Wer laufen will, aber im Gedränge nicht vom Fleck kommt, macht einen Schritt zur Seite
+    if(!af){a.sT=(a.sT||0)+dt;if(a.sT>1.1){if(a.moving&&a.nbT>time&&a.sx!==undefined&&Math.hypot(a.x-a.sx,a.y-a.sy)<2.5&&a.state!=='fight'){const g=Math.random()*6.283;a.kx=Math.cos(g)*46;a.ky=Math.sin(g)*46;}a.sx=a.x;a.sy=a.y;a.sT=0;}}}
 }
 function updCar(c,dt){
   if(c.alarm>0){c.alarm-=dt;c.alT=(c.alT||0)-dt;if(c.alT<=0){c.alT=.34;c.alHi=!c.alHi;at(c.x,c.y,()=>tone(c.alHi?1040:780,.2,'square',.05),520);}}
@@ -3635,6 +3649,7 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Kilimanjaro und Alex Comedy','Auf dem Vorplatz des Hauptbahnhofs kocht Maik im Kilimanjaro eritreisch: Zigni, Shiro und Tsebhi Derho. Sein Sohn Alex steht vor seinem Comedy Club in der Innenstadt, zwischen 069 Shop und Fanshop, und hat jedes Mal einen neuen Witz. Eine Karte für die Show kostet 12 € – mit Mia zählt das als gemeinsamer Abend.')
   +c('Polizei unterwegs','Vier Streifenwagen fahren Streife und sehen Straftaten wie ein Polizist zu Fuß. Bei einer Fahndung verlassen sie ihre Route, fahren dir nach und halten in deiner Nähe; zwei bewaffnete Polizisten steigen aus. Danach gehen sie zum Wagen zurück und fahren weiter Streife. Wer in einem gestohlenen Auto fünf Sekunden neben einer Streife bleibt, wird erkannt und gejagt. Das gilt auch für Banden, die Autos knacken, für Taschendiebe und Pöbler. Nach einer Festnahme nennt Wachtmeister Krause den Vorwurf; die Kaution zahlst du bei ihm am Schalter im Präsidium oder später aus der Zelle.')
   +c('Stadtleben','Montag bis Freitag gehen die meisten zur Arbeit: Von halb sieben bis neun und von vier bis halb sieben ist Berufsverkehr mit vollen Gehwegen und mehr Autos, dazwischen sind vor allem Rentner, Touristen, Jogger und ein paar zwielichtige Gestalten unterwegs. Am Wochenende zieht es alle an den Mein, zum Riesenrad, in den Park und zum Public Viewing. Passanten haben verschiedene Persönlichkeiten: Eilige, Ängstliche, Helden, Petzen, Gaffer, Pöbler und Taschendiebe.')
+  +c('Gedränge','Figuren halten Abstand und weichen einander aus. Steht dir jemand im Weg, etwa vor einem Eingang, lauf einfach gegen ihn: Du schiebst ihn langsam zur Seite. Ladenbesitzer gehen danach an ihren Platz zurück.')
   +c('Passanten und HUD','Du kannst jeden ansprechen. HUD-Fenster: Antippen klappt ein Fenster ein oder aus, lange halten und ziehen verschiebt es. Ton, Lautstärke und Tasten stellst du im Reiter Optionen ein.');
 }
 function optHTML(){
@@ -4014,7 +4029,7 @@ function update(dt){
   if(mode==='play')updPlayer(dt);
   pfT-=dt;if(pfT<=0){pfT=.3;field(Math.floor(P.x/T),Math.floor(P.y/T),PF);}
   for(const e of npcs.slice())updNPC(e,dt);
-  separate();for(const c of cars)updCar(c,dt);updBullets(dt);
+  separate(dt);for(const c of cars)updCar(c,dt);updBullets(dt);
   envUpdate(dt);
   if(mode==='play'){updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updMed(dt);updBus(dt);updCrowd(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);
     if(ST.ch===1&&done.m1&&done.m2&&done.m3){ST.ch=2;toast('Die Kaiserin will dich sehen. Es geht um deinen Bruder.',true);phoneIn('Die Kaiserin hat nach dir fragen lassen. Was hast du mit der zu schaffen?');}
@@ -4147,7 +4162,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={get time(){return time;},addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,updMed,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={get time(){return time;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,updMed,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
