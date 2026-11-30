@@ -464,6 +464,15 @@ body.rm *{animation:none !important;transition:none !important}
 .qa .btn.no{background:linear-gradient(180deg,#ff6a6f,#c41c24)!important;color:#fff!important;opacity:1!important}
 #rdo{display:block;max-width:150px;margin-top:3px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;pointer-events:auto;color:#ffe9a8;text-align:left}
 #rdo:hover{filter:brightness(1.25)}
+body.padon #touch{display:none !important}
+body.pad button:focus,body.pad input:focus{outline:3px solid var(--gold);outline-offset:2px}
+body.pad .ch:focus{filter:brightness(1.25);box-shadow:0 0 0 3px var(--gold)}
+body.pad .mmb:focus{transform:translateX(8px);filter:brightness(1.15);outline:3px solid #fff}
+.padleg{display:grid;gap:3px;margin-top:8px;font-size:15px}
+.padleg div{display:flex;justify-content:space-between;gap:12px;padding:3px 8px;border-radius:6px;background:rgba(13,16,23,.55)}
+.padleg span:last-child{text-align:right;white-space:nowrap;color:var(--gold);font-weight:700}
+.pk{display:inline-block;min-width:1.5em;padding:0 5px;margin:0 2px;border:1.5px solid var(--out);border-radius:99px;background:#0d1017;color:var(--gold);text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.slot .n{min-width:14px;width:auto;padding:0 3px}
 </style>
 
 <div id="stage">
@@ -650,7 +659,7 @@ body.rm *{animation:none !important;transition:none !important}
         <button class="mmb" type="button" data-pg="cred"><i>©</i><span>Credits</span></button>
       </nav>
       <section id="mmPanel" class="slab" hidden><div class="mmph"><b id="mmPT"></b><button id="mmBack" class="btn plain" type="button">Zurück</button></div><div id="mmPB"></div></section>
-      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 24</span></footer>
+      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 25</span></footer>
     </div>
   </div>
 
@@ -1337,16 +1346,16 @@ function wander(e,dt,ok,sp){
 
 /* ================= STATE ================= */
 let mode='title',time=0,shake=0,touch=false;
-const ODEF={mute:false,mus:70,sfx:80,shake:true,wfx:true,run:false,hd:!(navigator.deviceMemory&&navigator.deviceMemory<=2),lh:false,big:false,hc:false,rm:false,fl:false,slow:false,txt:0,spd:1,lk:false,keys:{}};
+const ODEF={mute:false,mus:70,sfx:80,shake:true,wfx:true,run:false,hd:!(navigator.deviceMemory&&navigator.deviceMemory<=2),rumble:true,dz:1,padl:0,lh:false,big:false,hc:false,rm:false,fl:false,slow:false,txt:0,spd:1,lk:false,keys:{}};
 let O=Object.assign({},ODEF);try{O=Object.assign(O,JSON.parse(localStorage.getItem('opt069')||'{}'));}catch(e){}
 if(!O.keys||typeof O.keys!=='object')O.keys={};
 const saveO=()=>{try{localStorage.setItem('opt069',JSON.stringify(O));}catch(e){}};Z=O.hd===false?2:4;
 const KDEF={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',hit:'Space',use:'KeyE',veh:'KeyR',w1:'Digit1',w2:'Digit2',w3:'Digit3',w0:'KeyH',kit:'Digit4',pee:'KeyP',phone:'KeyT',menu:'KeyM',mute:'KeyN',radio:'KeyG'};
 const KLAB={radio:'Radiosender wechseln',up:'Hoch',down:'Runter',left:'Links',right:'Rechts',sprint:'Sprinten',hit:'Zuschlagen / Schießen',use:'Reden / Benutzen / Durchsuchen',veh:'Fahrzeug',w1:'Fäuste',w2:'Baseballschläger',w3:'Pistole',w0:'Waffe einstecken',kit:'Verbandskasten',pee:'Pinkeln',phone:'Handy',menu:'Menü',mute:'Ton an / aus'};
 const KALT={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',ShiftRight:'sprint',KeyJ:'hit',KeyF:'use',Enter:'use',Tab:'menu',Escape:'menu'};
-const keyOf=a=>O.keys[a]||KDEF[a];
-function actOf(code){for(const a in KDEF)if(keyOf(a)===code)return a;return KALT[code]||null;}
-const keyName=c=>c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num '+c.slice(6):({Space:'Leertaste',ShiftLeft:'Umschalt',ShiftRight:'Umschalt rechts',ControlLeft:'Strg',ControlRight:'Strg rechts',AltLeft:'Alt',AltRight:'Alt Gr',ArrowUp:'Pfeil hoch',ArrowDown:'Pfeil runter',ArrowLeft:'Pfeil links',ArrowRight:'Pfeil rechts',Enter:'Eingabe',Backspace:'Rücktaste',Comma:',',Period:'.',Minus:'-'}[c]||c);
+const keyOf0=a=>O.keys[a]||KDEF[a];
+function actOf(code){for(const a in KDEF)if(keyOf0(a)===code)return a;return KALT[code]||null;}
+const keyName=c=>c.startsWith('Pad')?c.slice(3):c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num '+c.slice(6):({Space:'Leertaste',ShiftLeft:'Umschalt',ShiftRight:'Umschalt rechts',ControlLeft:'Strg',ControlRight:'Strg rechts',AltLeft:'Alt',AltRight:'Alt Gr',ArrowUp:'Pfeil hoch',ArrowDown:'Pfeil runter',ArrowLeft:'Pfeil links',ArrowRight:'Pfeil rechts',Enter:'Eingabe',Backspace:'Rücktaste',Comma:',',Period:'.',Minus:'-'}[c]||c);
 let rebind=null,boomFx=null,nearBin=null;const scorch=[],SR={bin:null,t:0};
 const NM0=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);let noMotion=NM0;
 const P={x:30.5*T,y:17.3*T,fx:0,fy:1,dir:0,walk:0,hp:100,st:100,money:8320,swing:0,cd:0,inv:0,flash:0,kits:3,sugar:0,isP:true,name:'Alex',sex:0,par:0,hunger:75,fit:50,fitTr:0,idleT:0,starveT:0,veh:null,vx:0,vy:0,air:0,gun:0,wep:3,pee:20,energy:100,wet:0,peeT:0,peeR:0,swT:.34,jab:1,wl:{f:0,b:0,g:0},bottles:0,drunk:0,drinks:[],ibuf:[],atkQ:0,fan:false,jersey:false,shootCd:0,moving:false,tired:false,kx:0,ky:0,calm:0,hitDone:true,
@@ -4713,13 +4722,13 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
 }
 function optHTML(){
   const row=(l,c)=>`<div class="orow"><span>${l}</span>${c}</div>`,tg=(id,on,a,b)=>`<button class="btn plain" type="button" data-o="${id}">${on?(a||'an'):(b||'aus')}</button>`;
-  return `<div class="card"><h3>Ton</h3>${row('Ton',tg('mute',!mute))}${row('Musik',`<input type="range" min="0" max="100" step="5" value="${O.mus}" data-r="mus" aria-label="Musiklautstärke"><em>${O.mus}</em>`)}${row('Effekte',`<input type="range" min="0" max="100" step="5" value="${O.sfx}" data-r="sfx" aria-label="Effektlautstärke"><em>${O.sfx}</em>`)}</div>`
+  return padHTML()+`<div class="card"><h3>Ton</h3>${row('Ton',tg('mute',!mute))}${row('Musik',`<input type="range" min="0" max="100" step="5" value="${O.mus}" data-r="mus" aria-label="Musiklautstärke"><em>${O.mus}</em>`)}${row('Effekte',`<input type="range" min="0" max="100" step="5" value="${O.sfx}" data-r="sfx" aria-label="Effektlautstärke"><em>${O.sfx}</em>`)}</div>`
   +`<div class="card"><h3>Anzeige</h3>${row('Bildschirmwackeln',tg('shake',O.shake))}${row('Grafik',tg('hd',O.hd!==false,'HD · fein','klassisch · sparsam'))}${row('Regen und Schnee',tg('wfx',O.wfx))}${row('HUD-Fenster',`<button class="btn plain" type="button" data-o="hud">zurücksetzen</button>`)}</div>`
   +`<div class="card"><h3>Steuerung</h3>${row('Sprint',tg('run',O.run,'umschalten','halten'))}<p>Tastenbelegung: Feld anklicken, dann die neue Taste drücken. Esc bricht ab. Pfeiltasten, Eingabe und Tab funktionieren zusätzlich immer.</p><div class="kb">${Object.keys(KDEF).map(a=>`<span>${KLAB[a]}</span><button class="btn plain${rebind===a?' wait':''}" type="button" data-k="${a}">${rebind===a?'Taste drücken …':keyName(keyOf(a))}</button>`).join('')}</div><div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-o="keys">Tasten auf Standard</button></div><p>Auf dem Handy: links wischen zum Laufen, rechts die Knöpfe. Der Knopf mit dem Waffennamen wechselt zwischen Fäusten, Schläger und Pistole.</p></div>`;
 }
 function optBind(m){
   m.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.o;if(k==='mute')setMute(!mute);else if(k==='hud'){hudReset();closeMenu();return;}else if(k==='keys')O.keys={};else O[k]=!O[k];if(k==='run')K.sprint=false;if(k==='hd'){hdG.user=true;setHD();}applyA11y();saveO();sfx.ui();optRe();}));
-  m.querySelectorAll('[data-oc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.oc;if(k==='txt')O.txt=((O.txt|0)+1)%3;else if(k==='spd')O.spd=O.spd===.85?.7:O.spd===.7?1:.85;else if(k==='lkeys'){if(O.lk){O.keys={};O.lk=false;}else{O.keys=Object.assign({},LKEYS);O.lk=true;}}applyA11y();saveO();sfx.ui();optRe();}));
+  m.querySelectorAll('[data-oc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.oc;if(k==='dz')O.dz=((O.dz===undefined?1:O.dz)+1)%3;else if(k==='padl'){O.padl=((O.padl|0)+1)%4;padUI();}else if(k==='txt')O.txt=((O.txt|0)+1)%3;else if(k==='spd')O.spd=O.spd===.85?.7:O.spd===.7?1:.85;else if(k==='lkeys'){if(O.lk){O.keys={};O.lk=false;}else{O.keys=Object.assign({},LKEYS);O.lk=true;}}applyA11y();saveO();sfx.ui();optRe();}));
   m.querySelectorAll('[data-r]').forEach(r=>{r.addEventListener('input',()=>{const k=r.dataset.r;O[k]=+r.value;r.nextElementSibling.textContent=r.value;saveO();try{if(k==='mus'&&MU.g)MU.g.gain.value=.55*O.mus/100;if(k==='sfx'&&SG)SG.gain.value=O.sfx/100;}catch(e){}});r.addEventListener('change',()=>sfx.coin());});
   m.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{rebind=b.dataset.k;optRe();}));
 }
@@ -5363,7 +5372,7 @@ function update(dt){
 let last=0;const CAML={x:0,y:0};
 const hdG={n:0,t:0,bad:0,user:false};
 function hdGuard(dt){if(O.hd===false||hdG.user||mode!=='play'||document.hidden)return;hdG.n++;hdG.t+=dt;if(hdG.t>=1){const f=hdG.n/hdG.t;hdG.n=0;hdG.t=0;hdG.bad=f<24?hdG.bad+1:0;if(hdG.bad>=6){O.hd=false;saveO();setHD();banner('Grafik auf „klassisch · sparsam“ gestellt, damit es flüssig läuft. Unter Optionen → Anzeige kannst du HD wieder einschalten.');}}}
-function frame(ts){const dt0=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;hdGuard(dt0);if(mode==='title'&&!$('title').hidden){tsTick();mmFrame(dt0);requestAnimationFrame(frame);return;}const dt=dt0*(mode==='play'?(O.spd||1):1);if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title'||mode==='cc')update(dt);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='range')rgUpdate(dt);if(mode==='home')homeDraw(dt);if(mode==='jail')jailUpdate(dt);if(mode==='cc')tsTick();else{tsStop();musicTick();}render();hud(dt);requestAnimationFrame(frame);}
+function frame(ts){const dt0=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;hdGuard(dt0);padPoll(dt0);if(mode==='title'&&!$('title').hidden){tsTick();mmFrame(dt0);requestAnimationFrame(frame);return;}const dt=dt0*(mode==='play'?(O.spd||1):1);if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title'||mode==='cc')update(dt);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='range')rgUpdate(dt);if(mode==='home')homeDraw(dt);if(mode==='jail')jailUpdate(dt);if(mode==='cc')tsTick();else{tsStop();musicTick();}render();hud(dt);requestAnimationFrame(frame);}
 const SKIN10=['#f8dfc8','#f6d7bd','#f0c9a0','#e3b088','#d09a6a','#b97f52','#96623c','#7d4f30','#5f3a22','#4a2c1a'];
 const HEAD_M=[{hair:'#3a2616',hs:0,beard:2},{hair:'#17130f',hs:0,beard:0},{hair:'#17130f',hs:7,beard:3},{hair:'#6b4423',hs:5,beard:0},{hair:'#b98a4a',hs:0,beard:1},{hair:'#8a8a8f',hs:7,beard:2},{hair:'#17130f',hs:6,beard:2},{hair:'#a23b22',hs:1,beard:0},{hair:'#2a1d14',hs:1,beard:1,glasses:1},{hair:'#17130f',hs:4,beard:0,glasses:2}];
 const HEAD_F=[{hair:'#3a2616',hs:2},{hair:'#17130f',hs:3},{hair:'#b98a4a',hs:2},{hair:'#a23b22',hs:8},{hair:'#17130f',hs:8,glasses:1},{hair:'#6b4423',hs:4},{hair:'#d9bb7a',hs:3},{hair:'#17130f',hs:5},{hair:'#c0508f',hs:2},{hair:'#8a8a8f',hs:3,glasses:1}];
@@ -5396,7 +5405,7 @@ function startGame(){if(mode!=='title'&&mode!=='cc')return;audioOn();$('title').
 /* ================= INPUT ================= */
 window.addEventListener('keydown',e=>{
   if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')){if(e.code==='Enter'&&mode==='cc')ccNext();return;}
-  if(rebind){e.preventDefault();if(e.code!=='Escape'){const old=keyOf(rebind);for(const a in KDEF)if(a!==rebind&&keyOf(a)===e.code)O.keys[a]=old;O.keys[rebind]=e.code;saveO();}rebind=null;optRe();return;}
+  if(rebind){e.preventDefault();if(e.code!=='Escape'){const old=keyOf0(rebind);for(const a in KDEF)if(a!==rebind&&keyOf0(a)===e.code)O.keys[a]=old;O.keys[rebind]=e.code;saveO();}rebind=null;optRe();return;}
   const a=actOf(e.code);
   if(a==='up'||a==='down'||a==='left'||a==='right'){K[a]=true;e.preventDefault();}
   else if(a==='sprint'){if(O.run){if(!e.repeat)K.sprint=!K.sprint;}else K.sprint=true;}
@@ -5673,10 +5682,11 @@ function mmPage(id){MM.page=id;const p=$('mmPanel'),b=$('mmPB');document.querySe
 function mmHelp(){return `<div class="card"><h3>Worum es geht</h3><p>Drei Banden, eine Freundin, ein Baseballschläger. Hol dir Aufträge bei den gelben Ausrufezeichen, verdien Geld, such dir eine Wohnung – und leg dich nicht mit jedem an.</p></div>
 <div class="card"><h3>Tastatur und Maus</h3><dl class="keys"><dt>W A S D / Pfeile</dt><dd>Laufen · Umschalt = Sprint</dd><dt>Leertaste / Klick</dt><dd>Zuschlagen oder schießen</dd><dt>1 · 2 · 3 · H</dt><dd>Fäuste · Schläger · Pistole · wegstecken</dd><dt>E · R</dt><dd>Reden, benutzen · Fahrrad oder Auto</dd><dt>4 · P · T</dt><dd>Verbandskasten · Pinkeln · Handy</dd><dt>M · Q / E</dt><dd>Menü · Reiter wechseln</dd></dl><p>Alle Tasten kannst du unter Einstellungen neu belegen.</p></div>
 <div class="card"><h3>Handy und Tablet</h3><p>Links wischen zum Laufen, rechts die Knöpfe. Oben links liegen Karte, Aufträge, Handy und Menü – je ein Tipp. Für Linkshänder lässt sich die Anordnung unter Barrierefreiheit spiegeln.</p></div>
+<div class="card"><h3>Controller</h3><p>Einfach anschließen und einen Knopf drücken: Das Spiel erkennt ihn von selbst, zeigt überall die Controller-Knöpfe an und blendet auf dem Handy die Bildschirmknöpfe aus. Greifst du wieder zu Tastatur oder Bildschirm, stellt es zurück. Die Belegung steht unter Einstellungen.</p></div>
 <div class="card"><h3>Im Hauptmenü</h3><p>Pfeiltasten oder Tab wählen, Eingabe bestätigt, Esc geht zurück. Ein Tipp in den Himmel zündet Feuerwerk, ein Tipp auf den Platz lässt die Leute springen, der Zeiger führt den Suchscheinwerfer.</p></div>`;}
 function mmExtra(){const d=loadData();return `<div class="card"><h3>Titelsong „Stadtgeläut 069“</h3><p>Eigene Komposition, live im Browser erzeugt: Acid-Bass und Viertel-Kick aus dem Techno-Keller, breite Trance-Akkorde, tiefer 808-Bass mit Trap-Hi-Hats, dazu Kirchenglocken, eine Jazz-Posaune und ein Wirtshaus-Akkordeon.</p><div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="re">Von vorn</button><button class="btn plain" type="button" data-x="fw">Feuerwerk</button><button class="btn plain" type="button" data-x="tr">Zug rufen</button><button class="btn plain" type="button" data-x="he">Hubschrauber</button></div></div>
-<div class="card"><h3>Neu in Version 24</h3><p>Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
-<div class="card"><h3>Spielstand</h3><p>${d?`Gespeichert: ${esc(d.P.name||'Alex')} · Tag ${d.env[0]-(d.d0||0)+1} · ${Math.round(d.P.money)} €. Der Stand liegt nur in diesem Browser.`:'Noch kein Spielstand in diesem Browser.'}</p>${d?'<div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="del">Spielstand löschen</button></div>':''}</div>`;}
+<div class="card"><h3>Neu in Version 25</h3><p>Vollständige Controller-Steuerung mit automatischer Erkennung · Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
+<div class="card"><h3>Spielstand</h3><p>${d?`Gespeichert: ${escH(d.P.name||'Alex')} · Tag ${d.env[0]-(d.d0||0)+1} · ${Math.round(d.P.money)} €. Der Stand liegt nur in diesem Browser.`:'Noch kein Spielstand in diesem Browser.'}</p>${d?'<div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="del">Spielstand löschen</button></div>':''}</div>`;}
 function mmExtraBind(b){b.querySelectorAll('[data-x]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.x;mmWake();
   if(k==='re'){TS.audio=null;}else if(k==='fw'){for(let i=0;i<7;i++)mmFire(.1+i*.14,.1+Math.random()*.3);}else if(k==='tr')MM.train=0;else if(k==='he')MM.heli=0;
   else if(k==='del'){if(!x.dataset.sure){x.dataset.sure='1';x.textContent='Wirklich löschen? Das lässt sich nicht zurückholen';return;}try{localStorage.removeItem(SAVEK);}catch(e){}$('cont').hidden=true;$('start').classList.add('solo');$('start').textContent='Neues Spiel';delete $('start').dataset.sure;mmPage('extra');}}));}
@@ -5684,7 +5694,7 @@ function credHTML(){const R=['Idee und Game Direction','Game Design und Balancin
   return `<div class="cred"><h2>069 CITY™</h2><h3>Ein Spiel von</h3><div class="lead">Eyüp Zengin</div><h3>Lead in allen Bereichen</h3><ul>${R.map(r=>`<li><b>${r}</b>Eyüp Zengin</li>`).join('')}</ul>
 <div class="ai"><b>Hinweis zum Einsatz von KI:</b> Bei der Erstellung dieses Spiels wurde Künstliche Intelligenz eingesetzt – für Programmcode, Grafik, Animation, Texte und Musik. Idee, Vorgaben, Auswahl und Abnahme lagen bei Eyüp Zengin.</div>
 <p><small>Musik: eigene Kompositionen, im Browser erzeugt, ohne Samples. Schriften: Barlow Semi Condensed und Bungee (SIL Open Font License).<br>069 City ist eine Parodie. Orte, Personen, Banden, Läden und Marken im Spiel sind frei erfunden.</small></p>
-<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 24</p></div>`;}
+<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 25</p></div>`;}
 function mmKey(e){
   const bs=[...document.querySelectorAll('#mmNav .mmb')].filter(b=>!b.hidden),i=bs.indexOf(document.activeElement);
   if(e.code==='Escape'){if(MM.page){mmPage(null);e.preventDefault();}return;}
@@ -6002,6 +6012,85 @@ function mmSay(dt,g,s,VW){
     g.fillStyle='#14161b';lines.forEach((l,i)=>g.fillText(l,x,y+5.1+i*6.2));g.globalAlpha=1;}
   g.textAlign='left';g.textBaseline='alphabetic';
 }
+/* ================= V25: CONTROLLER (automatische Erkennung, Anzeige wechselt mit dem Eingabegerät) ================= */
+const PAD={prev:[],id:'',type:0,navT:0,navK:'',joy:false,syn:false,dead:false,sh:0,told:false,ui:0};let INP='kb';const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PADN=[['Ⓐ','Ⓑ','Ⓧ','Ⓨ','LB','RB','LT','RT','Ansicht','Menü','L3','R3','↑','↓','←','→'],['✕','○','□','△','L1','R1','L2','R2','Share','Options','L3','R3','↑','↓','←','→'],['B','A','Y','X','L','R','ZL','ZR','−','+','L3','R3','↑','↓','←','→']];
+const PADB={use:0,sprint:1,hit:2,veh:3,kit:4,radio:5,phone:8,menu:9,pee:10,w1:12,w3:13,w0:14,w2:15};
+const padSet=()=>O.padl?O.padl-1:PAD.type,padLab=i=>PADN[padSet()][i]+(i>=12?' Steuerkreuz':'');
+const keyOf=a=>INP==='pad'?(PADB[a]!==undefined?'Pad'+PADN[padSet()][PADB[a]]:(a==='up'||a==='down'||a==='left'||a==='right')?'Padlinker Stick':keyOf0(a)):keyOf0(a);
+function padSend(code,down,key){PAD.syn=true;try{window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:key||'',bubbles:true,cancelable:true}));}catch(e){}PAD.syn=false;}
+function setInp(m){
+  if(INP===m)return;const was=INP;INP=m;const b=document.body.classList;b.toggle('pad',m==='pad');b.toggle('padon',m==='pad');
+  if(m==='pad'){touch=false;if(!PAD.told){PAD.told=true;if(mode==='play')toast('Controller erkannt. Alle Anzeigen zeigen jetzt die Controller-Knöpfe. Die Belegung steht im Menü unter Optionen.');}}
+  else{if(b.contains('touch'))touch=true;if(PAD.joy){joy.x=joy.y=0;PAD.joy=false;}if(was==='pad'){K.hit=false;if(!O.run)K.sprint=false;}}
+  padUI();
+}
+function padUI(){
+  const pad=INP==='pad',set=(id,a)=>{const e=$(id);if(e)e.textContent=keyName(keyOf(a));};set('n1','w1');set('n2','w2');set('n3','w3');set('n4','kit');
+  document.querySelectorAll('#bc .key').forEach((e,i)=>{e.textContent=pad?PADN[padSet()][i?5:4]:(i?'E':'Q');});const mk=document.querySelector('.mhead .key');if(mk)mk.textContent=pad?PADN[padSet()][4]+' ◂ Reiter ▸ '+PADN[padSet()][5]:'Q ◂ Reiter ▸ E';
+}
+function padHTML(){
+  const L=i=>`<b class="pk">${PADN[padSet()][i]}</b>`,row=(a,b)=>`<div><span>${a}</span><span>${b}</span></div>`,on=!!PAD.id;
+  return `<div class="card"><h3>Controller</h3><p>${on?'Erkannt: '+escH(PAD.id.replace(/\s*\(.*$/,'').slice(0,44))+'. Das Spiel wechselt von selbst zwischen Controller, Tastatur und Touch – je nachdem, was du gerade benutzt.':'Kein Controller erkannt. Schließ einen an und drück einen Knopf – das Spiel stellt sich von selbst um. Auf dem Handy verschwinden dann die Bildschirmknöpfe, bis du wieder tippst.'}</p>
+<div class="orow"><span>Vibration<small>Bei Treffern und Unfällen, wenn Controller und Browser es können.</small></span><button class="btn plain" type="button" data-o="rumble" aria-pressed="${O.rumble!==false}">${O.rumble!==false?'an':'aus'}</button></div>
+<div class="orow"><span>Totzone der Sticks<small>Größer stellen, wenn die Figur von allein läuft.</small></span><button class="btn plain" type="button" data-oc="dz">${['klein','normal','groß'][O.dz===undefined?1:O.dz]}</button></div>
+<div class="orow"><span>Knopfsymbole<small>Automatisch nach Controller-Typ oder fest.</small></span><button class="btn plain" type="button" data-oc="padl">${['automatisch','A B X Y','✕ ○ □ △','B A Y X'][O.padl|0]}</button></div>
+<div class="padleg">${row('Laufen, Fahren, Zielen','linker Stick')}${row('Ansprechen, Benutzen, Bestätigen',L(0))}${row('Zuschlagen, Schießen',L(2)+' oder '+L(7))}${row('Sprinten · im Menü: Zurück',L(1)+' oder '+L(6))}${row('Fahrzeug, auch fahrende Autos',L(3))}${row('Fäuste · Schläger · Pistole · wegstecken','Steuerkreuz '+L(12)+L(15)+L(13)+L(14))}${row('Verbandskasten',L(4))}${row('Radiosender wechseln',L(5))}${row('Handy',L(8))}${row('Menü öffnen und schließen',L(9))}${row('Pinkeln',L(10))}${row('Waffe wegstecken',L(11))}${row('In Menüs: wählen · Reiter wechseln · scrollen','Steuerkreuz oder Stick · '+L(4)+L(5)+' · rechter Stick')}</div></div>`;
+}
+function padRoot(){const ov=[...document.querySelectorAll('.overlay')].filter(o=>!o.hidden&&o.id!=='fade'&&o.id!=='dialog');const d=$('dialog');if(d&&!d.hidden)return d;return ov[ov.length-1]||null;}
+function padCand(root){return [...root.querySelectorAll('button:not([disabled]),input[type=range],select')].filter(e=>{if(e.offsetParent===null||e.closest('[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2;});}
+function padNav(dx,dy){
+  const root=padRoot();if(!root)return;const c=padCand(root);if(!c.length)return;let cur=document.activeElement;if(c.indexOf(cur)<0)cur=null;
+  if(cur&&cur.tagName==='INPUT'&&dx){const st=+(cur.step||1)*(+(cur.max||100)-+(cur.min||0)>40?5:1);cur.value=clamp(+cur.value+dx*st,+(cur.min||0),+(cur.max||100));cur.dispatchEvent(new Event('input',{bubbles:true}));cur.dispatchEvent(new Event('change',{bubbles:true}));return;}
+  let best=null;if(!cur)best=root.querySelector('.ch:not([disabled])')||(mode==='menu'&&(c.find(e=>e.closest('#mbody'))||c.find(e=>e.classList.contains('on'))))||c.find(e=>e.classList.contains('pri')||(e.classList.contains('btn')&&!e.classList.contains('plain')))||c[0];
+  else{const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let bs=1e9;for(const e of c){if(e===cur)continue;const q=e.getBoundingClientRect(),ex=clamp(cx,q.left+4,q.right-4),ey=clamp(cy,q.top+4,q.bottom-4),ox=ex-cx,oy=ey-cy,al=ox*dx+oy*dy,pe=Math.abs(ox*dy)+Math.abs(oy*dx);if(al<6)continue;const sc=al+pe*2.6;if(sc<bs){bs=sc;best=e;}}}
+  if(best){try{best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}sfx.ui();}
+}
+function padOK(){const root=padRoot();if(!root)return;const c=padCand(root);let cur=document.activeElement;if(c.indexOf(cur)<0){padNav(0,1);cur=document.activeElement;if(c.indexOf(cur)<0)return;if(mode!=='dialog'&&mode!=='title')return;}let sel=cur.id?'#'+cur.id:null;if(!sel)for(const k in cur.dataset){sel=`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${cur.dataset[k]}"]`;break;}cur.click();if(sel&&!document.body.contains(cur)){try{const r2=padRoot(),n=r2&&r2.querySelector(sel);if(n)n.focus({preventScroll:true});}catch(e){}}}
+function padScroll(v,dt){const root=padRoot();if(!root||Math.abs(v)<.01)return;let e=document.activeElement&&root.contains(document.activeElement)?document.activeElement:null;while(e&&e!==root){if(e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY))break;e=e.parentElement;}
+  if(!e||e===root)e=[...root.querySelectorAll('#mbody,#mmPB,#dText,.mgp,.dlg,#lexB')].find(q=>q.scrollHeight>q.clientHeight+4)||null;if(e)e.scrollTop+=v*700*dt;}
+function padPoll(dt){
+  if(PAD.dead)return;let gp=null;try{const l=navigator.getGamepads?navigator.getGamepads():[];for(const g of l)if(g&&g.connected&&g.buttons&&g.buttons.length>=10&&(!gp||g.mapping==='standard'&&gp.mapping!=='standard'))gp=g;}catch(e){PAD.dead=true;return;}
+  if(!gp){if(PAD.id){PAD.id='';PAD.prev=[];if(INP==='pad')setInp(document.body.classList.contains('touch')?'touch':'kb');}return;}
+  if(PAD.id!==gp.id){PAD.id=gp.id;PAD.type=/054c|dualshock|dualsense|playstation|^wireless controller/i.test(gp.id)?1:/057e|nintendo|pro controller|joy-con/i.test(gp.id)?2:0;}
+  const B=i=>{const q=gp.buttons[i];return !!q&&(q.pressed||q.value>.5);},now=[];for(let i=0;i<16;i++)now[i]=B(i);
+  const dz=[.1,.18,.3][O.dz===undefined?1:O.dz],ax=(i,j)=>{const x=gp.axes[i]||0,y=gp.axes[j]||0,m=Math.hypot(x,y);if(m<dz)return [0,0,0];const k=Math.min(1,(m-dz)/(1-dz))/m;return [x*k,y*k,Math.min(1,(m-dz)/(1-dz))];},ls=ax(0,1),rs=ax(2,3);
+  const pr=i=>now[i]&&!PAD.prev[i],rl=i=>!now[i]&&PAD.prev[i],any=now.some((v,i)=>v&&!PAD.prev[i])||ls[2]>.25||rs[2]>.25;
+  if(INP!=='pad'){if(any&&PAD.prev.length){setInp('pad');PAD.prev=now;}else PAD.prev=now;return;}
+  const key=(i,code,k2)=>{if(pr(i))padSend(code,true,k2);if(rl(i))padSend(code,false,k2);},act=(i,a)=>key(i,keyOf0(a));
+  if(rebind){if(pr(1)||pr(9))padSend('Escape',true);PAD.prev=now;return;}
+  if(mode==='play'){
+    joy.x=ls[0];joy.y=ls[1];PAD.joy=true;
+    if(PK.on&&pr(1))padSend('Escape',true);else{act(1,'sprint');act(6,'sprint');}
+    act(0,'use');act(2,'hit');act(7,'hit');act(3,'veh');act(4,'kit');act(5,'radio');act(8,'phone');act(9,'menu');act(10,'pee');act(11,'w0');act(12,'w1');act(15,'w2');act(13,'w3');act(14,'w0');
+  }else if(mode==='range'){
+    joy.x=clamp(ls[0]+rs[0],-1,1);joy.y=clamp(ls[1]+rs[1],-1,1);PAD.joy=true;act(2,'hit');act(7,'hit');act(0,'hit');if(pr(1)||pr(9))padSend('Escape',true);
+  }else{
+    if(PAD.joy){joy.x=joy.y=0;PAD.joy=false;}
+    const ex=mode==='jail'&&JL.ui==='ex',mg=mode==='mini'&&MG.state==='run';
+    if(mg){if(ls[2]>.45){const r=mgC.getBoundingClientRect();mgPtr({clientX:r.left+(ls[0]*40+88)/176*r.width,clientY:r.top+(ls[1]*40+70)/132*r.height});}else MG.lastA=null;if(pr(1)||pr(9))padSend('Escape',true);}
+    else if(ex){key(0,'Space',' ');key(2,'Space',' ');key(4,'ArrowLeft');key(14,'ArrowLeft');key(5,'ArrowRight');key(15,'ArrowRight');if(pr(1)||pr(9))padSend('Escape',true);}
+    else{
+      let dx=(now[15]?1:0)-(now[14]?1:0),dy=(now[13]?1:0)-(now[12]?1:0);if(!dx&&!dy&&ls[2]>.55){if(Math.abs(ls[0])>Math.abs(ls[1]))dx=Math.sign(ls[0]);else dy=Math.sign(ls[1]);}
+      const k=dx+','+dy;if(dx||dy){if(k!==PAD.navK){PAD.navK=k;PAD.navT=.34;padNav(dx,dy);}else{PAD.navT-=dt;if(PAD.navT<=0){PAD.navT=.13;padNav(dx,dy);}}}else PAD.navK='';
+      padScroll(rs[1],dt);
+      if(pr(0)){if(mode==='mini'||mode==='range')padSend('Enter',true);else padOK();}
+      if(pr(1))padSend('Escape',true);
+      if(mode==='menu'){if(pr(4))padSend('KeyQ',true);if(pr(5))padSend('KeyE',true);if(pr(9))padSend('Escape',true);}
+      else if(mode==='title'){if(pr(9))padOK();}
+      else if(mode==='dialog'){if(pr(3)&&D&&D.choices.length)padSend('Escape',true);}
+      const root=padRoot();if(root&&mode!=='title'){const c=padCand(root);if(c.length&&c.indexOf(document.activeElement)<0)padNav(0,1);}
+    }
+  }
+  /* Vibration, wenn das Bild wackelt (Treffer, Unfälle, Explosionen) */
+  if(O.rumble!==false&&shake>PAD.sh+1.5&&mode==='play'){try{const v=gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:Math.min(420,110+shake*30),strongMagnitude:Math.min(1,.3+shake*.08),weakMagnitude:Math.min(1,.4+shake*.06)});}catch(e){}}
+  PAD.sh=shake;PAD.prev=now;
+  PAD.ui-=dt;if(PAD.ui<=0){PAD.ui=1;padUI();}
+}
+window.addEventListener('keydown',e=>{if(!PAD.syn&&e.isTrusted)setInp('kb');},true);
+window.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setInp('touch');else if(e.pointerType==='mouse'&&e.isTrusted)setInp('kb');},true);
+window.addEventListener('touchstart',()=>setInp('touch'),{passive:true,capture:true});
+window.addEventListener('gamepaddisconnected',()=>{PAD.prev=[];});
 function boot(d){
   prerender();populate();icons();menuExtras();applyA11y();try{document.fonts.load('700 12px "Barlow Semi Condensed"').then(()=>{chunks.clear();});}catch(e){}drawFace($('pP'),P.look);drawFace($('pM'),Mia.e.look);resize();
   if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)setTouch();
@@ -6014,7 +6103,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={PAD,padPoll,setInp,get INP(){return INP;},get touch(){return touch;},radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 
