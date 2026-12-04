@@ -94,6 +94,24 @@ oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven
   Link). Links innerhalb der Website öffnen die Startseite weiterhin, ebenso `soulven.com/?choose`.
 - Dieser Eintrag gehört in die Datenschutzerklärung. Mit `false` ist die Funktion aus.
 
+## Bilderwechsel (Privatkunden-Seite)
+
+Das Modul „Im Fokus“ und die Karten unter „Showcases & Spiele“ zeigen mehrere Bilder im Wechsel, mit Punkten
+und einer Pause-Taste auf dem Bild.
+- `slides` nennt Bilder aus `images` (in dieser Reihenfolge). `slidesFolder` nennt zusätzlich einen Ordner:
+  Jede JPG- oder PNG-Datei darin kommt automatisch dazu, sortiert nach Dateiname. Breite und Höhe liest das
+  Build-Skript selbst aus. Neue Bilder also nur in den Ordner legen (`images/games/my-dear-emma/`,
+  `images/games/persevera/`, `images/games/absinth/`) und `node build.mjs` ausführen.
+- Dateien, die nur auf `.jpg` umbenannt wurden (AVIF, WebP), meldet das Skript als Problem.
+- Im Fokus wechselt alle 5 Sekunden. Die Showcase-Karten wechseln nacheinander, alle 4 Sekunden eine
+  (`data-slideshow-interval` in `templates/consumer.html`). Karten mit nur einem Bild bleiben stehen.
+- Der Wechsel pausiert, solange die Maus auf dem Bild liegt, und startet bei „Bewegung reduzieren“ gar nicht.
+- Die Beschriftungen der Punkte stehen in `shared.slideshow`.
+
+Das Modul „Ausgewählte Arbeiten“ der Geschäftskunden-Seite ist derzeit ausgebaut. Seine Texte stehen weiter in
+`pages.business.references`; angezeigt werden sie erst wieder, wenn der Abschnitt in `templates/business.html`
+zurückkommt.
+
 ## Formular „Angebot anfragen“ und „Termin buchen“
 
 Beides sendet nichts an einen Server und speichert nichts. Das Formular auf der Geschäftskunden-Seite schreibt die

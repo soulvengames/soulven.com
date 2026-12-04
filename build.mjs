@@ -13,7 +13,7 @@
    Do not edit them by hand: change content/site.json or a template instead
    and run this script again.
    ========================================================================== */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -103,6 +103,47 @@ function icon(name, where) {
     }
   }
   return iconCache[name];
+}
+
+/** Width and height of a JPEG or PNG file, read from its first bytes (no packages needed).
+    Returns null for anything else, for example an AVIF or WebP file that was only renamed to .jpg. */
+function imageSize(file) {
+  const data = readFileSync(file);
+  if (data.length > 24 && data.readUInt32BE(0) === 0x89504e47) return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+  if (data.length > 4 && data[0] === 0xff && data[1] === 0xd8) {
+    let at = 2;
+    while (at + 9 < data.length) {
+      if (data[at] !== 0xff) { at += 1; continue; }
+      const marker = data[at + 1];
+      if (marker === 0xff) { at += 1; continue; }
+      if ((marker >= 0xd0 && marker <= 0xd9) || marker === 0x01) { at += 2; continue; }
+      const size = data.readUInt16BE(at + 2);
+      /* the "start of frame" blocks carry the picture size */
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { width: data.readUInt16BE(at + 7), height: data.readUInt16BE(at + 5) };
+      }
+      at += 2 + size;
+    }
+  }
+  return null;
+}
+
+/** The pictures of a folder (JPEG and PNG, sorted by file name) with their sizes. A folder that does
+    not exist yet simply has no pictures. */
+const folderCache = {};
+function picturesIn(folder, where) {
+  if (folderCache[folder]) return folderCache[folder];
+  const dir = join(ROOT, folder);
+  const list = [];
+  if (existsSync(dir)) {
+    const names = readdirSync(dir).filter((n) => /\.(jpe?g|png)$/i.test(n)).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
+    for (const name of names) {
+      const size = imageSize(join(dir, name));
+      if (!size) { problems.push(`"${folder}/${name}" is not a real JPEG or PNG file (${where})`); continue; }
+      list.push({ file: `${folder.replace(/\/+$/, '')}/${name}`, ...size });
+    }
+  }
+  return (folderCache[folder] = list);
 }
 
 /** Picks the language of a text. A plain string is the same in every language. */
@@ -213,6 +254,31 @@ class Page {
     return `<img src="${this.root}${img.file}" width="${img.width}" height="${img.height}" alt="${this.plain(img.alt ?? '')}"${extra}>`;
   }
 
+  /** The pictures of a slideshow: "slides" (names from "images") followed by every picture found in
+      "slidesFolder". The first picture is written into the page; the others are listed in data-slides
+      and only loaded by the script shortly before they are shown. */
+  slides(spec) {
+    const name = this.text(spec.name ?? spec.title ?? '');
+    const list = [];
+    for (const key of spec.slides ?? []) {
+      const img = images[key];
+      if (!img) { problems.push(`Unknown image "${key}" (${this.where})`); continue; }
+      const size = img.width && img.height ? img : imageSize(join(ROOT, img.file));
+      if (!size) { problems.push(`Image "${key}" needs "width" and "height" (${this.where})`); continue; }
+      list.push({ src: this.root + img.file, w: size.width, h: size.height, alt: this.text(img.alt ?? '') });
+    }
+    if (spec.slidesFolder) {
+      const label = this.text(shared.slideshow.screenshotAlt);
+      picturesIn(spec.slidesFolder, this.where).forEach((p, i) => {
+        list.push({ src: this.root + p.file, w: p.width, h: p.height, alt: label.replace('{name}', name).replace('{n}', i + 1) });
+      });
+    }
+    if (!list.length) { problems.push(`Slideshow without pictures (${this.where})`); return ''; }
+    const [first, ...rest] = list;
+    const more = rest.length ? ` data-slides="${escAttr(JSON.stringify(rest))}"` : '';
+    return `<img class="is-active" src="${first.src}" width="${first.w}" height="${first.h}" alt="${escAttr(first.alt)}" loading="lazy"${more}>`;
+  }
+
   /** The cover of an article card: its photo ("image" in the article) or, without one, the drawn cover.
       "imageFocus" (left, right, top, bottom) says which part stays visible when the photo is cropped to 16:9. */
   articleCover(article) {
@@ -309,6 +375,7 @@ class Page {
         case 'hrefOf': return escAttr(this.href(lookup(arg, scope, this.where) ?? '#'));
         case 'ext': return this.isExternal(lookup(arg, scope, this.where) ?? '') ? ' target="_blank" rel="noopener"' : '';
         case 'setBranch': return FEATURES.rememberBranch ? ` data-set-branch="${arg}"` : '';
+        case 'slides': return this.slides(lookup(arg, scope, this.where) ?? {});
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);
         case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
@@ -339,6 +406,8 @@ class Page {
     };
     return {
       quest,
+      slides: { nav: t(shared.slideshow.navLabel), slide: t(shared.slideshow.slide), pause: t(shared.slideshow.pause), play: t(shared.slideshow.play),
+        pauseIcon: icon('pause', 'slideshow'), playIcon: icon('play', 'slideshow') },
       consentLabel: t(c.label), consentTitle: t(c.title), consentIcon: icon('cookie', 'cookie banner'), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
       months: pick(d.monthsShort, this.lang), fullMonths: pick(d.months, this.lang), daySuffix: t(d.dayOfMonthSuffix),
       released: t(d.releaseStatus.released), inDev: t(d.releaseStatus.inDevelopment),

@@ -188,6 +188,15 @@
         "de": "ABSINTH: ein schwach beleuchteter Raum, gesehen durch die Anzeige eines Camcorders"
       }
     },
+    "absinthCorridor": {
+      "file": "images/absinth-game_gameplay4.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": {
+        "en": "ABSINTH: a figure in a corridor bathed in red light",
+        "de": "ABSINTH: eine Gestalt in einem rot ausgeleuchteten Flur"
+      }
+    },
     "absinthIcon": {
       "file": "images/absinth-gameicon.jpg",
       "width": 400,
@@ -589,10 +598,6 @@
               "to": "#services"
             },
             {
-              "label": { "en": "Projects", "de": "Projekte" },
-              "to": "#references"
-            },
-            {
               "label": { "en": "Process", "de": "Ablauf" },
               "to": "#process"
             },
@@ -698,10 +703,6 @@
             {
               "label": { "en": "Services", "de": "Leistungen" },
               "to": "page:business#services"
-            },
-            {
-              "label": { "en": "Projects", "de": "Projekte" },
-              "to": "page:business#references"
             },
             {
               "label": { "en": "Process", "de": "Ablauf" },
@@ -1067,6 +1068,13 @@
       "readMore": { "en": "Read more", "de": "Weiterlesen" },
       "previous": { "en": "Previous articles", "de": "Vorherige Artikel" },
       "next": { "en": "Next articles", "de": "Nächste Artikel" }
+    },
+    "slideshow": {
+      "navLabel": { "en": "Choose a picture", "de": "Bild auswählen" },
+      "slide": { "en": "Picture {n} of {total}", "de": "Bild {n} von {total}" },
+      "pause": { "en": "Pause the automatic change of pictures", "de": "Automatischen Bildwechsel anhalten" },
+      "play": { "en": "Resume the automatic change of pictures", "de": "Automatischen Bildwechsel fortsetzen" },
+      "screenshotAlt": { "en": "{name}: screenshot {n}", "de": "{name}: Screenshot {n}" }
     },
     "network": {
       "eyebrow": { "en": "Network & location", "de": "Netzwerk & Standort" },
@@ -1711,7 +1719,9 @@
         "teaserLinkTitle": {
           "en": "Watch the My Dear Emma teaser on YouTube (external link)",
           "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
-        }
+        },
+        "slides": ["myDearEmmaWide", "myDearEmmaGameplay", "heroSlideBeach"],
+        "slidesFolder": "images/games/my-dear-emma"
       },
       "showcases": {
         "eyebrow": "Portfolio",
@@ -1724,7 +1734,7 @@
         "items": [
           {
             "name": "My Dear Emma",
-            "image": "heroSlideForest",
+            "slides": ["heroSlideForest", "heroSlideNotebook"],
             "statusId": "mde-release-status",
             "status": { "en": "Release in 2027", "de": "Release 2027" },
             "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
@@ -1747,7 +1757,8 @@
           },
           {
             "name": "PERSEVERA PT",
-            "image": "perseveraScene",
+            "slides": ["perseveraScene"],
+            "slidesFolder": "images/games/persevera",
             "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
             "tags": [
               { "en": "Psychological Thriller", "de": "Psychothriller" },
@@ -1773,7 +1784,8 @@
           },
           {
             "name": "ABSINTH: Episode 1",
-            "image": "absinthScene",
+            "slides": ["absinthScene", "absinthCorridor"],
+            "slidesFolder": "images/games/absinth",
             "status": { "en": "Available", "de": "Verfügbar" },
             "tags": [
               { "en": "Horror Adventure", "de": "Horror-Adventure" },
@@ -1799,18 +1811,9 @@
           }
         ]
       },
-      "customSolution": {
-        "eyebrow": { "en": "Business customers", "de": "Geschäftskunden" },
-        "title": { "en": "Need a Custom Solution?", "de": "Sie brauchen eine individuelle Lösung?" },
-        "text": {
-          "en": "We help companies create immersive 3D experiences, XR applications, serious games and gamification. Book our experts for your project.",
-          "de": "Wir unterstützen Unternehmen bei immersiven 3D-Erlebnissen, XR-Anwendungen, Serious Games und Gamification. Buchen Sie unsere Experten für Ihr Projekt."
-        },
-        "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
-      },
       "community": {
         "eyebrow": "Social Hub",
-        "title": { "en": "Follow Our Journey", "de": "Begleite unsere Reise" },
+        "title": { "en": "Follow Our Journey", "de": "Begleite uns auf unserer Reise" },
         "text": {
           "en": "Stay connected with our latest updates, behind-the-scenes moments, and community highlights across all our platforms.",
           "de": "Bleib auf dem Laufenden: Updates, Blicke hinter die Kulissen und Community-Highlights auf all unseren Kanälen."
@@ -3677,7 +3680,7 @@
         "label": "Soulven Community",
         "title": {
           "en": "Join our journey and help My Dear Emma grow.",
-          "de": "Begleite unsere Reise und hilf My Dear Emma zu wachsen."
+          "de": "Begleite uns auf unserer Reise und hilf My Dear Emma zu wachsen."
         },
         "lead": {
           "en": "Get closer to our projects, meet the team and support our upcoming narrative adventure directly on Steam.",

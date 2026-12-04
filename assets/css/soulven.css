@@ -512,13 +512,34 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .feature__media { display: block; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-2); box-shadow: var(--shadow); }
 .feature__media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .feature__body h2 { margin-bottom: 16px; }
+
+/* Slideshow: the pictures lie on top of each other, the active one fades in above the one before.
+   The dots and the pause button are added by the script (soulven.js, initSlideshows). */
+.slideshow { position: relative; }
+.slideshow__slides { position: relative; display: block; overflow: hidden; }
+.slideshow__slides img { display: block; opacity: 0; transition: opacity .8s ease; }
+.slideshow__slides img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.slideshow__slides img.is-active { opacity: 1; z-index: 2; }
+.slideshow__slides img.is-leaving { opacity: 1; z-index: 1; transition: none; }
+.slideshow:not(.has-slides) .slideshow__slides img { opacity: 1; }
+.slideshow__nav { position: absolute; left: 50%; bottom: 10px; z-index: 3; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: calc(100% - 20px); padding: 2px 6px; border-radius: 16px; background: #171717b8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.slideshow__dot, .slideshow__toggle { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.slideshow__dot::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #ffffff73; transition: width var(--t-base) var(--ease), background-color var(--t-fast) var(--ease); }
+.slideshow__dot:hover::before { background: #fff; }
+.slideshow__dot[aria-current="true"] { width: 34px; }
+.slideshow__dot[aria-current="true"]::before { width: 22px; background: #fff; }
+.slideshow__toggle { margin-left: 4px; opacity: 0.8; }
+.slideshow__toggle:hover { opacity: 1; }
+.slideshow__toggle .icon { width: 12px; height: 12px; stroke-width: 2.5; }
+.slideshow__dot:focus-visible, .slideshow__toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
 .feature__body p:not(.eyebrow) { color: var(--muted); }
 @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } }
 
 .game-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .game-card__media { position: relative; overflow: hidden; }
 .game-card__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.game-card__media .badge { position: absolute; left: 16px; top: 16px; background: #171717cc; color: #7fe3e3; border-color: #ffffff26; }
+.game-card__media .badge { position: absolute; left: 16px; top: 16px; z-index: 3; background: #171717cc; color: #7fe3e3; border-color: #ffffff26; }
 .game-card__body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
 .game-card__body h3 { margin-bottom: 12px; }
 .game-card__body p { color: var(--muted); font-size: 0.9375rem; }
@@ -873,6 +894,6 @@ body:has(.quest) .site-footer__bottom { padding-bottom: 80px; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 @media print {
-  .site-header, .subnav, .site-footer, .consent, .quest, canvas.seam, canvas.fireflies, .carousel-nav { display: none !important; }
+  .site-header, .subnav, .site-footer, .consent, .quest, canvas.seam, canvas.fireflies, .carousel-nav, .slideshow__nav { display: none !important; }
   body, [data-theme] { background: #fff !important; color: #000 !important; }
 }

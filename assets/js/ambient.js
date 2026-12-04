@@ -1,7 +1,7 @@
 /* ==========================================================================
    Soulven – ambient motion (plain Canvas 2D / CSS transforms, no libraries)
      1. Seam      the living dividing line between Worlds and Consulting (start page)
-     2. Fireflies slow drifting light motes on Worlds backgrounds
+     2. Fireflies slow drifting light motes on consumer backgrounds; they gather around the pointer
      3. Tilt      a slight 3D tilt of pictures that follows the pointer
    Everything is slow and decorative. With "prefers-reduced-motion" the seam
    is drawn once as a still curve and fireflies and tilt are switched off.
@@ -138,6 +138,9 @@
   /* ------------------------------------------------------------------------
      2. Fireflies
      <canvas class="fireflies" aria-hidden="true"></canvas> inside a positioned parent
+     The pointer works like a lantern: fireflies nearby drift towards it, circle it at a
+     little distance and glow brighter; a quick movement stirs them along. When the pointer
+     leaves they find their way back to their own path.
      ------------------------------------------------------------------------ */
   function initFireflies() {
     if (reduceMotion) return;
@@ -146,7 +149,10 @@
       var w = 0, h = 0, dpr = 1, raf = 0, last = 0, t = 0, visible = true;
       var count = Math.max(8, parseInt(canvas.getAttribute('data-count') || '24', 10));
       var motes = [];
-      for (var i = 0; i < count; i++) motes.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.012, vy: -0.004 - Math.random() * 0.01, r: 0.8 + Math.random() * 1.7, ph: Math.random() * TAU, sp: 0.25 + Math.random() * 0.5 });
+      for (var i = 0; i < count; i++) motes.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.012, vy: -0.004 - Math.random() * 0.01, r: 0.8 + Math.random() * 1.7, ph: Math.random() * TAU, sp: 0.25 + Math.random() * 0.5, dx: 0, dy: 0, ux: 0, uy: 0, lit: 0, spin: Math.random() < 0.5 ? -1 : 1, shy: 0.6 + Math.random() * 0.8 });
+      var REACH = 320, RING = 64;      /* px: how far the pointer is felt, and how close fireflies come */
+      var pointer = null;              /* {x, y, vx, vy} in canvas px while a mouse or pen is over the area */
+      var host = canvas.parentElement || canvas;
 
       function resize() {
         var rect = canvas.getBoundingClientRect();
@@ -161,25 +167,62 @@
         last = now; t += dt;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
+        if (pointer) { var ease = Math.max(0, 1 - 6 * dt); pointer.vx *= ease; pointer.vy *= ease; }
         for (var i = 0; i < motes.length; i++) {
           var m = motes[i];
           m.x += (m.vx + 0.004 * Math.sin(t * 0.3 + m.ph)) * dt;
           m.y += m.vy * dt;
-          if (m.y < -0.03) { m.y = 1.03; m.x = Math.random(); }
-          if (m.x < -0.03) m.x = 1.03; else if (m.x > 1.03) m.x = -0.03;
+          if (m.y < -0.03) {
+            if (m.lit > 0.04) m.y = -0.03;                                    /* still with the pointer: wait at the edge */
+            else { m.y = 1.03; m.x = Math.random(); m.dx = m.dy = m.ux = m.uy = 0; }
+          }
+          if (m.lit <= 0.04) { if (m.x < -0.03) { m.x = 1.03; m.dx = m.ux = 0; } else if (m.x > 1.03) { m.x = -0.03; m.dx = m.ux = 0; } }
+          var x = m.x * w + m.dx, y = m.y * h + m.dy, near = 0;
+          if (pointer) {
+            var ex = pointer.x - x, ey = pointer.y - y, dist = Math.sqrt(ex * ex + ey * ey) || 1;
+            if (dist < REACH) {
+              near = 1 - dist / REACH;
+              var pull = (dist - RING * m.shy) / dist * 4.2 * near;          /* towards the ring around the pointer */
+              m.ux += ex * pull * dt; m.uy += ey * pull * dt;
+              m.ux += -ey / dist * 46 * near * m.spin * dt;                  /* a slow circling */
+              m.uy += ex / dist * 46 * near * m.spin * dt;
+              m.ux += pointer.vx * 0.9 * near * dt; m.uy += pointer.vy * 0.9 * near * dt;   /* stirred by a quick move */
+            }
+          }
+          var home = pointer && near > 0 ? 0.25 : 0.9;                       /* way back to the own path */
+          m.ux += -m.dx * home * dt; m.uy += -m.dy * home * dt;
+          var drag = Math.max(0, 1 - 1.9 * dt);
+          m.ux *= drag; m.uy *= drag;
+          m.dx += m.ux * dt; m.dy += m.uy * dt;
+          m.lit += (near - m.lit) * Math.min(1, dt * 3);
+          x = m.x * w + m.dx; y = m.y * h + m.dy;
           var glow = 0.35 + 0.65 * Math.max(0, Math.sin(t * m.sp + m.ph));
-          var x = m.x * w, y = m.y * h;
-          ctx.globalAlpha = 0.10 * glow;
+          glow = glow + (1 - glow) * Math.min(1, m.lit * 2.2);
+          var size = m.r * (1 + 0.8 * m.lit);
+          ctx.globalAlpha = (0.10 + 0.14 * m.lit) * glow;
           ctx.fillStyle = '#ffd98a';
-          ctx.beginPath(); ctx.arc(x, y, m.r * 4.5, 0, TAU); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, size * 4.5, 0, TAU); ctx.fill();
           ctx.globalAlpha = 0.85 * glow;
           ctx.fillStyle = '#fff1c4';
-          ctx.beginPath(); ctx.arc(x, y, m.r, 0, TAU); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, size, 0, TAU); ctx.fill();
         }
         ctx.globalAlpha = 1;
         raf = window.requestAnimationFrame(frame);
       }
       function start() { if (!raf) raf = window.requestAnimationFrame(frame); }
+      /* the canvas itself lets clicks through, so the pointer is followed on its parent */
+      host.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var rect = canvas.getBoundingClientRect();
+        var px = e.clientX - rect.left, py = e.clientY - rect.top, now = e.timeStamp || 0;
+        if (pointer && now > pointer.at) {
+          var k = 1000 / Math.max(8, now - pointer.at);
+          pointer.vx = Math.max(-900, Math.min(900, (px - pointer.x) * k));
+          pointer.vy = Math.max(-900, Math.min(900, (py - pointer.y) * k));
+          pointer.x = px; pointer.y = py; pointer.at = now;
+        } else if (!pointer) pointer = { x: px, y: py, vx: 0, vy: 0, at: now };
+      });
+      host.addEventListener('pointerleave', function () { pointer = null; });
       if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(canvas);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });

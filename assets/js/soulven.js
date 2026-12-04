@@ -561,6 +561,130 @@
     });
   }
 
+  /* Slideshows: pictures that change by themselves, with dots on the picture.
+       <div class="slideshow" data-slideshow data-slideshow-interval="5000" [data-slideshow-group="name"]>
+         <div|a class="slideshow__slides"><img class="is-active" data-slides='[{src,w,h,alt}, …]'></div|a>
+       </div>
+     The page only contains the first picture; the others are fetched one step ahead. Slideshows
+     with the same group take turns (first, second, third, first …) instead of changing all at once.
+     A slideshow waits while the pointer rests on it, while it has keyboard focus, while it is out
+     of view and after "pause". With "reduce motion" it starts paused. */
+  function initSlideshows() {
+    var S = T.slides || {};
+    var groups = [];
+    var byName = {};
+    function label(text, n, total) { return String(text || '').replace('{n}', n).replace('{total}', total); }
+
+    $all('[data-slideshow]').forEach(function (root) {
+      var holder = $('.slideshow__slides', root);
+      var first = holder && $('img', holder);
+      if (!first) return;
+      var more = [];
+      try { more = JSON.parse(first.getAttribute('data-slides') || '[]'); } catch (e) { more = []; }
+      if (!more.length) return;                                   /* a single picture needs no slideshow */
+
+      var total = more.length + 1, current = 0, wanted = 0;
+      var pictures = [first];
+      var show = { paused: reduceMotion, hover: false, focus: false, visible: false };
+
+      function picture(i) {
+        if (!pictures[i]) {
+          var d = more[i - 1], img = doc.createElement('img');
+          img.alt = d.alt || ''; img.width = d.w; img.height = d.h; img.decoding = 'async';
+          img.src = d.src;
+          holder.appendChild(img);
+          pictures[i] = img;
+        }
+        return pictures[i];
+      }
+      function go(i) {
+        i = (i % total + total) % total;
+        wanted = i;
+        if (i === current) return;
+        var img = picture(i);
+        function apply() {
+          if (wanted !== i || current === i) return;
+          var old = pictures[current];
+          pictures.forEach(function (el) { if (el) el.classList.remove('is-leaving'); });
+          old.classList.remove('is-active'); old.classList.add('is-leaving');
+          img.classList.add('is-active');
+          window.setTimeout(function () { old.classList.remove('is-leaving'); }, 900);
+          current = i;
+          dots.forEach(function (dot, k) { if (k === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+          picture((i + 1) % total);                               /* fetch the next one ahead */
+        }
+        if (img.complete && img.naturalWidth) apply();
+        else img.addEventListener('load', apply, { once: true });
+      }
+      show.next = function () { go(current + 1); };
+
+      /* dots and pause button */
+      var nav = doc.createElement('div');
+      nav.className = 'slideshow__nav';
+      nav.setAttribute('role', 'group');
+      nav.setAttribute('aria-label', S.nav || '');
+      var dots = [];
+      for (var k = 0; k < total; k++) (function (index) {
+        var dot = doc.createElement('button');
+        dot.type = 'button'; dot.className = 'slideshow__dot';
+        dot.setAttribute('aria-label', label(S.slide, index + 1, total));
+        if (index === 0) dot.setAttribute('aria-current', 'true');
+        dot.addEventListener('click', function () { go(index); restart(show.group); });
+        nav.appendChild(dot); dots.push(dot);
+      })(k);
+      var toggle = doc.createElement('button');
+      toggle.type = 'button'; toggle.className = 'slideshow__toggle';
+      function paint() {
+        toggle.innerHTML = show.paused ? (S.playIcon || '') : (S.pauseIcon || '');
+        toggle.setAttribute('aria-label', show.paused ? (S.play || '') : (S.pause || ''));
+        root.classList.toggle('is-paused', show.paused);
+      }
+      toggle.addEventListener('click', function () { show.paused = !show.paused; paint(); restart(show.group); });
+      nav.appendChild(toggle);
+      paint();
+      root.appendChild(nav);
+      root.classList.add('has-slides');
+
+      root.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show.hover = true; });
+      root.addEventListener('pointerleave', function () { show.hover = false; });
+      root.addEventListener('focusin', function () { show.focus = true; });
+      root.addEventListener('focusout', function () { show.focus = false; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          show.visible = entries[0].isIntersecting;
+          if (show.visible) picture(1);                           /* have the second picture ready */
+        }, { threshold: 0.35 }).observe(root);
+      } else { show.visible = true; picture(1); }
+
+      var name = root.getAttribute('data-slideshow-group');
+      var group = name ? byName[name] : null;
+      if (!group) {
+        group = { members: [], turn: 0, timer: 0, interval: Math.max(2500, parseInt(root.getAttribute('data-slideshow-interval'), 10) || 5000) };
+        groups.push(group);
+        if (name) byName[name] = group;
+      }
+      show.group = group;
+      group.members.push(show);
+    });
+
+    function tick(group) {
+      if (doc.hidden) return;
+      var n = group.members.length;
+      for (var k = 0; k < n; k++) {
+        var at = (group.turn + k) % n, m = group.members[at];
+        if (m.paused || m.hover || m.focus || !m.visible) continue;
+        m.next();
+        group.turn = (at + 1) % n;
+        return;
+      }
+    }
+    function restart(group) {
+      window.clearInterval(group.timer);
+      group.timer = window.setInterval(function () { tick(group); }, group.interval);
+    }
+    groups.forEach(restart);
+  }
+
   /* The project inquiry form sends nothing to a server. On "submit" it writes the entries into
      a prepared e-mail and opens the visitor's own mail program; the visitor sends it there. */
   function initQuoteForm() {
@@ -632,6 +756,7 @@
     initSteamUtm();
     initCreators();
     initCarousels();
+    initSlideshows();
     initQuoteForm();
     initIconMotion();
   }

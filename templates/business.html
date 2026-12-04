@@ -67,35 +67,7 @@
 <p class="fineprint">{{t pages.business.engagement.note}}</p>
 </div>
 </section>
-<section class="sec" id="references">
-<div class="wrap">
-<div class="sec__top">
-<div class="sec__head">
-<p class="eyebrow">{{t pages.business.references.eyebrow}}</p>
-<h2>{{t pages.business.references.title}}</h2>
-<p>{{t pages.business.references.intro}}</p>
-</div>
-<div class="sec__actions">
-<div class="carousel-nav" data-carousel-nav="references-track">
-<button type="button" data-dir="-1" aria-label="{{a shared.carousel.previous}}">{{icon chevron-left}}</button>
-<button type="button" data-dir="1" aria-label="{{a shared.carousel.next}}">{{icon chevron-right}}</button>
-</div>
-</div>
-</div>
-<div class="carousel carousel--wide" id="references-track" tabindex="0" role="group" aria-label="{{a pages.business.references.title}}">
-{{#each pages.business.references.items}}<a class="card project-card" href="{{hrefOf .to}}"{{ext .to}}>
-<span class="project-card__media">{{imageOf .image | loading="lazy"}}</span>
-<span class="project-card__body">
-<span class="tags">{{#each .tags}}<span>{{t .}}</span>{{/each}}</span>
-<strong class="project-card__title">{{t .name}}</strong>
-<span class="project-card__text">{{t .text}}</span>
-<span class="link-cta">{{t pages.business.references.viewCase}} {{icon arrow-right}}</span>
-</span>
-</a>
-{{/each}}</div>
-</div>
-</section>
-<section class="sec sec--alt" id="process">
+<section class="sec" id="process">
 <div class="wrap">
 <div class="sec__top">
 <div class="sec__head">
