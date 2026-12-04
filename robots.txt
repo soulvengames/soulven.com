@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /templates/
+Disallow: /content/
+
+Sitemap: https://www.soulven.com/sitemap.xml

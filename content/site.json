@@ -37,6 +37,12 @@
     "company": "Soulven GmbH",
     "baseUrl": "https://www.soulven.com/",
     "email": "hello@soulven.com",
+    "address": {
+      "street": "Hanauer Landstr. 521",
+      "postalCode": "60386",
+      "city": "Frankfurt am Main",
+      "countryCode": "DE"
+    },
     "defaultLanguage": "en",
     "languages": {
       "en": {
@@ -97,6 +103,10 @@
     "appleTouchIcon": {
       "file": "images/favicon/apple-touch-icon-180x180.png"
     },
+    "searchLogo": {
+      "file": "images/favicon/apple-touch-icon-180x180.png",
+      "note": "Square logo that search engines may show next to our name."
+    },
     "socialPreview": {
       "file": "images/official-soulven-banner.jpg",
       "note": "Shown when a page is shared on social media or in messengers."
@@ -106,7 +116,7 @@
       "note": "Background of the Games entrance and the Games hero."
     },
     "heroSlideForest": {
-      "file": "images/mydearemma-800x690.jpg",
+      "file": "images/MyDearEmma-800x690.jpg",
       "width": 800,
       "height": 690,
       "alt": {

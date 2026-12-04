@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.soulven.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/industrial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/industrial/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/industrial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/industrial/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/games/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/games/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/games/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/games/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/games/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/games/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/company/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/company/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/careers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/careers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/careers/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/careers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/careers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/careers/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/creators.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/creators.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/creators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/creators.html"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/creators.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/creators.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/creators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/creators.html"/>
+  </url>
+</urlset>

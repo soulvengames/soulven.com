@@ -273,6 +273,7 @@ class Page {
     }
     const detect = this.lang === site.defaultLanguage && this.key !== 'notFound' ? languageDetection(this.otherLangUrl) : '';
     const ui = JSON.stringify(this.uiTexts()).replace(/</g, '\\u003c');
+    const structured = this.key === 'home' ? `<script type="application/ld+json">${JSON.stringify(this.structuredData()).replace(/</g, '\\u003c')}</script>\n` : '';
     return `<!DOCTYPE html>
 <html lang="${this.lang}">
 <head>
@@ -288,8 +289,45 @@ ${seo}<link rel="icon" href="${this.root}${images.favicon.file}" type="image/x-i
 <link rel="stylesheet" href="${this.root}assets/css/soulven.css">
 ${CONSENT_DEFAULT}
 <script type="application/json" id="soulven-ui">${ui}</script>
-</head>
+${structured}</head>
 `;
+  }
+
+  /** Facts about the company in the format search engines read (schema.org). Start page only. */
+  structuredData() {
+    const home = site.baseUrl + this.folder;
+    const social = Object.values(links.social);
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': site.baseUrl + '#organization',
+          name: site.name,
+          legalName: site.company,
+          url: site.baseUrl,
+          logo: site.baseUrl + images.searchLogo.file,
+          email: site.email,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: site.address.street,
+            postalCode: site.address.postalCode,
+            addressLocality: site.address.city,
+            addressCountry: site.address.countryCode,
+          },
+          sameAs: [...social, links.discordInvite],
+        },
+        {
+          '@type': 'WebSite',
+          '@id': home + '#website',
+          url: home,
+          name: site.name,
+          description: this.text(pages.home.meta.description),
+          inLanguage: this.lang,
+          publisher: { '@id': site.baseUrl + '#organization' },
+        },
+      ],
+    };
   }
 
   languageSwitch() {
@@ -516,6 +554,30 @@ const TEMPLATES = Object.fromEntries(Object.keys(PAGES).map((key) => [key, readF
   for (const [k, v] of Object.entries(node)) checkLanguages(v, path ? `${path}.${k}` : k);
 })(content, '');
 
+/* sitemap.xml lists every page search engines may show, with its English and German address.
+   Pages marked "noindex" above (legal texts, Discord rules, join, 404) are left out. */
+function sitemap() {
+  const urlOf = (key, lang) => site.baseUrl + site.languages[lang].folder + pretty(PAGES[key].path);
+  const entries = [];
+  for (const key of Object.keys(PAGES)) {
+    if (PAGES[key].robots) continue;
+    for (const lang of LANGS) {
+      const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlOf(key, l)}"/>`).join('\n');
+      entries.push(`  <url>\n    <loc>${urlOf(key, lang)}</loc>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(key, site.defaultLanguage)}"/>\n  </url>`);
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
+/* robots.txt: everything may be crawled except the build sources, and it points to the sitemap. */
+const ROBOTS = `User-agent: *
+Allow: /
+Disallow: /templates/
+Disallow: /content/
+
+Sitemap: ${site.baseUrl}sitemap.xml
+`;
+
 const built = [];
 for (const key of Object.keys(PAGES)) {
   for (const lang of LANGS) {
@@ -535,6 +597,8 @@ if (problems.length) {
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, html);
     }
+    writeFileSync(join(OUT, 'sitemap.xml'), sitemap());
+    writeFileSync(join(OUT, 'robots.txt'), ROBOTS);
   }
   console.log(`${CHECK_ONLY ? 'Checked' : 'Built'} ${built.length} pages (${LANGS.join(', ')}) from content/site.json. No problems found.`);
 }
