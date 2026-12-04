@@ -264,6 +264,42 @@
         "de": "Waldstraße mit Wartehäuschen und altem Bus aus My Dear Emma, darüber der Schriftzug: My Dear Emma, optimized for smooth & cozy performance?"
       }
     },
+    "articleJapan": {
+      "file": "images/blog/markterkundungsreise-japan-tokio.jpeg",
+      "width": 3056,
+      "height": 2296,
+      "alt": {
+        "en": "Three members of the Soulven team in front of the message board for the 30th anniversary of the Tokyo Game Show.",
+        "de": "Drei Mitglieder des Soulven-Teams vor der Nachrichtenwand zum 30. Jubiläum der Tokyo Game Show."
+      }
+    },
+    "articleHessenReception": {
+      "file": "images/blog/hessenempfang-gamescom-2026.jpeg",
+      "width": 2000,
+      "height": 1500,
+      "alt": {
+        "en": "A speaker with a microphone at the Hessen reception on the Hessian joint stand at gamescom; the screen behind him reads \"Let's connect!\".",
+        "de": "Ein Redner mit Mikrofon beim Hessen-Empfang am hessischen Gemeinschaftsstand auf der gamescom; auf dem Bildschirm hinter ihm steht „Let's connect!“."
+      }
+    },
+    "articleMuseum": {
+      "file": "images/blog/computerspielmuseum-berlin.jpeg",
+      "width": 2000,
+      "height": 1500,
+      "alt": {
+        "en": "Entrance of the Computerspielemuseum on Karl-Marx-Allee in Berlin with its lettering above the shop windows.",
+        "de": "Eingang des Computerspielemuseums an der Karl-Marx-Allee in Berlin mit dem Schriftzug über den Schaufenstern."
+      }
+    },
+    "articleGameCards": {
+      "file": "images/blog/cardgame-game-assosication-.jpeg",
+      "width": 3000,
+      "height": 1800,
+      "alt": {
+        "en": "Fanned-out trading cards with symbols such as a game controller on a wooden table.",
+        "de": "Aufgefächerte Tauschkarten mit Symbolen wie einem Gamecontroller auf einem Holztisch."
+      }
+    },
     "myDearEmmaWide": {
       "file": "images/mydearemma_1920x1080_warm.jpg",
       "width": 1920,
@@ -2466,6 +2502,322 @@
       "back": { "en": "Back to overview", "de": "Zurück zur Übersicht" },
       "moreTitle": { "en": "More articles", "de": "Weitere Artikel" },
       "articles": [
+        {
+          "slug": "market-exploration-trip-japan-2026",
+          "image": "articleJapan",
+          "category": "International",
+          "date": { "en": "Sep 18, 2026", "de": "18. September 2026" },
+          "isoDate": "2026-09-18",
+          "title": {
+            "en": "Market exploration trip to Japan: what we take home from Tokyo",
+            "de": "Markterkundungsreise nach Japan: Was wir aus Tokio mitnehmen"
+          },
+          "excerpt": {
+            "en": "Five days in Tokyo with the German games delegation: a publisher meeting, networking, pitches and the Tokyo Game Show.",
+            "de": "Fünf Tage Tokio mit der deutschen Games-Delegation: Publisher-Termin, Networking, Pitches und die Tokyo Game Show."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "From 14 to 18 September 2026, three members of the Soulven team were in Tokyo. We took part in the [market exploration trip \"Creative Industries: Games\"](https://germantech.org/markterkundung-japan-2026-games/), which belongs to the market development programme of the German Federal Ministry for Economic Affairs and Energy (BMWE). The trip was organised by SBS systems for business solutions together with San-Ten Consulting, with expert support from game, the German Games Industry Association. We are very grateful for this opportunity.",
+                  "de": "Vom 14. bis 18. September 2026 war Soulven mit drei Mitarbeitenden in Tokio. Wir haben an der [Markterkundungsreise „Kreativwirtschaft: Games“](https://germantech.org/markterkundung-japan-2026-games/) teilgenommen, die zum Markterschließungsprogramm des Bundesministeriums für Wirtschaft und Energie (BMWE) gehört. Organisiert wurde die Reise von SBS systems for business solutions gemeinsam mit San-Ten Consulting, fachlich unterstützt vom game – Verband der deutschen Games-Branche. Für diese Möglichkeit sind wir sehr dankbar."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "A good reason to go", "de": "Ein guter Grund zu fahren" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The timing was right for us: we had a meeting with an important publisher in Tokyo, and with it a concrete reason to be there in person. The delegation gave this appointment the right setting, with preparation for the target market beforehand and a programme on site that opened many more doors.",
+                      "de": "Für uns kam die Reise zum richtigen Zeitpunkt: Wir hatten in Tokio ein Treffen mit einem wichtigen Publisher und damit einen konkreten Anlass, persönlich vor Ort zu sein. Die Delegation gab diesem Termin den passenden Rahmen, mit einer Vorbereitung auf den Zielmarkt im Vorfeld und einem Programm vor Ort, das viele weitere Türen geöffnet hat."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": {
+                  "en": "Seminar, company visits and the Tokyo Game Show",
+                  "de": "Seminar, Unternehmensbesuche und Tokyo Game Show"
+                },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The delegation programme combined knowledge with encounters: a seminar with a networking event at which the German companies introduced themselves to Japanese industry representatives, joint visits to Japanese developers, incubators and esports companies, and a visit to the Tokyo Game Show, which celebrated its 30th anniversary this year.",
+                      "de": "Das Programm der Delegation verband Fachwissen mit Begegnungen: ein Seminar mit Networking-Veranstaltung, bei der sich die deutschen Unternehmen japanischen Branchenvertretern vorstellten, gemeinsame Besuche bei japanischen Entwicklern, Inkubatoren und E-Sport-Unternehmen sowie der Besuch der Tokyo Game Show, die in diesem Jahr ihr 30. Jubiläum feierte."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Three things were especially valuable for us:",
+                      "de": "Besonders wertvoll waren für uns drei Dinge:"
+                    }
+                  },
+                  {
+                    "list": [
+                      {
+                        "en": "the networking events hosted by SHOCHIKU GAMES",
+                        "de": "die Networking-Veranstaltungen von SHOCHIKU GAMES"
+                      },
+                      { "en": "the pitch events", "de": "die Pitch-Veranstaltungen" },
+                      {
+                        "en": "the time spent with the other German companies in the delegation",
+                        "de": "die gemeinsame Zeit mit den anderen deutschen Unternehmen der Delegation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "What we take home", "de": "Was wir mitnehmen" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "All of this has helped us enormously in our effort to understand the Asian market better. The knowledge from these days will flow into our future products.",
+                      "de": "All das hat uns in unserem Bestreben, den asiatischen Markt besser zu verstehen, enorm weitergeholfen. Das Wissen aus diesen Tagen fließt in unsere künftigen Produkte ein."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Our thanks go to the BMWE, to the organisers at SBS and San-Ten Consulting, to game and to everyone who hosted us in Tokyo.",
+                      "de": "Unser Dank gilt dem BMWE, den Organisatoren von SBS und San-Ten Consulting, dem game-Verband und allen, die uns in Tokio empfangen haben."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "hessen-reception-gamescom-2026",
+          "image": "articleHessenReception",
+          "category": { "en": "Industry", "de": "Branche" },
+          "date": { "en": "Aug 27, 2026", "de": "27. August 2026" },
+          "isoDate": "2026-08-27",
+          "title": {
+            "en": "Hessen reception at gamescom 2026: tailwind and open questions",
+            "de": "Hessen-Empfang auf der gamescom 2026: Rückenwind und offene Fragen"
+          },
+          "excerpt": {
+            "en": "Minister Kaweh Mansoori highlights the creative industries and promises to visit the Games Hub Frankfurt. On funding, we still see Hesse behind Germany's major games locations.",
+            "de": "Wirtschaftsminister Kaweh Mansoori würdigt die Kreativwirtschaft und sagt einen Besuch im Games Hub Frankfurt zu. Bei der Förderung sehen wir Hessen weiter hinter den großen Games-Standorten."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "As every year, we attended the Hessen reception at gamescom. On Thursday, 27 August 2026, studios, business and politics met at the Hessian joint stand in hall 4.1, which the state organised for the second time this year.",
+                  "de": "Wie in jedem Jahr waren wir beim Hessen-Empfang auf der gamescom dabei. Am Donnerstag, 27. August 2026, trafen sich Studios, Wirtschaft und Politik am hessischen Gemeinschaftsstand in Halle 4.1, den das Land in diesem Jahr zum zweiten Mal ausgerichtet hat."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "The minister's speech", "de": "Die Rede des Ministers" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Hesse's Minister of Economics, Kaweh Mansoori, opened the reception and emphasised how important the creative industries are for the region. In its [press release on the fair](https://wirtschaft.hessen.de/presse/hessische-games-branche-praesentiert-sich-auf-der-gamescom-2026), his ministry quotes him as saying that good games are made where creative ideas, technical skill and entrepreneurial courage come together. The programme also included an introduction by Claudia Stricker and Jan Klose of game Hessen and three short pitches by Hessian teams.",
+                      "de": "Der hessische Wirtschaftsminister Kaweh Mansoori eröffnete den Empfang und hob die Bedeutung der Kreativwirtschaft für den Standort hervor. In der [Mitteilung seines Ministeriums zur Messe](https://wirtschaft.hessen.de/presse/hessische-games-branche-praesentiert-sich-auf-der-gamescom-2026) wird er so zitiert: „Gute Games entstehen dort, wo kreative Ideen, technisches Können und unternehmerischer Mut zusammenkommen.“ Auf dem Programm standen außerdem eine Einführung von Claudia Stricker und Jan Klose von game Hessen sowie drei Kurzpitches hessischer Teams."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "A promise for the Games Hub Frankfurt", "de": "Zusage für den Games Hub Frankfurt" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "In a conversation after the speech, the minister promised us that he would visit the Games Hub Frankfurt. The hub, founded in 2025, is set to [move into the Futury Startup Space at Bertramshof](https://www.frankfurt-business.net/aktuelles/details/stadt-frankfurt-entwickelt-gruendungsfoerderung-weiter/) at the beginning of 2027. There it becomes part of a start-up ecosystem in which founding teams, universities and companies work together.",
+                      "de": "Im Gespräch nach der Rede hat uns der Minister zugesagt, den Games Hub Frankfurt zu besuchen. Der 2025 gegründete Hub soll Anfang 2027 [in den Futury Startup Space am Bertramshof ziehen](https://www.frankfurt-business.net/aktuelles/details/stadt-frankfurt-entwickelt-gruendungsfoerderung-weiter/). Dort wird er Teil eines Start-up-Ökosystems, in dem Gründungsteams, Hochschulen und Unternehmen zusammenarbeiten."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "We are looking forward to this visit and to showing what is being built in Frankfurt.",
+                      "de": "Wir freuen uns auf diesen Besuch und darauf, zu zeigen, was in Frankfurt entsteht."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": {
+                  "en": "What is still missing from our point of view",
+                  "de": "Was aus unserer Sicht weiter fehlt"
+                },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "For all the appreciation, one point remains open. With HESSEN serious GAME the state has a funding programme through which [seven studios received a total of more than 300,000 euros in 2026](https://www.hessen-agentur.de/pressemitteilungen/ueber-300.000-euro-fuer-spiele-made-in-hessen-2026). That is an important start, and we expressly welcome it. The ministry also points to its funding for the creative industries and to the media funding of Hessen Film & Medien.",
+                      "de": "Bei aller Wertschätzung bleibt ein Punkt offen. Mit HESSEN serious GAME gibt es ein Landesprogramm, über das [2026 sieben Studios mit zusammen mehr als 300.000 Euro gefördert wurden](https://www.hessen-agentur.de/pressemitteilungen/ueber-300.000-euro-fuer-spiele-made-in-hessen-2026). Das ist ein wichtiger Anfang, den wir ausdrücklich begrüßen. Das Ministerium verweist außerdem auf die Kreativwirtschaftsförderung und auf die Medienförderung von Hessen Film & Medien."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "What we did not hear in Cologne either is a declaration of intent to expand games funding or to strengthen the location beyond that. Bavaria, North Rhine-Westphalia and Berlin-Brandenburg have been supporting their studios with programmes worth millions for years. If Hesse wants to catch up with locations such as Cologne, Berlin and Munich, it needs, from our point of view, a clear political signal and a reliable roadmap.",
+                      "de": "Eine Absichtserklärung, die Games-Förderung auszubauen oder den Standort darüber hinaus gezielt zu stärken, haben wir aber auch in Köln nicht gehört. Bayern, Nordrhein-Westfalen und Berlin-Brandenburg fördern ihre Studios seit Jahren mit Programmen in Millionenhöhe. Wenn Hessen zu Standorten wie Köln, Berlin und München aufschließen will, braucht es aus unserer Sicht ein klares politisches Signal und einen verlässlichen Fahrplan."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "We will stay in the conversation: with the ministry, with game Hessen and with the studios in the region.",
+                      "de": "Wir bleiben im Gespräch: mit dem Ministerium, mit game Hessen und mit den Studios in der Region."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "visit-computerspielemuseum-berlin",
+          "image": "articleMuseum",
+          "category": { "en": "Culture", "de": "Kultur" },
+          "date": { "en": "Jun 10, 2026", "de": "10. Juni 2026" },
+          "isoDate": "2026-06-10",
+          "title": {
+            "en": "A visit to the Computerspielemuseum in Berlin",
+            "de": "Zu Gast im Computerspielemuseum Berlin"
+          },
+          "excerpt": {
+            "en": "Shortly before leaving Berlin we were invited to the Computerspielemuseum. A thank-you to Martin Görlich and his team.",
+            "de": "Kurz vor der Abreise aus Berlin waren wir ins Computerspielemuseum eingeladen. Ein Dank an Martin Görlich und sein Team."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "On the day after the summer party of the games association, shortly before our departure from Berlin, Soulven was invited to the Computerspielemuseum on Karl-Marx-Allee. On a guided tour of the museum we saw how much work goes into preserving the history of our medium and making it tangible.",
+                  "de": "Am Tag nach dem Sommerfest des game-Verbands, kurz vor der Abreise aus Berlin, war Soulven ins Computerspielemuseum an der Karl-Marx-Allee eingeladen. Bei einer Führung durch das Haus haben wir gesehen, wie viel Arbeit darin steckt, die Geschichte unseres Mediums zu bewahren und erlebbar zu machen."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "What makes this place special", "de": "Was das Haus besonders macht" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The Computerspielemuseum was founded in 1997. Its opening is regarded as the world's first permanent exhibition on digital interactive entertainment culture. Since 2011 it has been at home on Karl-Marx-Allee. The collection comprises tens of thousands of games as well as consoles, home computers, arcade machines and trade magazines from several decades, and it is one of the largest of its kind in Europe.",
+                      "de": "Das Computerspielemuseum wurde 1997 gegründet. Seine Eröffnung gilt als weltweit erste ständige Ausstellung zur digitalen interaktiven Unterhaltungskultur. Seit 2011 ist es an der Karl-Marx-Allee zu Hause. Zur Sammlung gehören mehrere Zehntausend Spiele, dazu Konsolen, Heimcomputer, Spielautomaten und Fachzeitschriften aus mehreren Jahrzehnten. Sie zählt zu den größten ihrer Art in Europa."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "The museum is not run by the state but by the non-profit Gameshouse gGmbH. For 2026 it expects 120,000 to 130,000 visitors, and in 2027 it will celebrate its 30th anniversary.",
+                      "de": "Betrieben wird das Museum nicht vom Staat, sondern von der gemeinnützigen Gameshouse gGmbH. Für 2026 erwartet es 120.000 bis 130.000 Besucherinnen und Besucher, 2027 feiert es sein 30-jähriges Bestehen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Why this matters to us", "de": "Warum uns das wichtig ist" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Games are cultural assets. Those who build worlds today, as we do, stand on the shoulders of the people who started out with the first arcade machines, home computers and consoles. A place where this development can be experienced first-hand is invaluable for the industry and for the next generation of developers.",
+                      "de": "Spiele sind Kulturgut. Wer wie wir heute Welten baut, steht auf den Schultern derer, die mit den ersten Automaten, Heimcomputern und Konsolen angefangen haben. Ein Ort, an dem sich diese Entwicklung aus nächster Nähe erleben lässt, ist für die Branche und für die nächste Generation von Entwicklerinnen und Entwicklern von unschätzbarem Wert."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Thank you", "de": "Danke" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Our warm thanks go to Martin Görlich, the museum's managing director, for his hospitality, and to his team for the great work they do every day. If you are in Berlin, plan a visit: [computerspielemuseum.de](https://www.computerspielemuseum.de).",
+                      "de": "Unser herzlicher Dank gilt Martin Görlich, dem Geschäftsführer des Museums, für die Gastfreundschaft und seinem Team für die großartige Arbeit, die es jeden Tag leistet. Wer in Berlin ist, sollte einen Besuch einplanen: [computerspielemuseum.de](https://www.computerspielemuseum.de)."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "game-general-meeting-summer-party-2026",
+          "image": "articleGameCards",
+          "category": { "en": "Industry", "de": "Branche" },
+          "date": { "en": "Jun 9, 2026", "de": "9. Juni 2026" },
+          "isoDate": "2026-06-09",
+          "title": {
+            "en": "game general meeting and summer party 2026 in Berlin",
+            "de": "game-Mitgliederversammlung und Sommerfest 2026 in Berlin"
+          },
+          "excerpt": {
+            "en": "A new board, a summer party at the Zollpackhof and a card idea that gets people talking: our day with the German games association.",
+            "de": "Neuer Vorstand, Sommerfest im Zollpackhof und eine Karten-Idee, die Menschen ins Gespräch bringt: unser Tag beim game-Verband."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "On 9 June 2026 we were in Berlin for the general meeting of game, the German Games Industry Association, and in the evening for the association's summer party.",
+                  "de": "Am 9. Juni 2026 waren wir in Berlin bei der Mitgliederversammlung des game – Verband der deutschen Games-Branche und am Abend beim Sommerfest des Verbands."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "A new board", "de": "Neuer Vorstand" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The members [elected a new board](https://www.game.de/game-mitglieder-waehlen-neuen-vorstand-2026/). Lars Janssen (Deck13 Interactive) remains chairman, and Maxi Graeff (Microsoft) is the new deputy chair. Benedikt Grindel (Ubisoft Blue Byte) and Sandro Heuberger (Toukana Interactive) are new on the board; Clemens Mayer-Wegelin (Nintendo) was re-elected.",
+                      "de": "Die Mitglieder haben einen [neuen Vorstand gewählt](https://www.game.de/game-mitglieder-waehlen-neuen-vorstand-2026/). Lars Janssen (Deck13 Interactive) bleibt Vorsitzender, neue stellvertretende Vorsitzende ist Maxi Graeff (Microsoft). Neu im Vorstand sind Benedikt Grindel (Ubisoft Blue Byte) und Sandro Heuberger (Toukana Interactive); Clemens Mayer-Wegelin (Nintendo) wurde wiedergewählt."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Re-elected chairman Lars Janssen names the introduction of tax-based games funding as the major task ahead, so that Germany can catch up internationally. Further topics are the development of gamescom and better conditions for games companies in Germany.",
+                      "de": "Als große Aufgabe nennt der wiedergewählte Vorsitzende Lars Janssen die Einführung einer steuerlichen Games-Förderung, damit Deutschland im internationalen Vergleich aufholt. Hinzu kommen die Weiterentwicklung der gamescom und bessere Rahmenbedingungen für Games-Unternehmen in Deutschland."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": {
+                  "en": "Trading cards, starting conversations",
+                  "de": "Karten tauschen, ins Gespräch kommen"
+                },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "We particularly liked one idea of the association: every guest received different cards that could be traded with one another. Anyone who wanted to trade had to approach other people, and so guests got talking who might otherwise never have met.",
+                      "de": "Besonders gefallen hat uns eine Idee des Verbands: Alle Gäste bekamen unterschiedliche Karten, die sie untereinander tauschen konnten. Wer tauschen wollte, musste andere ansprechen. So kamen Menschen ins Gespräch, die sich sonst vielleicht nie begegnet wären."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "As a studio that builds gamification for companies, we like mechanics of this kind: a simple goal, a small hurdle and a good reason to approach one another.",
+                      "de": "Als Studio, das Gamification für Unternehmen entwickelt, mögen wir solche Mechaniken: ein einfaches Ziel, eine kleine Hürde und ein guter Grund, aufeinander zuzugehen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Summer party at the Zollpackhof", "de": "Sommerfest im Zollpackhof" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "In the evening the association invited its guests to the summer party at the Zollpackhof. The guest speaker was Karin Prien, Federal Minister for Education, Family Affairs, Senior Citizens, Women and Youth, who spoke about the potential of games for society, among other things for democracy education. Hundreds of guests from the industry, politics and society used the evening to exchange ideas.",
+                      "de": "Am Abend lud der Verband zum Sommerfest in den Zollpackhof. Gastrednerin war Bundesfamilienministerin Karin Prien, die über das gesellschaftliche Potenzial von Games sprach, unter anderem für die Demokratiebildung. Hunderte Gäste aus Branche, Politik und Gesellschaft nutzten den Abend zum Austausch."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "For us the day was a good opportunity to maintain contacts and make new ones. Thank you to the game team for organising it.",
+                      "de": "Für uns war der Tag eine gute Gelegenheit, Kontakte zu pflegen und neue zu knüpfen. Danke an das Team des game für die Organisation."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
         {
           "slug": "sponsoring-global-game-jam-2026",
           "image": "articleGameJam",
