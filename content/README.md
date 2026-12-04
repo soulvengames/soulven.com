@@ -44,6 +44,12 @@ Die Weiterleitungen stehen in `build.mjs` unter `REDIRECTS`.
 **Neuer Artikel:** in `pages.blog.articles` einen Eintrag ergänzen (der neueste steht oben). `slug` wird zur
 Adresse, `isoDate` ist das Datum in der Form `2026-02-05`. Die Seite `/blog/<slug>/` entsteht beim Build.
 
+**Foto zu einem Artikel:** Datei als echtes JPG nach `images/blog/<slug>.jpg` legen (Querformat, am besten
+1600 px breit), in `images` einen Eintrag mit Datei, Breite, Höhe und Bildbeschreibung (`alt`, beide Sprachen)
+anlegen und im Artikel `"image": "<Name des Eintrags>"` ergänzen. Die Karten schneiden das Foto auf 16:9 zu;
+`"imageFocus": "right"` (oder `left`, `top`, `bottom`) legt fest, welcher Teil dabei sichtbar bleibt. Auf der
+Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die Karte das gezeichnete Cover.
+
 **Neue Stelle:** in `pages.careers.openRoles` einen Eintrag mit eigenem `slug` und `mail` ergänzen und in
 `mail.templates` die passende Bewerbungs-E-Mail anlegen. Die Karte auf der Consulting-Seite und die Seite
 `/careers/<slug>/` entstehen beim Build.

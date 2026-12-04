@@ -237,6 +237,33 @@
       "height": 1080,
       "alt": ""
     },
+    "articleGameJam": {
+      "file": "images/blog/sponsoring-global-game-jam-2026.jpg",
+      "width": 800,
+      "height": 600,
+      "alt": {
+        "en": "Participants of the Global Game Jam stand in a room behind tables with pizza boxes; a Soulven banner stands on the right.",
+        "de": "Teilnehmende des Global Game Jam stehen in einem Raum hinter Tischen mit Pizzakartons; rechts steht ein Soulven-Banner."
+      }
+    },
+    "articleFounding": {
+      "file": "images/blog/founding-brave-and-challenging.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt": {
+        "en": "View from an office window onto the high-rise towers of Frankfurt. Caption in the picture: notary office, 9 January 2023, founding of Soulven UG in Frankfurt.",
+        "de": "Blick aus einem Bürofenster auf die Hochhäuser von Frankfurt. Schriftzug im Bild: Notar Office, 9. Januar 2023, Firmengründung Soulven UG in Frankfurt."
+      }
+    },
+    "articleDevlog": {
+      "file": "images/blog/devlog-1-ue5-performance.jpg",
+      "width": 800,
+      "height": 450,
+      "alt": {
+        "en": "Forest road with a bus shelter and an old bus from My Dear Emma, with the words: My Dear Emma, optimized for smooth & cozy performance?",
+        "de": "Waldstraße mit Wartehäuschen und altem Bus aus My Dear Emma, darüber der Schriftzug: My Dear Emma, optimized for smooth & cozy performance?"
+      }
+    },
     "myDearEmmaWide": {
       "file": "images/mydearemma_1920x1080_warm.jpg",
       "width": 1920,
@@ -2441,6 +2468,7 @@
       "articles": [
         {
           "slug": "sponsoring-global-game-jam-2026",
+          "image": "articleGameJam",
           "category": "Community",
           "date": { "en": "Feb 5, 2026", "de": "5. Februar 2026" },
           "isoDate": "2026-02-05",
@@ -2586,6 +2614,8 @@
         },
         {
           "slug": "founding-brave-and-challenging",
+          "image": "articleFounding",
+          "imageFocus": "right",
           "category": "Business",
           "date": { "en": "Jan 9, 2026", "de": "9. Januar 2026" },
           "isoDate": "2026-01-09",
@@ -2780,6 +2810,7 @@
         },
         {
           "slug": "devlog-1-ue5-performance",
+          "image": "articleDevlog",
           "category": "Tech",
           "date": { "en": "Oct 10, 2025", "de": "10. Oktober 2025" },
           "isoDate": "2025-10-10",

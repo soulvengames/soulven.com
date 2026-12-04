@@ -9,7 +9,7 @@
 <div class="wrap">
 <div class="cards cards--3">
 {{#each pages.blog.articles}}<a class="card article-card" href="{{hrefOf .page}}">
-<span class="article-card__cover" aria-hidden="true"><span class="badge">{{t .category}}</span></span>
+{{articleCover}}
 <span class="article-card__body">
 <span class="meta">{{t .date}}</span>
 <strong class="article-card__title">{{t .title}}</strong>

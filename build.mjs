@@ -207,6 +207,24 @@ class Page {
     return `<img src="${this.root}${img.file}" width="${img.width}" height="${img.height}" alt="${this.plain(img.alt ?? '')}"${extra}>`;
   }
 
+  /** The cover of an article card: its photo ("image" in the article) or, without one, the drawn cover.
+      "imageFocus" (left, right, top, bottom) says which part stays visible when the photo is cropped to 16:9. */
+  articleCover(article) {
+    const badge = `<span class="badge">${this.inline(article.category)}</span>`;
+    const img = article.image && images[article.image];
+    if (article.image && !img) problems.push(`Unknown image "${article.image}" (${this.where})`);
+    if (!img) return `<span class="article-card__cover" aria-hidden="true">${badge}</span>`;
+    const focus = article.imageFocus ? ` article-card__cover--${article.imageFocus}` : '';
+    return `<span class="article-card__cover article-card__cover--photo${focus}" aria-hidden="true">`
+      + `<img src="${this.root}${img.file}" width="${img.width}" height="${img.height}" alt="" loading="lazy">${badge}</span>`;
+  }
+
+  /** The photo at the top of an article page, uncropped. Nothing without a photo. */
+  articleFigure(article) {
+    if (!article.image || !images[article.image]) return '';
+    return `<figure class="article-figure">${this.image(article.image)}</figure>\n`;
+  }
+
   /** Long-form content: legal texts and job details. */
   document(doc, headingTag) {
     const sub = headingTag === 'h2' ? 'h3' : 'h4';
@@ -282,6 +300,8 @@ class Page {
         case 'iconOf': return icon(lookup(arg, scope, this.where), this.where);
         case 'hrefOf': return escAttr(this.href(lookup(arg, scope, this.where) ?? '#'));
         case 'ext': return this.isExternal(lookup(arg, scope, this.where) ?? '') ? ' target="_blank" rel="noopener"' : '';
+        case 'articleCover': return this.articleCover(scope);
+        case 'articleFigure': return this.articleFigure(scope);
         case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
         case 'include': return this.render(partial(arg), scope);
         case 'socialLinks': return this.socialLinks();

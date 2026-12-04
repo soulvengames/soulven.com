@@ -393,6 +393,15 @@ a.card:hover { color: var(--fg); border-color: var(--brand); transform: translat
 .article-card:nth-child(5n+3) .article-card__cover { background: radial-gradient(90% 120% at 50% 120%, #15a1a1 0%, #15a1a100 62%), linear-gradient(180deg, #1b2424, #171717); }
 .article-card:nth-child(5n+4) .article-card__cover { background: radial-gradient(120% 120% at 0% 100%, #1aa3a3 0%, #1aa3a300 55%), linear-gradient(45deg, #171717, #242424); }
 .article-card:nth-child(5n+5) .article-card__cover { background: radial-gradient(100% 160% at 100% 100%, #128a8a 0%, #128a8a00 60%), linear-gradient(315deg, #202a2a, #171717); }
+/* An article with a photo ("image" in content/site.json) shows it instead of the drawn cover. */
+.article-card__cover--photo { background: #171717; }
+.article-card__cover--photo::after { display: none; }
+.article-card__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
+.article-card:hover .article-card__cover img { transform: scale(1.03); }
+.article-card__cover--left img { object-position: left center; }
+.article-card__cover--right img { object-position: right center; }
+.article-card__cover--top img { object-position: center top; }
+.article-card__cover--bottom img { object-position: center bottom; }
 .article-card__cover .badge { position: absolute; left: 16px; top: 16px; background: #171717cc; color: #7fe3e3; border-color: #ffffff26; }
 .article-card__body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 20px 24px 24px; }
 .article-card__title { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
@@ -629,6 +638,8 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .job__call strong { color: var(--fg); }
 .job-detail { padding-block: 0; }
 .job-detail .note { margin: 32px 0; }
+.article-figure { margin: 0 0 clamp(24px, 4vw, 40px); border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-2); }
+.article-figure img { width: 100%; height: auto; }
 .article-body { padding-block: clamp(24px, 4vw, 40px) clamp(56px, 8vw, 96px); font-size: 1.0625rem; line-height: 1.75; }
 
 /* ---------- 12. Text pages, Creator Program, Join ---------- */
