@@ -1,0 +1,214 @@
+<section class="hero hero--consulting">
+<div class="wrap hero__split">
+<div class="hero__content hero__content--left">
+<p class="eyebrow">{{t pages.consulting.hero.eyebrow}}</p>
+<h1 class="display">{{t pages.consulting.hero.title}}</h1>
+<p class="hero__lead">{{t pages.consulting.hero.lead}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.consulting.hero.primaryButton}}</a>
+<a class="btn btn--outline" href="#services">{{t pages.consulting.hero.secondaryButton}}</a>
+</div>
+</div>
+<figure class="hero__model">
+<canvas aria-label="{{a pages.consulting.hero.modelDescription}}" data-color="#15a1a1" data-wireframe="gears" role="img" tabindex="0"></canvas>
+<figcaption>{{t pages.consulting.hero.modelCaption}}</figcaption>
+</figure>
+</div>
+</section>
+<section class="sec" id="services">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.services.eyebrow}}</p>
+<h2>{{t pages.consulting.services.title}}</h2>
+<p>{{t pages.consulting.services.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="layers" data-color="#15a1a1" role="img" aria-label="{{a pages.consulting.services.modelDescription}}"></canvas>
+</div>
+<div class="cards cards--services">
+{{#each pages.consulting.services.items}}<article class="card service">
+<span class="card__icon">{{iconOf .icon}}</span>
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+<p class="service__details">{{t .details}}</p>
+</article>
+{{/each}}</div>
+<h3 class="block-title">{{t pages.consulting.services.additional.title}}</h3>
+<div class="cards cards--3">
+{{#each pages.consulting.services.additional.items}}<article class="card card--quiet service">
+<span class="card__icon">{{iconOf .icon}}</span>
+<h4>{{t .title}}</h4>
+<p>{{t .text}}</p>
+</article>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--alt" id="engagement">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.engagement.eyebrow}}</p>
+<h2>{{t pages.consulting.engagement.title}}</h2>
+</div>
+<canvas class="sec__art" data-wireframe="network" data-color="#15a1a1" role="img" aria-label="{{a pages.consulting.engagement.modelDescription}}"></canvas>
+</div>
+<div class="cards cards--2">
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="62" height="38" rx="6" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="17" cy="21" r="5"/><circle cx="32" cy="21" r="5"/><circle cx="47" cy="21" r="5"/><circle cx="24.5" cy="35" r="5"/><circle cx="39.5" cy="35" r="5"/></g><path d="M72 28h28m-7-6 7 6-7 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 14l16-7 16 7v20l-16 7-16-7zm0 0 16 7 16-7m-16 7v20" stroke-linejoin="round"/></svg>
+<h3>{{t pages.consulting.engagement.models.0.name}}</h3>
+<p>{{t pages.consulting.engagement.models.0.text}}</p>
+</article>
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="148" height="38" rx="6" stroke-dasharray="3 4"/><circle cx="21" cy="28" r="6"/><circle cx="43" cy="28" r="6"/><circle cx="65" cy="28" r="6" fill="currentColor"/><circle cx="87" cy="28" r="6"/><circle cx="109" cy="28" r="6" fill="currentColor"/><circle cx="131" cy="28" r="6"/></svg>
+<h3>{{t pages.consulting.engagement.models.1.name}}</h3>
+<p>{{t pages.consulting.engagement.models.1.text}}</p>
+</article>
+</div>
+<p class="fineprint">{{t pages.consulting.engagement.note}}</p>
+</div>
+</section>
+<section class="sec" id="references">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.references.eyebrow}}</p>
+<h2>{{t pages.consulting.references.title}}</h2>
+<p>{{t pages.consulting.references.intro}}</p>
+</div>
+<div class="sec__actions">
+<div class="carousel-nav" data-carousel-nav="references-track">
+<button type="button" data-dir="-1" aria-label="{{a shared.carousel.previous}}">{{icon chevron-left}}</button>
+<button type="button" data-dir="1" aria-label="{{a shared.carousel.next}}">{{icon chevron-right}}</button>
+</div>
+</div>
+</div>
+<div class="carousel carousel--wide" id="references-track" tabindex="0" role="group" aria-label="{{a pages.consulting.references.title}}">
+{{#each pages.consulting.references.items}}<a class="card project-card" href="{{hrefOf .to}}"{{ext .to}}>
+<span class="project-card__media">{{imageOf .image | loading="lazy"}}</span>
+<span class="project-card__body">
+<span class="tags">{{#each .tags}}<span>{{t .}}</span>{{/each}}</span>
+<strong class="project-card__title">{{t .name}}</strong>
+<span class="project-card__text">{{t .text}}</span>
+<span class="link-cta">{{t pages.consulting.references.viewCase}} {{icon arrow-right}}</span>
+</span>
+</a>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--alt" id="process">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.process.eyebrow}}</p>
+<h2>{{t pages.consulting.process.title}}</h2>
+<p>{{t pages.consulting.process.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="path" data-color="#15a1a1" role="img" aria-label="{{a pages.consulting.process.modelDescription}}"></canvas>
+</div>
+<ol class="steps">
+{{#each pages.consulting.process.steps}}<li class="card"><h3>{{t .title}}</h3><p>{{t .text}}</p></li>
+{{/each}}</ol>
+<div class="note">
+<p>{{t pages.consulting.process.consultingNote}}</p>
+</div>
+<h3 class="block-title">{{t pages.consulting.process.principlesTitle}}</h3>
+<div class="twocol">
+{{#each pages.consulting.process.principles}}<div>
+<h4>{{t .title}}</h4>
+<p>{{t .text}}</p>
+</div>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec" data-theme="dark" id="trust">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.trust.eyebrow}}</p>
+<h2>{{t pages.consulting.trust.title}}</h2>
+<p>{{t pages.consulting.trust.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="vault" data-color="#33f2f2" role="img" aria-label="{{a pages.consulting.trust.modelDescription}}"></canvas>
+</div>
+<div class="rules">
+{{#each pages.consulting.trust.rules}}<div>
+{{icon shield-check}}
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+</div>
+{{/each}}</div>
+<div class="note">
+<p>{{t pages.consulting.trust.legalNote}}</p>
+</div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="wrap wrap--narrow">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.faq.eyebrow}}</p>
+<h2>{{t pages.consulting.faq.title}}</h2>
+</div>
+<div class="faq">
+{{#each pages.consulting.faq.questions}}<details>
+<summary>{{t .question}}</summary>
+<p>{{t .answer}}</p>
+</details>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--alt" id="careers">
+<div class="wrap">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consulting.careers.eyebrow}}</p>
+<h2>{{t pages.consulting.careers.title}}</h2>
+<p>{{t pages.careers.openRoles.intro}}</p>
+</div>
+<div class="cards cards--3">
+{{#each pages.careers.roleList}}<a class="card job-card" href="{{hrefOf .page}}">
+<span class="badge">{{t .type}}</span>
+<strong class="job-card__title">{{t .title}}</strong>
+<span class="job-card__text">{{t .mustHave}}</span>
+<span class="link-cta">{{t pages.consulting.careers.viewDetails}} {{icon arrow-right}}</span>
+</a>
+{{/each}}</div>
+<div class="callout">
+<p>{{t pages.careers.overview.mainFieldsNote}}</p>
+</div>
+<h3 class="block-title">{{t pages.consulting.careers.callsTitle}}</h3>
+<p class="muted">{{t pages.careers.applicationCalls.intro}}</p>
+<div aria-live="polite" class="trio">
+<div><span class="trio__label">{{t pages.careers.applicationCalls.currentCallLabel}}</span><strong data-recruitment="current-range">{{callFallback current-range}}</strong></div>
+<div><span class="trio__label">{{t pages.careers.applicationCalls.reviewLabel}}</span><strong data-recruitment="review-month">{{callFallback review-month}}</strong></div>
+<div><span class="trio__label">{{t pages.careers.applicationCalls.nextCallLabel}}</span><strong data-recruitment="next-range">{{callFallback next-range}}</strong></div>
+</div>
+{{#each pages.careers.applicationCalls.notes}}<p class="fineprint">{{t .}}</p>
+{{/each}}</div>
+</section>
+<section class="sec" id="contact">
+<div class="wrap contact">
+<div>
+<p class="eyebrow">{{t pages.consulting.contact.eyebrow}}</p>
+<h2>{{t pages.consulting.contact.title}}</h2>
+<p class="lead">{{t pages.consulting.contact.text}}</p>
+<p><a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.consulting.contact.meetingButton}}</a></p>
+<dl class="contact__facts">
+<div><dt>{{t pages.consulting.contact.emailLabel}}</dt><dd>{{email}}</dd></div>
+<div><dt>{{t pages.consulting.contact.officeLabel}}</dt><dd>{{t pages.consulting.contact.officeAddress}}</dd></div>
+</dl>
+</div>
+<form class="card quote-form" data-quote-form data-subject="{{a pages.consulting.contact.form.subject}}" {{mailAttrs}} novalidate>
+<h3>{{t pages.consulting.contact.form.title}}</h3>
+<label><span>{{t pages.consulting.contact.form.name}}</span><input name="name" type="text" autocomplete="name"></label>
+<label><span>{{t pages.consulting.contact.form.company}}</span><input name="company" type="text" autocomplete="organization"></label>
+<div class="form-row">
+<label><span>{{t pages.consulting.contact.form.projectType}}</span><select name="projectType"><option value="">{{t pages.consulting.contact.form.choose}}</option>{{#each pages.consulting.contact.form.projectTypes}}<option>{{t .}}</option>{{/each}}</select></label>
+<label><span>{{t pages.consulting.contact.form.collaboration}}</span><select name="collaboration"><option value="">{{t pages.consulting.contact.form.choose}}</option>{{#each pages.consulting.contact.form.collaborations}}<option>{{t .}}</option>{{/each}}</select></label>
+</div>
+<label><span>{{t pages.consulting.contact.form.budget}}</span><select name="budget"><option value="">{{t pages.consulting.contact.form.choose}}</option>{{#each pages.consulting.contact.form.budgets}}<option>{{t .}}</option>{{/each}}</select></label>
+<label><span>{{t pages.consulting.contact.form.message}}</span><textarea name="message" rows="4"></textarea></label>
+<button class="btn btn--primary" type="submit">{{icon mail}} {{t pages.consulting.contact.form.submit}}</button>
+<p class="fineprint">{{t pages.consulting.contact.form.hint}}</p>
+</form>
+</div>
+</section>
+{{include insights}}

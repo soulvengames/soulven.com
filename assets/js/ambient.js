@@ -1,7 +1,7 @@
 /* ==========================================================================
    Soulven – ambient motion (plain Canvas 2D / CSS transforms, no libraries)
-     1. Seam      the living dividing line between Industrial and Games (start page)
-     2. Fireflies slow drifting light motes on Games backgrounds
+     1. Seam      the living dividing line between Worlds and Consulting (start page)
+     2. Fireflies slow drifting light motes on Worlds backgrounds
      3. Tilt      a slight 3D tilt of pictures that follows the pointer
    Everything is slow and decorative. With "prefers-reduced-motion" the seam
    is drawn once as a still curve and fireflies and tilt are switched off.
@@ -13,15 +13,15 @@
 
   /* ------------------------------------------------------------------------
      1. Seam
-     The Games door overlaps the Industrial door by a few pixels. Its edge is
+     The right door overlaps the left door by a few pixels. Its edge is
      cut into a slowly moving wave (CSS clip-path); a glowing line and a few
      particles follow the same wave on a small canvas.
      ------------------------------------------------------------------------ */
   function initSeam() {
     var gateway = document.querySelector('.gateway');
-    var games = document.querySelector('.door--games');
+    var door = document.querySelector('.door--right');
     var canvas = document.querySelector('canvas.seam');
-    if (!gateway || !games || !canvas) return;
+    if (!gateway || !door || !canvas) return;
     var ctx = canvas.getContext('2d');
     var stacked = window.matchMedia('(max-width: 860px)');
     var OVERLAP = 72;                 /* must match --seam in the stylesheet */
@@ -43,7 +43,7 @@
 
     function layout() {
       var g = gateway.getBoundingClientRect();
-      var d = games.getBoundingClientRect();
+      var d = door.getBoundingClientRect();
       var vertical = !stacked.matches;                              /* vertical seam on wide screens */
       var length = vertical ? d.height : d.width;
       var pts = [], step = 22, s, k;
@@ -54,8 +54,8 @@
       var poly = pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; });
       poly.push('100% 100%');
       poly.push(vertical ? '100% 0' : '0 100%');
-      games.style.clipPath = 'polygon(' + poly.join(',') + ')';
-      games.style.webkitClipPath = games.style.clipPath;
+      door.style.clipPath = 'polygon(' + poly.join(',') + ')';
+      door.style.webkitClipPath = door.style.clipPath;
 
       /* canvas strip follows the seam */
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -73,9 +73,9 @@
       /* glowing line: canvas coordinate across = wave - OVERLAP/2 + STRIP/2 */
       var across = function (k2) { return wave(k2, length) - OVERLAP / 2 + STRIP / 2; };
       var grad = vertical ? ctx.createLinearGradient(0, 0, 0, ch) : ctx.createLinearGradient(0, 0, cw, 0);
-      grad.addColorStop(0, 'rgba(58,193,172,0)');
-      grad.addColorStop(0.12, 'rgba(58,193,172,1)');
-      grad.addColorStop(0.55, 'rgba(160,214,150,1)');
+      grad.addColorStop(0, 'rgba(21,161,161,0)');
+      grad.addColorStop(0.12, 'rgba(21,161,161,1)');
+      grad.addColorStop(0.55, 'rgba(51,242,242,1)');
       grad.addColorStop(0.88, 'rgba(242,184,114,1)');
       grad.addColorStop(1, 'rgba(242,184,114,0)');
       ctx.strokeStyle = grad;
@@ -98,7 +98,7 @@
         var a2 = across(pos) + p.off + 6 * Math.sin(t * 0.5 + p.ph);
         var fade = Math.sin(p.u * Math.PI);
         ctx.globalAlpha = 0.75 * fade * (0.6 + 0.4 * Math.sin(t * 1.1 + p.ph));
-        ctx.fillStyle = p.warm ? '#f2b872' : '#3ac1ac';
+        ctx.fillStyle = p.warm ? '#f2b872' : '#15a1a1';
         ctx.beginPath();
         if (vertical) ctx.arc(a2, pos, p.r, 0, TAU); else ctx.arc(pos, a2, p.r, 0, TAU);
         ctx.fill();
@@ -121,13 +121,13 @@
 
     gateway.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
-      var d = games.getBoundingClientRect();
+      var d = door.getBoundingClientRect();
       if (stacked.matches) pointer = { along: e.clientX - d.left, side: e.clientY < d.top + OVERLAP / 2 ? 1 : -1 };
       else pointer = { along: e.clientY - d.top, side: e.clientX < d.left + OVERLAP / 2 ? 1 : -1 };
     });
     gateway.addEventListener('pointerleave', function () { pointer = null; });
     /* without animation the still curve is redrawn whenever the door changes size */
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!raf) layout(); }).observe(games);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!raf) layout(); }).observe(door);
     else window.addEventListener('resize', function () { if (!raf) layout(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
     gateway.classList.add('has-seam');

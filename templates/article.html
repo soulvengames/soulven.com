@@ -1,0 +1,28 @@
+<article>
+<header class="page-top page-top--article">
+<div class="wrap wrap--narrow">
+<a class="back-link" href="{{href page:blog}}">{{icon arrow-left}} {{t pages.blog.back}}</a>
+<p class="badge-row"><span class="badge">{{t .category}}</span><time class="meta" datetime="{{a .isoDate}}">{{icon calendar}} {{t .date}}</time></p>
+<h1>{{t .title}}</h1>
+<p class="lead">{{t .excerpt}}</p>
+</div>
+</header>
+<div class="wrap wrap--narrow prose article-body">
+{{document .content h2}}
+</div>
+</article>
+<section class="sec sec--alt">
+<div class="wrap">
+<h2 class="h3">{{t pages.blog.moreTitle}}</h2>
+<div class="cards cards--3">
+{{#each .others}}<a class="card article-card article-card--plain" href="{{hrefOf .page}}">
+<span class="article-card__body">
+<span class="badge">{{t .category}}</span>
+<span class="meta">{{t .date}}</span>
+<strong class="article-card__title">{{t .title}}</strong>
+<span class="article-card__text">{{t .excerpt}}</span>
+</span>
+</a>
+{{/each}}</div>
+</div>
+</section>

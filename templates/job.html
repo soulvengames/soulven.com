@@ -1,0 +1,24 @@
+<section class="page-top">
+<div class="wrap">
+<a class="back-link" href="{{href page:consulting#careers}}">{{icon arrow-left}} {{t pages.careers.labels.back}}</a>
+<p class="badge-row"><span class="badge">{{t .type}}</span><span class="meta">{{icon map-pin}} {{t pages.careers.labels.location}}</span></p>
+<h1>{{t .title}}</h1>
+<p class="lead">{{t .summary}}</p>
+<p class="job__must">{{t .mustHave}}</p>
+<ul aria-label="{{a .requirementsLabel}}" class="tags">{{#each .requirements}}<li>{{t .}}</li>{{/each}}</ul>
+<ul aria-label="{{a .skillsLabel}}" class="tags">{{#each .skills}}<li>{{t .}}</li>{{/each}}</ul>
+<p class="job__call">{{t .applicationInfo}}</p>
+<p><a class="btn btn--primary" href="{{hrefOf .mail}}">{{icon mail}} {{t pages.careers.labels.applyByEmail}}</a></p>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="prose job-detail">
+{{document .details.content h2}}
+<div class="note">
+<p>{{t pages.careers.openRoles.applicantDataNote}}</p>
+</div>
+<p><a class="btn btn--primary" href="{{hrefOf .mail}}">{{icon mail}} {{t pages.careers.labels.applyByEmail}}</a></p>
+</div>
+</div>
+</section>

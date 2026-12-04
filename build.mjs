@@ -13,7 +13,7 @@
    Do not edit them by hand: change content/site.json or a template instead
    and run this script again.
    ========================================================================== */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,21 +29,48 @@ const problems = [];
    Technical page settings (layout, colours, scripts). Texts live in site.json.
    -------------------------------------------------------------------------- */
 const PAGES = {
-  home:       { path: 'index.html', layout: 'gateway', scripts: ['wireframe.js', 'ambient.js'] },
-  industrial: { path: 'industrial/index.html', theme: 'industrial', branch: 'industrial', subnav: 'industrial', scripts: ['wireframe.js'] },
-  games:      { path: 'games/index.html', theme: 'games', branch: 'games', subnav: 'games', socialDock: true, scripts: ['ambient.js'] },
-  company:    { path: 'company/index.html', theme: 'industrial' },
-  careers:    { path: 'careers/index.html', theme: 'industrial' },
-  creators:   { path: 'creators.html', theme: 'games', branch: 'games', socialDock: true },
-  join:       { path: 'join/index.html', theme: 'games', branch: 'games', socialDock: true, robots: 'noindex' },
-  discord:    { path: 'discord.html', theme: 'games', branch: 'games', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
-  privacy:    { path: 'privacy.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
-  terms:      { path: 'terms.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
-  imprint:    { path: 'imprint.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
-  notFound:   { path: '404.html', theme: 'games', robots: 'noindex', consentPrompt: false, absolutePaths: true, quietQuest: true },
+  home:           { path: 'index.html', theme: 'auto', scripts: ['wireframe.js', 'ambient.js'] },
+  worlds:         { path: 'worlds/index.html', theme: 'dark', branch: 'worlds', subnav: 'worlds', scripts: ['ambient.js'] },
+  gameMyDearEmma: { path: 'worlds/my-dear-emma/index.html', theme: 'dark', branch: 'worlds', scripts: ['ambient.js'] },
+  consulting:     { path: 'consulting/index.html', theme: 'light', branch: 'consulting', subnav: 'consulting', scripts: ['wireframe.js'] },
+  blog:           { path: 'blog/index.html', theme: 'dark' },
+  creators:       { path: 'creators.html', theme: 'dark', branch: 'worlds' },
+  join:           { path: 'join/index.html', theme: 'dark', branch: 'worlds', robots: 'noindex' },
+  discord:        { path: 'discord.html', theme: 'dark', branch: 'worlds', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  privacy:        { path: 'privacy.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  terms:          { path: 'terms.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  imprint:        { path: 'imprint.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  notFound:       { path: '404.html', theme: 'dark', robots: 'noindex', consentPrompt: false, absolutePaths: true, quietQuest: true },
 };
+
+/* Pages that are created from a list in site.json: one page per job and one per article. */
+const both = (value, suffix) => Object.fromEntries(LANGS.map((l) => [l, (typeof value === 'string' ? value : value[l]) + suffix]));
+pages.careers.roleList = Object.values(pages.careers.openRoles).filter((r) => r && r.slug);
+for (const role of pages.careers.roleList) {
+  role.page = `page:job-${role.slug}`;
+  PAGES[`job-${role.slug}`] = { path: `careers/${role.slug}/index.html`, theme: 'dark', template: 'job', scope: role,
+    meta: { title: both(role.title, ' – Soulven'), description: role.summary } };
+}
+for (const article of pages.blog.articles) {
+  article.page = `page:article-${article.slug}`;
+  PAGES[`article-${article.slug}`] = { path: `blog/${article.slug}/index.html`, theme: 'dark', template: 'article', scope: article,
+    meta: { title: both(article.title, ' – Soulven Insights'), description: article.excerpt } };
+}
+for (const article of pages.blog.articles) {
+  article.others = pages.blog.articles.filter((a) => a !== article).slice(0, 3)
+    .map((a) => ({ title: a.title, excerpt: a.excerpt, category: a.category, date: a.date, page: a.page }));
+}
+
+/* Old addresses that lead to the new pages. "anchors" translates old section names. */
+const REDIRECTS = [
+  { from: 'industrial/index.html', to: 'consulting', anchors: { '#approach': '#engagement' } },
+  { from: 'games/index.html', to: 'worlds', anchors: { '#games': '#showcases' } },
+  { from: 'company/index.html', to: 'home', anchor: '#manifesto', anchors: { '#contact': '#press' } },
+  { from: 'careers/index.html', to: 'consulting', anchor: '#careers', anchors: { '#calls': '#careers', '#open-roles': '#careers', '#overview': '#careers' } },
+];
+
 /* Optional extras that can be switched off in content/site.json ("site.features"). */
-const FEATURES = { quest: true, rememberBranch: true, ...(site.features ?? {}) };
+const FEATURES = { quest: true, rememberBranch: false, ...(site.features ?? {}) };
 const GERMAN_TIME_ZONES = ['Europe/Berlin', 'Europe/Busingen', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz'];
 
 /* --------------------------------------------------------------------------
@@ -52,6 +79,25 @@ const GERMAN_TIME_ZONES = ['Europe/Berlin', 'Europe/Busingen', 'Europe/Vienna', 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
 const pretty = (path) => path.replace(/index\.html$/, '');
+
+/** A Lucide icon from assets/icons as inline SVG (drawn in the current text colour). */
+const iconCache = {};
+function icon(name, where) {
+  if (iconCache[name] === undefined) {
+    const file = join(ROOT, 'assets/icons', name + '.svg');
+    if (!existsSync(file)) { problems.push(`Unknown icon "${name}" (${where})`); iconCache[name] = ''; }
+    else {
+      /* Only the shapes are taken from the file; the <svg> element is written here, so comments,
+         editor data or other metadata in an icon file never end up in the pages. */
+      const shapes = readFileSync(file, 'utf8').match(/<(path|circle|rect|line|polyline|polygon|ellipse)\b[^>]*\/>/g) ?? [];
+      if (!shapes.length) problems.push(`Icon "${name}" has no shapes (${where})`);
+      iconCache[name] = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        + 'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        + shapes.map((shape) => shape.replace(/\s+/g, ' ').replace(' />', '/>')).join('') + '</svg>';
+    }
+  }
+  return iconCache[name];
+}
 
 /** Picks the language of a text. A plain string is the same in every language. */
 function pick(value, lang) {
@@ -231,6 +277,14 @@ class Page {
         case 'image': { const [key, extra] = arg.split('|'); return this.image(key.trim(), extra ? ' ' + extra.trim() : ''); }
         case 'imageUrl': return images[arg] ? this.root + images[arg].file : (problems.push(`Unknown image "${arg}" (${this.where})`), '');
         case 'email': return this.emailLink();
+        case 'mailAttrs': { const [user, domain] = site.email.split('@'); return `data-u="${user}" data-d="${domain}"`; }
+        case 'icon': return icon(arg, this.where);
+        case 'iconOf': return icon(lookup(arg, scope, this.where), this.where);
+        case 'hrefOf': return escAttr(this.href(lookup(arg, scope, this.where) ?? '#'));
+        case 'ext': return this.isExternal(lookup(arg, scope, this.where) ?? '') ? ' target="_blank" rel="noopener"' : '';
+        case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
+        case 'include': return this.render(partial(arg), scope);
+        case 'socialLinks': return this.socialLinks();
         case 'callFallback': return esc(this.text(shared.careers.callFallback[arg] ?? ''));
         case 'document': { const [key, tag] = arg.split(/\s+/); return this.document(lookup(key, scope, this.where) ?? {}, tag || 'h2'); }
         default: problems.push(`Unknown template tag ${whole} (${this.where})`); return whole;
@@ -268,7 +322,7 @@ class Page {
   }
 
   head(extra = '') {
-    const meta = pages[this.key].meta;
+    const meta = this.cfg.meta ?? pages[this.key].meta;
     const title = esc(this.text(meta.title));
     const desc = escAttr(this.text(meta.description));
     const { robots } = this.cfg;
@@ -304,8 +358,7 @@ ${extra}${detect}<meta name="description" content="${desc}">
 <meta name="author" content="${site.company}">
 ${seo}<link rel="icon" href="${this.root}${images.favicon.file}" type="image/x-icon">
 <link rel="apple-touch-icon" href="${this.root}${images.appleTouchIcon.file}">
-<link rel="preload" href="${this.root}assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${this.root}css/font-awesome.min.css">
+<link rel="preload" href="${this.root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${this.root}assets/css/soulven.css">
 ${CONSENT_DEFAULT}
 <script type="application/json" id="soulven-ui">${ui}</script>
@@ -365,36 +418,40 @@ ${structured}</head>
     return `<a href="${escAttr(this.href(item.to))}"${ext}${current}>${esc(this.text(item.label))}</a>`;
   }
 
-  logo() { return this.image('logo'); }
+  /** The logo: the Soulven ghost (tinted by the stylesheet) and the word SOULVEN. */
+  logo() {
+    return `<span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">${esc(shared.header.brandName)}</span>`;
+  }
 
   /**
    * Two levels of navigation:
-   *   top bar  = the whole site (logo, Industrial/Games, Company, Careers, language)
-   *   sub bar  = sections of the page you are on (only on the Industrial and Games pages)
+   *   top bar  = the whole site (logo, Worlds/Consulting, language, "Book meeting")
+   *   sub bar  = sections of the page you are on (only on the Worlds and Consulting pages)
    */
   header() {
     const h = shared.header;
-    let items = shared.navigation.site.items.map((i) => `<li>${this.navLink(i)}</li>\n`).join('');
-    items += `<li class="nav-lang">${this.languageSwitch()}</li>\n`;
     const cur = (b) => (this.cfg.branch === b ? ' aria-current="true"' : '') + (FEATURES.rememberBranch ? ` data-set-branch="${b}"` : '');
+    const meeting = h.bookMeeting;
     return `<a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
 <header class="site-header">
 <div class="wrap site-header__bar">
 <a class="site-logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
 <div class="branch-switch" role="group" aria-label="${this.plain(h.branchSwitchLabel)}">
-<a href="${this.href('page:industrial')}"${cur('industrial')}>${esc(this.text(h.branches.industrial))}</a><a href="${this.href('page:games')}"${cur('games')}>${esc(this.text(h.branches.games))}</a>
+<a href="${this.href('page:worlds')}"${cur('worlds')}>${esc(this.text(h.branches.worlds))}</a><a href="${this.href('page:consulting')}"${cur('consulting')}>${esc(this.text(h.branches.consulting))}</a>
 </div>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${this.plain(h.menuButton)}"><i class="fa fa-bars" aria-hidden="true"></i></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${this.plain(h.menuButton)}">${icon('menu', this.where)}</button>
 <nav class="site-nav" id="site-nav" aria-label="${this.plain(h.navigationLabel)}">
 <ul>
-${items}</ul>
+<li class="nav-lang">${this.languageSwitch()}</li>
+<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>
+</ul>
 </nav>
 </div>
 </header>
 ${this.subnav()}`;
   }
 
-  /** Inside Industrial or Games the logo leads to that area's main page, elsewhere to the start page. */
+  /** Inside Worlds or Consulting the logo leads to that area's main page, elsewhere to the start page. */
   logoTarget() {
     return this.cfg.branch ? `page:${this.cfg.branch}` : 'page:home';
   }
@@ -423,10 +480,19 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
 `;
   }
 
-  legalLinks(leaveOut = []) {
+  legalLinks() {
     const legal = shared.footer.legal;
-    return legal.links.filter((i) => !leaveOut.includes(i.to)).map((i) => `<li>${this.navLink(i)}</li>`).join('\n')
+    return legal.links.map((i) => `<li>${this.navLink(i)}</li>`).join('\n')
       + `\n<li><button type="button" class="link-button" data-consent-settings>${esc(this.text(legal.cookieSettings))}</button></li>`;
+  }
+
+  /** Links to our social channels (plain links, nothing is embedded). */
+  socialLinks() {
+    const s = shared.social;
+    return Object.entries(s.networks).map(([key, net]) => {
+      const name = this.text(net.name);
+      return `<li><a target="_blank" rel="noopener" href="${links.social[key]}" aria-label="${this.plain(s.followLabel)} ${escAttr(name)}">${esc(name)}</a></li>`;
+    }).join('\n');
   }
 
   footer() {
@@ -434,36 +500,29 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
     const column = (c) => `<div>\n<h2>${esc(this.text(c.title))}</h2>\n<ul>\n${c.links.map((i) => `<li>${this.navLink(i)}</li>`).join('\n')}\n</ul>\n</div>`;
     return `<footer class="site-footer">
 <div class="wrap site-footer__grid">
-<div>
-<a class="site-footer__logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
-<address>${this.inline(f.address)}</address>
+<div class="site-footer__brand">
+<a class="site-logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
+<p>${this.inline(f.tagline)}</p>
+<ul class="site-footer__social" aria-label="${this.plain(f.socialLabel)}">
+${this.socialLinks()}
+</ul>
 </div>
 ${f.columns.map(column).join('\n')}
 <div>
-<h2>${esc(this.text(f.legal.title))}</h2>
-<ul>
+<h2>${esc(this.text(f.contact.title))}</h2>
+<p>${this.emailLink()}</p>
+<address>${this.inline(f.contact.address)}</address>
+<ul class="site-footer__legal">
 ${this.legalLinks()}
 </ul>
 </div>
 </div>
 <div class="wrap site-footer__bottom">
-<p>${esc(this.text(f.copyright))} <span data-year>${new Date().getFullYear()}</span></p>
-<p>${esc(this.text(f.location))}</p>
+<p>${esc(this.text(f.copyright))} <span data-year>${new Date().getFullYear()}</span>. ${esc(this.text(f.rights))}</p>
+<p>${esc(this.text(f.madeIn))}</p>
 </div>
 </footer>
 `;
-  }
-
-  socialDock() {
-    const s = shared.social;
-    let out = `<a class="is-primary" target="_blank" rel="noopener" href="${links.discordInvite}" aria-label="${this.plain(s.discordLabel)}"><i class="fa fa-comments" aria-hidden="true"></i></a>`;
-    out += `<a href="${escAttr(this.href('mail:generalContact'))}" aria-label="${this.plain(s.emailLabel)}"><i class="fa fa-envelope" aria-hidden="true"></i></a>`;
-    for (const [key, net] of Object.entries(s.networks)) {
-      const name = this.text(net.name);
-      const icon = net.icon ? `<i class="fa ${net.icon}" aria-hidden="true"></i>` : `<span aria-hidden="true">${esc(name[0])}</span>`;
-      out += `<a target="_blank" rel="noopener" href="${links.social[key]}" aria-label="${this.plain(s.followLabel)} ${escAttr(name)}">${icon}</a>`;
-    }
-    return `<div class="social-dock" aria-label="${this.plain(s.label)}">${out}</div>\n`;
   }
 
   scripts() {
@@ -475,7 +534,7 @@ ${this.legalLinks()}
   /** Attributes on <body> that the stylesheet and the scripts read. */
   bodyAttributes() {
     const { cfg } = this;
-    let out = ` data-theme="${cfg.theme ?? 'industrial'}" data-page="${this.key}"`;
+    let out = ` data-theme="${cfg.theme ?? 'dark'}" data-page="${this.key}"`;
     if (cfg.branch) out += ` data-branch="${cfg.branch}"`;
     if (cfg.quietQuest) out += ' data-quest="quiet"';
     if (cfg.consentPrompt === false) out += ' data-consent-prompt="off"';
@@ -483,49 +542,17 @@ ${this.legalLinks()}
   }
 
   build() {
-    const body = this.render(TEMPLATES[this.key], null);
-    if (this.cfg.layout === 'gateway') return this.gateway(body);
-    const extra = this.key === 'notFound' && this.lang === site.defaultLanguage ? NOT_FOUND_REDIRECT : '';
+    const body = this.render(TEMPLATES[this.cfg.template ?? this.key], this.cfg.scope ?? null);
+    let extra = '';
+    if (this.key === 'notFound' && this.lang === site.defaultLanguage) extra = NOT_FOUND_REDIRECT;
+    if (this.key === 'home') extra = LEGACY_ANCHORS + (FEATURES.rememberBranch ? branchRedirect(this) : '');
     return this.head(extra)
       + `<body${this.cfg.subnav ? ' class="has-subnav"' : ''}${this.bodyAttributes()}>\n`
       + this.header()
-      + (this.cfg.socialDock ? this.socialDock() : '')
       + `<main id="main">\n${body}</main>\n`
       + this.footer()
       + this.scripts()
       + '</body>\n</html>\n';
-  }
-
-  gateway(body) {
-    const nav = shared.navigation.home;
-    const f = shared.footer;
-    const remembered = FEATURES.rememberBranch ? branchRedirect(this) : '';
-    if (FEATURES.rememberBranch) body = body.replace(/<a class="door door--(industrial|games)"/g, '<a class="door door--$1" data-set-branch="$1"');
-    return this.head(LEGACY_ANCHORS + remembered)
-      + `<body class="gateway-body"${this.bodyAttributes()}>
-<a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
-<header class="gateway-top">
-<a class="site-logo" href="${this.href('page:home')}" aria-label="${site.name}">${this.logo()}</a>
-<nav aria-label="${this.plain(nav.label)}">
-<ul>
-${nav.items.map((i) => `<li>${this.navLink(i)}</li>`).join('\n')}
-<li class="nav-lang">${this.languageSwitch()}</li>
-</ul>
-</nav>
-</header>
-<main id="main" class="gateway">
-${body}</main>
-<footer class="gateway-foot">
-<div class="wrap">
-<p>${esc(this.text(f.copyright))} <span data-year>${new Date().getFullYear()}</span>, ${esc(this.text(f.homeLocation))}</p>
-<ul>
-${this.legalLinks(['page:discord'])}
-</ul>
-</div>
-</footer>
-${this.scripts()}</body>
-</html>
-`;
   }
 }
 
@@ -584,7 +611,7 @@ function branchRedirect(page) {
     try {
       if (/[?&]choose(=|&|$)/.test(window.location.search)) return;
       var branch = window.localStorage.getItem('soulven_branch');
-      var targets = { industrial: '${target('industrial')}', games: '${target('games')}' };
+      var targets = { worlds: '${target('worlds')}', consulting: '${target('consulting')}' };
       if (!targets.hasOwnProperty(branch)) return;
       ${english ? GERMAN_CHECK : ''}
       window.location.replace(${prefix}targets[branch]);
@@ -598,8 +625,8 @@ const LEGACY_ANCHORS = `<script>
   /* Old single-page anchors keep working: forward them to the new pages. */
   (function () {
     var map = {
-      '#showcases': 'games/#featured', '#games': 'games/#games', '#community': 'games/#community',
-      '#about': 'company/', '#careers': 'careers/', '#contact': 'company/#contact'
+      '#showcases': 'worlds/#showcases', '#games': 'worlds/#showcases', '#community': 'worlds/#community',
+      '#careers': 'consulting/#careers', '#contact': 'consulting/#contact'
     };
     var target = map[window.location.hash];
     if (target) window.location.replace(target);
@@ -630,7 +657,44 @@ const NOT_FOUND_REDIRECT = `<script>
 /* --------------------------------------------------------------------------
    Run
    -------------------------------------------------------------------------- */
-const TEMPLATES = Object.fromEntries(Object.keys(PAGES).map((key) => [key, readFileSync(join(ROOT, 'templates', key + '.html'), 'utf8')]));
+const TEMPLATES = {};
+for (const key of Object.keys(PAGES)) {
+  const name = PAGES[key].template ?? key;
+  if (!TEMPLATES[name]) TEMPLATES[name] = readFileSync(join(ROOT, 'templates', name + '.html'), 'utf8');
+}
+const PARTIALS = {};
+function partial(name) {
+  if (!PARTIALS[name]) PARTIALS[name] = readFileSync(join(ROOT, 'templates/partials', name + '.html'), 'utf8');
+  return PARTIALS[name];
+}
+
+/* A small page at an old address that sends visitors (and search engines) to the new one. */
+function redirectPage(r, lang) {
+  const folder = site.languages[lang].folder;
+  const target = '/' + folder + pretty(PAGES[r.to].path);
+  const canonical = site.baseUrl + folder + pretty(PAGES[r.to].path);
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<title>${esc(site.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${canonical}">
+<script>
+  (function () {
+    var anchors = ${JSON.stringify(r.anchors ?? {})};
+    var hash = window.location.hash;
+    window.location.replace(${JSON.stringify(target)} + (anchors[hash] || hash || ${JSON.stringify(r.anchor ?? '')}));
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=${target}${r.anchor ?? ''}">
+</head>
+<body>
+<p><a href="${target}${r.anchor ?? ''}">${esc(site.name)}</a></p>
+</body>
+</html>
+`;
+}
 
 /* Every text pair should exist in every language. */
 (function checkLanguages(node, path) {
@@ -673,6 +737,8 @@ for (const key of Object.keys(PAGES)) {
     built.push([page.outPath, page.build()]);
   }
 }
+const pageCount = built.length;
+for (const r of REDIRECTS) for (const lang of LANGS) built.push([site.languages[lang].folder + r.from, redirectPage(r, lang)]);
 
 if (problems.length) {
   console.error(`\n${new Set(problems).size} problem(s) found. No pages were written:`);
@@ -688,5 +754,5 @@ if (problems.length) {
     writeFileSync(join(OUT, 'sitemap.xml'), sitemap());
     writeFileSync(join(OUT, 'robots.txt'), ROBOTS);
   }
-  console.log(`${CHECK_ONLY ? 'Checked' : 'Built'} ${built.length} pages (${LANGS.join(', ')}) from content/site.json. No problems found.`);
+  console.log(`${CHECK_ONLY ? 'Checked' : 'Built'} ${pageCount} pages and ${built.length - pageCount} redirects (${LANGS.join(', ')}) from content/site.json. No problems found.`);
 }

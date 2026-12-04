@@ -1,17 +1,44 @@
-<h1 class="sr-only">{{t pages.home.screenReaderTitle}}</h1>
-<a class="door door--industrial" href="{{href page:industrial}}">
-<div class="door__content">
-<div aria-hidden="true" class="door__figure"><canvas data-color="#0b6b60" data-wireframe="gears" data-interactive="false"></canvas></div>
-<h2 class="door__title">{{t pages.home.industrial.title}}</h2>
-<p class="door__text">{{t pages.home.industrial.text}}</p>
-<span class="btn door__enter">{{t pages.home.industrial.button}}</span>
-</div>
-</a>
-<a class="door door--games" href="{{href page:games}}">
+<section class="hero hero--image hero--home" data-theme="dark">
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
-<canvas class="fireflies" aria-hidden="true" data-count="20"></canvas>
-<h2 class="door__title">{{t pages.home.games.title}}</h2>
-<p class="door__text">{{t pages.home.games.text}}</p>
-<span class="btn door__enter">{{t pages.home.games.button}}</span>
+<canvas class="fireflies" aria-hidden="true" data-count="18"></canvas>
+<div class="wrap hero__content">
+<p class="eyebrow eyebrow--wide">{{t pages.home.hero.eyebrow}}</p>
+<h1 class="display">{{#each pages.home.hero.titleLines}}<span>{{t .}}</span> {{/each}}</h1>
+<p class="hero__lead">{{t pages.home.hero.lead}}</p>
+</div>
+</section>
+<section class="gateway" aria-label="{{a pages.home.entries.label}}">
+<a class="door door--worlds" data-theme="dark" href="{{href page:worlds}}">
+<span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl myDearEmmaGameplay}}')"></span>
+<canvas class="fireflies" aria-hidden="true" data-count="16"></canvas>
+<span class="door__content">
+<span class="eyebrow">{{icon globe}} {{t pages.home.entries.worlds.eyebrow}}</span>
+<strong class="door__title">{{t pages.home.entries.worlds.title}}</strong>
+<span class="door__text">{{t pages.home.entries.worlds.text}}</span>
+<span class="link-cta">{{t pages.home.entries.worlds.button}} {{icon arrow-right}}</span>
+</span>
+</a>
+<a class="door door--consulting door--right" data-theme="light" href="{{href page:consulting}}">
+<span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
+<span class="door__content">
+<span class="eyebrow">{{icon users}} {{t pages.home.entries.consulting.eyebrow}}</span>
+<strong class="door__title">{{t pages.home.entries.consulting.title}}</strong>
+<span class="door__text">{{t pages.home.entries.consulting.text}}</span>
+<span class="link-cta">{{t pages.home.entries.consulting.button}} {{icon arrow-right}}</span>
+</span>
 </a>
 <canvas class="seam" aria-hidden="true"></canvas>
+</section>
+<section class="sec" id="manifesto">
+<div class="wrap manifesto">
+<div>
+<p class="eyebrow">{{t pages.home.manifesto.eyebrow}}</p>
+<h2>{{t pages.home.manifesto.title}}</h2>
+</div>
+<div class="manifesto__text">
+{{#each pages.home.manifesto.paragraphs}}<p>{{t .}}</p>
+{{/each}}</div>
+</div>
+</section>
+{{include insights}}
+{{include press}}

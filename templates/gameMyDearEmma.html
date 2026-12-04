@@ -1,0 +1,61 @@
+<section class="hero hero--image hero--game" data-theme="dark">
+<span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
+<canvas class="fireflies" aria-hidden="true" data-count="20"></canvas>
+<div class="wrap hero__content hero__content--left">
+<a class="back-link" href="{{href page:worlds#showcases}}">{{icon arrow-left}} {{t pages.gameMyDearEmma.back}}</a>
+<p><span class="badge badge--status"><span id="mde-release-status">{{t shared.dynamicTexts.releaseStatus.released}}</span></span></p>
+<h1 class="display">{{t pages.gameMyDearEmma.title}}</h1>
+<p class="hero__lead">{{t pages.gameMyDearEmma.tagline}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href link:steam.myDearEmma}}" target="_blank" rel="noopener">{{icon heart}} {{t pages.gameMyDearEmma.wishlistButton}}</a>
+<a class="btn btn--outline" href="{{href link:steam.myDearEmmaPrologue}}" target="_blank" rel="noopener">{{icon gamepad-2}} {{t pages.gameMyDearEmma.prologueButton}}</a>
+</div>
+</div>
+</section>
+<section class="sec" id="story">
+<div class="wrap split">
+<div>
+<p class="eyebrow">{{t pages.gameMyDearEmma.story.eyebrow}}</p>
+<h2>{{t pages.gameMyDearEmma.story.title}}</h2>
+{{#each pages.gameMyDearEmma.story.paragraphs}}<p>{{t .}}</p>
+{{/each}}<h3>{{t pages.gameMyDearEmma.story.featuresTitle}}</h3>
+<ul class="check-list">
+{{#each pages.gameMyDearEmma.story.features}}<li>{{icon check}}<span>{{t .}}</span></li>
+{{/each}}</ul>
+</div>
+<aside class="card info-card">
+<h3>{{t pages.gameMyDearEmma.info.title}}</h3>
+<dl>
+{{#each pages.gameMyDearEmma.info.rows}}<div><dt>{{t .label}}</dt><dd>{{t .value}}</dd></div>
+{{/each}}<div><dt>{{t pages.gameMyDearEmma.info.statusLabel}}</dt><dd>{{t shared.dynamicTexts.releaseStatus.released}}</dd></div>
+</dl>
+<p class="fineprint">{{t pages.gameMyDearEmma.info.requirementsNote}}</p>
+</aside>
+</div>
+</section>
+<section class="sec sec--alt" id="media">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.gameMyDearEmma.media.eyebrow}}</p>
+<h2>{{t pages.gameMyDearEmma.media.title}}</h2>
+</div>
+<div class="sec__actions">
+<a class="btn btn--outline" href="{{href link:videos.myDearEmmaTeaser}}" target="_blank" rel="noopener" title="{{a pages.gameMyDearEmma.teaserLinkTitle}}">{{icon play}} {{t pages.gameMyDearEmma.teaserButton}}</a>
+</div>
+</div>
+<div class="media-grid">
+{{#each pages.gameMyDearEmma.media.images}}<figure data-tilt="2">{{imageOf . | loading="lazy"}}</figure>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--center">
+<div class="wrap">
+<h2>{{t pages.gameMyDearEmma.closing.title}}</h2>
+<p class="lead">{{t pages.gameMyDearEmma.closing.text}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href link:steam.myDearEmmaPrologue}}" target="_blank" rel="noopener">{{icon gamepad-2}} {{t pages.gameMyDearEmma.prologueButton}}</a>
+<a class="btn btn--outline" href="{{href link:steam.myDearEmma}}" target="_blank" rel="noopener">{{icon heart}} {{t pages.gameMyDearEmma.wishlistButton}}</a>
+</div>
+</div>
+</section>

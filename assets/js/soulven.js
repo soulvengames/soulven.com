@@ -5,9 +5,10 @@
      2. Navigation, year, e-mail links
      3. Tabs and dialogs
      4. Careers: quarterly application calls
-     5. Games: release status, hero slider, rotating words, Steam UTM (join page)
+     5. Worlds: release status, Steam UTM (join page)
      6. Creator program: countdown, click-to-load form, copy link
      7. Language switch (EN/DE)
+     8. Carousels (Insights, Selected Work) and the project inquiry form
    Texts created by this script are not written here: they come from
    content/site.json (see "var T" below).
    ========================================================================== */
@@ -108,7 +109,7 @@
     padFooter();
   }
   function padFooter() {
-    var footer = $('.site-footer') || $('.gateway-foot');
+    var footer = $('.site-footer');
     if (!footer) return;
     var visible = banner && !banner.hidden;
     var height = visible ? Math.ceil(banner.getBoundingClientRect().height) : 0;
@@ -204,9 +205,8 @@
     sections.forEach(function (el) { observer.observe(el); });
   }
 
-  /* Remembers the area the visitor chose (Industrial or Games), so that the start page
-     can lead straight there next time. Stored only when the visitor clicks one of the two
-     halves of the start page or the Industrial/Games switch. */
+  /* Only with site.features.rememberBranch: remembers the area the visitor chose (Worlds or
+     Consulting), so that the start page can lead straight there next time. */
   function initBranchMemory() {
     $all('[data-set-branch]').forEach(function (link) {
       link.addEventListener('click', function () {
@@ -363,7 +363,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Games
+     5. Worlds
      ------------------------------------------------------------------------ */
   function initReleaseStatus() {
     var el = doc.getElementById('mde-release-status');
@@ -373,27 +373,6 @@
     function update() { el.textContent = Date.now() >= switchTime ? T.released : T.inDev; }
     update();
     window.setInterval(update, 60000);
-  }
-
-  function initHeroSlider() {
-    var slides = $all('.games-hero__slides img');
-    var rotator = $('.rotator');
-    var words = rotator ? (rotator.getAttribute('data-words') || '').split('|').filter(Boolean) : [];
-    if (reduceMotion || (slides.length < 2 && words.length < 2)) return;
-    var i = 0;
-    window.setInterval(function () {
-      i += 1;
-      if (slides.length > 1) {
-        slides.forEach(function (img, n) { img.classList.toggle('is-active', n === i % slides.length); });
-      }
-      if (words.length > 1) {
-        rotator.classList.add('is-fading');
-        window.setTimeout(function () {
-          rotator.textContent = words[i % words.length];
-          rotator.classList.remove('is-fading');
-        }, 500);
-      }
-    }, 5000);
   }
 
   /* Join page: attach campaign parameters to the Steam wishlist link */
@@ -462,7 +441,7 @@
       setText('creator-card-label', c.label);
       setText('creator-card-title', c.cardTitle);
       setText('creator-card-copy', c.cardCopy);
-      setText('creator-card-link', c.link + ' <i class="fa fa-arrow-down" aria-hidden="true"></i>');
+      setText('creator-card-link', c.link + ' <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>');
     }
 
     function tick() {
@@ -541,6 +520,68 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     8. Carousels and the project inquiry form
+     ------------------------------------------------------------------------ */
+  /* <div class="carousel-nav" data-carousel-nav="track-id"> with two buttons (data-dir="-1" / "1")
+     moves the row with that id by one card. The row itself can always be swiped or scrolled. */
+  function initCarousels() {
+    $all('[data-carousel-nav]').forEach(function (nav) {
+      var track = doc.getElementById(nav.getAttribute('data-carousel-nav'));
+      if (!track) return;
+      var buttons = $all('button[data-dir]', nav);
+      function step() {
+        var first = track.firstElementChild;
+        if (!first) return track.clientWidth;
+        var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return first.getBoundingClientRect().width + gap;
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        nav.hidden = max <= 0;                                   /* nothing to scroll: no arrows */
+        buttons.forEach(function (b) {
+          b.disabled = Number(b.getAttribute('data-dir')) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          track.scrollBy({ left: Number(b.getAttribute('data-dir')) * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      });
+      var timer = 0;
+      track.addEventListener('scroll', function () { window.clearTimeout(timer); timer = window.setTimeout(update, 80); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+
+  /* The project inquiry form sends nothing to a server. On "submit" it writes the entries into
+     a prepared e-mail and opens the visitor's own mail program; the visitor sends it there. */
+  function initQuoteForm() {
+    $all('form[data-quote-form]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var addr = form.getAttribute('data-u') + '@' + form.getAttribute('data-d');
+        var lines = [];
+        $all('label', form).forEach(function (label) {
+          var field = $('input, select, textarea', label);
+          var name = $('span', label);
+          var value = field ? String(field.value || '').trim() : '';
+          if (!name || !value) return;
+          lines.push(name.textContent.trim() + ':' + (field.tagName === 'TEXTAREA' ? '\n' : ' ') + value);
+        });
+        var link = doc.createElement('a');
+        link.href = 'mailto:' + addr +
+          '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || '') +
+          '&body=' + encodeURIComponent(lines.join('\n'));
+        link.hidden = true;
+        form.appendChild(link);
+        link.click();
+        form.removeChild(link);
+      });
+    });
+  }
+
   function init() {
     initLangSwitch();
     initConsent();
@@ -553,9 +594,10 @@
     initDialogs();
     initRecruitment();
     initReleaseStatus();
-    initHeroSlider();
     initSteamUtm();
     initCreators();
+    initCarousels();
+    initQuoteForm();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

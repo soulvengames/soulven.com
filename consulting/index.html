@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soulven Consulting – Software, AI Integrations, VR/AR, Serious Games and Gamification</title>
+<script>
+  (function () {
+    try {
+      var stored = null;
+      try { stored = window.localStorage.getItem('soulven_lang'); } catch (e) {}
+      var german = stored === 'de';
+      if (!stored) {
+        var lang = (navigator.language || '').toLowerCase();
+        var zone = '';
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        german = lang.indexOf('de') === 0 || ['Europe/Berlin','Europe/Busingen','Europe/Vienna','Europe/Zurich','Europe/Vaduz'].indexOf(zone) !== -1;
+      }
+      if (german) window.location.replace('../de/consulting/' + window.location.search + window.location.hash);
+    } catch (e) {}
+  })();
+</script>
+<meta name="description" content="Soulven Consulting: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.">
+<meta name="author" content="Soulven GmbH">
+<link rel="canonical" href="https://www.soulven.com/consulting/">
+<link rel="alternate" hreflang="en" href="https://www.soulven.com/consulting/">
+<link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consulting/">
+<link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consulting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soulven">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Soulven Consulting – Software, AI Integrations, VR/AR, Serious Games and Gamification">
+<meta property="og:description" content="Soulven Consulting: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.">
+<meta property="og:url" content="https://www.soulven.com/consulting/">
+<meta property="og:image" content="https://www.soulven.com/images/soulven-social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soulven: a 3D line model of two gears for Soulven Consulting on the left, a forest scene from our games for Soulven Worlds on the right, the Soulven ghost in the middle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon-180x180.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/soulven.css">
+<script>
+  /* Google Consent Mode: everything optional is denied until the visitor accepts. */
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'functionality_storage': 'granted'
+  });
+</script>
+<script type="application/json" id="soulven-ui">{"quest":{"icon":"../images/soulven-icon.png","name":"Soulven Quest","invitation":"This website is gamified. Eight small missions show what we build for clients.","start":"Start quest","dismiss":"Not now","show":"Show missions","hide":"Hide missions","progress":"{done} of {total} missions","levelLabel":"Level","levels":["Visitor","Explorer","Insider","Ghost whisperer"],"missionComplete":"Mission complete","restart":"Start over","end":"End quest","missions":{"pickSide":{"title":"Pick a side","hint":"Enter Worlds or Consulting."},"bothWorlds":{"title":"Both worlds","hint":"Visit Worlds and Consulting."},"spinIt":{"title":"Spin it","hint":"Drag one of the 3D models."},"playbook":{"title":"Read the playbook","hint":"Scroll through every section of the Consulting page."},"gamesTour":{"title":"Meet the games","hint":"Scroll through every section of the Worlds page."},"curious":{"title":"Curious mind","hint":"Open an answer in the questions section of the Consulting page."},"bilingual":{"title":"Bilingual","hint":"Switch the language once."},"ghost":{"title":"Ghost hunter","hint":"Find the little ghost hiding at the end of a page."}},"complete":{"title":"Quest complete","text":"Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.","button":"Talk to us about gamification","href":"../consulting/#contact"},"ghostLabel":"A little ghost is hiding here"},"consentLabel":"Cookie consent","consentText":"We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details: ","privacy":"Privacy Policy","decline":"Decline","accept":"Accept","months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"fullMonths":["January","February","March","April","May","June","July","August","September","October","November","December"],"daySuffix":"","released":"Release in 2027","inDev":"In Development","copied":"Link copied","formTitle":"Soulven Creator Program Application Form","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Applications are now open","title":"Apply for the Soulven Creator Program","lead":"The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.","copy":"Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. \u003cspan class=\"accent-red\">Applications are open now.\u003c/span>","label":"Live now","cardTitle":"Creator applications are \u003cspan class=\"accent-red\">open\u003c/span>","cardCopy":"Apply now through the registration form below. The first \u003cspan class=\"accent-red\">100\u003c/span> eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.","link":"Apply now"}}</script>
+</head>
+<body class="has-subnav" data-theme="light" data-page="consulting" data-branch="consulting" data-root="../" data-lang-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__bar">
+<a class="site-logo" href="../consulting/" aria-label="Soulven Consulting: main page"><span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">SOULVEN</span></a>
+<div class="branch-switch" role="group" aria-label="Switch area">
+<a href="../worlds/">Worlds</a><a href="../consulting/" aria-current="true">Consulting</a>
+</div>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<ul>
+<li class="nav-lang"><div class="lang-switch" role="group" aria-label="Language / Sprache"><a href="#" lang="en" hreflang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="../de/consulting/" lang="de" hreflang="de" data-set-lang="de" title="Deutsch">DE</a></div></li>
+<li><a class="btn btn--primary btn--small" href="mailto:hello@soulven.com?subject=Meeting%20request&amp;body=Hello%20Soulven%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20meeting.%0A%0ATopic%3A%20%5BTOPIC%5D%0ACompany%3A%20%5BYOUR%20COMPANY%5D%0APreferred%20dates%3A%20%5BDATE%201%5D%2C%20%5BDATE%202%5D%0APreferred%20language%3A%20%5BGerman%5D%20%2F%20%5BEnglish%5D%0A%0ANote%3A%20Please%20do%20not%20include%20confidential%20information%20or%20personal%20data%20of%20third%20parties%20in%20this%20first%20message.">Book meeting</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<nav class="subnav" aria-label="On this page: Soulven Consulting">
+<div class="wrap subnav__bar">
+<span class="subnav__label" aria-hidden="true">On this page</span>
+<ul class="subnav__links">
+<li><a href="#services">Services</a></li>
+<li><a href="#references">Projects</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#trust">AI and data protection</a></li>
+<li><a href="#faq">Questions</a></li>
+<li><a href="#careers">Careers</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="subnav__side">
+<a class="subnav__cta" href="#contact">Project inquiry</a>
+</div>
+</div>
+</nav>
+<main id="main">
+<section class="hero hero--consulting">
+<div class="wrap hero__split">
+<div class="hero__content hero__content--left">
+<p class="eyebrow">Soulven Consulting</p>
+<h1 class="display">Experts for Digital Transformation</h1>
+<p class="hero__lead">We strengthen your team with specialised consultants for 3D development, web technology and digital project management, or deliver your project as a whole.</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="mailto:hello@soulven.com?subject=Meeting%20request&amp;body=Hello%20Soulven%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20meeting.%0A%0ATopic%3A%20%5BTOPIC%5D%0ACompany%3A%20%5BYOUR%20COMPANY%5D%0APreferred%20dates%3A%20%5BDATE%201%5D%2C%20%5BDATE%202%5D%0APreferred%20language%3A%20%5BGerman%5D%20%2F%20%5BEnglish%5D%0A%0ANote%3A%20Please%20do%20not%20include%20confidential%20information%20or%20personal%20data%20of%20third%20parties%20in%20this%20first%20message."><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg> Book a meeting</a>
+<a class="btn btn--outline" href="#services">See services</a>
+</div>
+</div>
+<figure class="hero__model">
+<canvas aria-label="Rotating wireframe model of two meshing gears. Drag or use the arrow keys to turn it." data-color="#15a1a1" data-wireframe="gears" role="img" tabindex="0"></canvas>
+<figcaption>Rendered live in your browser. Drag to rotate.</figcaption>
+</figure>
+</div>
+</section>
+<section class="sec" id="services">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Our Services</p>
+<h2>What We Create</h2>
+<p>Seven fields in which you can book us, for a complete project or as consultants.</p>
+</div>
+<canvas class="sec__art" data-wireframe="layers" data-color="#15a1a1" role="img" aria-label="Animated 3D illustration: stacked layers of a software system."></canvas>
+</div>
+<div class="cards cards--services">
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/></svg></span>
+<h3>AI development and integrations</h3>
+<p>We build AI features into products and processes: assistants that answer from your own documents, automation of recurring tasks and AI functions inside existing applications. Always with human oversight and within your data-protection rules.</p>
+<p class="service__details"><strong>Typical work:</strong> AI assistants and agents, search over company knowledge, workflow automation, integration through APIs</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></span>
+<h3>Backend development</h3>
+<p>APIs, services and data models that carry your product: readable, testable and documented so that your own team can maintain them.</p>
+<p class="service__details"><strong>Typical technologies:</strong> C# / .NET, REST APIs, databases, Git-based workflows</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+<h3>Frontend development</h3>
+<p>Web interfaces for internal tools and customer-facing products that stay fast and understandable even when the subject matter is complex.</p>
+<p class="service__details"><strong>Typical technologies:</strong> React or Angular, TypeScript</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+<h3>App development</h3>
+<p>Applications for the devices your people actually use, from the first prototype to the maintained product, connected to your existing systems.</p>
+<p class="service__details"><strong>Typical work:</strong> concept and prototype, development, connection to backend systems, maintenance</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></svg></span>
+<h3>VR/AR and real-time 3D</h3>
+<p>Virtual and augmented reality applications and interactive 3D environments that make complex products, sites and processes tangible. Built on Unity and Unreal Engine.</p>
+<p class="service__details"><strong>Typical technologies:</strong> Unity, Unreal Engine, C#, C++</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+<h3>Serious games, simulation and training</h3>
+<p>Serious games and simulations in which people can explore, practise and make mistakes safely before they work on the real system. We combine technical accuracy with interaction design that people actually enjoy using.</p>
+<p class="service__details"><strong>Typical technologies:</strong> Unity, Unreal Engine, connected backend services where needed</p>
+</article>
+<article class="card service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg></span>
+<h3>Gamification</h3>
+<p>Game mechanics such as goals, progress, feedback and rewards, built into training, onboarding and business applications so that people stay motivated and finish what they start. We use them where they support the task, not as decoration.</p>
+<p class="service__details"><strong>Typical use cases:</strong> onboarding, e-learning, safety training, internal tools</p>
+</article>
+</div>
+<h3 class="block-title">Skills you can book in addition</h3>
+<div class="cards cards--3">
+<article class="card card--quiet service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+<h4>3D renderings</h4>
+<p>Still images and animations of products, sites and concepts for presentations, marketing and documentation.</p>
+</article>
+<article class="card card--quiet service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></svg></span>
+<h4>IT project management</h4>
+<p>Planning, coordination and reporting for software projects, as the responsible lead or alongside your own project manager.</p>
+</article>
+<article class="card card--quiet service">
+<span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+<h4>Business analysis</h4>
+<p>We clarify requirements with your departments, describe processes and turn them into specifications developers can build from.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="sec sec--alt" id="engagement">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Collaboration</p>
+<h2>Two ways to work with us</h2>
+</div>
+<canvas class="sec__art" data-wireframe="network" data-color="#15a1a1" role="img" aria-label="Animated 3D illustration: a network of connected team members."></canvas>
+</div>
+<div class="cards cards--2">
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="62" height="38" rx="6" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="17" cy="21" r="5"/><circle cx="32" cy="21" r="5"/><circle cx="47" cy="21" r="5"/><circle cx="24.5" cy="35" r="5"/><circle cx="39.5" cy="35" r="5"/></g><path d="M72 28h28m-7-6 7 6-7 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 14l16-7 16 7v20l-16 7-16-7zm0 0 16 7 16-7m-16 7v20" stroke-linejoin="round"/></svg>
+<h3>Complete projects</h3>
+<p>You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture to delivery and handover, with one team and one contact person.</p>
+</article>
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="148" height="38" rx="6" stroke-dasharray="3 4"/><circle cx="21" cy="28" r="6"/><circle cx="43" cy="28" r="6"/><circle cx="65" cy="28" r="6" fill="currentColor"/><circle cx="87" cy="28" r="6"/><circle cx="109" cy="28" r="6" fill="currentColor"/><circle cx="131" cy="28" r="6"/></svg>
+<h3>Consulting and team extension</h3>
+<p>You book individual consultants or a whole team. We integrate into your existing team and contribute the skills you are missing, on agreed tasks and for as long as you need them.</p>
+</article>
+</div>
+<p class="fineprint">Both can be combined: for example a consultant for business analysis first, then a project team for the build.</p>
+</div>
+</section>
+<section class="sec" id="references">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Projects</p>
+<h2>Selected Work</h2>
+<p>Our own productions show how we build: real-time 3D worlds with story, atmosphere and technical depth. We present client work only with the client's approval.</p>
+</div>
+<div class="sec__actions">
+<div class="carousel-nav" data-carousel-nav="references-track">
+<button type="button" data-dir="-1" aria-label="Scroll left"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" data-dir="1" aria-label="Scroll right"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+</div>
+<div class="carousel carousel--wide" id="references-track" tabindex="0" role="group" aria-label="Selected Work">
+<a class="card project-card" href="../worlds/my-dear-emma/">
+<span class="project-card__media"><img src="../images/MyDearEmma-800x690.jpg" width="800" height="690" alt="My Dear Emma: a sunlit forest clearing with a small pond" loading="lazy"></span>
+<span class="project-card__body">
+<span class="tags"><span>Narrative</span><span>Unreal Engine 5</span><span>PC</span></span>
+<strong class="project-card__title">My Dear Emma</strong>
+<span class="project-card__text">A narrative first-person adventure about sustainability and animal welfare, built in Unreal Engine 5.</span>
+<span class="link-cta">View project <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card project-card" href="https://store.steampowered.com/app/2567070/PERSEVERA/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=persevera_homepage" target="_blank" rel="noopener">
+<span class="project-card__media"><img src="../images/persevera-game-conceptart.jpg" width="800" height="690" alt="PERSEVERA: a dark corridor with the word Persevera written across the walls" loading="lazy"></span>
+<span class="project-card__body">
+<span class="tags"><span>Horror</span><span>Unreal Engine</span><span>PC</span></span>
+<strong class="project-card__title">PERSEVERA PT</strong>
+<span class="project-card__text">PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.</span>
+<span class="link-cta">View project <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card project-card" href="https://store.steampowered.com/app/884990/Absinth/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=absinth_homepage" target="_blank" rel="noopener">
+<span class="project-card__media"><img src="../images/absinth-gameplay.jpg" width="1920" height="945" alt="ABSINTH: a dimly lit room seen through a camcorder overlay" loading="lazy"></span>
+<span class="project-card__body">
+<span class="tags"><span>Horror</span><span>Indie</span><span>PC</span></span>
+<strong class="project-card__title">ABSINTH: Episode 1</strong>
+<span class="project-card__text">A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.</span>
+<span class="link-cta">View project <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+</div>
+</div>
+</section>
+<section class="sec sec--alt" id="process">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Our Approach</p>
+<h2>How We Work</h2>
+<p>A typical project runs through five steps. Scope and details are agreed individually.</p>
+</div>
+<canvas class="sec__art" data-wireframe="path" data-color="#15a1a1" role="img" aria-label="Animated 3D illustration: five stations along a path, from inquiry to handover."></canvas>
+</div>
+<ol class="steps">
+<li class="card"><h3>Inquiry and first conversation</h3><p>You describe your goal. We ask questions, tell you honestly whether we are a good fit and what a sensible first step would be.</p></li>
+<li class="card"><h3>Scope and data check</h3><p>Together we define what will be built, which data is involved and which tools may be used. Confidentiality and data-protection terms are settled before work starts.</p></li>
+<li class="card"><h3>Proposal</h3><p>You receive a written proposal with scope, team, timeline and commercial terms as the basis for the contract.</p></li>
+<li class="card"><h3>Iterative delivery</h3><p>We deliver in short iterations with regular demos, so you see working software early and can steer priorities.</p></li>
+<li class="card"><h3>Handover and support</h3><p>Source code, documentation and knowledge transfer as agreed in the contract, so the result can be operated and developed further.</p></li>
+</ol>
+<div class="note">
+<p><strong>Booking consultants?</strong> The path is shorter: we agree on role, scope and duration, you meet the consultant, and the work starts in your team.</p>
+</div>
+<h3 class="block-title">What you can expect from us</h3>
+<div class="twocol">
+<div>
+<h4>AI-assisted, engineer-owned</h4>
+<p>We use AI tools to draft code, tests, documentation and analyses. An engineer reviews every result and remains responsible for what goes into your codebase.</p>
+</div>
+<div>
+<h4>A small senior team</h4>
+<p>You work directly with the people who design and build your product. Short paths, clear ownership of agreed deliverables and honest communication about status and risks.</p>
+</div>
+<div>
+<h4>Built to last</h4>
+<p>We prefer clear architecture, maintainable code and decisions that still make sense in a few years. Modern technology is chosen deliberately, not for its own sake.</p>
+</div>
+<div>
+<h4>Serious games know-how</h4>
+<p>Serious games and gamification need more than software engineering. We bring real-time performance, interaction design and motivation mechanics into client projects, especially in 3D and training applications.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" data-theme="dark" id="trust">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Trust</p>
+<h2>AI and data protection</h2>
+<p>We use AI under a written internal policy for AI governance and data protection, and we plan every project with GDPR compliance as a requirement. These are the rules we work by on client projects.</p>
+</div>
+<canvas class="sec__art" data-wireframe="vault" data-color="#33f2f2" role="img" aria-label="Animated 3D illustration: a data core protected inside a frame."></canvas>
+</div>
+<div class="rules">
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>Your data, your decision</h3>
+<p>Customer data is only processed with AI tools if you have explicitly authorized it. You decide whether and for what AI is used in your project.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>Approved tools only</h3>
+<p>We work with tools, connectors and services that our company has approved. Confidential information does not go into public search queries or unapproved services.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>No training on your data</h3>
+<p>We do not intentionally submit company or customer data for model training or public feedback.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>People approve what ships</h3>
+<p>No production change, publication or deletion without approval by a responsible person. AI output is checked before it is used.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>GDPR compliance by design</h3>
+<p>Privacy by design, data minimisation and purpose limitation are part of the architecture from the start. For development and testing we prefer synthetic, anonymised or aggregated data.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>Confidential by default</h3>
+<p>Source code, designs, contracts and business information are treated as confidential. Projects and customers are kept separate from each other.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>Secure engineering</h3>
+<p>Secure coding practices and least-privilege access. Credentials such as passwords, keys and tokens do not belong in prompts or repositories.</p>
+</div>
+<div>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>Clear escalation</h3>
+<p>If we suspect a privacy or security incident, we stop the affected activity and escalate it to our management without delay.</p>
+</div>
+</div>
+<div class="note">
+<p>We align our work with the GDPR, the German Federal Data Protection Act (BDSG) and the EU AI Act. Where we process personal data on your behalf, this is done on the basis of a data processing agreement under Art. 28 GDPR. If your project requires specific standards, certifications or hosting locations, ask us and we will tell you plainly what we can and cannot provide.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="wrap wrap--narrow">
+<div class="sec__head">
+<p class="eyebrow">Questions</p>
+<h2>Questions clients ask first</h2>
+</div>
+<div class="faq">
+<details>
+<summary>Do you build serious games and gamification for companies?</summary>
+<p>Yes. We develop serious games, simulations and gamified training and business applications, from the concept to the finished product. They run on the same real-time technology as our 3D applications.</p>
+</details>
+<details>
+<summary>Can we book individual consultants instead of a whole project?</summary>
+<p>Yes. You can book individual consultants or a whole team who work inside your existing team, as well as complete projects that we deliver on our own responsibility.</p>
+</details>
+<details>
+<summary>Is the software you build GDPR compliant?</summary>
+<p>We design and build for GDPR compliance: privacy by design, data minimisation and, where we process personal data on your behalf, a data processing agreement under Art. 28 GDPR. Whether a product is compliant in operation also depends on how it is hosted and used. That is why we coordinate with your data protection officer and document what is needed.</p>
+</details>
+<details>
+<summary>Do you use AI on every project?</summary>
+<p>No. We use AI-assisted tools where they are useful and where you have agreed to it. If your policies do not allow certain tools or data in AI systems, we work without them.</p>
+</details>
+<details>
+<summary>Can we work under a non-disclosure agreement?</summary>
+<p>Yes. We are used to handling confidential customer information and are happy to sign an NDA before you share details.</p>
+</details>
+<details>
+<summary>Who owns the source code and the results?</summary>
+<p>Ownership and rights of use are defined in the project contract before work begins, so there is no ambiguity later.</p>
+</details>
+<details>
+<summary>In which languages do you work?</summary>
+<p>German and English, in meetings as well as in documentation.</p>
+</details>
+<details>
+<summary>Is Soulven Consulting separate from Soulven Worlds?</summary>
+<p>Both are branches of the same company, Soulven GmbH. Client projects are kept strictly separate from our own game development and from other customers.</p>
+</details>
+</div>
+</div>
+</section>
+<section class="sec sec--alt" id="careers">
+<div class="wrap">
+<div class="sec__head">
+<p class="eyebrow">We're Hiring</p>
+<h2>Join the Mission</h2>
+<p>All roles are on-site or hybrid at our Frankfurt am Main office.</p>
+</div>
+<div class="cards cards--3">
+<a class="card job-card" href="../careers/full-stack-software-game-developer/">
+<span class="badge">Full-time position</span>
+<strong class="job-card__title">Full-Stack Software &amp; Game Developer (m/f/d)</strong>
+<span class="job-card__text">Must have: fluent German and English (C1 or equivalent), at least 3 years of verifiable industrial work experience, and on-site work at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).</span>
+<span class="link-cta">View details <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+<a class="card job-card" href="../careers/mandatory-internship/">
+<span class="badge">Mandatory internship</span>
+<strong class="job-card__title">Mandatory Internship in Software, 3D &amp; Industrial Projects (m/f/d)</strong>
+<span class="job-card__text">For students and school pupils only. Minimum duration: 6 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).</span>
+<span class="link-cta">View details <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+<a class="card job-card" href="../careers/voluntary-internship/">
+<span class="badge">Voluntary internship</span>
+<strong class="job-card__title">Voluntary Internship for Early-Career Professionals (m/f/d)</strong>
+<span class="job-card__text">Only for candidates with 1–2 years of verifiable industrial work experience. Minimum duration: 3 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).</span>
+<span class="link-cta">View details <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+</div>
+<div class="callout">
+<p><strong>Where you will mainly work:</strong> Our main fields of work for all positions and internships are <strong>industrial client projects and 3D applications</strong> (e.g. real-time 3D, simulations, visualization and business software). Involvement in our own game projects is possible depending on current needs, but <strong>generally cannot be guaranteed</strong>.</p>
+</div>
+<h3 class="block-title">Quarterly application calls</h3>
+<p class="muted">Four application calls per year.</p>
+<div aria-live="polite" class="trio">
+<div><span class="trio__label">Current call, accepting applications</span><strong data-recruitment="current-range">Current quarter</strong></div>
+<div><span class="trio__label">Review and response period</span><strong data-recruitment="review-month">the following month</strong></div>
+<div><span class="trio__label">Next application call</span><strong data-recruitment="next-range">the following quarter</strong></div>
+</div>
+<p class="fineprint"><strong>Submission deadline:</strong> <span data-recruitment="deadline">end of the quarter</span> (23:59, Berlin time). Applications submitted during a call are reviewed and answered in the <strong>month following the end of that quarter</strong>. Please submit all required documents together: <strong>missing or incomplete documents may result in immediate rejection</strong>, without an opportunity to provide them later.</p>
+<p class="fineprint">Our annual call periods are <strong>January–March, April–June, July–September, and October–December</strong>. These dates apply to all positions and unsolicited applications.</p>
+<p class="fineprint"><strong>Planning horizon:</strong> We recruit each quarter for the following quarter. We cannot make any commitments or statements about positions or internships that start further in the future than our current application call covers.</p>
+</div>
+</section>
+<section class="sec" id="contact">
+<div class="wrap contact">
+<div>
+<p class="eyebrow">Contact</p>
+<h2>Start Your Project Today</h2>
+<p class="lead">Tell us what you want to build, or book a meeting with our experts.</p>
+<p><a class="btn btn--primary" href="mailto:hello@soulven.com?subject=Meeting%20request&amp;body=Hello%20Soulven%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20meeting.%0A%0ATopic%3A%20%5BTOPIC%5D%0ACompany%3A%20%5BYOUR%20COMPANY%5D%0APreferred%20dates%3A%20%5BDATE%201%5D%2C%20%5BDATE%202%5D%0APreferred%20language%3A%20%5BGerman%5D%20%2F%20%5BEnglish%5D%0A%0ANote%3A%20Please%20do%20not%20include%20confidential%20information%20or%20personal%20data%20of%20third%20parties%20in%20this%20first%20message."><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg> Book consultation</a></p>
+<dl class="contact__facts">
+<div><dt>E-mail</dt><dd><a class="js-mail" data-u="hello" data-d="soulven.com" data-show href="../imprint.html">hello [at] soulven.com</a></dd></div>
+<div><dt>Office</dt><dd>Hanauer Landstr. 521<br>
+60386 Frankfurt am Main, Germany</dd></div>
+</dl>
+</div>
+<form class="card quote-form" data-quote-form data-subject="Project inquiry for Soulven Consulting" data-u="hello" data-d="soulven.com" novalidate>
+<h3>Get a Quote</h3>
+<label><span>Name</span><input name="name" type="text" autocomplete="name"></label>
+<label><span>Company</span><input name="company" type="text" autocomplete="organization"></label>
+<div class="form-row">
+<label><span>Project type</span><select name="projectType"><option value="">Please select</option><option>AI development and integrations</option><option>Backend development</option><option>Frontend development</option><option>App development</option><option>VR/AR and real-time 3D</option><option>Serious game, simulation or training</option><option>Gamification</option><option>3D renderings</option><option>IT project management</option><option>Business analysis</option><option>Other</option></select></label>
+<label><span>Collaboration</span><select name="collaboration"><option value="">Please select</option><option>Complete project</option><option>Consultants or team extension</option><option>Not sure yet</option></select></label>
+</div>
+<label><span>Budget range</span><select name="budget"><option value="">Please select</option><option>Under €10,000</option><option>€10,000 to €50,000</option><option>€50,000 to €100,000</option><option>Over €100,000</option><option>Not sure yet</option></select></label>
+<label><span>Message</span><textarea name="message" rows="4"></textarea></label>
+<button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Compose e-mail</button>
+<p class="fineprint">This opens your e-mail program with your inquiry filled in. Nothing is sent or stored by this page. Please do not include confidential information or personal data of third parties.</p>
+</form>
+</div>
+</section>
+<section class="sec" id="insights">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Insights</p>
+<h2>Latest Articles</h2>
+</div>
+<div class="sec__actions">
+<a class="link-cta" href="../blog/">More articles <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<div class="carousel-nav" data-carousel-nav="insights-track">
+<button type="button" data-dir="-1" aria-label="Previous articles"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" data-dir="1" aria-label="Next articles"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+</div>
+<div class="carousel" id="insights-track" tabindex="0" role="group" aria-label="Latest Articles">
+<a class="card article-card" href="../blog/sponsoring-global-game-jam-2026/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Community</span></span>
+<span class="article-card__body">
+<span class="meta">Feb 5, 2026</span>
+<strong class="article-card__title">Sponsoring Global Game Jam 2026</strong>
+<span class="article-card__text">Supporting the local game dev scene in Hessen by sponsoring pizzas for the Global Game Jam at Hochschule Darmstadt.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="../blog/games-industry-meets-politics/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Industry</span></span>
+<span class="article-card__body">
+<span class="meta">Jan 28, 2026</span>
+<strong class="article-card__title">Games Industry Meets Politics</strong>
+<span class="article-card__text">As an independent game studio and agency from Frankfurt I truly welcome the strengthened connection between the game association and political decision-makers in Hesse.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="../blog/founding-brave-and-challenging/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Business</span></span>
+<span class="article-card__body">
+<span class="meta">Jan 9, 2026</span>
+<strong class="article-card__title">Founding – Brave &amp; Challenging</strong>
+<span class="article-card__text">A personal conclusion on the challenges and opportunities of solo vs. team founding in the games industry.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="../blog/games-talk-hessen-game-funding/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Industry</span></span>
+<span class="article-card__body">
+<span class="meta">Dec 11, 2025</span>
+<strong class="article-card__title">Games Talk Hessen – Focus: Game Funding!</strong>
+<span class="article-card__text">Panel discussion on game funding in Hessen at Games Hub Frankfurt with Dr. Ursula Vossen.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="../blog/devlog-1-ue5-performance/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Tech</span></span>
+<span class="article-card__body">
+<span class="meta">Oct 10, 2025</span>
+<strong class="article-card__title">Devlog #1: UE5 Performance</strong>
+<span class="article-card__text">Optimization secrets behind 'My Dear Emma': Achieving smooth performance with Lumen &amp; Nanite.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap site-footer__grid">
+<div class="site-footer__brand">
+<a class="site-logo" href="../consulting/" aria-label="Soulven Consulting: main page"><span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">SOULVEN</span></a>
+<p>We build immersive digital worlds and strengthen teams with specialised consultants. Where ideas become worlds that truly matter.</p>
+<ul class="site-footer__social" aria-label="Soulven on social media">
+<li><a target="_blank" rel="noopener" href="https://www.instagram.com/soulvengames/" aria-label="Follow Soulven on Instagram">Instagram</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tiktok.com/@soulvengames" aria-label="Follow Soulven on TikTok">TikTok</a></li>
+<li><a target="_blank" rel="noopener" href="https://de.linkedin.com/company/soulven" aria-label="Follow Soulven on LinkedIn">LinkedIn</a></li>
+<li><a target="_blank" rel="noopener" href="https://bsky.app/profile/soulvengames.bsky.social" aria-label="Follow Soulven on Bluesky">Bluesky</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/@soulvengames" aria-label="Follow Soulven on YouTube">YouTube</a></li>
+<li><a target="_blank" rel="noopener" href="https://x.com/devsoul6" aria-label="Follow Soulven on X">X</a></li>
+</ul>
+</div>
+<div>
+<h2>Company</h2>
+<ul>
+<li><a href="../index.html">The Soulven Group</a></li>
+<li><a href="../index.html#manifesto">Who we are</a></li>
+<li><a href="../blog/">Insights</a></li>
+<li><a href="../index.html#press">Press</a></li>
+</ul>
+</div>
+<div>
+<h2>Worlds</h2>
+<ul>
+<li><a href="../worlds/#featured">Featured</a></li>
+<li><a href="../worlds/#showcases">Showcases</a></li>
+<li><a href="../worlds/#community">Community</a></li>
+<li><a href="../creators.html">Creator Program</a></li>
+<li><a href="../discord.html">Discord rules</a></li>
+</ul>
+</div>
+<div>
+<h2>Consulting</h2>
+<ul>
+<li><a href="../consulting/#services">Services</a></li>
+<li><a href="../consulting/#references">Projects</a></li>
+<li><a href="../consulting/#process">Process</a></li>
+<li><a href="../consulting/#careers">Careers</a></li>
+<li><a href="../consulting/#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<p><a class="js-mail" data-u="hello" data-d="soulven.com" data-show href="../imprint.html">hello [at] soulven.com</a></p>
+<address>Soulven GmbH<br>
+Hanauer Landstr. 521<br>
+60386 Frankfurt am Main<br>
+Germany</address>
+<ul class="site-footer__legal">
+<li><a href="../privacy.html">Privacy Policy</a></li>
+<li><a href="../terms.html">Terms &amp; Conditions</a></li>
+<li><a href="../imprint.html">Imprint</a></li>
+<li><button type="button" class="link-button" data-consent-settings>Cookie settings</button></li>
+</ul>
+</div>
+</div>
+<div class="wrap site-footer__bottom">
+<p>© Soulven GmbH <span data-year>2026</span>. All rights reserved.</p>
+<p>Made in Frankfurt am Main</p>
+</div>
+</footer>
+<script src="../assets/js/soulven.js" defer></script>
+<script src="../assets/js/wireframe.js" defer></script>
+<script src="../assets/js/quest.js" defer></script>
+</body>
+</html>

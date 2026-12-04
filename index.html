@@ -3,36 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soulven – Industrial Software, Real-Time 3D and Games from Frankfurt</title>
+<title>Soulven – Creating Realities, Empowering People</title>
 <script>
   /* Old single-page anchors keep working: forward them to the new pages. */
   (function () {
     var map = {
-      '#showcases': 'games/#featured', '#games': 'games/#games', '#community': 'games/#community',
-      '#about': 'company/', '#careers': 'careers/', '#contact': 'company/#contact'
+      '#showcases': 'worlds/#showcases', '#games': 'worlds/#showcases', '#community': 'worlds/#community',
+      '#careers': 'consulting/#careers', '#contact': 'consulting/#contact'
     };
     var target = map[window.location.hash];
     if (target) window.location.replace(target);
-  })();
-</script>
-<script>
-  (function () {
-    try {
-      if (/[?&]choose(=|&|$)/.test(window.location.search)) return;
-      var branch = window.localStorage.getItem('soulven_branch');
-      var targets = { industrial: 'industrial/', games: 'games/' };
-      if (!targets.hasOwnProperty(branch)) return;
-      var stored = null;
-      try { stored = window.localStorage.getItem('soulven_lang'); } catch (e) {}
-      var german = stored === 'de';
-      if (!stored) {
-        var lang = (navigator.language || '').toLowerCase();
-        var zone = '';
-        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-        german = lang.indexOf('de') === 0 || ['Europe/Berlin','Europe/Busingen','Europe/Vienna','Europe/Zurich','Europe/Vaduz'].indexOf(zone) !== -1;
-      }
-      window.location.replace((german ? 'de/' : '') + targets[branch]);
-    } catch (e) {}
   })();
 </script>
 <script>
@@ -51,7 +31,7 @@
     } catch (e) {}
   })();
 </script>
-<meta name="description" content="Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.">
+<meta name="description" content="Soulven GmbH from Frankfurt am Main: Soulven Worlds creates story-driven games such as My Dear Emma. Soulven Consulting offers AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.">
 <meta name="author" content="Soulven GmbH">
 <link rel="canonical" href="https://www.soulven.com/">
 <link rel="alternate" hreflang="en" href="https://www.soulven.com/">
@@ -60,18 +40,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soulven">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Soulven – Industrial Software, Real-Time 3D and Games from Frankfurt">
-<meta property="og:description" content="Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.">
+<meta property="og:title" content="Soulven – Creating Realities, Empowering People">
+<meta property="og:description" content="Soulven GmbH from Frankfurt am Main: Soulven Worlds creates story-driven games such as My Dear Emma. Soulven Consulting offers AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.">
 <meta property="og:url" content="https://www.soulven.com/">
 <meta property="og:image" content="https://www.soulven.com/images/soulven-social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Soulven: a 3D line model of two gears for Soulven Industrial on the left, a forest scene from our games for Soulven Games on the right, the Soulven ghost in the middle.">
+<meta property="og:image:alt" content="Soulven: a 3D line model of two gears for Soulven Consulting on the left, a forest scene from our games for Soulven Worlds on the right, the Soulven ghost in the middle.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon-180x180.png">
-<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/font-awesome.min.css">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/soulven.css">
 <script>
   /* Google Consent Mode: everything optional is denied until the visitor accepts. */
@@ -85,50 +64,210 @@
     'functionality_storage': 'granted'
   });
 </script>
-<script type="application/json" id="soulven-ui">{"quest":{"icon":"images/soulven-icon.png","name":"Soulven Quest","invitation":"This website is gamified. Eight small missions show what we build for clients.","start":"Start quest","dismiss":"Not now","show":"Show missions","hide":"Hide missions","progress":"{done} of {total} missions","levelLabel":"Level","levels":["Visitor","Explorer","Insider","Ghost whisperer"],"missionComplete":"Mission complete","restart":"Start over","end":"End quest","missions":{"pickSide":{"title":"Pick a side","hint":"Enter Industrial or Games."},"bothWorlds":{"title":"Both worlds","hint":"Visit Industrial and Games."},"spinIt":{"title":"Spin it","hint":"Drag one of the 3D models."},"playbook":{"title":"Read the playbook","hint":"Scroll through every section of the Industrial page."},"gamesTour":{"title":"Meet the games","hint":"Scroll through every section of the Games page."},"curious":{"title":"Curious mind","hint":"Open an answer in the questions section of the Industrial page."},"bilingual":{"title":"Bilingual","hint":"Switch the language once."},"ghost":{"title":"Ghost hunter","hint":"Find the little ghost hiding at the end of a page."}},"complete":{"title":"Quest complete","text":"Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.","button":"Talk to us about gamification","href":"industrial/#contact"},"ghostLabel":"A little ghost is hiding here"},"consentLabel":"Cookie consent","consentText":"We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details: ","privacy":"Privacy Policy","decline":"Decline","accept":"Accept","months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"fullMonths":["January","February","March","April","May","June","July","August","September","October","November","December"],"daySuffix":"","released":"Release in 2027","inDev":"In Development","copied":"Link copied","formTitle":"Soulven Creator Program Application Form","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Applications are now open","title":"Apply for the Soulven Creator Program","lead":"The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.","copy":"Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. \u003cspan class=\"accent-red\">Applications are open now.\u003c/span>","label":"Live now","cardTitle":"Creator applications are \u003cspan class=\"accent-red\">open\u003c/span>","cardCopy":"Apply now through the registration form below. The first \u003cspan class=\"accent-red\">100\u003c/span> eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.","link":"Apply now"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.soulven.com/#organization","name":"Soulven","legalName":"Soulven GmbH","url":"https://www.soulven.com/","logo":"https://www.soulven.com/images/favicon/apple-touch-icon-180x180.png","email":"hello@soulven.com","address":{"@type":"PostalAddress","streetAddress":"Hanauer Landstr. 521","postalCode":"60386","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"sameAs":["https://www.youtube.com/@soulvengames","https://www.instagram.com/soulvengames/","https://www.tiktok.com/@soulvengames","https://bsky.app/profile/soulvengames.bsky.social","https://x.com/devsoul6","https://discord.gg/ZmhCk9Wppu"]},{"@type":"WebSite","@id":"https://www.soulven.com/#website","url":"https://www.soulven.com/","name":"Soulven","description":"Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.","inLanguage":"en","publisher":{"@id":"https://www.soulven.com/#organization"}}]}</script>
+<script type="application/json" id="soulven-ui">{"quest":{"icon":"images/soulven-icon.png","name":"Soulven Quest","invitation":"This website is gamified. Eight small missions show what we build for clients.","start":"Start quest","dismiss":"Not now","show":"Show missions","hide":"Hide missions","progress":"{done} of {total} missions","levelLabel":"Level","levels":["Visitor","Explorer","Insider","Ghost whisperer"],"missionComplete":"Mission complete","restart":"Start over","end":"End quest","missions":{"pickSide":{"title":"Pick a side","hint":"Enter Worlds or Consulting."},"bothWorlds":{"title":"Both worlds","hint":"Visit Worlds and Consulting."},"spinIt":{"title":"Spin it","hint":"Drag one of the 3D models."},"playbook":{"title":"Read the playbook","hint":"Scroll through every section of the Consulting page."},"gamesTour":{"title":"Meet the games","hint":"Scroll through every section of the Worlds page."},"curious":{"title":"Curious mind","hint":"Open an answer in the questions section of the Consulting page."},"bilingual":{"title":"Bilingual","hint":"Switch the language once."},"ghost":{"title":"Ghost hunter","hint":"Find the little ghost hiding at the end of a page."}},"complete":{"title":"Quest complete","text":"Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.","button":"Talk to us about gamification","href":"consulting/#contact"},"ghostLabel":"A little ghost is hiding here"},"consentLabel":"Cookie consent","consentText":"We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details: ","privacy":"Privacy Policy","decline":"Decline","accept":"Accept","months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"fullMonths":["January","February","March","April","May","June","July","August","September","October","November","December"],"daySuffix":"","released":"Release in 2027","inDev":"In Development","copied":"Link copied","formTitle":"Soulven Creator Program Application Form","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Applications are now open","title":"Apply for the Soulven Creator Program","lead":"The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.","copy":"Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. \u003cspan class=\"accent-red\">Applications are open now.\u003c/span>","label":"Live now","cardTitle":"Creator applications are \u003cspan class=\"accent-red\">open\u003c/span>","cardCopy":"Apply now through the registration form below. The first \u003cspan class=\"accent-red\">100\u003c/span> eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.","link":"Apply now"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.soulven.com/#organization","name":"Soulven","legalName":"Soulven GmbH","url":"https://www.soulven.com/","logo":"https://www.soulven.com/images/favicon/apple-touch-icon-180x180.png","email":"hello@soulven.com","address":{"@type":"PostalAddress","streetAddress":"Hanauer Landstr. 521","postalCode":"60386","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"sameAs":["https://www.youtube.com/@soulvengames","https://www.instagram.com/soulvengames/","https://www.tiktok.com/@soulvengames","https://bsky.app/profile/soulvengames.bsky.social","https://x.com/devsoul6","https://de.linkedin.com/company/soulven","https://discord.gg/ZmhCk9Wppu"]},{"@type":"WebSite","@id":"https://www.soulven.com/#website","url":"https://www.soulven.com/","name":"Soulven","description":"Soulven GmbH from Frankfurt am Main: Soulven Worlds creates story-driven games such as My Dear Emma. Soulven Consulting offers AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.","inLanguage":"en","publisher":{"@id":"https://www.soulven.com/#organization"}}]}</script>
 </head>
-<body class="gateway-body" data-theme="industrial" data-page="home" data-root="" data-lang-root="">
+<body data-theme="auto" data-page="home" data-root="" data-lang-root="">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="gateway-top">
-<a class="site-logo" href="index.html" aria-label="Soulven"><img src="images/soulven-logo.png" width="200" height="51" alt="Soulven"></a>
-<nav aria-label="Company">
+<header class="site-header">
+<div class="wrap site-header__bar">
+<a class="site-logo" href="index.html" aria-label="Soulven start page"><span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">SOULVEN</span></a>
+<div class="branch-switch" role="group" aria-label="Switch area">
+<a href="worlds/">Worlds</a><a href="consulting/">Consulting</a>
+</div>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
 <ul>
-<li><a href="company/">Company</a></li>
-<li><a href="careers/">Careers</a></li>
-<li><a href="company/#contact">Contact</a></li>
 <li class="nav-lang"><div class="lang-switch" role="group" aria-label="Language / Sprache"><a href="#" lang="en" hreflang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="de/" lang="de" hreflang="de" data-set-lang="de" title="Deutsch">DE</a></div></li>
+<li><a class="btn btn--primary btn--small" href="mailto:hello@soulven.com?subject=Meeting%20request&amp;body=Hello%20Soulven%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20meeting.%0A%0ATopic%3A%20%5BTOPIC%5D%0ACompany%3A%20%5BYOUR%20COMPANY%5D%0APreferred%20dates%3A%20%5BDATE%201%5D%2C%20%5BDATE%202%5D%0APreferred%20language%3A%20%5BGerman%5D%20%2F%20%5BEnglish%5D%0A%0ANote%3A%20Please%20do%20not%20include%20confidential%20information%20or%20personal%20data%20of%20third%20parties%20in%20this%20first%20message.">Book meeting</a></li>
 </ul>
 </nav>
-</header>
-<main id="main" class="gateway">
-<h1 class="sr-only">Soulven: choose between Soulven Industrial and Soulven Games</h1>
-<a class="door door--industrial" data-set-branch="industrial" href="industrial/">
-<div class="door__content">
-<div aria-hidden="true" class="door__figure"><canvas data-color="#0b6b60" data-wireframe="gears" data-interactive="false"></canvas></div>
-<h2 class="door__title">Software and real-time 3D for industry</h2>
-<p class="door__text">For companies and project partners: software, AI integrations, VR/AR, serious games and gamification. Book a complete project or individual consultants.</p>
-<span class="btn door__enter">Enter Industrial</span>
 </div>
-</a>
-<a class="door door--games" data-set-branch="games" href="games/">
+</header>
+<main id="main">
+<section class="hero hero--image hero--home" data-theme="dark">
 <span class="backdrop" aria-hidden="true" style="background-image: url('images/mydearemma_final_2.jpg')"></span>
-<canvas class="fireflies" aria-hidden="true" data-count="20"></canvas>
-<h2 class="door__title">Story-driven games with atmosphere</h2>
-<p class="door__text">For players, creators, press and publishers: our own worlds for PC, including My Dear Emma, PERSEVERA and ABSINTH.</p>
-<span class="btn door__enter">Enter Games</span>
+<canvas class="fireflies" aria-hidden="true" data-count="18"></canvas>
+<div class="wrap hero__content">
+<p class="eyebrow eyebrow--wide">The Soulven Group</p>
+<h1 class="display"><span>Creating Realities</span> <span>Empowering People</span> </h1>
+<p class="hero__lead">We are a creative ecosystem.<br>
+We build immersive 3D worlds and bring the experts who shape them into your projects.</p>
+</div>
+</section>
+<section class="gateway" aria-label="Choose your area">
+<a class="door door--worlds" data-theme="dark" href="worlds/">
+<span class="backdrop" aria-hidden="true" style="background-image: url('images/MyDearEmma_Gameplay.jpg')"></span>
+<canvas class="fireflies" aria-hidden="true" data-count="16"></canvas>
+<span class="door__content">
+<span class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Entertainment &amp; Simulation</span>
+<strong class="door__title">Soulven Worlds</strong>
+<span class="door__text">Discover our narrative-driven games and the worlds behind them.</span>
+<span class="link-cta">Enter Worlds <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="door door--consulting door--right" data-theme="light" href="consulting/">
+<span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
+<span class="door__content">
+<span class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg> Business &amp; Technology</span>
+<strong class="door__title">Soulven Consulting</strong>
+<span class="door__text">Software, AI, XR and 3D development: as a complete project or with consultants who strengthen your team.</span>
+<span class="link-cta">Visit Consulting <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
 </a>
 <canvas class="seam" aria-hidden="true"></canvas>
-</main>
-<footer class="gateway-foot">
+</section>
+<section class="sec" id="manifesto">
+<div class="wrap manifesto">
+<div>
+<p class="eyebrow">Who We Are</p>
+<h2>Engineering rigor meets artistic vision.</h2>
+</div>
+<div class="manifesto__text">
+<p>We are a specialized team of developers and artists from Frankfurt, bridging the gap between classic development and real-time 3D. Whether building simulations, training environments, or games, we approach every project with the same mindset: sustainability, scalability, and uncompromising quality. By combining engineering rigor with artistic vision, we create digital products that are as robust as they are immersive.</p>
+<p>"Soulven" is where human connection meets invention. We prioritize craft over volume, working in small, senior teams that favor deliberate decisions and long-term impact. We don't just execute tasks; we build responsibly for the future, fostering partnerships grounded in trust and shared ambition.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="insights">
 <div class="wrap">
-<p>© Soulven GmbH <span data-year>2026</span>, Frankfurt am Main</p>
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">Insights</p>
+<h2>Latest Articles</h2>
+</div>
+<div class="sec__actions">
+<a class="link-cta" href="blog/">More articles <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<div class="carousel-nav" data-carousel-nav="insights-track">
+<button type="button" data-dir="-1" aria-label="Previous articles"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" data-dir="1" aria-label="Next articles"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+</div>
+<div class="carousel" id="insights-track" tabindex="0" role="group" aria-label="Latest Articles">
+<a class="card article-card" href="blog/sponsoring-global-game-jam-2026/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Community</span></span>
+<span class="article-card__body">
+<span class="meta">Feb 5, 2026</span>
+<strong class="article-card__title">Sponsoring Global Game Jam 2026</strong>
+<span class="article-card__text">Supporting the local game dev scene in Hessen by sponsoring pizzas for the Global Game Jam at Hochschule Darmstadt.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="blog/games-industry-meets-politics/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Industry</span></span>
+<span class="article-card__body">
+<span class="meta">Jan 28, 2026</span>
+<strong class="article-card__title">Games Industry Meets Politics</strong>
+<span class="article-card__text">As an independent game studio and agency from Frankfurt I truly welcome the strengthened connection between the game association and political decision-makers in Hesse.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="blog/founding-brave-and-challenging/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Business</span></span>
+<span class="article-card__body">
+<span class="meta">Jan 9, 2026</span>
+<strong class="article-card__title">Founding – Brave &amp; Challenging</strong>
+<span class="article-card__text">A personal conclusion on the challenges and opportunities of solo vs. team founding in the games industry.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="blog/games-talk-hessen-game-funding/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Industry</span></span>
+<span class="article-card__body">
+<span class="meta">Dec 11, 2025</span>
+<strong class="article-card__title">Games Talk Hessen – Focus: Game Funding!</strong>
+<span class="article-card__text">Panel discussion on game funding in Hessen at Games Hub Frankfurt with Dr. Ursula Vossen.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+<a class="card article-card" href="blog/devlog-1-ue5-performance/">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">Tech</span></span>
+<span class="article-card__body">
+<span class="meta">Oct 10, 2025</span>
+<strong class="article-card__title">Devlog #1: UE5 Performance</strong>
+<span class="article-card__text">Optimization secrets behind 'My Dear Emma': Achieving smooth performance with Lumen &amp; Nanite.</span>
+<span class="link-cta">Read more <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="sec sec--center" id="press">
+<div class="wrap">
+<p class="eyebrow">Press &amp; Media</p>
+<h2>Media Inquiries &amp; Press Kit</h2>
+<p class="lead">Let's tell your story together: press kit access and direct contact with the team.</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="mailto:hello@soulven.com?subject=Press%20information%20needed%20from%20Soulven&amp;body=Type%20of%20Press%20Request%3A%20I%20need%20a%20PressKit%20for%20a%20project%20%2F%20I%20need%20general%20information%20%2F%20I%20need%20both%20%2F%20Other%0A%0AFor%20which%20of%20our%20projects%20would%20you%20like%20to%20get%20information%3F%20Absinth%20%2F%20PERSEVERA%20%2F%20My%20Dear%20Emma%20%2F%20Other%0A%0ADo%20you%20also%20need%20a%20general%20introduction%20to%20Soulven%20Worlds%3F%20Yes%2FNo%0A%0ADo%20you%20also%20need%20logos%20and%20banners%20from%20us%3F%20Yes%2FNo%0A%0AIn%20which%20format%20(file%20and%20resolution)%20do%20you%20prefer%20to%20receive%20logos%20and%20banners%3F%0A%0AYour%20Legal%20Name%3A%20%5BYOUR%20COMPANY%5D%0A%0AYour%20Address%20and%20Location%3A%20%5BADDRESS%5D%2C%20%5BCITY%5D%0A%0AWhat%20is%20your%20reason%20for%20requesting%20press%20content%3F%20Where%20will%20it%20be%20published%3F%0A%0AYour%20Answer%3A"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Contact media team</a>
+<a class="btn btn--outline" href="https://soulven-my.sharepoint.com/:u:/p/e_zengin/IQBgsyT3AAI0Sr7WU7GXsNZGAX0iXHoB9ybTkNDRzNCslAY?e=tOf8rx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download My Dear Emma press kit</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap site-footer__grid">
+<div class="site-footer__brand">
+<a class="site-logo" href="index.html" aria-label="Soulven start page"><span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">SOULVEN</span></a>
+<p>We build immersive digital worlds and strengthen teams with specialised consultants. Where ideas become worlds that truly matter.</p>
+<ul class="site-footer__social" aria-label="Soulven on social media">
+<li><a target="_blank" rel="noopener" href="https://www.instagram.com/soulvengames/" aria-label="Follow Soulven on Instagram">Instagram</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tiktok.com/@soulvengames" aria-label="Follow Soulven on TikTok">TikTok</a></li>
+<li><a target="_blank" rel="noopener" href="https://de.linkedin.com/company/soulven" aria-label="Follow Soulven on LinkedIn">LinkedIn</a></li>
+<li><a target="_blank" rel="noopener" href="https://bsky.app/profile/soulvengames.bsky.social" aria-label="Follow Soulven on Bluesky">Bluesky</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/@soulvengames" aria-label="Follow Soulven on YouTube">YouTube</a></li>
+<li><a target="_blank" rel="noopener" href="https://x.com/devsoul6" aria-label="Follow Soulven on X">X</a></li>
+</ul>
+</div>
+<div>
+<h2>Company</h2>
 <ul>
+<li><a href="index.html" aria-current="page">The Soulven Group</a></li>
+<li><a href="index.html#manifesto">Who we are</a></li>
+<li><a href="blog/">Insights</a></li>
+<li><a href="index.html#press">Press</a></li>
+</ul>
+</div>
+<div>
+<h2>Worlds</h2>
+<ul>
+<li><a href="worlds/#featured">Featured</a></li>
+<li><a href="worlds/#showcases">Showcases</a></li>
+<li><a href="worlds/#community">Community</a></li>
+<li><a href="creators.html">Creator Program</a></li>
+<li><a href="discord.html">Discord rules</a></li>
+</ul>
+</div>
+<div>
+<h2>Consulting</h2>
+<ul>
+<li><a href="consulting/#services">Services</a></li>
+<li><a href="consulting/#references">Projects</a></li>
+<li><a href="consulting/#process">Process</a></li>
+<li><a href="consulting/#careers">Careers</a></li>
+<li><a href="consulting/#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<p><a class="js-mail" data-u="hello" data-d="soulven.com" data-show href="imprint.html">hello [at] soulven.com</a></p>
+<address>Soulven GmbH<br>
+Hanauer Landstr. 521<br>
+60386 Frankfurt am Main<br>
+Germany</address>
+<ul class="site-footer__legal">
 <li><a href="privacy.html">Privacy Policy</a></li>
 <li><a href="terms.html">Terms &amp; Conditions</a></li>
 <li><a href="imprint.html">Imprint</a></li>
 <li><button type="button" class="link-button" data-consent-settings>Cookie settings</button></li>
 </ul>
+</div>
+</div>
+<div class="wrap site-footer__bottom">
+<p>© Soulven GmbH <span data-year>2026</span>. All rights reserved.</p>
+<p>Made in Frankfurt am Main</p>
 </div>
 </footer>
 <script src="assets/js/soulven.js" defer></script>

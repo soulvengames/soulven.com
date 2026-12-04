@@ -15,7 +15,7 @@
     "FORMATTING INSIDE TEXTS",
     "**bold**                       bold text",
     "==highlight==                  highlighted (red) text",
-    "[link text](page:privacy)      link to one of our own pages, see \"pages\" (optionally page:industrial#contact)",
+    "[link text](page:privacy)      link to one of our own pages, see \"pages\" (optionally page:consulting#contact)",
     "[link text](link:steam.absinth) link to an external address, see \"links\"",
     "[link text](mail:pressInquiry)  e-mail link with a prepared template, see \"mail\"",
     "{email}                        our e-mail address (protected against harvesting)",
@@ -59,7 +59,7 @@
     "features": {
       "_note": "Set a feature to false and run the build to switch it off everywhere.",
       "quest": true,
-      "rememberBranch": true
+      "rememberBranch": false
     }
   },
   "links": {
@@ -69,7 +69,8 @@
       "instagram": "https://www.instagram.com/soulvengames/",
       "tiktok": "https://www.tiktok.com/@soulvengames",
       "bluesky": "https://bsky.app/profile/soulvengames.bsky.social",
-      "x": "https://x.com/devsoul6"
+      "x": "https://x.com/devsoul6",
+      "linkedin": "https://de.linkedin.com/company/soulven"
     },
     "steam": {
       "myDearEmma": "https://store.steampowered.com/app/2577080/My_Dear_Emma/?utm_source=website&utm_medium=button&utm_campaign=mde_homepage",
@@ -121,8 +122,8 @@
       "width": 1200,
       "height": 630,
       "alt": {
-        "en": "Soulven: a 3D line model of two gears for Soulven Industrial on the left, a forest scene from our games for Soulven Games on the right, the Soulven ghost in the middle.",
-        "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Soulven Industrial, rechts eine Waldszene aus unseren Spielen für Soulven Games, in der Mitte der Soulven-Geist."
+        "en": "Soulven: a 3D line model of two gears for Soulven Consulting on the left, a forest scene from our games for Soulven Worlds on the right, the Soulven ghost in the middle.",
+        "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Soulven Consulting, rechts eine Waldszene aus unseren Spielen für Soulven Worlds, in der Mitte der Soulven-Geist."
       },
       "note": "Shown when a link to our website is shared (Teams, LinkedIn, WhatsApp, Slack ...). 1200 x 630 pixels; small previews show only the middle, so the important content sits there."
     },
@@ -225,13 +226,38 @@
       "width": 20,
       "height": 20,
       "alt": ""
+    },
+    "ghostMark": {
+      "file": "images/soulven-ghost.png",
+      "note": "The Soulven ghost as a shape. It is tinted by the stylesheet and forms the logo together with the word SOULVEN."
+    },
+    "devlogCover": {
+      "file": "images/devlog.jpg",
+      "width": 1920,
+      "height": 1080,
+      "alt": ""
+    },
+    "myDearEmmaWide": {
+      "file": "images/mydearemma_1920x1080_warm.jpg",
+      "width": 1920,
+      "height": 1080,
+      "alt": {
+        "en": "Landscape from My Dear Emma in warm evening light",
+        "de": "Landschaft aus My Dear Emma im warmen Abendlicht"
+      }
+    },
+    "myDearEmmaGameplay": {
+      "file": "images/MyDearEmma_Gameplay.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": { "en": "Gameplay scene from My Dear Emma", "de": "Spielszene aus My Dear Emma" }
     }
   },
   "mail": {
     "address": "hello@soulven.com",
     "templates": {
       "projectInquiry": {
-        "subject": { "en": "Project inquiry for Soulven Industrial", "de": "Projektanfrage an Soulven Industrial" },
+        "subject": { "en": "Project inquiry for Soulven Consulting", "de": "Projektanfrage an Soulven Consulting" },
         "body": {
           "en": [
             "Field: [AI Development] / [Backend] / [Frontend] / [App] / [VR/AR] / [Serious Game] / [Gamification] / [3D Rendering] / [IT Project Management] / [Business Analysis] / [Other]",
@@ -277,7 +303,7 @@
             "",
             "For which of our projects would you like to get information? Absinth / PERSEVERA / My Dear Emma / Other",
             "",
-            "Do you also need a general introduction to Soulven Games? Yes/No",
+            "Do you also need a general introduction to Soulven Worlds? Yes/No",
             "",
             "Do you also need logos and banners from us? Yes/No",
             "",
@@ -296,7 +322,7 @@
             "",
             "Zu welchem unserer Projekte möchten Sie Informationen erhalten? Absinth / PERSEVERA / My Dear Emma / Sonstiges",
             "",
-            "Benötigen Sie auch eine allgemeine Vorstellung von Soulven Games? Ja/Nein",
+            "Benötigen Sie auch eine allgemeine Vorstellung von Soulven Worlds? Ja/Nein",
             "",
             "Benötigen Sie auch Logos und Banner von uns? Ja/Nein",
             "",
@@ -356,6 +382,35 @@
       },
       "applicationVoluntaryInternship": {
         "subject": "WEBFORM:VOLUNTARY-INTERNSHIP"
+      },
+      "bookMeeting": {
+        "subject": { "en": "Meeting request", "de": "Terminanfrage" },
+        "body": {
+          "en": [
+            "Hello Soulven team,",
+            "",
+            "I would like to book a meeting.",
+            "",
+            "Topic: [TOPIC]",
+            "Company: [YOUR COMPANY]",
+            "Preferred dates: [DATE 1], [DATE 2]",
+            "Preferred language: [German] / [English]",
+            "",
+            "Note: Please do not include confidential information or personal data of third parties in this first message."
+          ],
+          "de": [
+            "Hallo Soulven-Team,",
+            "",
+            "ich möchte einen Termin vereinbaren.",
+            "",
+            "Thema: [THEMA]",
+            "Unternehmen: [IHR UNTERNEHMEN]",
+            "Terminwünsche: [TERMIN 1], [TERMIN 2]",
+            "Bevorzugte Sprache: [Deutsch] / [Englisch]",
+            "",
+            "Hinweis: Bitte senden Sie in dieser ersten Nachricht keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
+          ]
+        }
       }
     }
   },
@@ -365,77 +420,44 @@
       "label": "Language / Sprache"
     },
     "header": {
+      "brandName": "SOULVEN",
       "logoLabel": { "en": "Soulven start page", "de": "Soulven-Startseite" },
       "logoLabelInBranch": {
-        "industrial": { "en": "Soulven Industrial: main page", "de": "Soulven Industrial: Hauptseite" },
-        "games": { "en": "Soulven Games: main page", "de": "Soulven Games: Hauptseite" }
+        "worlds": { "en": "Soulven Worlds: main page", "de": "Soulven Worlds: Hauptseite" },
+        "consulting": { "en": "Soulven Consulting: main page", "de": "Soulven Consulting: Hauptseite" }
       },
-      "branchSwitchLabel": { "en": "Switch branch", "de": "Bereich wechseln" },
+      "branchSwitchLabel": { "en": "Switch area", "de": "Bereich wechseln" },
       "branches": {
-        "industrial": "Industrial",
-        "games": "Games"
+        "worlds": "Worlds",
+        "consulting": "Consulting"
+      },
+      "bookMeeting": {
+        "label": { "en": "Book meeting", "de": "Termin buchen" },
+        "to": "mail:bookMeeting"
       },
       "menuButton": { "en": "Menu", "de": "Menü" },
       "navigationLabel": { "en": "Main", "de": "Hauptnavigation" }
     },
     "navigation": {
-      "_note": "Two levels. \"site\" links lead to other pages and sit in the top bar. \"onThisPage\" links jump to a section of the page you are on and sit in the bar below it.",
-      "site": {
-        "items": [
-          {
-            "label": { "en": "Company", "de": "Unternehmen" },
-            "to": "page:company"
-          },
-          {
-            "label": { "en": "Careers", "de": "Karriere" },
-            "to": "page:careers"
-          }
-        ]
-      },
+      "_note": [
+        "The top bar is the same on every page: logo, the switch between Worlds and Consulting, language, \"Book meeting\".",
+        "\"onThisPage\" is the bar below it on the Worlds and Consulting pages. Its \"items\" only jump to sections of that page."
+      ],
       "onThisPage": {
         "label": { "en": "On this page", "de": "Auf dieser Seite" },
-        "industrial": {
-          "title": "Soulven Industrial",
+        "worlds": {
+          "title": "Soulven Worlds",
           "items": [
             {
-              "label": { "en": "Services", "de": "Leistungen" },
-              "to": "#services"
-            },
-            {
-              "label": { "en": "How we work", "de": "Arbeitsweise" },
-              "to": "#approach"
-            },
-            {
-              "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
-              "to": "#trust"
-            },
-            {
-              "label": { "en": "Process", "de": "Ablauf" },
-              "to": "#process"
-            },
-            {
-              "label": { "en": "Questions", "de": "Fragen" },
-              "to": "#faq"
-            }
-          ],
-          "button": {
-            "label": { "en": "Project inquiry", "de": "Projektanfrage" },
-            "to": "#contact"
-          }
-        },
-        "games": {
-          "title": "Soulven Games",
-          "items": [
-            {
-              "label": "Featured",
+              "label": { "en": "Featured", "de": "Featured" },
               "to": "#featured"
             },
             {
-              "label": "Games",
-              "to": "#games"
+              "label": { "en": "Showcases", "de": "Showcases" },
+              "to": "#showcases"
             },
             {
-              "label": "Community",
+              "label": { "en": "Community", "de": "Community" },
               "to": "#community"
             },
             {
@@ -450,74 +472,135 @@
             }
           ],
           "button": {
-            "label": { "en": "Join Discord", "de": "Discord joinen" },
+            "label": { "en": "Join Discord", "de": "Zum Discord" },
             "to": "link:discordInvite"
           }
-        }
-      },
-      "home": {
-        "label": { "en": "Company", "de": "Unternehmen" },
-        "items": [
-          {
-            "label": { "en": "Company", "de": "Unternehmen" },
-            "to": "page:company"
-          },
-          {
-            "label": { "en": "Careers", "de": "Karriere" },
-            "to": "page:careers"
-          },
-          {
-            "label": { "en": "Contact", "de": "Kontakt" },
-            "to": "page:company#contact"
+        },
+        "consulting": {
+          "title": "Soulven Consulting",
+          "items": [
+            {
+              "label": { "en": "Services", "de": "Leistungen" },
+              "to": "#services"
+            },
+            {
+              "label": { "en": "Projects", "de": "Projekte" },
+              "to": "#references"
+            },
+            {
+              "label": { "en": "Process", "de": "Ablauf" },
+              "to": "#process"
+            },
+            {
+              "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
+              "to": "#trust"
+            },
+            {
+              "label": { "en": "Questions", "de": "Fragen" },
+              "to": "#faq"
+            },
+            {
+              "label": { "en": "Careers", "de": "Karriere" },
+              "to": "#careers"
+            },
+            {
+              "label": { "en": "Contact", "de": "Kontakt" },
+              "to": "#contact"
+            }
+          ],
+          "button": {
+            "label": { "en": "Project inquiry", "de": "Projektanfrage" },
+            "to": "#contact"
           }
-        ]
+        }
       }
     },
     "footer": {
-      "address": {
-        "en": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Germany"],
-        "de": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Deutschland"]
+      "tagline": {
+        "en": "We build immersive digital worlds and strengthen teams with specialised consultants. Where ideas become worlds that truly matter.",
+        "de": "Wir bauen immersive digitale Welten und verstärken Teams mit spezialisierten Consultants. Wo aus Ideen Welten werden, die wirklich zählen."
       },
+      "socialLabel": { "en": "Soulven on social media", "de": "Soulven in sozialen Medien" },
       "columns": [
         {
-          "title": { "en": "Branches", "de": "Bereiche" },
+          "title": { "en": "Company", "de": "Unternehmen" },
           "links": [
             {
-              "label": "Soulven Industrial",
-              "to": "page:industrial"
+              "label": { "en": "The Soulven Group", "de": "The Soulven Group" },
+              "to": "page:home"
             },
             {
-              "label": "Soulven Games",
-              "to": "page:games"
+              "label": { "en": "Who we are", "de": "Wer wir sind" },
+              "to": "page:home#manifesto"
+            },
+            {
+              "label": { "en": "Insights", "de": "Insights" },
+              "to": "page:blog"
+            },
+            {
+              "label": { "en": "Press", "de": "Presse" },
+              "to": "page:home#press"
+            }
+          ]
+        },
+        {
+          "title": "Worlds",
+          "links": [
+            {
+              "label": { "en": "Featured", "de": "Featured" },
+              "to": "page:worlds#featured"
+            },
+            {
+              "label": { "en": "Showcases", "de": "Showcases" },
+              "to": "page:worlds#showcases"
+            },
+            {
+              "label": { "en": "Community", "de": "Community" },
+              "to": "page:worlds#community"
             },
             {
               "label": { "en": "Creator Program", "de": "Creator-Programm" },
               "to": "page:creators"
             },
             {
-              "label": { "en": "Join the community", "de": "Community beitreten" },
-              "to": "page:join"
+              "label": { "en": "Discord rules", "de": "Discord-Regeln" },
+              "to": "page:discord"
             }
           ]
         },
         {
-          "title": { "en": "Company", "de": "Unternehmen" },
+          "title": "Consulting",
           "links": [
             {
-              "label": { "en": "About Soulven", "de": "Über Soulven" },
-              "to": "page:company"
+              "label": { "en": "Services", "de": "Leistungen" },
+              "to": "page:consulting#services"
             },
             {
-              "label": { "en": "Careers and internships", "de": "Karriere und Praktika" },
-              "to": "page:careers"
+              "label": { "en": "Projects", "de": "Projekte" },
+              "to": "page:consulting#references"
             },
             {
-              "label": { "en": "Press and business contact", "de": "Presse- und Geschäftskontakt" },
-              "to": "page:company#contact"
+              "label": { "en": "Process", "de": "Ablauf" },
+              "to": "page:consulting#process"
+            },
+            {
+              "label": { "en": "Careers", "de": "Karriere" },
+              "to": "page:consulting#careers"
+            },
+            {
+              "label": { "en": "Contact", "de": "Kontakt" },
+              "to": "page:consulting#contact"
             }
           ]
         }
       ],
+      "contact": {
+        "title": { "en": "Contact", "de": "Kontakt" },
+        "address": {
+          "en": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Germany"],
+          "de": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Deutschland"]
+        }
+      },
       "legal": {
         "title": { "en": "Legal", "de": "Rechtliches" },
         "links": [
@@ -532,17 +615,13 @@
           {
             "label": { "en": "Imprint", "de": "Impressum" },
             "to": "page:imprint"
-          },
-          {
-            "label": { "en": "Discord rules and privacy", "de": "Discord-Regeln und Datenschutz" },
-            "to": "page:discord"
           }
         ],
         "cookieSettings": { "en": "Cookie settings", "de": "Cookie-Einstellungen" }
       },
       "copyright": "© Soulven GmbH",
-      "location": { "en": "Frankfurt am Main, Germany", "de": "Frankfurt am Main, Deutschland" },
-      "homeLocation": "Frankfurt am Main"
+      "rights": { "en": "All rights reserved.", "de": "Alle Rechte vorbehalten." },
+      "madeIn": "Made in Frankfurt am Main"
     },
     "social": {
       "label": {
@@ -556,25 +635,23 @@
       "emailLabel": { "en": "Contact Soulven by email", "de": "Soulven per E-Mail kontaktieren" },
       "followLabel": { "en": "Follow Soulven on", "de": "Soulven folgen auf" },
       "networks": {
-        "youtube": {
-          "name": "YouTube",
-          "icon": "fa-youtube-play"
-        },
         "instagram": {
-          "name": "Instagram",
-          "icon": "fa-instagram"
+          "name": "Instagram"
         },
         "tiktok": {
-          "name": "TikTok",
-          "icon": "fa-music"
+          "name": "TikTok"
+        },
+        "linkedin": {
+          "name": "LinkedIn"
         },
         "bluesky": {
-          "name": "Bluesky",
-          "icon": null
+          "name": "Bluesky"
+        },
+        "youtube": {
+          "name": "YouTube"
         },
         "x": {
-          "name": "X",
-          "icon": "fa-twitter"
+          "name": "X"
         }
       }
     },
@@ -617,11 +694,11 @@
       "missions": {
         "pickSide": {
           "title": { "en": "Pick a side", "de": "Eine Seite wählen" },
-          "hint": { "en": "Enter Industrial or Games.", "de": "Industrial oder Games betreten." }
+          "hint": { "en": "Enter Worlds or Consulting.", "de": "Worlds oder Consulting betreten." }
         },
         "bothWorlds": {
           "title": { "en": "Both worlds", "de": "Beide Welten" },
-          "hint": { "en": "Visit Industrial and Games.", "de": "Industrial und Games besuchen." }
+          "hint": { "en": "Visit Worlds and Consulting.", "de": "Worlds und Consulting besuchen." }
         },
         "spinIt": {
           "title": { "en": "Spin it", "de": "Dreh dran" },
@@ -630,22 +707,22 @@
         "playbook": {
           "title": { "en": "Read the playbook", "de": "Das Playbook lesen" },
           "hint": {
-            "en": "Scroll through every section of the Industrial page.",
-            "de": "Durch alle Abschnitte der Industrial-Seite scrollen."
+            "en": "Scroll through every section of the Consulting page.",
+            "de": "Durch alle Abschnitte der Consulting-Seite scrollen."
           }
         },
         "gamesTour": {
           "title": { "en": "Meet the games", "de": "Die Games kennenlernen" },
           "hint": {
-            "en": "Scroll through every section of the Games page.",
-            "de": "Durch alle Abschnitte der Games-Seite scrollen."
+            "en": "Scroll through every section of the Worlds page.",
+            "de": "Durch alle Abschnitte der Worlds-Seite scrollen."
           }
         },
         "curious": {
           "title": { "en": "Curious mind", "de": "Neugierig" },
           "hint": {
-            "en": "Open an answer in the questions section of the Industrial page.",
-            "de": "Eine Antwort bei den Fragen auf der Industrial-Seite öffnen."
+            "en": "Open an answer in the questions section of the Consulting page.",
+            "de": "Eine Antwort bei den Fragen auf der Consulting-Seite öffnen."
           }
         },
         "bilingual": {
@@ -668,7 +745,7 @@
         },
         "button": {
           "label": { "en": "Talk to us about gamification", "de": "Über Gamification sprechen" },
-          "to": "page:industrial#contact"
+          "to": "page:consulting#contact"
         }
       },
       "hiddenGhostLabel": { "en": "A little ghost is hiding here", "de": "Hier versteckt sich ein kleiner Geist" }
@@ -826,63 +903,394 @@
         "en": "Soulven Creator Program Application Form",
         "de": "Bewerbungsformular für das Soulven Creator-Programm"
       }
+    },
+    "pressPanel": {
+      "eyebrow": { "en": "Press & Media", "de": "Presse & Medien" },
+      "title": { "en": "Media Inquiries & Press Kit", "de": "Medienanfragen & Pressekit" },
+      "text": {
+        "en": "Let's tell your story together: press kit access and direct contact with the team.",
+        "de": "Erzählen wir die Geschichte gemeinsam: Zugang zum Pressekit und direkter Kontakt zum Team."
+      },
+      "inquiryButton": { "en": "Contact media team", "de": "Medienteam kontaktieren" },
+      "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" }
+    },
+    "insights": {
+      "eyebrow": "Insights",
+      "title": { "en": "Latest Articles", "de": "Neueste Artikel" },
+      "moreButton": { "en": "More articles", "de": "Weitere Artikel" },
+      "readMore": { "en": "Read more", "de": "Weiterlesen" },
+      "previous": { "en": "Previous articles", "de": "Vorherige Artikel" },
+      "next": { "en": "Next articles", "de": "Nächste Artikel" }
+    },
+    "carousel": {
+      "previous": { "en": "Scroll left", "de": "Nach links" },
+      "next": { "en": "Scroll right", "de": "Nach rechts" }
     }
   },
   "pages": {
     "home": {
       "meta": {
         "title": {
-          "en": "Soulven – Industrial Software, Real-Time 3D and Games from Frankfurt",
-          "de": "Soulven – Industriesoftware, Echtzeit-3D und Games aus Frankfurt"
+          "en": "Soulven – Creating Realities, Empowering People",
+          "de": "Soulven – Creating Realities, Empowering People"
         },
         "description": {
-          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.",
-          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial bietet KI-Entwicklung, Software, VR/AR, Serious Games und Gamification für Unternehmen, als komplettes Projekt oder als Consulting. Soulven Games entwickelt Story-Games wie My Dear Emma."
-        }
-      },
-      "screenReaderTitle": {
-        "en": "Soulven: choose between Soulven Industrial and Soulven Games",
-        "de": "Soulven: Wählen Sie zwischen Soulven Industrial und Soulven Games"
-      },
-      "industrial": {
-        "title": { "en": "Software and real-time 3D for industry", "de": "Software und Echtzeit-3D für die Industrie" },
-        "text": {
-          "en": "For companies and project partners: software, AI integrations, VR/AR, serious games and gamification. Book a complete project or individual consultants.",
-          "de": "Für Unternehmen und Projektpartner: Software, KI-Integration, VR/AR, Serious Games und Gamification. Buchen Sie ein komplettes Projekt oder einzelne Consultants."
-        },
-        "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
-      },
-      "games": {
-        "title": { "en": "Story-driven games with atmosphere", "de": "Story-Games mit Atmosphäre" },
-        "text": {
-          "en": "For players, creators, press and publishers: our own worlds for PC, including My Dear Emma, PERSEVERA and ABSINTH.",
-          "de": "Für Gamer, Creator, Presse und Publisher: unsere eigenen Welten für PC, darunter My Dear Emma, PERSEVERA und ABSINTH."
-        },
-        "button": { "en": "Enter Games", "de": "Zu Games" }
-      }
-    },
-    "industrial": {
-      "meta": {
-        "title": {
-          "en": "Soulven Industrial – Software, AI Integrations, VR/AR, Serious Games and Gamification",
-          "de": "Soulven Industrial – Software, KI-Integration, VR/AR, Serious Games und Gamification"
-        },
-        "description": {
-          "en": "Soulven Industrial: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
-          "de": "Soulven Industrial: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
+          "en": "Soulven GmbH from Frankfurt am Main: Soulven Worlds creates story-driven games such as My Dear Emma. Soulven Consulting offers AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
+          "de": "Soulven GmbH aus Frankfurt am Main: Soulven Worlds entwickelt Story-Games wie My Dear Emma. Soulven Consulting bietet KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
         }
       },
       "hero": {
+        "eyebrow": "The Soulven Group",
+        "titleLines": ["Creating Realities", "Empowering People"],
+        "lead": {
+          "en": [
+            "We are a creative ecosystem.",
+            "We build immersive 3D worlds and bring the experts who shape them into your projects."
+          ],
+          "de": [
+            "Wir sind ein kreatives Ökosystem.",
+            "Wir bauen immersive 3D-Welten und bringen die Menschen, die sie gestalten, in die Projekte unserer Kunden."
+          ]
+        }
+      },
+      "entries": {
+        "label": { "en": "Choose your area", "de": "Bereich wählen" },
+        "worlds": {
+          "eyebrow": "Entertainment & Simulation",
+          "title": "Soulven Worlds",
+          "text": {
+            "en": "Discover our narrative-driven games and the worlds behind them.",
+            "de": "Entdecke unsere Story-Games und die Welten dahinter."
+          },
+          "button": { "en": "Enter Worlds", "de": "Zu Worlds" }
+        },
+        "consulting": {
+          "eyebrow": {
+            "en": "Business & Technology",
+            "de": "Business & Technologie"
+          },
+          "title": "Soulven Consulting",
+          "text": {
+            "en": "Software, AI, XR and 3D development: as a complete project or with consultants who strengthen your team.",
+            "de": "Software, KI, XR und 3D-Entwicklung: als komplettes Projekt oder mit Consultants, die Ihr Team verstärken."
+          },
+          "button": { "en": "Visit Consulting", "de": "Zu Consulting" }
+        }
+      },
+      "manifesto": {
+        "eyebrow": { "en": "Who We Are", "de": "Wer wir sind" },
         "title": {
-          "en": "Software and real-time 3D that industrial teams can rely on.",
-          "de": "Software und Echtzeit-3D, auf die sich Industrieteams verlassen können."
+          "en": "Engineering rigor meets artistic vision.",
+          "de": "Ingenieurdenken trifft künstlerische Vision."
+        },
+        "paragraphs": [
+          {
+            "en": "We are a specialized team of developers and artists from Frankfurt, bridging the gap between classic development and real-time 3D. Whether building simulations, training environments, or games, we approach every project with the same mindset: sustainability, scalability, and uncompromising quality. By combining engineering rigor with artistic vision, we create digital products that are as robust as they are immersive.",
+            "de": "Wir sind ein spezialisiertes Team aus Entwicklern und Artists aus Frankfurt und verbinden klassische Softwareentwicklung mit Echtzeit-3D. Ob Simulation, Trainingsumgebung oder Spiel: Wir gehen jedes Projekt mit derselben Haltung an, nämlich Nachhaltigkeit, Skalierbarkeit und kompromisslose Qualität. Weil wir Ingenieurdenken mit künstlerischer Vision verbinden, entstehen digitale Produkte, die ebenso robust wie immersiv sind."
+          },
+          {
+            "en": "\"Soulven\" is where human connection meets invention. We prioritize craft over volume, working in small, senior teams that favor deliberate decisions and long-term impact. We don't just execute tasks; we build responsibly for the future, fostering partnerships grounded in trust and shared ambition.",
+            "de": "„Soulven“ steht für den Ort, an dem menschliche Verbindung auf Erfindergeist trifft. Handwerk geht bei uns vor Masse: Wir arbeiten in kleinen, erfahrenen Teams, die bewusste Entscheidungen und langfristige Wirkung bevorzugen. Wir arbeiten nicht nur Aufgaben ab, sondern bauen verantwortungsvoll für die Zukunft und pflegen Partnerschaften, die auf Vertrauen und gemeinsamen Zielen beruhen."
+          }
+        ]
+      }
+    },
+    "worlds": {
+      "meta": {
+        "title": {
+          "en": "Soulven Worlds – My Dear Emma, PERSEVERA and ABSINTH",
+          "de": "Soulven Worlds – My Dear Emma, PERSEVERA und ABSINTH"
+        },
+        "description": {
+          "en": "Soulven Worlds: story-driven games and real-time 3D worlds from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
+          "de": "Soulven Worlds: Story-Games und Echtzeit-3D-Welten aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
+        }
+      },
+      "hero": {
+        "eyebrow": "Soulven Worlds",
+        "title": {
+          "en": "Building Immersive 3D Worlds",
+          "de": "Wir bauen immersive 3D-Welten"
         },
         "lead": {
-          "en": "Soulven Industrial develops software, AI integrations, VR/AR applications, serious games and gamification for companies. Book us for a complete project, or bring individual consultants or a whole team into your existing team. AI-assisted engineering with a human responsible for every result, and GDPR compliance planned in from the first workshop.",
-          "de": "Soulven Industrial entwickelt Software, KI-Integrationen, VR/AR-Anwendungen, Serious Games und Gamification für Unternehmen. Buchen Sie uns für ein komplettes Projekt oder holen Sie einzelne Consultants oder ein ganzes Team in Ihr bestehendes Team. KI-gestützte Entwicklung, bei der für jedes Ergebnis ein Mensch verantwortlich bleibt, und DSGVO-Konformität, die wir vom ersten Workshop an mitplanen."
+          "en": "Simulations, trainings and games. We create digital realities for the future.",
+          "de": "Simulationen, Trainings und Games. Wir erschaffen digitale Realitäten für die Zukunft."
         },
-        "primaryButton": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
-        "secondaryButton": { "en": "See how we work", "de": "So arbeiten wir" },
+        "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
+        "secondaryButton": "Community"
+      },
+      "featured": {
+        "eyebrow": {
+          "en": "Featured",
+          "de": "Im Fokus"
+        },
+        "title": "My Dear Emma",
+        "statusLabel": { "en": "Status", "de": "Status" },
+        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
+        "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+        "description": {
+          "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
+          "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+        },
+        "detailsButton": { "en": "View game", "de": "Zum Spiel" },
+        "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
+        "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
+        "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+        "teaserLinkTitle": {
+          "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+          "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+        }
+      },
+      "showcases": {
+        "eyebrow": "Portfolio",
+        "title": {
+          "en": "Showcases & Games",
+          "de": "Showcases & Spiele"
+        },
+        "intro": {
+          "en": "Where ideas become worlds that truly matter. We are soul-driven and invention-led.",
+          "de": "Wo aus Ideen Welten werden, die wirklich zählen. Wir arbeiten mit Seele und Erfindergeist."
+        },
+        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
+        "items": [
+          {
+            "name": "My Dear Emma",
+            "image": "heroSlideForest",
+            "statusId": "mde-release-status",
+            "status": { "en": "Release in 2027", "de": "Release 2027" },
+            "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+            "description": {
+              "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
+              "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+            },
+            "primary": {
+              "label": { "en": "View game", "de": "Zum Spiel" },
+              "to": "page:gameMyDearEmma"
+            },
+            "secondary": {
+              "label": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+              "to": "link:videos.myDearEmmaTeaser",
+              "title": {
+                "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+                "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+              }
+            }
+          },
+          {
+            "name": "PERSEVERA PT",
+            "image": "perseveraScene",
+            "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
+            "tags": [
+              { "en": "Psychological Thriller", "de": "Psychothriller" },
+              { "en": "Prototype", "de": "Prototyp" },
+              "PC"
+            ],
+            "description": {
+              "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
+              "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
+            },
+            "primary": {
+              "label": { "en": "Play the Showcase", "de": "Showcase spielen" },
+              "to": "link:steam.persevera"
+            },
+            "secondary": {
+              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
+              "to": "link:videos.perseveraTrailer",
+              "title": {
+                "en": "Watch the PERSEVERA trailer on YouTube (external link)",
+                "de": "Trailer zu PERSEVERA auf YouTube ansehen (externer Link)"
+              }
+            }
+          },
+          {
+            "name": "ABSINTH: Episode 1",
+            "image": "absinthScene",
+            "status": { "en": "Available", "de": "Verfügbar" },
+            "tags": [
+              { "en": "Horror Adventure", "de": "Horror-Adventure" },
+              { "en": "Released 2018", "de": "Release 2018" },
+              "PC"
+            ],
+            "description": {
+              "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
+              "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
+            },
+            "primary": {
+              "label": { "en": "View on Steam", "de": "Auf Steam ansehen" },
+              "to": "link:steam.absinth"
+            },
+            "secondary": {
+              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
+              "to": "link:videos.absinthTrailer",
+              "title": {
+                "en": "Watch the ABSINTH trailer on YouTube (external link)",
+                "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
+              }
+            }
+          }
+        ]
+      },
+      "customSolution": {
+        "eyebrow": "Soulven Consulting",
+        "title": { "en": "Need a Custom Solution?", "de": "Sie brauchen eine individuelle Lösung?" },
+        "text": {
+          "en": "We help companies create immersive 3D experiences, XR applications, serious games and gamification. Book our experts for your project.",
+          "de": "Wir unterstützen Unternehmen bei immersiven 3D-Erlebnissen, XR-Anwendungen, Serious Games und Gamification. Buchen Sie unsere Experten für Ihr Projekt."
+        },
+        "button": { "en": "Go to Consulting", "de": "Zu Consulting" }
+      },
+      "community": {
+        "eyebrow": "Social Hub",
+        "title": { "en": "Follow Our Journey", "de": "Begleite unsere Reise" },
+        "text": {
+          "en": "Stay connected with our latest updates, behind-the-scenes moments, and community highlights across all our platforms.",
+          "de": "Bleib auf dem Laufenden: Updates, Blicke hinter die Kulissen und Community-Highlights auf all unseren Kanälen."
+        },
+        "channelsLabel": { "en": "Our channels", "de": "Unsere Kanäle" },
+        "joinTitle": { "en": "Join Us", "de": "Sei dabei" },
+        "joinText": {
+          "en": "Join our Discord. Wishlist the game on Steam. Your voice matters and helps us continue.",
+          "de": "Komm auf unseren Discord. Setz das Spiel auf deine Steam-Wishlist. Deine Stimme zählt und hilft uns weiterzumachen."
+        },
+        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord joinen" },
+        "discordButtonTitle": { "en": "Join the official Soulven Discord server", "de": "Dem offiziellen Soulven-Discord joinen" },
+        "wishlistButton": { "en": "Wishlist on Steam", "de": "Auf die Steam-Wishlist" },
+        "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
+        "externalServicesNote": {
+          "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
+          "de": "Discord und die hier genannten Plattformen sind externe Dienste mit eigenen Nutzungsbedingungen und Datenschutzerklärungen. Siehe unsere [Discord-Regeln und Datenschutzhinweise](page:discord)."
+        }
+      }
+    },
+    "gameMyDearEmma": {
+      "meta": {
+        "title": {
+          "en": "My Dear Emma – Narrative Adventure by Soulven",
+          "de": "My Dear Emma – Story-Adventure von Soulven"
+        },
+        "description": {
+          "en": "My Dear Emma is a narrative first-person adventure about Emma, a young biologist and photographer, and the legacy of her grandfather. Wishlist it on Steam or play the prologue.",
+          "de": "My Dear Emma ist ein narratives First-Person-Adventure über Emma, eine junge Biologin und Fotografin, und das Vermächtnis ihres Großvaters. Jetzt auf die Steam-Wishlist setzen oder den Prolog spielen."
+        }
+      },
+      "back": { "en": "Back to games", "de": "Zurück zu den Games" },
+      "title": "My Dear Emma",
+      "tagline": {
+        "en": "Explore beautiful landscapes and the local wildlife. An adventure to relax, feel and slow down.",
+        "de": "Erkunde wunderschöne Landschaften und die lokale Tierwelt. Ein Abenteuer zum Entspannen, Fühlen und Entschleunigen."
+      },
+      "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
+      "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
+      "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+      "teaserLinkTitle": {
+        "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+        "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+      },
+      "story": {
+        "eyebrow": "My Dear Emma",
+        "title": { "en": "The Story", "de": "Die Geschichte" },
+        "paragraphs": [
+          {
+            "en": "My Dear Emma is a heartfelt narrative adventure that weaves the emotional journey of Emma, a young biologist and photographer, together with the lasting legacy of her late grandfather. Inspired by real stories, this deeply personal tale invites players to uncover memories, family secrets and reflections on love, loss and the bonds that shape us.",
+            "de": "My Dear Emma ist ein herzergreifendes narratives Abenteuer, das die emotionale Reise von Emma, einer jungen Biologin und Fotografin, mit dem bleibenden Vermächtnis ihres verstorbenen Großvaters verknüpft. Inspiriert von realen Geschichten lädt diese zutiefst persönliche Erzählung dazu ein, Erinnerungen, Familiengeheimnisse und Gedanken über Liebe, Verlust und die Bindungen, die uns prägen, aufzudecken."
+          },
+          {
+            "en": "After inheriting her grandparents' old house, Emma returns to the countryside to begin a new chapter of her life. Immerse yourself in a beautifully crafted world seen through Emma's eyes, where exploring intimate moments is seamlessly interwoven with important themes such as sustainability and animal welfare.",
+            "de": "Nachdem sie das alte Haus ihrer Großeltern geerbt hat, kehrt Emma aufs Land zurück, um ein neues Kapitel in ihrem Leben zu beginnen. Tauche ein in eine wunderschön gestaltete Welt, gesehen durch Emmas Augen, in der das Erkunden intimer Momente nahtlos mit wichtigen Themen wie Nachhaltigkeit und Tierschutz verknüpft ist."
+          }
+        ],
+        "featuresTitle": { "en": "Key features", "de": "Hauptmerkmale" },
+        "features": [
+          {
+            "en": "Emotional, character-driven storytelling inspired by true events",
+            "de": "Emotionale, charakterbasierte Erzählung, inspiriert von wahren Begebenheiten"
+          },
+          {
+            "en": "Stunning, atmospheric environments full of detail",
+            "de": "Atemberaubende, atmosphärische Umgebungen voller Details"
+          },
+          {
+            "en": "Exploring important themes: sustainability and animal welfare",
+            "de": "Erkundung wichtiger Themen: Nachhaltigkeit und Tierschutz"
+          },
+          {
+            "en": "A unique blend of storytelling, education and personal reflection",
+            "de": "Eine einzigartige Mischung aus Erzählkunst, Bildung und persönlicher Reflexion"
+          }
+        ]
+      },
+      "media": {
+        "eyebrow": { "en": "Visual Experience", "de": "Visuelle Eindrücke" },
+        "title": {
+          "en": "Media & Gameplay",
+          "de": "Medien & Gameplay"
+        },
+        "images": ["myDearEmmaWide", "heroSlideForest", "myDearEmmaGameplay"]
+      },
+      "info": {
+        "title": {
+          "en": "Game Info",
+          "de": "Infos zum Spiel"
+        },
+        "rows": [
+          {
+            "label": { "en": "Title", "de": "Titel" },
+            "value": "My Dear Emma"
+          },
+          {
+            "label": "Genre",
+            "value": { "en": "Adventure, Indie, Narrative", "de": "Abenteuer, Indie, Narrative" }
+          },
+          {
+            "label": { "en": "Developer", "de": "Entwickler" },
+            "value": "Soulven Games"
+          },
+          {
+            "label": "Publisher",
+            "value": "Soulven Games"
+          },
+          {
+            "label": { "en": "Platform", "de": "Plattform" },
+            "value": "PC"
+          }
+        ],
+        "statusLabel": { "en": "Release", "de": "Veröffentlichung" },
+        "requirementsNote": {
+          "en": "You can find the current system requirements on the [Steam page](link:steam.myDearEmma).",
+          "de": "Die aktuellen Systemanforderungen findest du auf der [Steam-Seite](link:steam.myDearEmma)."
+        }
+      },
+      "closing": {
+        "title": { "en": "Play the prologue on Steam", "de": "Spiel den Prolog auf Steam" },
+        "text": {
+          "en": "Your wishlist entry helps a small studio more than you might think.",
+          "de": "Dein Wishlist-Eintrag hilft einem kleinen Studio mehr, als du denkst."
+        }
+      }
+    },
+    "consulting": {
+      "meta": {
+        "title": {
+          "en": "Soulven Consulting – Software, AI Integrations, VR/AR, Serious Games and Gamification",
+          "de": "Soulven Consulting – Software, KI-Integration, VR/AR, Serious Games und Gamification"
+        },
+        "description": {
+          "en": "Soulven Consulting: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
+          "de": "Soulven Consulting: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
+        }
+      },
+      "hero": {
+        "eyebrow": "Soulven Consulting",
+        "title": {
+          "en": "Experts for Digital Transformation",
+          "de": "Experten für die digitale Transformation"
+        },
+        "lead": {
+          "en": "We strengthen your team with specialised consultants for 3D development, web technology and digital project management, or deliver your project as a whole.",
+          "de": "Wir verstärken Ihr Team mit spezialisierten Consultants für 3D-Entwicklung, Web-Technologie und digitales Projektmanagement oder setzen Ihr Projekt komplett um."
+        },
+        "primaryButton": { "en": "Book a meeting", "de": "Termin buchen" },
+        "secondaryButton": { "en": "See services", "de": "Leistungen ansehen" },
         "modelDescription": {
           "en": "Rotating wireframe model of two meshing gears. Drag or use the arrow keys to turn it.",
           "de": "Rotierendes Drahtgittermodell zweier ineinandergreifender Zahnräder. Zum Drehen ziehen oder die Pfeiltasten verwenden."
@@ -892,25 +1300,9 @@
           "de": "Live in Ihrem Browser gerendert. Zum Drehen ziehen."
         }
       },
-      "facts": [
-        {
-          "label": { "en": "Location", "de": "Standort" },
-          "value": { "en": "Frankfurt am Main, Germany", "de": "Frankfurt am Main, Deutschland" }
-        },
-        {
-          "label": { "en": "Project languages", "de": "Projektsprachen" },
-          "value": { "en": "German and English", "de": "Deutsch und Englisch" }
-        },
-        {
-          "label": { "en": "Core stack", "de": "Kern-Stack" },
-          "value": {
-            "en": "TypeScript, React or Angular, C# / .NET, Unity, Unreal Engine",
-            "de": "TypeScript, React oder Angular, C# / .NET, Unity, Unreal Engine"
-          }
-        }
-      ],
       "services": {
-        "title": { "en": "Services", "de": "Leistungen" },
+        "eyebrow": { "en": "Our Services", "de": "Unsere Leistungen" },
+        "title": { "en": "What We Create", "de": "Was wir umsetzen" },
         "intro": {
           "en": "Seven fields in which you can book us, for a complete project or as consultants.",
           "de": "Sieben Fachgebiete, in denen Sie uns buchen können: für ein komplettes Projekt oder als Consultants."
@@ -925,7 +1317,8 @@
             "details": {
               "en": "**Typical work:** AI assistants and agents, search over company knowledge, workflow automation, integration through APIs",
               "de": "**Typische Aufgaben:** KI-Assistenten und Agenten, Suche im Unternehmenswissen, Workflow-Automatisierung, Anbindung über APIs"
-            }
+            },
+            "icon": "brain"
           },
           {
             "title": { "en": "Backend development", "de": "Backend-Entwicklung" },
@@ -936,7 +1329,8 @@
             "details": {
               "en": "**Typical technologies:** C# / .NET, REST APIs, databases, Git-based workflows",
               "de": "**Typische Technologien:** C# / .NET, REST-APIs, Datenbanken, Git-basierte Workflows"
-            }
+            },
+            "icon": "server"
           },
           {
             "title": { "en": "Frontend development", "de": "Frontend-Entwicklung" },
@@ -947,7 +1341,8 @@
             "details": {
               "en": "**Typical technologies:** React or Angular, TypeScript",
               "de": "**Typische Technologien:** React oder Angular, TypeScript"
-            }
+            },
+            "icon": "monitor"
           },
           {
             "title": { "en": "App development", "de": "App-Entwicklung" },
@@ -958,7 +1353,8 @@
             "details": {
               "en": "**Typical work:** concept and prototype, development, connection to backend systems, maintenance",
               "de": "**Typische Aufgaben:** Konzept und Prototyp, Entwicklung, Anbindung an Backend-Systeme, Wartung"
-            }
+            },
+            "icon": "smartphone"
           },
           {
             "title": { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
@@ -969,7 +1365,8 @@
             "details": {
               "en": "**Typical technologies:** Unity, Unreal Engine, C#, C++",
               "de": "**Typische Technologien:** Unity, Unreal Engine, C#, C++"
-            }
+            },
+            "icon": "glasses"
           },
           {
             "title": { "en": "Serious games, simulation and training", "de": "Serious Games, Simulation und Training" },
@@ -980,7 +1377,8 @@
             "details": {
               "en": "**Typical technologies:** Unity, Unreal Engine, connected backend services where needed",
               "de": "**Typische Technologien:** Unity, Unreal Engine, bei Bedarf angebundene Backend-Dienste"
-            }
+            },
+            "icon": "graduation-cap"
           },
           {
             "title": "Gamification",
@@ -991,7 +1389,8 @@
             "details": {
               "en": "**Typical use cases:** onboarding, e-learning, safety training, internal tools",
               "de": "**Typische Einsatzfelder:** Onboarding, E-Learning, Sicherheitsunterweisungen, interne Werkzeuge"
-            }
+            },
+            "icon": "trophy"
           }
         ],
         "additional": {
@@ -1002,21 +1401,24 @@
               "text": {
                 "en": "Still images and animations of products, sites and concepts for presentations, marketing and documentation.",
                 "de": "Standbilder und Animationen von Produkten, Standorten und Konzepten für Präsentationen, Marketing und Dokumentation."
-              }
+              },
+              "icon": "box"
             },
             {
               "title": { "en": "IT project management", "de": "IT-Projektmanagement" },
               "text": {
                 "en": "Planning, coordination and reporting for software projects, as the responsible lead or alongside your own project manager.",
                 "de": "Planung, Koordination und Reporting für Softwareprojekte, als verantwortliche Leitung oder an der Seite Ihrer eigenen Projektleitung."
-              }
+              },
+              "icon": "route"
             },
             {
               "title": { "en": "Business analysis", "de": "Business-Analyse" },
               "text": {
                 "en": "We clarify requirements with your departments, describe processes and turn them into specifications developers can build from.",
                 "de": "Wir klären Anforderungen mit Ihren Fachbereichen, beschreiben Prozesse und übersetzen sie in Spezifikationen, nach denen Entwickler bauen können."
-              }
+              },
+              "icon": "file-text"
             }
           ]
         },
@@ -1025,34 +1427,125 @@
           "de": "Animierte 3D-Illustration: gestapelte Schichten eines Softwaresystems."
         }
       },
-      "approach": {
-        "title": { "en": "How we work", "de": "So arbeiten wir" },
-        "intro": {
-          "en": "Faster where it is safe. Careful where it matters.",
-          "de": "Schneller, wo es sicher ist. Sorgfältig, wo es darauf ankommt."
-        },
-        "engagement": {
-          "title": { "en": "Two ways to work with us", "de": "Zwei Wege der Zusammenarbeit" },
-          "models": [
-            {
-              "name": { "en": "Complete projects", "de": "Komplette Projekte" },
-              "text": {
-                "en": "You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture to delivery and handover, with one team and one contact person.",
-                "de": "Sie übergeben uns ein Projekt oder ein klar umrissenes Arbeitspaket. Wir übernehmen die Verantwortung von den Anforderungen über die Architektur bis zur Auslieferung und Übergabe, mit einem Team und einer Ansprechperson."
-              }
-            },
-            {
-              "name": { "en": "Consulting and team extension", "de": "Consulting und Teamverstärkung" },
-              "text": {
-                "en": "You book individual consultants or a whole team. We integrate into your existing team and contribute the skills you are missing, on agreed tasks and for as long as you need them.",
-                "de": "Sie buchen einzelne Consultants oder ein ganzes Team. Wir integrieren uns in Ihr bestehendes Team und bringen die Kompetenzen ein, die Ihnen fehlen, für vereinbarte Aufgaben und so lange, wie Sie sie brauchen."
-              }
+      "engagement": {
+        "eyebrow": { "en": "Collaboration", "de": "Zusammenarbeit" },
+        "title": { "en": "Two ways to work with us", "de": "Zwei Wege der Zusammenarbeit" },
+        "models": [
+          {
+            "name": { "en": "Complete projects", "de": "Komplette Projekte" },
+            "text": {
+              "en": "You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture to delivery and handover, with one team and one contact person.",
+              "de": "Sie übergeben uns ein Projekt oder ein klar umrissenes Arbeitspaket. Wir übernehmen die Verantwortung von den Anforderungen über die Architektur bis zur Auslieferung und Übergabe, mit einem Team und einer Ansprechperson."
             }
-          ],
-          "note": {
-            "en": "Both can be combined: for example a consultant for business analysis first, then a project team for the build.",
-            "de": "Beides lässt sich kombinieren: zum Beispiel zuerst ein Consultant für die Business-Analyse, danach ein Projektteam für die Umsetzung."
+          },
+          {
+            "name": { "en": "Consulting and team extension", "de": "Consulting und Teamverstärkung" },
+            "text": {
+              "en": "You book individual consultants or a whole team. We integrate into your existing team and contribute the skills you are missing, on agreed tasks and for as long as you need them.",
+              "de": "Sie buchen einzelne Consultants oder ein ganzes Team. Wir integrieren uns in Ihr bestehendes Team und bringen die Kompetenzen ein, die Ihnen fehlen, für vereinbarte Aufgaben und so lange, wie Sie sie brauchen."
+            }
           }
+        ],
+        "note": {
+          "en": "Both can be combined: for example a consultant for business analysis first, then a project team for the build.",
+          "de": "Beides lässt sich kombinieren: zum Beispiel zuerst ein Consultant für die Business-Analyse, danach ein Projektteam für die Umsetzung."
+        },
+        "modelDescription": {
+          "en": "Animated 3D illustration: a network of connected team members.",
+          "de": "Animierte 3D-Illustration: ein Netzwerk verbundener Teammitglieder."
+        }
+      },
+      "references": {
+        "eyebrow": { "en": "Projects", "de": "Projekte" },
+        "title": {
+          "en": "Selected Work",
+          "de": "Ausgewählte Arbeiten"
+        },
+        "intro": {
+          "en": "Our own productions show how we build: real-time 3D worlds with story, atmosphere and technical depth. We present client work only with the client's approval.",
+          "de": "Unsere Eigenproduktionen zeigen, wie wir bauen: Echtzeit-3D-Welten mit Story, Atmosphäre und technischer Tiefe. Kundenprojekte zeigen wir nur mit Freigabe des Kunden."
+        },
+        "viewCase": { "en": "View project", "de": "Zum Projekt" },
+        "items": [
+          {
+            "name": "My Dear Emma",
+            "image": "heroSlideForest",
+            "tags": ["Narrative", "Unreal Engine 5", "PC"],
+            "text": {
+              "en": "A narrative first-person adventure about sustainability and animal welfare, built in Unreal Engine 5.",
+              "de": "Ein narratives First-Person-Adventure über Nachhaltigkeit und Tierschutz, gebaut mit Unreal Engine 5."
+            },
+            "to": "page:gameMyDearEmma"
+          },
+          {
+            "name": "PERSEVERA PT",
+            "image": "perseveraScene",
+            "tags": ["Horror", "Unreal Engine", "PC"],
+            "text": {
+              "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
+              "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
+            },
+            "to": "link:steam.persevera"
+          },
+          {
+            "name": "ABSINTH: Episode 1",
+            "image": "absinthScene",
+            "tags": ["Horror", "Indie", "PC"],
+            "text": {
+              "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
+              "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
+            },
+            "to": "link:steam.absinth"
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": { "en": "Our Approach", "de": "Unser Vorgehen" },
+        "title": { "en": "How We Work", "de": "So arbeiten wir" },
+        "intro": {
+          "en": "A typical project runs through five steps. Scope and details are agreed individually.",
+          "de": "Ein typisches Projekt durchläuft fünf Schritte. Umfang und Details werden individuell vereinbart."
+        },
+        "steps": [
+          {
+            "title": { "en": "Inquiry and first conversation", "de": "Anfrage und erstes Gespräch" },
+            "text": {
+              "en": "You describe your goal. We ask questions, tell you honestly whether we are a good fit and what a sensible first step would be.",
+              "de": "Sie beschreiben Ihr Ziel. Wir stellen Fragen und sagen Ihnen ehrlich, ob wir zusammenpassen und was ein sinnvoller erster Schritt wäre."
+            }
+          },
+          {
+            "title": { "en": "Scope and data check", "de": "Umfang und Daten-Check" },
+            "text": {
+              "en": "Together we define what will be built, which data is involved and which tools may be used. Confidentiality and data-protection terms are settled before work starts.",
+              "de": "Gemeinsam legen wir fest, was gebaut wird, welche Daten betroffen sind und welche Werkzeuge eingesetzt werden dürfen. Vertraulichkeit und Datenschutz werden geregelt, bevor die Arbeit beginnt."
+            }
+          },
+          {
+            "title": { "en": "Proposal", "de": "Angebot" },
+            "text": {
+              "en": "You receive a written proposal with scope, team, timeline and commercial terms as the basis for the contract.",
+              "de": "Sie erhalten ein schriftliches Angebot mit Umfang, Team, Zeitplan und kaufmännischen Konditionen als Grundlage für den Vertrag."
+            }
+          },
+          {
+            "title": { "en": "Iterative delivery", "de": "Iterative Umsetzung" },
+            "text": {
+              "en": "We deliver in short iterations with regular demos, so you see working software early and can steer priorities.",
+              "de": "Wir liefern in kurzen Iterationen mit regelmäßigen Demos. So sehen Sie früh funktionierende Software und können Prioritäten steuern."
+            }
+          },
+          {
+            "title": { "en": "Handover and support", "de": "Übergabe und Support" },
+            "text": {
+              "en": "Source code, documentation and knowledge transfer as agreed in the contract, so the result can be operated and developed further.",
+              "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit das Ergebnis betrieben und weiterentwickelt werden kann."
+            }
+          }
+        ],
+        "consultingNote": {
+          "en": "**Booking consultants?** The path is shorter: we agree on role, scope and duration, you meet the consultant, and the work starts in your team.",
+          "de": "**Sie buchen Consultants?** Dann ist der Weg kürzer: Wir stimmen Rolle, Umfang und Dauer ab, Sie lernen den Consultant kennen, und die Arbeit in Ihrem Team beginnt."
         },
         "principlesTitle": { "en": "What you can expect from us", "de": "Was Sie von uns erwarten können" },
         "principles": [
@@ -1086,11 +1579,11 @@
           }
         ],
         "modelDescription": {
-          "en": "Animated 3D illustration: a network of connected team members.",
-          "de": "Animierte 3D-Illustration: ein Netzwerk verbundener Teammitglieder."
+          "en": "Animated 3D illustration: five stations along a path, from inquiry to handover.",
+          "de": "Animierte 3D-Illustration: fünf Stationen entlang eines Wegs, von der Anfrage bis zur Übergabe."
         }
       },
-      "aiAndDataProtection": {
+      "trust": {
         "title": { "en": "AI and data protection", "de": "KI und Datenschutz" },
         "intro": {
           "en": "We use AI under a written internal policy for AI governance and data protection, and we plan every project with GDPR compliance as a requirement. These are the rules we work by on client projects.",
@@ -1161,59 +1654,8 @@
         "modelDescription": {
           "en": "Animated 3D illustration: a data core protected inside a frame.",
           "de": "Animierte 3D-Illustration: ein Datenkern, geschützt in einem Rahmen."
-        }
-      },
-      "process": {
-        "title": { "en": "From first message to handover", "de": "Von der ersten Nachricht bis zur Übergabe" },
-        "intro": {
-          "en": "A typical project runs through five steps. Scope and details are agreed individually.",
-          "de": "Ein typisches Projekt durchläuft fünf Schritte. Umfang und Details werden individuell vereinbart."
         },
-        "steps": [
-          {
-            "title": { "en": "Inquiry and first conversation", "de": "Anfrage und erstes Gespräch" },
-            "text": {
-              "en": "You describe your goal. We ask questions, tell you honestly whether we are a good fit and what a sensible first step would be.",
-              "de": "Sie beschreiben Ihr Ziel. Wir stellen Fragen und sagen Ihnen ehrlich, ob wir zusammenpassen und was ein sinnvoller erster Schritt wäre."
-            }
-          },
-          {
-            "title": { "en": "Scope and data check", "de": "Umfang und Daten-Check" },
-            "text": {
-              "en": "Together we define what will be built, which data is involved and which tools may be used. Confidentiality and data-protection terms are settled before work starts.",
-              "de": "Gemeinsam legen wir fest, was gebaut wird, welche Daten betroffen sind und welche Werkzeuge eingesetzt werden dürfen. Vertraulichkeit und Datenschutz werden geregelt, bevor die Arbeit beginnt."
-            }
-          },
-          {
-            "title": { "en": "Proposal", "de": "Angebot" },
-            "text": {
-              "en": "You receive a written proposal with scope, team, timeline and commercial terms as the basis for the contract.",
-              "de": "Sie erhalten ein schriftliches Angebot mit Umfang, Team, Zeitplan und kaufmännischen Konditionen als Grundlage für den Vertrag."
-            }
-          },
-          {
-            "title": { "en": "Iterative delivery", "de": "Iterative Umsetzung" },
-            "text": {
-              "en": "We deliver in short iterations with regular demos, so you see working software early and can steer priorities.",
-              "de": "Wir liefern in kurzen Iterationen mit regelmäßigen Demos. So sehen Sie früh funktionierende Software und können Prioritäten steuern."
-            }
-          },
-          {
-            "title": { "en": "Handover and support", "de": "Übergabe und Support" },
-            "text": {
-              "en": "Source code, documentation and knowledge transfer as agreed in the contract, so the result can be operated and developed further.",
-              "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit das Ergebnis betrieben und weiterentwickelt werden kann."
-            }
-          }
-        ],
-        "consultingNote": {
-          "en": "**Booking consultants?** The path is shorter: we agree on role, scope and duration, you meet the consultant, and the work starts in your team.",
-          "de": "**Sie buchen Consultants?** Dann ist der Weg kürzer: Wir stimmen Rolle, Umfang und Dauer ab, Sie lernen den Consultant kennen, und die Arbeit in Ihrem Team beginnt."
-        },
-        "modelDescription": {
-          "en": "Animated 3D illustration: five stations along a path, from inquiry to handover.",
-          "de": "Animierte 3D-Illustration: fünf Stationen entlang eines Wegs, von der Anfrage bis zur Übergabe."
-        }
+        "eyebrow": { "en": "Trust", "de": "Vertrauen" }
       },
       "faq": {
         "title": { "en": "Questions clients ask first", "de": "Was Kunden zuerst fragen" },
@@ -1284,295 +1726,80 @@
           },
           {
             "question": {
-              "en": "Is Soulven Industrial separate from Soulven Games?",
-              "de": "Ist Soulven Industrial von Soulven Games getrennt?"
+              "en": "Is Soulven Consulting separate from Soulven Worlds?",
+              "de": "Ist Soulven Consulting von Soulven Worlds getrennt?"
             },
             "answer": {
               "en": "Both are branches of the same company, Soulven GmbH. Client projects are kept strictly separate from our own game development and from other customers.",
               "de": "Beide sind Bereiche desselben Unternehmens, der Soulven GmbH. Kundenprojekte werden strikt von unserer eigenen Spieleentwicklung und von anderen Kunden getrennt."
             }
           }
-        ]
+        ],
+        "eyebrow": { "en": "Questions", "de": "Fragen" }
+      },
+      "careers": {
+        "eyebrow": { "en": "We're Hiring", "de": "Wir stellen ein" },
+        "title": {
+          "en": "Join the Mission",
+          "de": "Werde Teil der Mission"
+        },
+        "viewDetails": { "en": "View details", "de": "Details ansehen" },
+        "callsTitle": { "en": "Quarterly application calls", "de": "Quartalsweise Bewerbungsrunden" }
       },
       "contact": {
-        "title": { "en": "Tell us what you want to build.", "de": "Erzählen Sie uns, was Sie bauen möchten." },
+        "eyebrow": { "en": "Contact", "de": "Kontakt" },
+        "title": { "en": "Start Your Project Today", "de": "Starten Sie Ihr Projekt" },
         "text": {
-          "en": "Send us a short description of your project. The e-mail template asks for the few details we need for a first assessment. Please do not include confidential information or personal data of third parties in your first message.",
-          "de": "Schicken Sie uns eine kurze Beschreibung Ihres Vorhabens. Die E-Mail-Vorlage fragt die wenigen Angaben ab, die wir für eine erste Einschätzung brauchen. Bitte senden Sie in Ihrer ersten Nachricht keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
+          "en": "Tell us what you want to build, or book a meeting with our experts.",
+          "de": "Beschreiben Sie uns Ihr Vorhaben oder buchen Sie einen Termin mit unseren Experten."
         },
-        "button": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
+        "meetingButton": { "en": "Book consultation", "de": "Beratungstermin buchen" },
         "emailLabel": { "en": "E-mail", "de": "E-Mail" },
         "officeLabel": { "en": "Office", "de": "Büro" },
         "officeAddress": {
           "en": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Germany",
           "de": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Deutschland"
         },
-        "otherTopicsLabel": { "en": "Other topics", "de": "Weitere Themen" },
-        "otherTopicsLink": { "en": "Press, publishing and investment", "de": "Presse, Publishing und Investment" }
-      }
-    },
-    "games": {
-      "meta": {
-        "title": {
-          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
-          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
-        },
-        "description": {
-          "en": "Soulven Games is an independent game studio from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
-          "de": "Soulven Games ist ein Indie-Game-Studio aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
-        }
-      },
-      "hero": {
-        "title": {
-          "en": "Where ideas become worlds that truly matter.",
-          "de": "Wo aus Ideen Welten werden, die wirklich zählen."
-        },
-        "rotatingWords": {
-          "en": ["Narrative adventures", "Atmospheric worlds", "Stories that stay with you"],
-          "de": ["Narrative Adventures", "Atmosphärische Welten", "Storys, die bleiben"]
-        },
-        "lead": {
-          "en": "Soulven Games is an independent studio from Frankfurt am Main. We create emotionally meaningful games for PC with a focus on atmosphere, story and exploration.",
-          "de": "Soulven Games ist ein Indie-Studio aus Frankfurt am Main. Wir entwickeln emotionale Games für PC mit Fokus auf Atmosphäre, Story und Exploration."
-        },
-        "primaryButton": { "en": "Discover My Dear Emma", "de": "My Dear Emma entdecken" },
-        "secondaryButton": { "en": "Press and business", "de": "Presse und Business" },
-        "slidesLabel": { "en": "Scenes from Soulven games", "de": "Szenen aus Soulven-Spielen" }
-      },
-      "featured": {
-        "title": { "en": "Featured project", "de": "Featured Game" },
-        "intro": {
-          "en": "Our featured project brings together the heart of Soulven: emotional storytelling, atmospheric worldbuilding and modern real-time technology.",
-          "de": "Unser Featured Game vereint, wofür Soulven steht: emotionales Storytelling, atmosphärisches Worldbuilding und moderne Real-Time-Technologie."
-        },
-        "myDearEmma": {
-          "trailerLinkTitle": {
-            "en": "Watch the My Dear Emma teaser on YouTube (external link)",
-            "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
-          },
-          "trailerLabel": { "en": "Watch teaser", "de": "Teaser ansehen" },
-          "name": "My Dear Emma",
-          "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
-          "description": {
-            "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
-            "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
-          },
-          "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
-          "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
-          "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" }
-        }
-      },
-      "moreGames": {
-        "title": { "en": "Our games", "de": "Unsere Games" },
-        "intro": {
-          "en": "A selection of Soulven projects, from released horror experiences to prototypes and showcases. Each project explores a different tone, but all share our focus on atmosphere, player emotion and carefully built interactive spaces.",
-          "de": "Eine Auswahl unserer Projekte, von veröffentlichten Horror-Games bis zu Prototypen und Showcases. Jedes Game hat seinen eigenen Ton, alle teilen unseren Fokus auf Atmosphäre, Emotion und liebevoll gebaute Spielwelten."
-        },
-        "persevera": {
-          "trailerLinkTitle": {
-            "en": "Watch the PERSEVERA trailer on YouTube (external link)",
-            "de": "Trailer zu PERSEVERA auf YouTube ansehen (externer Link)"
-          },
-          "trailerLabel": { "en": "Watch trailer", "de": "Trailer ansehen" },
-          "name": "PERSEVERA PT",
-          "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
-          "tags": [
-            { "en": "Psychological Thriller", "de": "Psychothriller" },
-            { "en": "Prototype", "de": "Prototyp" },
-            "PC"
+        "form": {
+          "title": { "en": "Get a Quote", "de": "Angebot anfragen" },
+          "name": { "en": "Name", "de": "Name" },
+          "company": { "en": "Company", "de": "Unternehmen" },
+          "projectType": { "en": "Project type", "de": "Projektart" },
+          "collaboration": { "en": "Collaboration", "de": "Zusammenarbeit" },
+          "budget": { "en": "Budget range", "de": "Budgetrahmen" },
+          "message": { "en": "Message", "de": "Nachricht" },
+          "choose": { "en": "Please select", "de": "Bitte wählen" },
+          "projectTypes": [
+            { "en": "AI development and integrations", "de": "KI-Entwicklung und -Integration" },
+            { "en": "Backend development", "de": "Backend-Entwicklung" },
+            { "en": "Frontend development", "de": "Frontend-Entwicklung" },
+            { "en": "App development", "de": "App-Entwicklung" },
+            { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
+            { "en": "Serious game, simulation or training", "de": "Serious Game, Simulation oder Training" },
+            { "en": "Gamification", "de": "Gamification" },
+            { "en": "3D renderings", "de": "3D-Renderings" },
+            { "en": "IT project management", "de": "IT-Projektmanagement" },
+            { "en": "Business analysis", "de": "Business-Analyse" },
+            { "en": "Other", "de": "Sonstiges" }
           ],
-          "description": {
-            "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
-            "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
-          },
-          "steamButton": { "en": "Play the Showcase", "de": "Showcase spielen" },
-          "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
-        },
-        "absinth": {
-          "trailerLinkTitle": {
-            "en": "Watch the ABSINTH trailer on YouTube (external link)",
-            "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
-          },
-          "trailerLabel": { "en": "Watch trailer", "de": "Trailer ansehen" },
-          "name": "ABSINTH: Episode 1",
-          "status": { "en": "Available", "de": "Verfügbar" },
-          "tags": [
-            { "en": "Horror Adventure", "de": "Horror-Adventure" },
-            { "en": "Released 2018", "de": "Release 2018" },
-            "PC"
+          "collaborations": [
+            { "en": "Complete project", "de": "Komplettes Projekt" },
+            { "en": "Consultants or team extension", "de": "Consultants oder Teamverstärkung" },
+            { "en": "Not sure yet", "de": "Noch offen" }
           ],
-          "description": {
-            "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
-            "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
+          "budgets": [
+            { "en": "Under €10,000", "de": "Unter 10.000 €" },
+            { "en": "€10,000 to €50,000", "de": "10.000 bis 50.000 €" },
+            { "en": "€50,000 to €100,000", "de": "50.000 bis 100.000 €" },
+            { "en": "Over €100,000", "de": "Über 100.000 €" },
+            { "en": "Not sure yet", "de": "Noch offen" }
+          ],
+          "submit": { "en": "Compose e-mail", "de": "E-Mail erstellen" },
+          "hint": {
+            "en": "This opens your e-mail program with your inquiry filled in. Nothing is sent or stored by this page. Please do not include confidential information or personal data of third parties.",
+            "de": "Das öffnet Ihr E-Mail-Programm mit der ausgefüllten Anfrage. Diese Seite sendet und speichert nichts. Bitte senden Sie keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
           },
-          "steamButton": { "en": "View on Steam", "de": "Auf Steam ansehen" },
-          "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
-        }
-      },
-      "community": {
-        "title": { "en": "Follow the journey behind our worlds.", "de": "Folge der Journey hinter unseren Welten." },
-        "text": {
-          "en": "Get closer to our projects with development updates, early impressions and direct conversations with the team.",
-          "de": "Komm näher ran an unsere Projekte: mit Dev-Updates, Sneak Peeks und direktem Austausch mit dem Dev-Team."
-        },
-        "discordButtonTitle": { "en": "Join the official Soulven Discord server", "de": "Dem offiziellen Soulven-Discord joinen" },
-        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord joinen" },
-        "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
-        "externalServicesNote": {
-          "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
-          "de": "Discord und die hier genannten Plattformen sind externe Dienste mit eigenen Nutzungsbedingungen und Datenschutzerklärungen. Siehe unsere [Discord-Regeln und Datenschutzhinweise](page:discord)."
-        },
-        "followTitle": { "en": "Follow Soulven", "de": "Soulven folgen" }
-      },
-      "labels": {
-        "projectTags": { "en": "Project tags", "de": "Projekt-Tags" }
-      }
-    },
-    "company": {
-      "meta": {
-        "title": {
-          "en": "About Soulven – Independent Studio in Frankfurt am Main",
-          "de": "Über Soulven – Unabhängiges Studio in Frankfurt am Main"
-        },
-        "description": {
-          "en": "Soulven GmbH is an independent game, real-time 3D and software development studio based in Frankfurt am Main, Germany. Learn about our values, our two branches and how to contact us.",
-          "de": "Die Soulven GmbH ist ein unabhängiges Studio für Spiele, Echtzeit-3D und Softwareentwicklung mit Sitz in Frankfurt am Main. Erfahren Sie mehr über unsere Werte, unsere zwei Bereiche und den Kontakt zu uns."
-        }
-      },
-      "hero": {
-        "title": {
-          "en": "An independent studio for meaningful interactive products.",
-          "de": "Ein unabhängiges Studio für bedeutsame interaktive Produkte."
-        },
-        "lead": {
-          "en": "Soulven GmbH is based in Frankfurt am Main, Germany. One company, two branches: Soulven Industrial for clients and Soulven Games for our own worlds.",
-          "de": "Die Soulven GmbH hat ihren Sitz in Frankfurt am Main. Ein Unternehmen, zwei Bereiche: Soulven Industrial für Kunden und Soulven Games für unsere eigenen Welten."
-        }
-      },
-      "about": {
-        "title": { "en": "About Soulven", "de": "Über Soulven" },
-        "paragraphs": [
-          {
-            "en": "Soulven is based in Frankfurt am Main, Germany. We are a focused team of developers, artists and technical designers working across games, real-time 3D and software development.",
-            "de": "Soulven hat seinen Sitz in Frankfurt am Main. Wir sind ein fokussiertes Team aus Entwicklern, Artists und Technical Designern und arbeiten in den Bereichen Spiele, Echtzeit-3D und Softwareentwicklung."
-          },
-          {
-            "en": "Our own games shape the standards we bring into every project: clear direction, strong atmosphere, responsible technology choices and a high level of craft. Alongside our original IPs, we selectively support organizations that need reliable full-stack development, applied 3D systems, simulations, training environments or technical project leadership.",
-            "de": "Unsere eigenen Spiele prägen die Standards, die wir in jedes Projekt einbringen: klare Richtung, starke Atmosphäre, verantwortungsvolle Technologieentscheidungen und ein hohes handwerkliches Niveau. Neben unseren eigenen IPs unterstützen wir ausgewählte Organisationen, die verlässliche Full-Stack-Entwicklung, angewandte 3D-Systeme, Simulationen, Trainingsumgebungen oder technische Projektleitung brauchen."
-          },
-          {
-            "en": "The name Soulven reflects our belief that the strongest products are built where human meaning meets invention. We value small senior teams, honest collaboration and long-term thinking over short-term production volume.",
-            "de": "Der Name Soulven steht für unsere Überzeugung, dass die stärksten Produkte dort entstehen, wo menschliche Bedeutung auf Erfindergeist trifft. Kleine, erfahrene Teams, ehrliche Zusammenarbeit und langfristiges Denken sind uns wichtiger als kurzfristiges Produktionsvolumen."
-          }
-        ],
-        "quote": "“Where ideas become worlds that truly matter.”"
-      },
-      "values": {
-        "title": { "en": "What guides our work", "de": "Was unsere Arbeit leitet" },
-        "items": [
-          {
-            "name": "Soul-Driven",
-            "text": {
-              "en": "We build around emotion, purpose and the people who will experience the final product.",
-              "de": "Wir bauen rund um Emotion, Sinn und die Menschen, die das fertige Produkt erleben."
-            }
-          },
-          {
-            "name": "Invention-Led",
-            "text": {
-              "en": "We use modern technology deliberately, with a focus on maintainability, scalability and impact.",
-              "de": "Wir setzen moderne Technologie gezielt ein, mit Blick auf Wartbarkeit, Skalierbarkeit und Wirkung."
-            }
-          },
-          {
-            "name": "Game-Minded",
-            "text": {
-              "en": "We bring atmosphere, interactivity and player-focused thinking into our games and client work.",
-              "de": "Wir bringen Atmosphäre, Interaktivität und spielerzentriertes Denken in unsere Spiele und in Kundenprojekte ein."
-            }
-          },
-          {
-            "name": "Built to Last",
-            "text": {
-              "en": "We prefer clear architecture, sustainable decisions and partnerships with real long-term value.",
-              "de": "Wir bevorzugen klare Architektur, nachhaltige Entscheidungen und Partnerschaften mit echtem langfristigem Wert."
-            }
-          }
-        ]
-      },
-      "branches": {
-        "title": { "en": "Two branches, one team", "de": "Zwei Bereiche, ein Team" },
-        "intro": {
-          "en": "Games, real-time 3D and software share the same craft. We keep the audiences apart so each finds what it needs.",
-          "de": "Spiele, Echtzeit-3D und Software teilen dasselbe Handwerk. Wir trennen die Zielgruppen, damit jede findet, was sie braucht."
-        },
-        "industrial": {
-          "name": "Soulven Industrial",
-          "text": {
-            "en": "AI development, backend, frontend and app development, VR/AR, serious games and gamification for companies, as complete projects or as consulting.",
-            "de": "KI-Entwicklung, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification für Unternehmen, als komplettes Projekt oder als Consulting."
-          },
-          "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
-        },
-        "games": {
-          "name": "Soulven Games",
-          "text": {
-            "en": "Original IPs for PC with a focus on atmosphere, story and exploration: My Dear Emma, PERSEVERA and ABSINTH.",
-            "de": "Eigene IPs für PC mit Fokus auf Atmosphäre, Story und Erkundung: My Dear Emma, PERSEVERA und ABSINTH."
-          },
-          "button": { "en": "Enter Games", "de": "Zu Games" }
-        },
-        "areas": [
-          {
-            "label": { "en": "Games", "de": "Spiele" },
-            "text": {
-              "en": "Original IPs for PC with a focus on atmosphere, story and exploration.",
-              "de": "Eigene IPs für PC mit Fokus auf Atmosphäre, Story und Erkundung."
-            }
-          },
-          {
-            "label": { "en": "Real-Time 3D", "de": "Echtzeit-3D" },
-            "text": {
-              "en": "Interactive environments, serious games, simulations and applied visualization.",
-              "de": "Interaktive Umgebungen, Serious Games, Simulationen und angewandte Visualisierung."
-            }
-          },
-          {
-            "label": "Software",
-            "text": {
-              "en": "Full-stack development and project leadership for digital products.",
-              "de": "Full-Stack-Entwicklung und Projektleitung für digitale Produkte."
-            }
-          }
-        ]
-      },
-      "responsibleAi": {
-        "title": { "en": "Responsible use of AI", "de": "Verantwortungsvoller Einsatz von KI" },
-        "text": {
-          "en": "We use AI tools to work more efficiently, and we do so under a written internal policy for AI governance and data protection. People stay responsible for results, customer data is only used with authorization, and confidential information stays within approved tools.",
-          "de": "Wir nutzen KI-Werkzeuge, um effizienter zu arbeiten, und tun das auf Grundlage einer schriftlichen internen Richtlinie zu KI-Governance und Datenschutz. Menschen bleiben für die Ergebnisse verantwortlich, Kundendaten werden nur mit Zustimmung verwendet, und vertrauliche Informationen bleiben in freigegebenen Werkzeugen."
-        },
-        "linkLabel": { "en": "Read the rules we work by", "de": "Die Regeln, nach denen wir arbeiten" }
-      },
-      "contact": {
-        "details": {
-          "companyLabel": { "en": "Company", "de": "Unternehmen" },
-          "companyName": "Soulven GmbH",
-          "companyAddress": {
-            "en": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Germany",
-            "de": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Deutschland"
-          },
-          "emailLabel": { "en": "E-mail", "de": "E-Mail" },
-          "projectInquiryHint": {
-            "en": "For project inquiries use the template on the [Industrial page](page:industrial#contact).",
-            "de": "Für Projektanfragen nutzen Sie bitte die Vorlage auf der [Industrial-Seite](page:industrial#contact)."
-          },
-          "legalLabel": { "en": "Legal information", "de": "Rechtliche Angaben" },
-          "imprintLink": { "en": "Imprint", "de": "Impressum" },
-          "legalText": {
-            "en": "Commercial register, representation and VAT ID.",
-            "de": "Handelsregister, Vertretung und USt-IdNr."
-          }
+          "subject": { "en": "Project inquiry for Soulven Consulting", "de": "Projektanfrage an Soulven Consulting" }
         }
       }
     },
@@ -1586,21 +1813,6 @@
           "en": "Open roles and internships at Soulven GmbH in Frankfurt am Main. Quarterly application calls for full-time positions, mandatory internships and voluntary internships.",
           "de": "Offene Stellen und Praktika bei der Soulven GmbH in Frankfurt am Main. Quartalsweise Bewerbungsrunden für Festanstellungen, Pflichtpraktika und freiwillige Praktika."
         }
-      },
-      "hero": {
-        "title": {
-          "en": "Build meaningful interactive products with us.",
-          "de": "Entwickle mit uns bedeutsame interaktive Produkte."
-        },
-        "lead": {
-          "en": "Careers and internships at Soulven GmbH in Frankfurt am Main. We hire in four application calls per year.",
-          "de": "Karriere und Praktika bei der Soulven GmbH in Frankfurt am Main. Wir stellen in vier Bewerbungsrunden pro Jahr ein."
-        }
-      },
-      "tabs": {
-        "label": { "en": "Careers information", "de": "Informationen zur Karriere" },
-        "overview": { "en": "Careers and internships", "de": "Karriere und Praktika" },
-        "applicationCalls": { "en": "Application calls", "de": "Bewerbungsrunden" }
       },
       "overview": {
         "title": { "en": "Working at Soulven", "de": "Arbeiten bei Soulven" },
@@ -1862,7 +2074,9 @@
                 }
               ]
             }
-          }
+          },
+          "slug": "full-stack-software-game-developer",
+          "mail": "mail:applicationDeveloper"
         },
         "mandatoryInternship": {
           "type": { "en": "Mandatory internship", "de": "Pflichtpraktikum" },
@@ -2033,7 +2247,9 @@
                 }
               ]
             }
-          }
+          },
+          "slug": "mandatory-internship",
+          "mail": "mail:applicationMandatoryInternship"
         },
         "voluntaryInternship": {
           "type": { "en": "Voluntary internship", "de": "Freiwilliges Praktikum" },
@@ -2187,7 +2403,9 @@
                 }
               ]
             }
-          }
+          },
+          "slug": "voluntary-internship",
+          "mail": "mail:applicationVoluntaryInternship"
         },
         "applicantDataNote": {
           "en": "**Your application data:** If you apply by e-mail, we process the personal data you send us only to handle your application. Please do not include sensitive information that is not needed for the application, such as health data or copies of identity documents. Details on your rights are in our [Privacy Policy](page:privacy). We welcome applications from all people regardless of gender, origin, religion, disability, age or sexual identity.",
@@ -2197,8 +2415,415 @@
       "labels": {
         "viewDetails": { "en": "View details", "de": "Details ansehen" },
         "close": { "en": "Close", "de": "Schließen" },
-        "applyByEmail": { "en": "Apply by e-mail", "de": "Per E-Mail bewerben" }
+        "applyByEmail": { "en": "Apply by e-mail", "de": "Per E-Mail bewerben" },
+        "back": { "en": "Back to positions", "de": "Zurück zu den Stellen" },
+        "location": "Frankfurt am Main"
       }
+    },
+    "blog": {
+      "meta": {
+        "title": { "en": "Soulven Insights – Blog & Updates", "de": "Soulven Insights – Blog & Neuigkeiten" },
+        "description": {
+          "en": "Behind the scenes, devlogs and announcements from the Soulven team in Frankfurt am Main.",
+          "de": "Blicke hinter die Kulissen, Devlogs und Ankündigungen vom Soulven-Team aus Frankfurt am Main."
+        }
+      },
+      "title": {
+        "en": "Blog & Updates",
+        "de": "Blog & Neuigkeiten"
+      },
+      "lead": {
+        "en": "Behind the scenes, devlogs, and announcements from the Soulven team.",
+        "de": "Blicke hinter die Kulissen, Devlogs und Ankündigungen vom Soulven-Team."
+      },
+      "back": { "en": "Back to overview", "de": "Zurück zur Übersicht" },
+      "moreTitle": { "en": "More articles", "de": "Weitere Artikel" },
+      "articles": [
+        {
+          "slug": "sponsoring-global-game-jam-2026",
+          "category": "Community",
+          "date": { "en": "Feb 5, 2026", "de": "5. Februar 2026" },
+          "isoDate": "2026-02-05",
+          "title": "Sponsoring Global Game Jam 2026",
+          "excerpt": {
+            "en": "Supporting the local game dev scene in Hessen by sponsoring pizzas for the Global Game Jam at Hochschule Darmstadt.",
+            "de": "Unterstützung der lokalen Game-Dev-Szene in Hessen durch Pizza-Sponsoring für den Global Game Jam an der Hochschule Darmstadt."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "We are very happy to announce that Soulven is sponsoring the Global Game Jam 2026 at Hochschule Darmstadt! As a studio deeply rooted in the Rhine-Main region, supporting the next generation of game developers is part of our DNA. The Global Game Jam is the world's largest game creation event, taking place at physical locations around the globe. It fosters collaboration and is not a competition.",
+                  "de": "Wir freuen uns sehr bekannt zu geben, dass Soulven den Global Game Jam 2026 an der Hochschule Darmstadt sponsert! Als ein tief in der Rhein-Main-Region verwurzeltes Studio ist die Unterstützung der nächsten Generation von Spieleentwicklern Teil unserer DNA. Der Global Game Jam ist das weltweit größte Spieleentwicklungs-Event, das an physischen Orten rund um den Globus stattfindet. Es fördert die Zusammenarbeit und ist kein Wettbewerb."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "Pizza for everyone", "de": "Pizza für alle" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "What fuels game development better than passion? Pizza. That is why we decided to take care of the catering for the final crunch night. We believe that great ideas emerge when people come together, share a meal and exchange thoughts.",
+                      "de": "Was treibt die Spieleentwicklung besser an als Leidenschaft? Pizza. Deshalb haben wir beschlossen, das Catering für die letzte Crunch-Nacht zu übernehmen. Wir glauben, dass großartige Ideen entstehen, wenn Menschen zusammenkommen, eine Mahlzeit teilen und Gedanken austauschen."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Our team will also be on site to mentor students and give feedback on their projects. We can hardly wait to see what the participants create within 48 hours!",
+                      "de": "Unser Team wird auch vor Ort sein, um Studenten zu betreuen und Feedback zu ihren Projekten zu geben. Wir können es kaum erwarten zu sehen, was die Teilnehmer innerhalb von 48 Stunden erschaffen werden!"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "games-industry-meets-politics",
+          "category": { "en": "Industry", "de": "Branche" },
+          "date": { "en": "Jan 28, 2026", "de": "28. Januar 2026" },
+          "isoDate": "2026-01-28",
+          "title": { "en": "Games Industry Meets Politics", "de": "Games-Branche trifft Politik" },
+          "excerpt": {
+            "en": "As an independent game studio and agency from Frankfurt I truly welcome the strengthened connection between the game association and political decision-makers in Hesse.",
+            "de": "Als unabhängiges Game Studio und Agentur aus Frankfurt begrüße ich die gestärkte Verbindung zwischen dem game-Verband und den politischen Entscheidungsträgern in Hessen sehr."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "As an independent game studio and agency from Frankfurt I truly welcome the strengthened connection between game – Verband der deutschen Games-Branche e.V. and the political decision-makers in Hesse. For far too long, progress in our region felt stalled. That is why I would like to highlight this year's Hesse booth at Gamescom and the initiative to open the first Games Hubs in Hesse, in Frankfurt and Darmstadt. It is an absolute success, and we as Soulven GmbH are proud to be part of it.",
+                  "de": "Als unabhängiges Game Studio und Agentur aus Frankfurt begrüße ich die gestärkte Verbindung zwischen dem game – Verband der deutschen Games-Branche e.V. und den politischen Entscheidungsträgern in Hessen sehr. Viel zu lange fühlte sich der Fortschritt in unserer Region ins Stocken geraten. Deshalb möchte ich den diesjährigen Hessen-Stand auf der Gamescom und die Initiative zur Eröffnung der ersten Games Hubs in Hessen @ Frankfurt und Darmstadt hervorheben, was ein absoluter Erfolg ist und wir als Soulven GmbH sind stolz darauf, Teil davon zu sein."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "Serious games funding", "de": "Serious Games Förderung" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Just as important is the serious games funding programme, which has laid a valuable first foundation. Now, however, larger investments must follow in order to close the gap that small studios in Hesse still face compared with other federal states.",
+                      "de": "Ebenso wichtig ist auch das Serious Games Förderprogramm, das einen wertvollen ersten Grundstein gelegt hat. Nun müssen jedoch größere Investitionen folgen, um die Lücke zu schließen, mit der kleine Studios in Hessen im Vergleich zu anderen Bundesländern immer noch konfrontiert sind."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Hesse is strong, but even the best engine does not start without oil. Let us drive this forward together with Kaweh Mansoori to build a thriving ecosystem for game developers in our region.",
+                      "de": "Hessen ist stark, aber selbst der beste Motor startet nicht ohne Öl. Lassen Sie uns das gemeinsam mit Kaweh Mansoori vorantreiben, um ein blühendes Ökosystem für Spieleentwickler in unserer Region aufzubauen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Industry round table", "de": "Runder Tisch der Branche" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "At a recent industry round table hosted by Nintendo of Europe in Frankfurt, Hesse's Minister of Economics Kaweh Mansoori met with representatives of the regional games industry to discuss how the state can further strengthen its position as a competitive games location.",
+                      "de": "Bei einem kürzlichen Runden Tisch der Branche, ausgerichtet von Nintendo of Europe in Frankfurt, traf sich Hessens Wirtschaftsminister Kaweh Mansoori mit Vertretern der regionalen Games-Branche, um zu diskutieren, wie das Land seine Position als wettbewerbsfähiger Games-Standort weiter stärken kann."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "The games industry delegation included Lars Janssen (CEO at DECK13 and chairman of the board at game), Clemens Mayer-Wegelin (European General Counsel and Senior Director at Nintendo of Europe), Maren Raabe, Claudia Stricker and Jan Klose.",
+                      "de": "Zur Delegation der Games-Branche gehörten Lars Janssen (CEO bei DECK13 & Vorstandsvorsitzender bei game), Clemens Mayer-Wegelin (European General Counsel und Senior Director bei Nintendo of Europe), Maren Raabe, Claudia Stricker und Jan Klose."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Key topics", "de": "Kernthemen" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The discussion focused on key topics for the long-term development of the region:",
+                      "de": "Die Diskussion konzentrierte sich auf Kernthemen für die langfristige Entwicklung der Region:"
+                    }
+                  },
+                  {
+                    "list": [
+                      {
+                        "en": "Attracting and developing skilled professionals",
+                        "de": "Gewinnung und Entwicklung von Fachkräften"
+                      },
+                      {
+                        "en": "Improving the conditions for investment and entrepreneurship",
+                        "de": "Verbesserung der Bedingungen für Investitionen und Unternehmertum"
+                      },
+                      {
+                        "en": "The state's games funding instruments, including HESSEN Serious Games",
+                        "de": "Die Games-Förderinstrumente des Landes, einschließlich HESSEN Serious Games"
+                      },
+                      {
+                        "en": "Tax incentives for game development at federal level",
+                        "de": "Steuerliche Anreize für die Spieleentwicklung auf Bundesebene"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "The minister's statement", "de": "Statement des Ministers" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Minister Kaweh Mansoori emphasised (translated from German): \"To remain internationally competitive, we must further improve the nationwide framework for game development. This includes regional funding as well as federal tax incentives supported by the states. The programme 'Hessen serious Game' is being received very well.\"",
+                      "de": "Minister Kaweh Mansoori betonte: „Um international wettbewerbsfähig zu bleiben, müssen wir die bundesweiten Rahmenbedingungen für die Spieleentwicklung weiter verbessern. Dazu gehören regionale Förderungen ebenso wie steuerliche Anreize des Bundes, die von den Ländern unterstützt werden. Das Programm ‚Hessen serious Game‘ wird sehr gut angenommen.“"
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Many thanks to everyone involved for the exchange and the constructive discussions! Hesse has strong potential as a games hub, with innovative companies and a committed ecosystem. Together we want to build on these strengths and further improve the conditions for game development in the region.",
+                      "de": "Vielen Dank an alle Beteiligten für den Austausch und die konstruktiven Diskussionen! Hessen hat ein starkes Potenzial als Games-Hub: mit innovativen Unternehmen und einem engagierten Ökosystem. Gemeinsam wollen wir auf diesen Stärken aufbauen und die Rahmenbedingungen für die Spieleentwicklung in der Region weiter verbessern."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "founding-brave-and-challenging",
+          "category": "Business",
+          "date": { "en": "Jan 9, 2026", "de": "9. Januar 2026" },
+          "isoDate": "2026-01-09",
+          "title": { "en": "Founding – Brave & Challenging", "de": "Gründen – Mutig & Herausfordernd" },
+          "excerpt": {
+            "en": "A personal conclusion on the challenges and opportunities of solo vs. team founding in the games industry.",
+            "de": "Ein persönliches Fazit über die Herausforderungen und Chancen von Solo- vs. Team-Gründungen in der Games-Branche."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "Founding a company is no easy path. It is brave and yes, also a little crazy and daring. As someone who first founded in a team and then solo, I know both sides of this coin only too well. In the following I would like to share my personal conclusion of the past years with you.",
+                  "de": "Gründen ist kein leichter Weg. Es ist mutig und ja, auch ein Stück weit verrückt und gewagt. Als jemand, der zuerst im Team gegründet hat und anschließend solo, kenne ich beide Seiten dieser Medaille nur zu gut. Im Folgenden möchte ich mein persönliches Fazit der letzten Jahre mit euch teilen."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "Financing", "de": "Finanzierung" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "On your own, creditworthiness with banks is often very low, no matter how good the idea or the product is. Without co-founders or larger structures you often appear riskier to the outside world, especially for classic financing models.",
+                      "de": "Die Kreditsicherheit bei Banken ist häufig alleine sehr gering, unabhängig davon, wie gut die Idee oder das Produkt ist. Ohne Mitgründer oder größere Strukturen wirkt man nach außen oft risikoreicher, insbesondere für klassische Finanzierungsmodelle."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Administration", "de": "Verwaltung" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "At the same time you face an enormous bureaucratic burden. Bookkeeping, taxes, contracts, funding applications and administration take up a lot of time. Time you would actually like to spend on what you founded the company for: developing products, delivering projects and creating real value.",
+                      "de": "Gleichzeitig steht man vor einer enormen bürokratischen Belastung. Buchhaltung, Steuern, Verträge, Förderanträge und Administration nehmen viel Zeit in Anspruch. Zeit, die man eigentlich für das verwenden möchte, wofür man gegründet hat: Produkte entwickeln, Projekte umsetzen und echten Wert schaffen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Bookkeeping and cash flow", "de": "Buchhaltung und Cashflow" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "On top of that comes the constant balancing act with revenue. Every euro has to be spent deliberately. Cash flow forgives mistakes far less than in larger founding teams.",
+                      "de": "Hinzu kommt der ständige Balanceakt mit den Einnahmen. Jeder Euro muss bewusst eingesetzt werden. Fehler verzeiht der Cashflow deutlich weniger als in größeren Gründerteams."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Expectations", "de": "Erwartungshaltungen" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "From the outside it hardly matters whether one person, two or ten people stand behind a product. I still remember well, for example, how streamers compared our first indie game Absinth with Resident Evil. The expectations are often identical: quality, reliability and professionalism. The market makes no distinction here.",
+                      "de": "In der Außenwirkung spielt es kaum eine Rolle, ob hinter einem Produkt eine Person, zwei oder zehn Menschen stehen. Ich erinnere mich zum Beispiel noch gut daran, wie Streamer unser erstes Indie-Game Absinth mit Resident Evil verglichen haben. Die Erwartungen sind häufig identisch: Qualität, Verlässlichkeit und Professionalität. Der Markt unterscheidet hier nicht."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "At some point you inevitably ask yourself a few questions:",
+                      "de": "Irgendwann stellt man sich zwangsläufig einige Fragen:"
+                    }
+                  },
+                  {
+                    "list": [
+                      { "en": "Did I make the right choice?", "de": "Habe ich die richtige Wahl getroffen?" },
+                      {
+                        "en": "Am I happy with my decisions?",
+                        "de": "Bin ich mit meinen Entscheidungen zufrieden?"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Your compass", "de": "Dein Kompass" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "As so often, there is no blanket answer. It depends strongly on the individual situation, your own character, the industry, your personal goals and much more.",
+                      "de": "Wie so oft gibt es darauf keine pauschale Antwort. Es hängt stark von der individuellen Situation, dem eigenen Charakter, der Branche und den persönlichen Zielen und vieles mehr ab."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "In general, however, a founding team of two to three people is often perceived as stronger, gets easier access to standard bank loans and can share tasks as well as risks better. Responsibility is spread out and decisions can be carried together.",
+                      "de": "Allgemein lässt sich jedoch sagen, dass ein Gründerteam aus zwei bis drei Personen häufig stärker wahrgenommen wird, leichteren Zugang zu banküblichen Krediten erhält und Aufgaben als auch Risiken besser aufteilen kann. Verantwortung verteilt sich und Entscheidungen können gemeinsam getragen werden."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "The opposite pole is just as real, though. With the wrong partners the journey can become very unpleasant. Decision processes take longer, directions have to be negotiated internally and real self-determination is partly lost. Not every good idea survives this dynamic.",
+                      "de": "Der Gegenpol ist jedoch ebenso real. Mit den falschen Partnern kann die Reise sehr unangenehm werden. Entscheidungsprozesse dauern länger, Richtungen müssen intern ausgehandelt werden und echte Selbstbestimmung geht teilweise verloren. Nicht jede gute Idee überlebt diese Dynamik."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "In the end it remains a very personal decision with opportunities and risks on both sides. Today I look back on my own path with great satisfaction. The essential experience of getting to know the entire organisational overhead not alone but together unlocked the later achievement \"solo founding\" in 2023 for me!",
+                      "de": "Am Ende bleibt es eine sehr persönliche Entscheidung mit Chancen und Risiken auf beiden Seiten. Ich blicke heute sehr zufrieden auf meinen eigenen Weg zurück. Die essenziellen Erfahrungen, den gesamten organisatorischen Overhead nicht alleine sondern gemeinsam kennengelernt zu haben, haben für mich das spätere Achievement \"Solo-Gründen\" im Jahr 2023 unlocked!"
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "How did you decide? Solo or in a team?",
+                      "de": "Wie habt ihr euch entschieden? Solo oder im Team?"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "games-talk-hessen-game-funding",
+          "category": { "en": "Industry", "de": "Branche" },
+          "date": { "en": "Dec 11, 2025", "de": "11. Dezember 2025" },
+          "isoDate": "2025-12-11",
+          "title": {
+            "en": "Games Talk Hessen – Focus: Game Funding!",
+            "de": "Games Talk Hessen – Fokus: Games-Förderung!"
+          },
+          "excerpt": {
+            "en": "Panel discussion on game funding in Hessen at Games Hub Frankfurt with Dr. Ursula Vossen.",
+            "de": "Panel-Diskussion zur Games-Förderung in Hessen im Games Hub Frankfurt mit Dr. Ursula Vossen."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "11 December, 6 pm, Games Hub Frankfurt, KompassFrankfurt",
+                  "de": "11. Dezember, 18:00 Uhr, Games Hub Frankfurt, KompassFrankfurt"
+                }
+              },
+              {
+                "paragraph": {
+                  "en": "How do you get funding for your game? What is behind the HESSEN serious GAME funding for computer and video games by the Wirtschafts- und Infrastrukturbank Hessen (WIBank)?",
+                  "de": "Wie kommst du an Fördermittel für dein Spiel? Was steckt hinter der HESSEN serious GAME Förderung von Computer- und Videospielen von der Wirtschafts- und Infrastrukturbank Hessen (WIBank)?"
+                }
+              },
+              {
+                "paragraph": {
+                  "en": "With Dr. Ursula Vossen. Panel: Eduard Dobermann, Eyüp Zengin, Jan Klose. Playable spotlight: Soulven GmbH Games.",
+                  "de": "Mit Dr. Ursula Vossen. Panel: Eduard Dobermann, Eyüp Zengin, Jan Klose. Playable Spotlight: Soulven GmbH Games."
+                }
+              },
+              {
+                "paragraph": {
+                  "en": "The Games Hub Talk is all about game funding in Hesse: ideal for studios, indies, students and dev teams who want to take their project to the next level.",
+                  "de": "Beim Games Hub Talk dreht sich alles um Games-Förderung in Hessen – perfekt für alle Studios, Indies, Studierende und Dev-Teams, die ihr Projekt auf das nächste Level bringen wollen."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "What to expect", "de": "Was dich erwartet" },
+                "content": [
+                  {
+                    "list": [
+                      {
+                        "en": "An overview of current funding programmes in Hesse and at federal level",
+                        "de": "Überblick über aktuelle Förderprogramme in Hessen und beim Bund"
+                      },
+                      {
+                        "en": "Tips for successful applications and budget planning",
+                        "de": "Tipps für erfolgreiche Anträge und Budgetplanung"
+                      },
+                      { "en": "Do's and don'ts from practice", "de": "Do’s & Don’ts aus der Praxis" },
+                      {
+                        "en": "Networking with the local games community",
+                        "de": "Networking mit der lokalen Games-Community"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Ideal for", "de": "Ideal für" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Game dev teams, indie studios, founders, students and everyone who wants to finance a project.",
+                      "de": "Game-Dev-Teams, Indie-Studios, Gründer:innen, Studierende und alle, die ein Projekt finanzieren möchten."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "devlog-1-ue5-performance",
+          "category": "Tech",
+          "date": { "en": "Oct 10, 2025", "de": "10. Oktober 2025" },
+          "isoDate": "2025-10-10",
+          "title": "Devlog #1: UE5 Performance",
+          "excerpt": {
+            "en": "Optimization secrets behind 'My Dear Emma': Achieving smooth performance with Lumen & Nanite.",
+            "de": "Optimierungsgeheimnisse hinter 'My Dear Emma': Flüssige Performance mit Lumen & Nanite."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "Unreal Engine 5 brought us Nanite and Lumen, groundbreaking technologies for visual fidelity. With great power, however, come great performance costs. In this devlog we share how we optimized 'My Dear Emma' to run smoothly on a wide range of hardware.",
+                  "de": "Unreal Engine 5 brachte uns Nanite und Lumen, bahnbrechende Technologien für visuelle Wiedergabetreue. Mit großer Macht gehen jedoch große Leistungskosten einher. In diesem Devlog teilen wir, wie wir 'My Dear Emma' optimiert haben, um auf einer Vielzahl von Hardware flüssig zu laufen."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "Lumen optimization", "de": "Lumen Optimierung" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "We found that limiting the global illumination distance and baking static lighting for distant objects improved frame rates considerably, without compromising the visual quality of the immediate surroundings.",
+                      "de": "Wir haben festgestellt, dass die Begrenzung der Global Illumination-Distanz und das Backen statischer Beleuchtung für entfernte Objekte die Bildraten erheblich verbesserte, ohne die visuelle Qualität der unmittelbaren Umgebung zu beeinträchtigen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Nanite best practices", "de": "Nanite Best Practices" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "While Nanite allows virtually unlimited geometry, overdraw can still be a problem. We optimized our foliage assets to reduce overdraw and used aggressive LODs for transparent materials, which Nanite does not handle as natively.",
+                      "de": "Während Nanite unbegrenzte Geometrie ermöglicht, kann Overdraw immer noch ein Problem sein. Wir haben unsere Foliage-Assets optimiert, um Overdraw zu reduzieren, und aggressive LODs für transparente Materialien verwendet, die Nanite nicht so nativ handhabt."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     "creators": {
       "meta": {
@@ -3348,8 +3973,8 @@
         "de": "Fehler 404: Diese Seite wurde nicht gefunden."
       },
       "homeButton": { "en": "Take me home", "de": "Zur Startseite" },
-      "industrialButton": "Industrial",
-      "gamesButton": "Games"
+      "worldsButton": "Worlds",
+      "consultingButton": "Consulting"
     }
   }
 }

@@ -146,26 +146,26 @@
 
   function checkVisit() {
     if (!active || !branch) return;
-    if (page === 'industrial' || page === 'games') {
+    if (page === 'consulting' || page === 'worlds') {
       state.visited[page] = 1;
       write(state);
       complete('pickSide');
-      if (state.visited.industrial && state.visited.games) window.setTimeout(function () { complete('bothWorlds'); }, 1500);
+      if (state.visited.consulting && state.visited.worlds) window.setTimeout(function () { complete('bothWorlds'); }, 1500);
     }
   }
   function sectionSeen(id) {
-    if (!active || (page !== 'industrial' && page !== 'games')) return;
+    if (!active || (page !== 'consulting' && page !== 'worlds')) return;
     var wanted = Array.prototype.map.call(doc.querySelectorAll('.subnav__links a[href^="#"]'), function (a) { return a.getAttribute('href').slice(1); });
     if (wanted.indexOf(id) === -1) return;
     var seen = state.seen[page] || (state.seen[page] = []);
     if (seen.indexOf(id) === -1) { seen.push(id); write(state); }
-    if (wanted.every(function (w) { return seen.indexOf(w) !== -1; })) complete(page === 'industrial' ? 'playbook' : 'gamesTour');
+    if (wanted.every(function (w) { return seen.indexOf(w) !== -1; })) complete(page === 'consulting' ? 'playbook' : 'gamesTour');
   }
 
   /* The little ghost only exists while the quest is running. */
   function placeGhost() {
     if (!active || state.done.ghost || doc.querySelector('.hidden-ghost')) return;
-    var host = doc.querySelector('.site-footer__bottom') || doc.querySelector('.gateway-foot .wrap');
+    var host = doc.querySelector('.site-footer__bottom');
     if (!host) return;
     var btn = doc.createElement('button');
     btn.type = 'button';
@@ -184,7 +184,7 @@
     c.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(c);
     var ctx = c.getContext('2d'), w = c.width = window.innerWidth, h = c.height = window.innerHeight;
-    var colors = ['#3ac1ac', '#f2b872', '#ffffff', '#0b6b60', '#fff1c4'], bits = [], start = 0;
+    var colors = ['#15a1a1', '#f2b872', '#ffffff', '#33f2f2', '#fff1c4'], bits = [], start = 0;
     for (var i = 0; i < 110; i++) bits.push({ x: w - 60 - Math.random() * 120, y: h - 80, vx: -(2 + Math.random() * 9), vy: -(9 + Math.random() * 12), s: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, col: colors[i % colors.length] });
     function frame(now) {
       if (!start) start = now;

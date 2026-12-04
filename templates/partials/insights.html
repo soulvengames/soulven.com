@@ -1,0 +1,28 @@
+<section class="sec" id="insights">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t shared.insights.eyebrow}}</p>
+<h2>{{t shared.insights.title}}</h2>
+</div>
+<div class="sec__actions">
+<a class="link-cta" href="{{href page:blog}}">{{t shared.insights.moreButton}} {{icon arrow-up-right}}</a>
+<div class="carousel-nav" data-carousel-nav="insights-track">
+<button type="button" data-dir="-1" aria-label="{{a shared.insights.previous}}">{{icon chevron-left}}</button>
+<button type="button" data-dir="1" aria-label="{{a shared.insights.next}}">{{icon chevron-right}}</button>
+</div>
+</div>
+</div>
+<div class="carousel" id="insights-track" tabindex="0" role="group" aria-label="{{a shared.insights.title}}">
+{{#each pages.blog.articles}}<a class="card article-card" href="{{hrefOf .page}}">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">{{t .category}}</span></span>
+<span class="article-card__body">
+<span class="meta">{{t .date}}</span>
+<strong class="article-card__title">{{t .title}}</strong>
+<span class="article-card__text">{{t .excerpt}}</span>
+<span class="link-cta">{{t shared.insights.readMore}} {{icon arrow-right}}</span>
+</span>
+</a>
+{{/each}}</div>
+</div>
+</section>

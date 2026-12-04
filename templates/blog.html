@@ -1,0 +1,22 @@
+<section class="page-top">
+<div class="wrap">
+<p class="eyebrow">{{t shared.insights.eyebrow}}</p>
+<h1>{{t pages.blog.title}}</h1>
+<p class="lead">{{t pages.blog.lead}}</p>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="cards cards--3">
+{{#each pages.blog.articles}}<a class="card article-card" href="{{hrefOf .page}}">
+<span class="article-card__cover" aria-hidden="true"><span class="badge">{{t .category}}</span></span>
+<span class="article-card__body">
+<span class="meta">{{t .date}}</span>
+<strong class="article-card__title">{{t .title}}</strong>
+<span class="article-card__text">{{t .excerpt}}</span>
+<span class="link-cta">{{t shared.insights.readMore}} {{icon arrow-right}}</span>
+</span>
+</a>
+{{/each}}</div>
+</div>
+</section>
