@@ -279,10 +279,17 @@ class Page {
       seo += `<link rel="canonical" href="${urlOf(this.lang)}">\n`;
       for (const l of LANGS) seo += `<link rel="alternate" hreflang="${l}" href="${urlOf(l)}">\n`;
       seo += `<link rel="alternate" hreflang="x-default" href="${urlOf(site.defaultLanguage)}">\n`;
+    }
+    /* Link previews (Teams, LinkedIn, WhatsApp, Slack ...) on every page except the error page. */
+    if (this.key !== 'notFound') {
+      const preview = images.socialPreview;
       seo += `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${site.name}">\n`;
       seo += `<meta property="og:locale" content="${this.lang === 'de' ? 'de_DE' : 'en_US'}">\n`;
       seo += `<meta property="og:title" content="${escAttr(this.text(meta.title))}">\n<meta property="og:description" content="${desc}">\n`;
-      seo += `<meta property="og:url" content="${urlOf(this.lang)}">\n<meta property="og:image" content="${site.baseUrl}${images.socialPreview.file}">\n`;
+      seo += `<meta property="og:url" content="${urlOf(this.lang)}">\n<meta property="og:image" content="${site.baseUrl}${preview.file}">\n`;
+      if (preview.width && preview.height) seo += `<meta property="og:image:width" content="${preview.width}">\n<meta property="og:image:height" content="${preview.height}">\n`;
+      if (preview.alt) seo += `<meta property="og:image:alt" content="${escAttr(this.text(preview.alt))}">\n`;
+      seo += `<meta name="twitter:card" content="summary_large_image">\n`;
     }
     const detect = this.lang === site.defaultLanguage && this.key !== 'notFound' ? languageDetection(this.otherLangUrl) : '';
     const ui = JSON.stringify(this.uiTexts()).replace(/</g, '\\u003c');

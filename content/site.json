@@ -117,8 +117,14 @@
       "note": "The official Soulven icon. Shown on the Soulven Quest button and as the hidden ghost of the last mission."
     },
     "socialPreview": {
-      "file": "images/official-soulven-banner.jpg",
-      "note": "Shown when a page is shared on social media or in messengers."
+      "file": "images/soulven-social-preview.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": {
+        "en": "Soulven: a 3D line model of two gears for Soulven Industrial on the left, a forest scene from our games for Soulven Games on the right, the Soulven ghost in the middle.",
+        "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Soulven Industrial, rechts eine Waldszene aus unseren Spielen für Soulven Games, in der Mitte der Soulven-Geist."
+      },
+      "note": "Shown when a link to our website is shared (Teams, LinkedIn, WhatsApp, Slack ...). 1200 x 630 pixels; small previews show only the middle, so the important content sits there."
     },
     "gamesBackdrop": {
       "file": "images/mydearemma_final_2.jpg",
