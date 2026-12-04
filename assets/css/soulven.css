@@ -255,14 +255,15 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
   border-bottom: 1px solid var(--border);
 }
 .site-header__bar { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
-.site-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; flex: none; }
-.site-logo:hover { color: var(--fg); }
+.site-logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
+/* The wordmark with the ghost: white on dark pages, dark on light pages. The picture is anchored
+   on the right, so a narrower box shows the ghost alone (small phones). */
 .site-logo__mark {
-  width: 30px; height: 30px; flex: none; background: var(--brand);
-  -webkit-mask: url("../../images/soulven-ghost.png") center / contain no-repeat;
-  mask: url("../../images/soulven-ghost.png") center / contain no-repeat;
+  height: 38px; aspect-ratio: 614 / 160; flex: none;
+  background: url("../../images/soulven-logo-white.png") right center / auto 100% no-repeat;
 }
-.site-logo__name { font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; }
+[data-theme="light"] .site-logo__mark { background-image: url("../../images/soulven-logo-dark.png"); }
+@media (prefers-color-scheme: light) { body[data-theme="auto"] .site-logo__mark { background-image: url("../../images/soulven-logo-dark.png"); } }
 .branch-switch { display: inline-flex; padding: 4px; margin-inline: auto; border: 1px solid var(--border-2); border-radius: var(--r-full); background: var(--bg-elevated); }
 .branch-switch a {
   padding: 8px 18px; border-radius: var(--r-full);
@@ -282,6 +283,7 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
 .nav-toggle .icon { width: 22px; height: 22px; }
 @media (max-width: 800px) {
   :root { --header-h: 64px; }
+  .site-header .site-logo__mark { height: 34px; }
   .nav-toggle { display: inline-flex; }
   .branch-switch { margin-right: 0; }
   .branch-switch a { padding: 8px 12px; font-size: 0.75rem; letter-spacing: 0.6px; }
@@ -290,7 +292,7 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
   .site-nav ul { justify-content: space-between; padding: 16px var(--gutter); }
 }
 @media (max-width: 420px) {
-  .site-header .site-logo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .site-header .site-logo__mark { aspect-ratio: 149 / 160; }      /* the ghost alone */
   .site-header__bar { gap: 10px; }
 }
 
@@ -320,6 +322,7 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
 .site-footer a:hover, .site-footer .link-button:hover { color: var(--accent-text-hover); }
 .site-footer p, .site-footer address { color: var(--muted); max-width: 44ch; line-height: 1.6; }
 .site-footer__brand .site-logo { margin-bottom: 16px; }
+.site-footer__brand .site-logo__mark { height: 44px; }
 .site-footer__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px !important; }
 .site-footer__social li { margin: 0; }
 .site-footer__social a { display: block; padding: 5px 12px; border: 1px solid var(--border-2); border-radius: var(--r-full); font-size: 0.8125rem; font-weight: 500; }

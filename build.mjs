@@ -438,9 +438,10 @@ ${structured}</head>
     return `<a href="${escAttr(this.href(item.to))}"${ext}${current}>${esc(this.text(item.label))}</a>`;
   }
 
-  /** The logo: the Soulven ghost (tinted by the stylesheet) and the word SOULVEN. */
+  /** The logo: the Soulven wordmark with the ghost. The stylesheet shows the white file on dark
+      pages and the dark file on light pages (images/soulven-logo-white.png, soulven-logo-dark.png). */
   logo() {
-    return `<span class="site-logo__mark" aria-hidden="true"></span><span class="site-logo__name">${esc(shared.header.brandName)}</span>`;
+    return '<span class="site-logo__mark" aria-hidden="true"></span>';
   }
 
   /**
