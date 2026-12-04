@@ -26,6 +26,24 @@ Beim nächsten Build werden sie überschrieben.
 | `shared`  | Texte, die auf mehreren Seiten vorkommen: Navigation, Footer, Cookie-Banner, Kontaktbereiche |
 | `pages`   | der Inhalt jeder Seite, in der Reihenfolge, in der er auf der Seite erscheint |
 
+## Navigation: zwei Ebenen
+
+`shared.navigation` trennt, was die Seite verlässt, von dem, was auf der Seite bleibt:
+
+- `site.items` – Links auf **andere Seiten** (Unternehmen, Karriere). Sie stehen in der dunklen oberen Leiste,
+  neben dem Umschalter Industrial/Games und der Sprachwahl.
+- `onThisPage.industrial` und `onThisPage.games` – **Sprungziele innerhalb der Seite** (`"to": "#services"`).
+  Sie stehen in der hellen Leiste „Auf dieser Seite“ direkt darunter und verlassen die Seite nie.
+  `otherPages` (z. B. Creator-Programm) und `button` stehen rechts in dieser Leiste.
+- `home` – die Links oben rechts auf der Startseite.
+
+## Funktionen ein- und ausschalten
+
+`site.features.quest` schaltet die „Soulven Quest“ (das kleine Erkundungsspiel mit Missionen) für die ganze
+Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die Texte der Quest stehen in
+`shared.quest`. Der Fortschritt wird erst nach Klick auf „Quest starten“ gespeichert, nur im Browser-Tab
+(`sessionStorage`, Schlüssel `soulven_quest`), und nicht an einen Server gesendet.
+
 ## Texte und Sprachen
 
 Ein Text ist entweder ein Paar
@@ -56,6 +74,13 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
   verweisen auf Einträge in `site.json`.
 - Kopfbereich, Navigation, Footer und technische Seiteneinstellungen stehen in `build.mjs`.
 - Farben und Layout stehen in `assets/css/soulven.css`.
+- Bewegung und 3D (ohne fremde Bibliotheken, alles wird im Browser gezeichnet):
+  - `assets/js/wireframe.js` – die drehbaren Linienmodelle. Im Template genügt
+    `<canvas data-wireframe="gears">`; es gibt `gears`, `layers`, `network`, `vault` und `path`.
+  - `assets/js/ambient.js` – die bewegte Trennlinie der Startseite, die Lichtpunkte auf den Games-Seiten
+    und die leichte Neigung der Bilder.
+  - `assets/js/quest.js` – die Soulven Quest.
+  Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, sieht Standbilder statt Animationen.
 
 Ein neuer Listeneintrag (z. B. eine weitere Leistung oder FAQ-Frage) braucht nur einen weiteren Eintrag in der
 jeweiligen Liste in `site.json`. Ein ganz neuer Abschnitt braucht zusätzlich eine Stelle im passenden Template.

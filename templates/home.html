@@ -1,21 +1,15 @@
 <h1 class="sr-only">{{t pages.home.screenReaderTitle}}</h1>
 <a class="door door--industrial" href="{{href page:industrial}}">
-<div aria-hidden="true" class="door__figure"><canvas data-color="#0b6b60" data-wireframe="ambient"></canvas></div>
-<p class="door__kicker">{{t pages.home.industrial.name}}</p>
+<div aria-hidden="true" class="door__figure"><canvas data-color="#0b6b60" data-wireframe="gears" data-interactive="false"></canvas></div>
 <h2 class="door__title">{{t pages.home.industrial.title}}</h2>
 <p class="door__text">{{t pages.home.industrial.text}}</p>
-<ul aria-label="{{a pages.home.topicsLabel}}" class="door__list">
-{{#each pages.home.industrial.topics}}<li>{{t .}}</li>{{/each}}
-</ul>
 <span class="btn door__enter">{{t pages.home.industrial.button}}</span>
 </a>
 <a class="door door--games" href="{{href page:games}}">
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
-<p class="door__kicker">{{t pages.home.games.name}}</p>
+<canvas class="fireflies" aria-hidden="true" data-count="20"></canvas>
 <h2 class="door__title">{{t pages.home.games.title}}</h2>
 <p class="door__text">{{t pages.home.games.text}}</p>
-<ul aria-label="{{a pages.home.topicsLabel}}" class="door__list">
-{{#each pages.home.games.topics}}<li>{{t .}}</li>{{/each}}
-</ul>
 <span class="btn door__enter">{{t pages.home.games.button}}</span>
 </a>
+<canvas class="seam" aria-hidden="true"></canvas>

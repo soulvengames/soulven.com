@@ -1,5 +1,6 @@
 <section class="games-hero">
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
+<canvas class="fireflies" aria-hidden="true" data-count="28"></canvas>
 <div class="wrap games-hero__grid">
 <div>
 <h1>{{t pages.games.hero.title}}</h1>
@@ -10,7 +11,7 @@
 <a class="btn btn--outline" href="{{href #press}}">{{t pages.games.hero.secondaryButton}}</a>
 </div>
 </div>
-<figure aria-label="{{a pages.games.hero.slidesLabel}}" class="games-hero__slides">
+<figure aria-label="{{a pages.games.hero.slidesLabel}}" class="games-hero__slides" data-tilt="5">
 {{image heroSlideForest | class="is-active"}}
 {{image heroSlideBeach | loading="lazy"}}
 {{image heroSlideNotebook | loading="lazy"}}
@@ -24,7 +25,7 @@
 <p>{{t pages.games.featured.intro}}</p>
 </div>
 <article class="game game--featured">
-<a class="game__media" href="{{href link:videos.myDearEmmaTeaser}}" rel="noopener" target="_blank" title="{{a pages.games.featured.myDearEmma.trailerLinkTitle}}">
+<a class="game__media" data-tilt="3" href="{{href link:videos.myDearEmmaTeaser}}" rel="noopener" target="_blank" title="{{a pages.games.featured.myDearEmma.trailerLinkTitle}}">
 {{image myDearEmmaKeyArt | loading="lazy"}}
 <span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.featured.myDearEmma.trailerLabel}}</span>
 </a>
@@ -51,7 +52,7 @@
 <p>{{t pages.games.moreGames.intro}}</p>
 </div>
 <article class="game">
-<a class="game__media" href="{{href link:videos.perseveraTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.persevera.trailerLinkTitle}}">
+<a class="game__media" data-tilt="3" href="{{href link:videos.perseveraTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.persevera.trailerLinkTitle}}">
 {{image perseveraScene | loading="lazy"}}
 <span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.moreGames.persevera.trailerLabel}}</span>
 </a>
@@ -69,7 +70,7 @@
 </div>
 </article>
 <article class="game">
-<a class="game__media" href="{{href link:videos.absinthTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.absinth.trailerLinkTitle}}">
+<a class="game__media" data-tilt="3" href="{{href link:videos.absinthTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.absinth.trailerLinkTitle}}">
 {{image absinthScene | loading="lazy"}}
 <span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.moreGames.absinth.trailerLabel}}</span>
 </a>

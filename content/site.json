@@ -55,6 +55,10 @@
         "name": "Deutsch",
         "folder": "de/"
       }
+    },
+    "features": {
+      "_note": "Set a feature to false and run the build to switch it off everywhere.",
+      "quest": true
     }
   },
   "links": {
@@ -219,7 +223,9 @@
         "subject": { "en": "Project inquiry for Soulven Industrial", "de": "Projektanfrage an Soulven Industrial" },
         "body": {
           "en": [
-            "Type of request: [Software Development] / [Real-Time 3D] / [Serious Game or Simulation] / [Gamification] / [Project Leadership] / [Other]",
+            "Field: [AI Development] / [Backend] / [Frontend] / [App] / [VR/AR] / [Serious Game] / [Gamification] / [3D Rendering] / [IT Project Management] / [Business Analysis] / [Other]",
+            "",
+            "How would you like to work with us? [Complete project] / [Consultants or team extension] / [Not sure yet]",
             "",
             "Company (legal name): [YOUR COMPANY]",
             "Location: [CITY], [COUNTRY]",
@@ -234,7 +240,9 @@
             "Note: Please do not include confidential information or personal data of third parties in this first message."
           ],
           "de": [
-            "Art der Anfrage: [Softwareentwicklung] / [Echtzeit-3D] / [Serious Game oder Simulation] / [Gamification] / [Projektleitung] / [Sonstiges]",
+            "Bereich: [KI-Entwicklung] / [Backend] / [Frontend] / [App] / [VR/AR] / [Serious Game] / [Gamification] / [3D-Rendering] / [IT-Projektmanagement] / [Business-Analyse] / [Sonstiges]",
+            "",
+            "Wie möchten Sie mit uns arbeiten? [Komplettes Projekt] / [Consultants oder Teamverstärkung] / [Noch offen]",
             "",
             "Unternehmen (rechtlicher Name): [IHR UNTERNEHMEN]",
             "Standort: [STADT], [LAND]",
@@ -359,71 +367,8 @@
       "navigationLabel": { "en": "Main", "de": "Hauptnavigation" }
     },
     "navigation": {
-      "industrial": {
-        "items": [
-          {
-            "label": { "en": "Services", "de": "Leistungen" },
-            "to": "page:industrial#services"
-          },
-          {
-            "label": { "en": "Approach", "de": "Arbeitsweise" },
-            "to": "page:industrial#approach"
-          },
-          {
-            "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
-            "to": "page:industrial#trust"
-          },
-          {
-            "label": { "en": "Process", "de": "Ablauf" },
-            "to": "page:industrial#process"
-          },
-          {
-            "label": { "en": "Company", "de": "Unternehmen" },
-            "to": "page:company"
-          },
-          {
-            "label": { "en": "Careers", "de": "Karriere" },
-            "to": "page:careers"
-          }
-        ],
-        "button": {
-          "label": { "en": "Project inquiry", "de": "Projektanfrage" },
-          "to": "page:industrial#contact"
-        }
-      },
-      "games": {
-        "items": [
-          {
-            "label": "Featured",
-            "to": "page:games#featured"
-          },
-          {
-            "label": "Games",
-            "to": "page:games#games"
-          },
-          {
-            "label": "Community",
-            "to": "page:games#community"
-          },
-          {
-            "label": { "en": "Creators", "de": "Creator" },
-            "to": "page:creators"
-          },
-          {
-            "label": { "en": "Press", "de": "Presse" },
-            "to": "page:games#press"
-          },
-          {
-            "label": { "en": "Careers", "de": "Karriere" },
-            "to": "page:careers"
-          }
-        ],
-        "button": {
-          "label": { "en": "Join Discord", "de": "Discord joinen" },
-          "to": "link:discordInvite"
-        }
-      },
-      "company": {
+      "_note": "Two levels. \"site\" links lead to other pages and sit in the top bar. \"onThisPage\" links jump to a section of the page you are on and sit in the bar below it.",
+      "site": {
         "items": [
           {
             "label": { "en": "Company", "de": "Unternehmen" },
@@ -432,12 +377,71 @@
           {
             "label": { "en": "Careers", "de": "Karriere" },
             "to": "page:careers"
-          },
-          {
-            "label": { "en": "Contact", "de": "Kontakt" },
-            "to": "page:company#contact"
           }
         ]
+      },
+      "onThisPage": {
+        "label": { "en": "On this page", "de": "Auf dieser Seite" },
+        "industrial": {
+          "title": "Soulven Industrial",
+          "items": [
+            {
+              "label": { "en": "Services", "de": "Leistungen" },
+              "to": "#services"
+            },
+            {
+              "label": { "en": "How we work", "de": "Arbeitsweise" },
+              "to": "#approach"
+            },
+            {
+              "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
+              "to": "#trust"
+            },
+            {
+              "label": { "en": "Process", "de": "Ablauf" },
+              "to": "#process"
+            },
+            {
+              "label": { "en": "Questions", "de": "Fragen" },
+              "to": "#faq"
+            }
+          ],
+          "button": {
+            "label": { "en": "Project inquiry", "de": "Projektanfrage" },
+            "to": "#contact"
+          }
+        },
+        "games": {
+          "title": "Soulven Games",
+          "items": [
+            {
+              "label": "Featured",
+              "to": "#featured"
+            },
+            {
+              "label": "Games",
+              "to": "#games"
+            },
+            {
+              "label": "Community",
+              "to": "#community"
+            },
+            {
+              "label": { "en": "Press", "de": "Presse" },
+              "to": "#press"
+            }
+          ],
+          "otherPages": [
+            {
+              "label": { "en": "Creator Program", "de": "Creator-Programm" },
+              "to": "page:creators"
+            }
+          ],
+          "button": {
+            "label": { "en": "Join Discord", "de": "Discord joinen" },
+            "to": "link:discordInvite"
+          }
+        }
       },
       "home": {
         "label": { "en": "Company", "de": "Unternehmen" },
@@ -571,6 +575,91 @@
       "privacyLink": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
       "decline": { "en": "Decline", "de": "Ablehnen" },
       "accept": { "en": "Accept", "de": "Akzeptieren" }
+    },
+    "quest": {
+      "_note": "The small exploration game offered on every page. Switch it off with site.features.quest.",
+      "name": "Soulven Quest",
+      "invitation": {
+        "text": {
+          "en": "This website is gamified. Eight small missions show what we build for clients.",
+          "de": "Diese Website ist gamifiziert. Acht kleine Missionen zeigen, was wir für Kunden bauen."
+        },
+        "start": { "en": "Start quest", "de": "Quest starten" },
+        "dismiss": { "en": "Not now", "de": "Nicht jetzt" }
+      },
+      "panel": {
+        "show": { "en": "Show missions", "de": "Missionen anzeigen" },
+        "hide": { "en": "Hide missions", "de": "Missionen ausblenden" },
+        "progress": { "en": "{done} of {total} missions", "de": "{done} von {total} Missionen" },
+        "levelLabel": "Level",
+        "levels": [
+          { "en": "Visitor", "de": "Besucher" },
+          { "en": "Explorer", "de": "Entdecker" },
+          "Insider",
+          { "en": "Ghost whisperer", "de": "Geisterflüsterer" }
+        ],
+        "missionComplete": { "en": "Mission complete", "de": "Mission geschafft" },
+        "restart": { "en": "Start over", "de": "Neu starten" },
+        "end": { "en": "End quest", "de": "Quest beenden" }
+      },
+      "missions": {
+        "pickSide": {
+          "title": { "en": "Pick a side", "de": "Eine Seite wählen" },
+          "hint": { "en": "Enter Industrial or Games.", "de": "Industrial oder Games betreten." }
+        },
+        "bothWorlds": {
+          "title": { "en": "Both worlds", "de": "Beide Welten" },
+          "hint": { "en": "Visit Industrial and Games.", "de": "Industrial und Games besuchen." }
+        },
+        "spinIt": {
+          "title": { "en": "Spin it", "de": "Dreh dran" },
+          "hint": { "en": "Drag one of the 3D models.", "de": "An einem der 3D-Modelle ziehen." }
+        },
+        "playbook": {
+          "title": { "en": "Read the playbook", "de": "Das Playbook lesen" },
+          "hint": {
+            "en": "Scroll through every section of the Industrial page.",
+            "de": "Durch alle Abschnitte der Industrial-Seite scrollen."
+          }
+        },
+        "gamesTour": {
+          "title": { "en": "Meet the games", "de": "Die Games kennenlernen" },
+          "hint": {
+            "en": "Scroll through every section of the Games page.",
+            "de": "Durch alle Abschnitte der Games-Seite scrollen."
+          }
+        },
+        "curious": {
+          "title": { "en": "Curious mind", "de": "Neugierig" },
+          "hint": {
+            "en": "Open an answer in the questions section of the Industrial page.",
+            "de": "Eine Antwort bei den Fragen auf der Industrial-Seite öffnen."
+          }
+        },
+        "bilingual": {
+          "title": { "en": "Bilingual", "de": "Zweisprachig" },
+          "hint": { "en": "Switch the language once.", "de": "Einmal die Sprache wechseln." }
+        },
+        "ghost": {
+          "title": { "en": "Ghost hunter", "de": "Geisterjagd" },
+          "hint": {
+            "en": "Find the little ghost hiding at the end of a page.",
+            "de": "Den kleinen Geist finden, der sich am Ende einer Seite versteckt."
+          }
+        }
+      },
+      "complete": {
+        "title": { "en": "Quest complete", "de": "Quest geschafft" },
+        "text": {
+          "en": "Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.",
+          "de": "Acht kleine Ziele, und die ganze Website ist erkundet. Das ist Gamification. Wir bauen sie für Onboarding, Training und Produkte."
+        },
+        "button": {
+          "label": { "en": "Talk to us about gamification", "de": "Über Gamification sprechen" },
+          "to": "page:industrial#contact"
+        }
+      },
+      "hiddenGhostLabel": { "en": "A little ghost is hiding here", "de": "Hier versteckt sich ein kleiner Geist" }
     },
     "emailButton": {
       "show": { "en": "Show email", "de": "E-Mail anzeigen" },
@@ -735,8 +824,8 @@
           "de": "Soulven – Industriesoftware, Echtzeit-3D und Games aus Frankfurt"
         },
         "description": {
-          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial builds business software, real-time 3D applications, serious games and gamification for companies. Soulven Games creates story-driven games such as My Dear Emma.",
-          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial entwickelt Business-Software, Echtzeit-3D-Anwendungen, Serious Games und Gamification für Unternehmen. Soulven Games entwickelt Story-Games wie My Dear Emma."
+          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.",
+          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial bietet KI-Entwicklung, Software, VR/AR, Serious Games und Gamification für Unternehmen, als komplettes Projekt oder als Consulting. Soulven Games entwickelt Story-Games wie My Dear Emma."
         }
       },
       "screenReaderTitle": {
@@ -744,47 +833,31 @@
         "de": "Soulven: Wählen Sie zwischen Soulven Industrial und Soulven Games"
       },
       "industrial": {
-        "name": "Soulven Industrial",
         "title": { "en": "Software and real-time 3D for industry", "de": "Software und Echtzeit-3D für die Industrie" },
         "text": {
-          "en": "For companies and project partners: business applications, 3D tools, serious games and gamification, built by a small senior team that uses AI-assisted engineering and plans for GDPR compliance from day one.",
-          "de": "Für Unternehmen und Projektpartner: Geschäftsanwendungen, 3D-Werkzeuge, Serious Games und Gamification, entwickelt von einem kleinen, erfahrenen Team, das KI-gestützt arbeitet und DSGVO-Konformität von Anfang an mitplant."
+          "en": "For companies and project partners: software, AI integrations, VR/AR, serious games and gamification. Book a complete project or individual consultants.",
+          "de": "Für Unternehmen und Projektpartner: Software, KI-Integration, VR/AR, Serious Games und Gamification. Buchen Sie ein komplettes Projekt oder einzelne Consultants."
         },
-        "topics": [
-          { "en": "Business software", "de": "Business-Software" },
-          { "en": "Real-time 3D", "de": "Echtzeit-3D" },
-          "Serious Games",
-          "Gamification",
-          { "en": "AI-assisted engineering", "de": "KI-gestützte Entwicklung" }
-        ],
         "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
       },
       "games": {
-        "name": "Soulven Games",
         "title": { "en": "Story-driven games with atmosphere", "de": "Story-Games mit Atmosphäre" },
         "text": {
           "en": "For players, creators, press and publishers: our own worlds for PC, including My Dear Emma, PERSEVERA and ABSINTH.",
           "de": "Für Gamer, Creator, Presse und Publisher: unsere eigenen Welten für PC, darunter My Dear Emma, PERSEVERA und ABSINTH."
         },
-        "topics": [
-          "My Dear Emma",
-          "Community",
-          { "en": "Creator Program", "de": "Creator-Programm" },
-          { "en": "Press kit", "de": "Press Kit" }
-        ],
         "button": { "en": "Enter Games", "de": "Zu Games" }
-      },
-      "topicsLabel": { "en": "Topics", "de": "Themen" }
+      }
     },
     "industrial": {
       "meta": {
         "title": {
-          "en": "Soulven Industrial – Business Software, Real-Time 3D, Serious Games and Gamification",
-          "de": "Soulven Industrial – Business-Software, Echtzeit-3D, Serious Games und Gamification"
+          "en": "Soulven Industrial – Software, AI Integrations, VR/AR, Serious Games and Gamification",
+          "de": "Soulven Industrial – Software, KI-Integration, VR/AR, Serious Games und Gamification"
         },
         "description": {
-          "en": "Soulven Industrial builds business applications, real-time 3D tools, serious games and gamification for companies. Senior team in Frankfurt am Main, AI-assisted engineering and development geared to GDPR compliance.",
-          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, Echtzeit-3D-Werkzeuge, Serious Games und Gamification für Unternehmen. Erfahrenes Team in Frankfurt am Main, KI-gestützte Entwicklung, auf DSGVO-Konformität ausgelegt."
+          "en": "Soulven Industrial: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
+          "de": "Soulven Industrial: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
         }
       },
       "hero": {
@@ -793,8 +866,8 @@
           "de": "Software und Echtzeit-3D, auf die sich Industrieteams verlassen können."
         },
         "lead": {
-          "en": "Soulven Industrial builds business applications, interactive 3D tools, serious games and gamification for companies. A small senior team in Frankfurt am Main, using AI-assisted engineering to move faster, with a human responsible for every result and GDPR compliance planned in from the first workshop.",
-          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, interaktive 3D-Werkzeuge, Serious Games und Gamification für Unternehmen. Ein kleines, erfahrenes Team in Frankfurt am Main, das mit KI-gestützter Entwicklung schneller vorankommt. Für jedes Ergebnis bleibt ein Mensch verantwortlich, und DSGVO-Konformität planen wir vom ersten Workshop an mit."
+          "en": "Soulven Industrial develops software, AI integrations, VR/AR applications, serious games and gamification for companies. Book us for a complete project, or bring individual consultants or a whole team into your existing team. AI-assisted engineering with a human responsible for every result, and GDPR compliance planned in from the first workshop.",
+          "de": "Soulven Industrial entwickelt Software, KI-Integrationen, VR/AR-Anwendungen, Serious Games und Gamification für Unternehmen. Buchen Sie uns für ein komplettes Projekt oder holen Sie einzelne Consultants oder ein ganzes Team in Ihr bestehendes Team. KI-gestützte Entwicklung, bei der für jedes Ergebnis ein Mensch verantwortlich bleibt, und DSGVO-Konformität, die wir vom ersten Workshop an mitplanen."
         },
         "primaryButton": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
         "secondaryButton": { "en": "See how we work", "de": "So arbeiten wir" },
@@ -827,26 +900,59 @@
       "services": {
         "title": { "en": "Services", "de": "Leistungen" },
         "intro": {
-          "en": "Five areas we take responsibility for, alone or in combination.",
-          "de": "Fünf Bereiche, für die wir Verantwortung übernehmen, einzeln oder kombiniert."
+          "en": "Seven fields in which you can book us, for a complete project or as consultants.",
+          "de": "Sieben Fachgebiete, in denen Sie uns buchen können: für ein komplettes Projekt oder als Consultants."
         },
         "items": [
           {
-            "title": { "en": "Industrial and business software", "de": "Industrie- und Unternehmenssoftware" },
+            "title": { "en": "AI development and integrations", "de": "KI-Entwicklung und -Integration" },
             "text": {
-              "en": "Web applications, APIs and backend services for internal tools and customer-facing products. We write readable, testable code and document it so your own team can maintain it.",
-              "de": "Webanwendungen, APIs und Backend-Dienste für interne Werkzeuge und kundennahe Produkte. Wir schreiben lesbaren, testbaren Code und dokumentieren ihn so, dass Ihr eigenes Team ihn weiterpflegen kann."
+              "en": "We build AI features into products and processes: assistants that answer from your own documents, automation of recurring tasks and AI functions inside existing applications. Always with human oversight and within your data-protection rules.",
+              "de": "Wir bauen KI-Funktionen in Produkte und Abläufe ein: Assistenten, die aus Ihren eigenen Dokumenten antworten, Automatisierung wiederkehrender Aufgaben und KI-Funktionen in bestehenden Anwendungen. Immer mit menschlicher Kontrolle und innerhalb Ihrer Datenschutzvorgaben."
             },
             "details": {
-              "en": "**Typical technologies:** React or Angular, TypeScript, C# / .NET, REST APIs, Git-based workflows",
-              "de": "**Typische Technologien:** React oder Angular, TypeScript, C# / .NET, REST-APIs, Git-basierte Workflows"
+              "en": "**Typical work:** AI assistants and agents, search over company knowledge, workflow automation, integration through APIs",
+              "de": "**Typische Aufgaben:** KI-Assistenten und Agenten, Suche im Unternehmenswissen, Workflow-Automatisierung, Anbindung über APIs"
             }
           },
           {
-            "title": { "en": "Real-time 3D applications", "de": "Echtzeit-3D-Anwendungen" },
+            "title": { "en": "Backend development", "de": "Backend-Entwicklung" },
             "text": {
-              "en": "Interactive environments and applied visualization that make complex products, sites and processes understandable. Built on Unity and Unreal Engine, the real-time engines that also power modern serious games.",
-              "de": "Interaktive Umgebungen und angewandte Visualisierung, die komplexe Produkte, Standorte und Abläufe verständlich machen. Gebaut mit Unity und Unreal Engine, den Echtzeit-Engines, auf denen auch moderne Serious Games laufen."
+              "en": "APIs, services and data models that carry your product: readable, testable and documented so that your own team can maintain them.",
+              "de": "APIs, Dienste und Datenmodelle, die Ihr Produkt tragen: lesbar, testbar und so dokumentiert, dass Ihr eigenes Team sie weiterpflegen kann."
+            },
+            "details": {
+              "en": "**Typical technologies:** C# / .NET, REST APIs, databases, Git-based workflows",
+              "de": "**Typische Technologien:** C# / .NET, REST-APIs, Datenbanken, Git-basierte Workflows"
+            }
+          },
+          {
+            "title": { "en": "Frontend development", "de": "Frontend-Entwicklung" },
+            "text": {
+              "en": "Web interfaces for internal tools and customer-facing products that stay fast and understandable even when the subject matter is complex.",
+              "de": "Web-Oberflächen für interne Werkzeuge und kundennahe Produkte, die auch bei komplexer Fachlichkeit schnell und verständlich bleiben."
+            },
+            "details": {
+              "en": "**Typical technologies:** React or Angular, TypeScript",
+              "de": "**Typische Technologien:** React oder Angular, TypeScript"
+            }
+          },
+          {
+            "title": { "en": "App development", "de": "App-Entwicklung" },
+            "text": {
+              "en": "Applications for the devices your people actually use, from the first prototype to the maintained product, connected to your existing systems.",
+              "de": "Anwendungen für die Geräte, die Ihre Mitarbeitenden und Kunden tatsächlich nutzen, vom ersten Prototyp bis zum gepflegten Produkt, angebunden an Ihre bestehenden Systeme."
+            },
+            "details": {
+              "en": "**Typical work:** concept and prototype, development, connection to backend systems, maintenance",
+              "de": "**Typische Aufgaben:** Konzept und Prototyp, Entwicklung, Anbindung an Backend-Systeme, Wartung"
+            }
+          },
+          {
+            "title": { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
+            "text": {
+              "en": "Virtual and augmented reality applications and interactive 3D environments that make complex products, sites and processes tangible. Built on Unity and Unreal Engine.",
+              "de": "Virtual- und Augmented-Reality-Anwendungen sowie interaktive 3D-Umgebungen, die komplexe Produkte, Standorte und Abläufe greifbar machen. Gebaut mit Unity und Unreal Engine."
             },
             "details": {
               "en": "**Typical technologies:** Unity, Unreal Engine, C#, C++",
@@ -874,19 +980,38 @@
               "en": "**Typical use cases:** onboarding, e-learning, safety training, internal tools",
               "de": "**Typische Einsatzfelder:** Onboarding, E-Learning, Sicherheitsunterweisungen, interne Werkzeuge"
             }
-          },
-          {
-            "title": { "en": "Technical project leadership", "de": "Technische Projektleitung" },
-            "text": {
-              "en": "Architecture, planning and delivery coordination for projects that need a responsible technical lead, not only additional developers. We work with your stakeholders and report in plain language.",
-              "de": "Architektur, Planung und Koordination der Umsetzung für Projekte, die eine verantwortliche technische Leitung brauchen und nicht nur zusätzliche Entwicklungskapazität. Wir arbeiten mit Ihren Stakeholdern und berichten in verständlicher Sprache."
-            },
-            "details": {
-              "en": "**Typical tasks:** requirements, architecture decisions, code reviews, release planning",
-              "de": "**Typische Aufgaben:** Anforderungen, Architekturentscheidungen, Code-Reviews, Release-Planung"
-            }
           }
-        ]
+        ],
+        "additional": {
+          "title": { "en": "Skills you can book in addition", "de": "Zubuchbare Kompetenzen" },
+          "items": [
+            {
+              "title": { "en": "3D renderings", "de": "3D-Renderings" },
+              "text": {
+                "en": "Still images and animations of products, sites and concepts for presentations, marketing and documentation.",
+                "de": "Standbilder und Animationen von Produkten, Standorten und Konzepten für Präsentationen, Marketing und Dokumentation."
+              }
+            },
+            {
+              "title": { "en": "IT project management", "de": "IT-Projektmanagement" },
+              "text": {
+                "en": "Planning, coordination and reporting for software projects, as the responsible lead or alongside your own project manager.",
+                "de": "Planung, Koordination und Reporting für Softwareprojekte, als verantwortliche Leitung oder an der Seite Ihrer eigenen Projektleitung."
+              }
+            },
+            {
+              "title": { "en": "Business analysis", "de": "Business-Analyse" },
+              "text": {
+                "en": "We clarify requirements with your departments, describe processes and turn them into specifications developers can build from.",
+                "de": "Wir klären Anforderungen mit Ihren Fachbereichen, beschreiben Prozesse und übersetzen sie in Spezifikationen, nach denen Entwickler bauen können."
+              }
+            }
+          ]
+        },
+        "modelDescription": {
+          "en": "Animated 3D illustration: stacked layers of a software system.",
+          "de": "Animierte 3D-Illustration: gestapelte Schichten eines Softwaresystems."
+        }
       },
       "approach": {
         "title": { "en": "How we work", "de": "So arbeiten wir" },
@@ -894,6 +1019,30 @@
           "en": "Faster where it is safe. Careful where it matters.",
           "de": "Schneller, wo es sicher ist. Sorgfältig, wo es darauf ankommt."
         },
+        "engagement": {
+          "title": { "en": "Two ways to work with us", "de": "Zwei Wege der Zusammenarbeit" },
+          "models": [
+            {
+              "name": { "en": "Complete projects", "de": "Komplette Projekte" },
+              "text": {
+                "en": "You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture to delivery and handover, with one team and one contact person.",
+                "de": "Sie übergeben uns ein Projekt oder ein klar umrissenes Arbeitspaket. Wir übernehmen die Verantwortung von den Anforderungen über die Architektur bis zur Auslieferung und Übergabe, mit einem Team und einer Ansprechperson."
+              }
+            },
+            {
+              "name": { "en": "Consulting and team extension", "de": "Consulting und Teamverstärkung" },
+              "text": {
+                "en": "You book individual consultants or a whole team. We integrate into your existing team and contribute the skills you are missing, on agreed tasks and for as long as you need them.",
+                "de": "Sie buchen einzelne Consultants oder ein ganzes Team. Wir integrieren uns in Ihr bestehendes Team und bringen die Kompetenzen ein, die Ihnen fehlen, für vereinbarte Aufgaben und so lange, wie Sie sie brauchen."
+              }
+            }
+          ],
+          "note": {
+            "en": "Both can be combined: for example a consultant for business analysis first, then a project team for the build.",
+            "de": "Beides lässt sich kombinieren: zum Beispiel zuerst ein Consultant für die Business-Analyse, danach ein Projektteam für die Umsetzung."
+          }
+        },
+        "principlesTitle": { "en": "What you can expect from us", "de": "Was Sie von uns erwarten können" },
         "principles": [
           {
             "title": { "en": "AI-assisted, engineer-owned", "de": "KI-gestützt, von Menschen verantwortet" },
@@ -923,7 +1072,11 @@
               "de": "Serious Games und Gamification brauchen mehr als Softwareentwicklung. Wir bringen Echtzeit-Performance, Interaktionsdesign und Motivationsmechaniken in Kundenprojekte ein, besonders bei 3D- und Trainingsanwendungen."
             }
           }
-        ]
+        ],
+        "modelDescription": {
+          "en": "Animated 3D illustration: a network of connected team members.",
+          "de": "Animierte 3D-Illustration: ein Netzwerk verbundener Teammitglieder."
+        }
       },
       "aiAndDataProtection": {
         "title": { "en": "AI and data protection", "de": "KI und Datenschutz" },
@@ -992,6 +1145,10 @@
         "legalNote": {
           "en": "We align our work with the GDPR, the German Federal Data Protection Act (BDSG) and the EU AI Act. Where we process personal data on your behalf, this is done on the basis of a data processing agreement under Art. 28 GDPR. If your project requires specific standards, certifications or hosting locations, ask us and we will tell you plainly what we can and cannot provide.",
           "de": "Wir richten unsere Arbeit an der DSGVO, dem Bundesdatenschutzgesetz (BDSG) und der EU-KI-Verordnung aus. Wenn wir personenbezogene Daten in Ihrem Auftrag verarbeiten, geschieht das auf Grundlage eines Auftragsverarbeitungsvertrags nach Art. 28 DSGVO. Wenn Ihr Projekt bestimmte Standards, Zertifizierungen oder Hosting-Standorte erfordert, sprechen Sie uns an. Wir sagen Ihnen offen, was wir leisten können und was nicht."
+        },
+        "modelDescription": {
+          "en": "Animated 3D illustration: a data core protected inside a frame.",
+          "de": "Animierte 3D-Illustration: ein Datenkern, geschützt in einem Rahmen."
         }
       },
       "process": {
@@ -1036,7 +1193,15 @@
               "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit das Ergebnis betrieben und weiterentwickelt werden kann."
             }
           }
-        ]
+        ],
+        "consultingNote": {
+          "en": "**Booking consultants?** The path is shorter: we agree on role, scope and duration, you meet the consultant, and the work starts in your team.",
+          "de": "**Sie buchen Consultants?** Dann ist der Weg kürzer: Wir stimmen Rolle, Umfang und Dauer ab, Sie lernen den Consultant kennen, und die Arbeit in Ihrem Team beginnt."
+        },
+        "modelDescription": {
+          "en": "Animated 3D illustration: five stations along a path, from inquiry to handover.",
+          "de": "Animierte 3D-Illustration: fünf Stationen entlang eines Wegs, von der Anfrage bis zur Übergabe."
+        }
       },
       "faq": {
         "title": { "en": "Questions clients ask first", "de": "Was Kunden zuerst fragen" },
@@ -1049,6 +1214,16 @@
             "answer": {
               "en": "Yes. We develop serious games, simulations and gamified training and business applications, from the concept to the finished product. They run on the same real-time technology as our 3D applications.",
               "de": "Ja. Wir entwickeln Serious Games, Simulationen sowie gamifizierte Trainings- und Geschäftsanwendungen, vom Konzept bis zum fertigen Produkt. Sie basieren auf derselben Echtzeit-Technologie wie unsere 3D-Anwendungen."
+            }
+          },
+          {
+            "question": {
+              "en": "Can we book individual consultants instead of a whole project?",
+              "de": "Können wir einzelne Consultants statt eines ganzen Projekts buchen?"
+            },
+            "answer": {
+              "en": "Yes. You can book individual consultants or a whole team who work inside your existing team, as well as complete projects that we deliver on our own responsibility.",
+              "de": "Ja. Sie können einzelne Consultants oder ein ganzes Team buchen, die in Ihrem bestehenden Team mitarbeiten, ebenso wie komplette Projekte, die wir eigenverantwortlich umsetzen."
             }
           },
           {
@@ -1322,8 +1497,8 @@
         "industrial": {
           "name": "Soulven Industrial",
           "text": {
-            "en": "Full-stack development, real-time 3D applications, serious games, gamification, simulations and technical project leadership for companies.",
-            "de": "Full-Stack-Entwicklung, Echtzeit-3D-Anwendungen, Serious Games, Gamification, Simulationen und technische Projektleitung für Unternehmen."
+            "en": "AI development, backend, frontend and app development, VR/AR, serious games and gamification for companies, as complete projects or as consulting.",
+            "de": "KI-Entwicklung, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification für Unternehmen, als komplettes Projekt oder als Consulting."
           },
           "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
         },

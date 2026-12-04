@@ -29,19 +29,21 @@ const problems = [];
    Technical page settings (layout, colours, scripts). Texts live in site.json.
    -------------------------------------------------------------------------- */
 const PAGES = {
-  home:       { path: 'index.html', layout: 'gateway' },
-  industrial: { path: 'industrial/index.html', theme: 'industrial', nav: 'industrial', branch: 'industrial', scripts: ['soulven.js', 'wireframe.js'] },
-  games:      { path: 'games/index.html', theme: 'games', nav: 'games', branch: 'games', socialDock: true },
-  company:    { path: 'company/index.html', theme: 'industrial', nav: 'company' },
-  careers:    { path: 'careers/index.html', theme: 'industrial', nav: 'company' },
-  creators:   { path: 'creators.html', theme: 'games', nav: 'games', branch: 'games', socialDock: true },
-  join:       { path: 'join/index.html', theme: 'games', nav: 'games', branch: 'games', socialDock: true, robots: 'noindex' },
-  discord:    { path: 'discord.html', theme: 'games', nav: 'games', branch: 'games', robots: 'noindex, nofollow', consentPrompt: false },
-  privacy:    { path: 'privacy.html', theme: 'industrial', nav: 'company', robots: 'noindex, nofollow', consentPrompt: false },
-  terms:      { path: 'terms.html', theme: 'industrial', nav: 'company', robots: 'noindex, nofollow', consentPrompt: false },
-  imprint:    { path: 'imprint.html', theme: 'industrial', nav: 'company', robots: 'noindex, nofollow', consentPrompt: false },
-  notFound:   { path: '404.html', theme: 'games', nav: 'company', robots: 'noindex', consentPrompt: false, absolutePaths: true },
+  home:       { path: 'index.html', layout: 'gateway', scripts: ['wireframe.js', 'ambient.js'] },
+  industrial: { path: 'industrial/index.html', theme: 'industrial', branch: 'industrial', subnav: 'industrial', scripts: ['wireframe.js'] },
+  games:      { path: 'games/index.html', theme: 'games', branch: 'games', subnav: 'games', socialDock: true, scripts: ['ambient.js'] },
+  company:    { path: 'company/index.html', theme: 'industrial' },
+  careers:    { path: 'careers/index.html', theme: 'industrial' },
+  creators:   { path: 'creators.html', theme: 'games', branch: 'games', socialDock: true },
+  join:       { path: 'join/index.html', theme: 'games', branch: 'games', socialDock: true, robots: 'noindex' },
+  discord:    { path: 'discord.html', theme: 'games', branch: 'games', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  privacy:    { path: 'privacy.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  terms:      { path: 'terms.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  imprint:    { path: 'imprint.html', theme: 'industrial', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  notFound:   { path: '404.html', theme: 'games', robots: 'noindex', consentPrompt: false, absolutePaths: true, quietQuest: true },
 };
+/* Optional extras that can be switched off in content/site.json ("site.features"). */
+const FEATURES = { quest: true, ...(site.features ?? {}) };
 const GERMAN_TIME_ZONES = ['Europe/Berlin', 'Europe/Busingen', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz'];
 
 /* --------------------------------------------------------------------------
@@ -242,7 +244,17 @@ class Page {
     const c = shared.consentBanner;
     const after = pages.creators.afterLaunch;
     const t = (v) => this.text(v);
+    const q = shared.quest;
+    const quest = !FEATURES.quest || !q ? undefined : {
+      name: t(q.name), invitation: t(q.invitation.text), start: t(q.invitation.start), dismiss: t(q.invitation.dismiss),
+      show: t(q.panel.show), hide: t(q.panel.hide), progress: t(q.panel.progress), levelLabel: t(q.panel.levelLabel),
+      levels: q.panel.levels.map(t), missionComplete: t(q.panel.missionComplete), restart: t(q.panel.restart), end: t(q.panel.end),
+      missions: Object.fromEntries(Object.entries(q.missions).map(([id, m]) => [id, { title: t(m.title), hint: t(m.hint) }])),
+      complete: { title: t(q.complete.title), text: t(q.complete.text), button: t(q.complete.button.label), href: this.href(q.complete.button.to) },
+      ghostLabel: t(q.hiddenGhostLabel),
+    };
     return {
+      quest,
       consentLabel: t(c.label), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
       months: pick(d.monthsShort, this.lang), fullMonths: pick(d.months, this.lang), daySuffix: t(d.dayOfMonthSuffix),
       released: t(d.releaseStatus.released), inDev: t(d.releaseStatus.inDevelopment),
@@ -347,11 +359,14 @@ ${structured}</head>
 
   logo() { return this.image('logo'); }
 
+  /**
+   * Two levels of navigation:
+   *   top bar  = the whole site (logo, Industrial/Games, Company, Careers, language)
+   *   sub bar  = sections of the page you are on (only on the Industrial and Games pages)
+   */
   header() {
     const h = shared.header;
-    const nav = shared.navigation[this.cfg.nav];
-    let items = nav.items.map((i) => `<li>${this.navLink(i)}</li>\n`).join('');
-    if (nav.button) items += `<li class="nav-cta">${this.navLink(nav.button)}</li>\n`;
+    let items = shared.navigation.site.items.map((i) => `<li>${this.navLink(i)}</li>\n`).join('');
     items += `<li class="nav-lang">${this.languageSwitch()}</li>\n`;
     const cur = (b) => (this.cfg.branch === b ? ' aria-current="true"' : '');
     return `<a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
@@ -368,6 +383,25 @@ ${items}</ul>
 </nav>
 </div>
 </header>
+${this.subnav()}`;
+  }
+
+  subnav() {
+    if (!this.cfg.subnav) return '';
+    const all = shared.navigation.onThisPage;
+    const nav = all[this.cfg.subnav];
+    const label = this.text(all.label);
+    const links = nav.items.map((i) => `<li>${this.navLink(i)}</li>`).join('\n');
+    let side = (nav.otherPages ?? []).map((i) => this.navLink(i).replace('<a ', '<a class="subnav__page" ')).join('\n');
+    if (nav.button) side += (side ? '\n' : '') + this.navLink(nav.button).replace('<a ', '<a class="subnav__cta" ');
+    return `<nav class="subnav" aria-label="${escAttr(label)}: ${escAttr(this.text(nav.title))}">
+<div class="wrap subnav__bar">
+<span class="subnav__label" aria-hidden="true">${esc(label)}</span>
+<ul class="subnav__links">
+${links}
+</ul>
+${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
+</nav>
 `;
   }
 
@@ -415,16 +449,27 @@ ${this.legalLinks()}
   }
 
   scripts() {
-    return (this.cfg.scripts ?? ['soulven.js']).map((s) => `<script src="${this.root}assets/js/${s}" defer></script>\n`).join('');
+    const list = ['soulven.js', ...(this.cfg.scripts ?? [])];
+    if (FEATURES.quest) list.push('quest.js');
+    return list.map((s) => `<script src="${this.root}assets/js/${s}" defer></script>\n`).join('');
+  }
+
+  /** Attributes on <body> that the stylesheet and the scripts read. */
+  bodyAttributes() {
+    const { cfg } = this;
+    let out = ` data-theme="${cfg.theme ?? 'industrial'}" data-page="${this.key}"`;
+    if (cfg.branch) out += ` data-branch="${cfg.branch}"`;
+    if (cfg.quietQuest) out += ' data-quest="quiet"';
+    if (cfg.consentPrompt === false) out += ' data-consent-prompt="off"';
+    return out + ` data-root="${this.root}" data-lang-root="${this.langRoot}"`;
   }
 
   build() {
     const body = this.render(TEMPLATES[this.key], null);
     if (this.cfg.layout === 'gateway') return this.gateway(body);
-    const prompt = this.cfg.consentPrompt === false ? ' data-consent-prompt="off"' : '';
     const extra = this.key === 'notFound' && this.lang === site.defaultLanguage ? NOT_FOUND_REDIRECT : '';
     return this.head(extra)
-      + `<body data-theme="${this.cfg.theme}" data-root="${this.root}" data-lang-root="${this.langRoot}"${prompt}>\n`
+      + `<body${this.cfg.subnav ? ' class="has-subnav"' : ''}${this.bodyAttributes()}>\n`
       + this.header()
       + (this.cfg.socialDock ? this.socialDock() : '')
       + `<main id="main">\n${body}</main>\n`
@@ -437,7 +482,7 @@ ${this.legalLinks()}
     const nav = shared.navigation.home;
     const f = shared.footer;
     return this.head(LEGACY_ANCHORS)
-      + `<body class="gateway-body" data-theme="industrial" data-root="${this.root}" data-lang-root="${this.langRoot}">
+      + `<body class="gateway-body"${this.bodyAttributes()}>
 <a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
 <header class="gateway-top">
 <a class="site-logo" href="${this.href('page:home')}" aria-label="${site.name}">${this.logo()}</a>
@@ -458,9 +503,7 @@ ${this.legalLinks(['page:discord'])}
 </ul>
 </div>
 </footer>
-<script src="${this.root}assets/js/soulven.js" defer></script>
-<script src="${this.root}assets/js/wireframe.js" defer></script>
-</body>
+${this.scripts()}</body>
 </html>
 `;
   }

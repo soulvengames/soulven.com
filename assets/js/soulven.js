@@ -111,7 +111,9 @@
     var footer = $('.site-footer') || $('.gateway-foot');
     if (!footer) return;
     var visible = banner && !banner.hidden;
-    footer.style.paddingBottom = visible ? Math.ceil(banner.getBoundingClientRect().height) + 'px' : '';
+    var height = visible ? Math.ceil(banner.getBoundingClientRect().height) : 0;
+    footer.style.paddingBottom = height ? height + 'px' : '';
+    doc.documentElement.style.setProperty('--consent-h', height + 'px');   /* floating elements stay above the banner */
   }
   window.addEventListener('resize', padFooter);
 
@@ -156,6 +158,50 @@
         toggle.focus();
       }
     });
+  }
+
+  /* Sub-navigation ("On this page"): marks the section that is currently being
+     read and tells other scripts which sections have been seen. */
+  function initSubnav() {
+    var bar = $('.subnav__links');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var links = $all('a[href^="#"]', bar);
+    var seen = window.SoulvenSeenSections = [];
+    var byId = {};
+    var sections = [];
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var el = doc.getElementById(id);
+      if (el) { byId[id] = a; sections.push(el); }
+    });
+    function markSeen(id) {
+      if (seen.indexOf(id) !== -1) return;
+      seen.push(id);
+      doc.dispatchEvent(new CustomEvent('soulven:section-seen', { detail: { id: id } }));
+    }
+    function setCurrent(id) {
+      links.forEach(function (a) {
+        if (a === byId[id]) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      var a = id && byId[id];
+      if (a && bar.scrollWidth > bar.clientWidth) {            /* keep the active link in view on narrow screens */
+        var target = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+        if (bar.scrollTo) bar.scrollTo({ left: target, behavior: 'smooth' }); else bar.scrollLeft = target;
+      }
+    }
+    var inView = {};
+    var current = '';
+    /* A section counts as "being read" while it crosses a line a little above the middle of the window. */
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        inView[e.target.id] = e.isIntersecting;
+        if (e.isIntersecting) markSeen(e.target.id);
+      });
+      var now = '';
+      sections.forEach(function (el) { if (inView[el.id]) now = el.id; });
+      if (now !== current) { current = now; setCurrent(now); }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (el) { observer.observe(el); });
   }
 
   function initYear() {
@@ -488,6 +534,7 @@
     initLangSwitch();
     initConsent();
     initNav();
+    initSubnav();
     initYear();
     initMail();
     initTabs();

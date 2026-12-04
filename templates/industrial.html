@@ -9,7 +9,7 @@
 </div>
 </div>
 <figure class="ind-hero__figure">
-<canvas aria-label="{{a pages.industrial.hero.modelDescription}}" data-color="#0b6b60" data-wireframe="" role="img" tabindex="0"></canvas>
+<canvas aria-label="{{a pages.industrial.hero.modelDescription}}" data-color="#0b6b60" data-wireframe="gears" role="img" tabindex="0"></canvas>
 <figcaption>{{t pages.industrial.hero.modelCaption}}</figcaption>
 </figure>
 </div>
@@ -24,7 +24,9 @@
 <div class="rail__title">
 <h2>{{t pages.industrial.services.title}}</h2>
 <p>{{t pages.industrial.services.intro}}</p>
+<canvas class="rail__art" data-wireframe="layers" data-color="#0b6b60" role="img" aria-label="{{a pages.industrial.services.modelDescription}}"></canvas>
 </div>
+<div>
 <ul class="spec-list">
 {{#each pages.industrial.services.items}}<li>
 <h3>{{t .title}}</h3>
@@ -34,6 +36,11 @@
 </div>
 </li>{{/each}}
 </ul>
+<h3 class="block-title">{{t pages.industrial.services.additional.title}}</h3>
+<div class="trio trio--titles">
+{{#each pages.industrial.services.additional.items}}<div><strong>{{t .title}}</strong><p>{{t .text}}</p></div>{{/each}}
+</div>
+</div>
 </div>
 </section>
 <section class="sec sec--tint" id="approach">
@@ -41,8 +48,24 @@
 <div class="rail__title">
 <h2>{{t pages.industrial.approach.title}}</h2>
 <p>{{t pages.industrial.approach.intro}}</p>
+<canvas class="rail__art" data-wireframe="network" data-color="#0b6b60" role="img" aria-label="{{a pages.industrial.approach.modelDescription}}"></canvas>
 </div>
 <div>
+<h3 class="block-title block-title--first">{{t pages.industrial.approach.engagement.title}}</h3>
+<div class="models">
+<div class="model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="62" height="38" rx="6" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="17" cy="21" r="5"/><circle cx="32" cy="21" r="5"/><circle cx="47" cy="21" r="5"/><circle cx="24.5" cy="35" r="5"/><circle cx="39.5" cy="35" r="5"/></g><path d="M72 28h28m-7-6 7 6-7 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 14l16-7 16 7v20l-16 7-16-7zm0 0 16 7 16-7m-16 7v20" stroke-linejoin="round"/></svg>
+<h4>{{t pages.industrial.approach.engagement.models.0.name}}</h4>
+<p>{{t pages.industrial.approach.engagement.models.0.text}}</p>
+</div>
+<div class="model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="148" height="38" rx="6" stroke-dasharray="3 4"/><circle cx="21" cy="28" r="6"/><circle cx="43" cy="28" r="6"/><circle cx="65" cy="28" r="6" fill="currentColor"/><circle cx="87" cy="28" r="6"/><circle cx="109" cy="28" r="6" fill="currentColor"/><circle cx="131" cy="28" r="6"/></svg>
+<h4>{{t pages.industrial.approach.engagement.models.1.name}}</h4>
+<p>{{t pages.industrial.approach.engagement.models.1.text}}</p>
+</div>
+</div>
+<p class="models__note">{{t pages.industrial.approach.engagement.note}}</p>
+<h3 class="block-title">{{t pages.industrial.approach.principlesTitle}}</h3>
 <div class="twocol">
 {{#each pages.industrial.approach.principles}}<div>
 <h3>{{t .title}}</h3>
@@ -57,6 +80,7 @@
 <div class="rail__title">
 <h2>{{t pages.industrial.aiAndDataProtection.title}}</h2>
 <p>{{t pages.industrial.aiAndDataProtection.intro}}</p>
+<canvas class="rail__art" data-wireframe="vault" data-color="#3ac1ac" role="img" aria-label="{{a pages.industrial.aiAndDataProtection.modelDescription}}"></canvas>
 </div>
 <div>
 <ul class="rules">
@@ -73,10 +97,16 @@
 <div class="rail__title">
 <h2>{{t pages.industrial.process.title}}</h2>
 <p>{{t pages.industrial.process.intro}}</p>
+<canvas class="rail__art" data-wireframe="path" data-color="#0b6b60" role="img" aria-label="{{a pages.industrial.process.modelDescription}}"></canvas>
 </div>
+<div>
 <ol class="steps">
 {{#each pages.industrial.process.steps}}<li><div><h3>{{t .title}}</h3><p>{{t .text}}</p></div></li>{{/each}}
 </ol>
+<div class="note">
+<p>{{t pages.industrial.process.consultingNote}}</p>
+</div>
+</div>
 </div>
 </section>
 <section class="sec sec--tint" id="faq">
