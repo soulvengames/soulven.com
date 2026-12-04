@@ -1,12 +1,3 @@
-<section class="hero hero--image hero--home" data-theme="dark">
-<span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
-<canvas class="fireflies" aria-hidden="true" data-count="18"></canvas>
-<div class="wrap hero__content">
-<p class="eyebrow eyebrow--wide">{{t pages.home.hero.eyebrow}}</p>
-<h1 class="display">{{#each pages.home.hero.titleLines}}<span>{{t .}}</span> {{/each}}</h1>
-<p class="hero__lead">{{t pages.home.hero.lead}}</p>
-</div>
-</section>
 <section class="gateway" aria-label="{{a pages.home.entries.label}}">
 <a class="door door--worlds" data-theme="dark" href="{{href page:worlds}}">
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl myDearEmmaGameplay}}')"></span>
@@ -28,6 +19,17 @@
 </span>
 </a>
 <canvas class="seam" aria-hidden="true"></canvas>
+</section>
+<section class="sec" id="group">
+<div class="wrap manifesto manifesto--flip">
+<div>
+<p class="eyebrow">{{t pages.home.group.eyebrow}}</p>
+<h1>{{#each pages.home.group.titleLines}}<span>{{t .}}</span> {{/each}}</h1>
+</div>
+<div class="manifesto__text">
+<p>{{t pages.home.group.lead}}</p>
+</div>
+</div>
 </section>
 <section class="sec" id="manifesto">
 <div class="wrap manifesto">

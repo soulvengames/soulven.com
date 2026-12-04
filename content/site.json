@@ -1001,20 +1001,6 @@
           "de": "Soulven GmbH aus Frankfurt am Main: Soulven Worlds entwickelt Story-Games wie My Dear Emma. Soulven Consulting bietet KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
         }
       },
-      "hero": {
-        "eyebrow": "The Soulven Group",
-        "titleLines": ["Creating Realities", "Empowering People"],
-        "lead": {
-          "en": [
-            "We are a creative ecosystem.",
-            "We build immersive 3D worlds and bring the experts who shape them into your projects."
-          ],
-          "de": [
-            "Wir sind ein kreatives Ökosystem.",
-            "Wir bauen immersive 3D-Welten und bringen die Menschen, die sie gestalten, in die Projekte unserer Kunden."
-          ]
-        }
-      },
       "entries": {
         "label": { "en": "Choose your area", "de": "Bereich wählen" },
         "worlds": {
@@ -1037,6 +1023,20 @@
             "de": "Software, KI, XR und 3D-Entwicklung: als komplettes Projekt oder mit Consultants, die Ihr Team verstärken."
           },
           "button": { "en": "Visit Consulting", "de": "Zu Consulting" }
+        }
+      },
+      "group": {
+        "eyebrow": "The Soulven Group",
+        "titleLines": ["Creating Realities", "Empowering People"],
+        "lead": {
+          "en": [
+            "We are a creative ecosystem.",
+            "We build immersive 3D worlds and bring the experts who shape them into your projects."
+          ],
+          "de": [
+            "Wir sind ein kreatives Ökosystem.",
+            "Wir bauen immersive 3D-Welten und bringen die Menschen, die sie gestalten, in die Projekte unserer Kunden."
+          ]
         }
       },
       "manifesto": {

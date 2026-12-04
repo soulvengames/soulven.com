@@ -7,7 +7,7 @@
    Fonts are self-hosted (see assets/fonts/LICENSES.txt). No third-party CSS.
 
    Contents
-     1. Fonts and tokens           8. Start page: hero, doors, manifesto
+     1. Fonts and tokens           8. Start page: doors, two text blocks
      2. Themes                     9. Worlds and game page
      3. Base                      10. Consulting
      4. Buttons, badges, tags     11. Job pages, Insights, articles
@@ -413,7 +413,7 @@ a.card:hover { color: var(--fg); border-color: var(--brand); transform: translat
 .article-card--plain .article-card__body { padding: 24px; }
 .article-card--plain .badge { align-self: flex-start; }
 
-/* ---------- 8. Start page: hero, doors, manifesto ---------- */
+/* ---------- 8. Start page: doors, two text blocks ---------- */
 .hero { position: relative; }
 .hero--image { isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(78vh, 760px); }
 .backdrop { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; }
@@ -431,7 +431,6 @@ canvas.fireflies { position: absolute; inset: 0; z-index: -1; width: 100%; heigh
 .display span:nth-child(2) { color: var(--brand); }
 .hero__lead { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 300; line-height: 1.5; color: #ffffffd1; max-width: 46ch; }
 [data-theme="light"] .hero__lead { color: var(--muted); }
-.hero--home { min-height: min(62vh, 620px); }
 
 /* The two doors. The right door overlaps the left one by --seam; its edge is cut into a
    slowly moving wave and a glowing line follows it (assets/js/ambient.js). */
@@ -476,10 +475,19 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 }
 
 .manifesto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
-.manifesto h2 { margin: 0; }
+.manifesto h1, .manifesto h2 { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 700; }
+.manifesto h1 span { display: block; }
 .manifesto__text p { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--muted); }
 .manifesto__text p:last-child { margin-bottom: 0; }
 @media (max-width: 800px) { .manifesto { grid-template-columns: 1fr; } }
+/* The same block mirrored: text on the left, headline on the right. In the page the headline
+   still comes first, so on phones it stands above its text. */
+@media (min-width: 801px) {
+  .manifesto--flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .manifesto--flip > :first-child { order: 2; text-align: right; }
+  .manifesto--flip > :first-child .eyebrow { justify-content: flex-end; }
+}
+#group { padding-bottom: 0; }
 
 /* ---------- 9. Worlds and game page ---------- */
 [data-tilt] { transition: transform .35s ease; will-change: transform; }
