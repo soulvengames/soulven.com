@@ -58,7 +58,8 @@
     },
     "features": {
       "_note": "Set a feature to false and run the build to switch it off everywhere.",
-      "quest": true
+      "quest": true,
+      "rememberBranch": true
     }
   },
   "links": {
@@ -110,6 +111,10 @@
     "searchLogo": {
       "file": "images/favicon/apple-touch-icon-180x180.png",
       "note": "Square logo that search engines may show next to our name."
+    },
+    "questIcon": {
+      "file": "images/soulven-icon.png",
+      "note": "The official Soulven icon. Shown on the Soulven Quest button and as the hidden ghost of the last mission."
     },
     "socialPreview": {
       "file": "images/official-soulven-banner.jpg",
@@ -354,9 +359,10 @@
       "label": "Language / Sprache"
     },
     "header": {
-      "logoLabel": {
-        "en": "Soulven start page: choose Industrial or Games",
-        "de": "Soulven-Startseite: Industrial oder Games wählen"
+      "logoLabel": { "en": "Soulven start page", "de": "Soulven-Startseite" },
+      "logoLabelInBranch": {
+        "industrial": { "en": "Soulven Industrial: main page", "de": "Soulven Industrial: Hauptseite" },
+        "games": { "en": "Soulven Games: main page", "de": "Soulven Games: Hauptseite" }
       },
       "branchSwitchLabel": { "en": "Switch branch", "de": "Bereich wechseln" },
       "branches": {

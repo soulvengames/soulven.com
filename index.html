@@ -18,9 +18,28 @@
 <script>
   (function () {
     try {
+      if (/[?&]choose(=|&|$)/.test(window.location.search)) return;
+      var branch = window.localStorage.getItem('soulven_branch');
+      var targets = { industrial: 'industrial/', games: 'games/' };
+      if (!targets.hasOwnProperty(branch)) return;
       var stored = null;
       try { stored = window.localStorage.getItem('soulven_lang'); } catch (e) {}
-      if (stored === 'en') return;
+      var german = stored === 'de';
+      if (!stored) {
+        var lang = (navigator.language || '').toLowerCase();
+        var zone = '';
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        german = lang.indexOf('de') === 0 || ['Europe/Berlin','Europe/Busingen','Europe/Vienna','Europe/Zurich','Europe/Vaduz'].indexOf(zone) !== -1;
+      }
+      window.location.replace((german ? 'de/' : '') + targets[branch]);
+    } catch (e) {}
+  })();
+</script>
+<script>
+  (function () {
+    try {
+      var stored = null;
+      try { stored = window.localStorage.getItem('soulven_lang'); } catch (e) {}
       var german = stored === 'de';
       if (!stored) {
         var lang = (navigator.language || '').toLowerCase();
@@ -62,7 +81,7 @@
     'functionality_storage': 'granted'
   });
 </script>
-<script type="application/json" id="soulven-ui">{"quest":{"name":"Soulven Quest","invitation":"This website is gamified. Eight small missions show what we build for clients.","start":"Start quest","dismiss":"Not now","show":"Show missions","hide":"Hide missions","progress":"{done} of {total} missions","levelLabel":"Level","levels":["Visitor","Explorer","Insider","Ghost whisperer"],"missionComplete":"Mission complete","restart":"Start over","end":"End quest","missions":{"pickSide":{"title":"Pick a side","hint":"Enter Industrial or Games."},"bothWorlds":{"title":"Both worlds","hint":"Visit Industrial and Games."},"spinIt":{"title":"Spin it","hint":"Drag one of the 3D models."},"playbook":{"title":"Read the playbook","hint":"Scroll through every section of the Industrial page."},"gamesTour":{"title":"Meet the games","hint":"Scroll through every section of the Games page."},"curious":{"title":"Curious mind","hint":"Open an answer in the questions section of the Industrial page."},"bilingual":{"title":"Bilingual","hint":"Switch the language once."},"ghost":{"title":"Ghost hunter","hint":"Find the little ghost hiding at the end of a page."}},"complete":{"title":"Quest complete","text":"Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.","button":"Talk to us about gamification","href":"industrial/#contact"},"ghostLabel":"A little ghost is hiding here"},"consentLabel":"Cookie consent","consentText":"We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details: ","privacy":"Privacy Policy","decline":"Decline","accept":"Accept","months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"fullMonths":["January","February","March","April","May","June","July","August","September","October","November","December"],"daySuffix":"","released":"Release in 2027","inDev":"In Development","copied":"Link copied","formTitle":"Soulven Creator Program Application Form","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Applications are now open","title":"Apply for the Soulven Creator Program","lead":"The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.","copy":"Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. \u003cspan class=\"accent-red\">Applications are open now.\u003c/span>","label":"Live now","cardTitle":"Creator applications are \u003cspan class=\"accent-red\">open\u003c/span>","cardCopy":"Apply now through the registration form below. The first \u003cspan class=\"accent-red\">100\u003c/span> eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.","link":"Apply now"}}</script>
+<script type="application/json" id="soulven-ui">{"quest":{"icon":"images/soulven-icon.png","name":"Soulven Quest","invitation":"This website is gamified. Eight small missions show what we build for clients.","start":"Start quest","dismiss":"Not now","show":"Show missions","hide":"Hide missions","progress":"{done} of {total} missions","levelLabel":"Level","levels":["Visitor","Explorer","Insider","Ghost whisperer"],"missionComplete":"Mission complete","restart":"Start over","end":"End quest","missions":{"pickSide":{"title":"Pick a side","hint":"Enter Industrial or Games."},"bothWorlds":{"title":"Both worlds","hint":"Visit Industrial and Games."},"spinIt":{"title":"Spin it","hint":"Drag one of the 3D models."},"playbook":{"title":"Read the playbook","hint":"Scroll through every section of the Industrial page."},"gamesTour":{"title":"Meet the games","hint":"Scroll through every section of the Games page."},"curious":{"title":"Curious mind","hint":"Open an answer in the questions section of the Industrial page."},"bilingual":{"title":"Bilingual","hint":"Switch the language once."},"ghost":{"title":"Ghost hunter","hint":"Find the little ghost hiding at the end of a page."}},"complete":{"title":"Quest complete","text":"Eight small goals, and the whole website is explored. That is gamification. We build it for onboarding, training and products.","button":"Talk to us about gamification","href":"industrial/#contact"},"ghostLabel":"A little ghost is hiding here"},"consentLabel":"Cookie consent","consentText":"We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details: ","privacy":"Privacy Policy","decline":"Decline","accept":"Accept","months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"fullMonths":["January","February","March","April","May","June","July","August","September","October","November","December"],"daySuffix":"","released":"Release in 2027","inDev":"In Development","copied":"Link copied","formTitle":"Soulven Creator Program Application Form","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Applications are now open","title":"Apply for the Soulven Creator Program","lead":"The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.","copy":"Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. \u003cspan class=\"accent-red\">Applications are open now.\u003c/span>","label":"Live now","cardTitle":"Creator applications are \u003cspan class=\"accent-red\">open\u003c/span>","cardCopy":"Apply now through the registration form below. The first \u003cspan class=\"accent-red\">100\u003c/span> eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.","link":"Apply now"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.soulven.com/#organization","name":"Soulven","legalName":"Soulven GmbH","url":"https://www.soulven.com/","logo":"https://www.soulven.com/images/favicon/apple-touch-icon-180x180.png","email":"hello@soulven.com","address":{"@type":"PostalAddress","streetAddress":"Hanauer Landstr. 521","postalCode":"60386","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"sameAs":["https://www.youtube.com/@soulvengames","https://www.instagram.com/soulvengames/","https://www.tiktok.com/@soulvengames","https://bsky.app/profile/soulvengames.bsky.social","https://x.com/devsoul6","https://discord.gg/ZmhCk9Wppu"]},{"@type":"WebSite","@id":"https://www.soulven.com/#website","url":"https://www.soulven.com/","name":"Soulven","description":"Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial offers AI development, software, VR/AR, serious games and gamification for companies, as complete projects or consulting. Soulven Games creates story-driven games such as My Dear Emma.","inLanguage":"en","publisher":{"@id":"https://www.soulven.com/#organization"}}]}</script>
 </head>
 <body class="gateway-body" data-theme="industrial" data-page="home" data-root="" data-lang-root="">
@@ -80,7 +99,7 @@
 </header>
 <main id="main" class="gateway">
 <h1 class="sr-only">Soulven: choose between Soulven Industrial and Soulven Games</h1>
-<a class="door door--industrial" href="industrial/">
+<a class="door door--industrial" data-set-branch="industrial" href="industrial/">
 <div class="door__content">
 <div aria-hidden="true" class="door__figure"><canvas data-color="#0b6b60" data-wireframe="gears" data-interactive="false"></canvas></div>
 <h2 class="door__title">Software and real-time 3D for industry</h2>
@@ -88,7 +107,7 @@
 <span class="btn door__enter">Enter Industrial</span>
 </div>
 </a>
-<a class="door door--games" href="games/">
+<a class="door door--games" data-set-branch="games" href="games/">
 <span class="backdrop" aria-hidden="true" style="background-image: url('images/mydearemma_final_2.jpg')"></span>
 <canvas class="fireflies" aria-hidden="true" data-count="20"></canvas>
 <h2 class="door__title">Story-driven games with atmosphere</h2>

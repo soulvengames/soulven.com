@@ -204,6 +204,17 @@
     sections.forEach(function (el) { observer.observe(el); });
   }
 
+  /* Remembers the area the visitor chose (Industrial or Games), so that the start page
+     can lead straight there next time. Stored only when the visitor clicks one of the two
+     halves of the start page or the Industrial/Games switch. */
+  function initBranchMemory() {
+    $all('[data-set-branch]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        try { window.localStorage.setItem('soulven_branch', link.getAttribute('data-set-branch')); } catch (e) {}
+      });
+    });
+  }
+
   function initYear() {
     $all('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
     $all('[data-today]').forEach(function (el) { el.textContent = new Date().toISOString().slice(0, 10); });
@@ -535,6 +546,7 @@
     initConsent();
     initNav();
     initSubnav();
+    initBranchMemory();
     initYear();
     initMail();
     initTabs();

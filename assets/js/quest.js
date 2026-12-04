@@ -29,6 +29,8 @@
   var lang = (doc.documentElement.getAttribute('lang') || 'en').slice(0, 2);
 
   var GHOST = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8v11.2l2.9-2 2.6 2 2.5-2 2.5 2 2.6-2 2.9 2V10a8 8 0 0 0-8-8Zm-3 9.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
+  /* The official Soulven icon (images.questIcon in content/site.json); the drawn ghost is only a fallback. */
+  var ICON = UI.icon ? '<img src="' + String(UI.icon).replace(/"/g, '&quot;') + '" alt="" width="24" height="24" decoding="async">' : GHOST;
 
   /* ---- state --------------------------------------------------------------- */
   function read() {
@@ -59,7 +61,7 @@
     '<div class="quest__toast" role="status" aria-live="polite"></div>' +
     '<div class="quest__panel" id="quest-panel" hidden></div>' +
     '<button type="button" class="quest__pill" aria-expanded="false" aria-controls="quest-panel">' +
-      '<span class="quest__icon">' + GHOST + '</span><span class="quest__label"><span class="quest__name"></span><span class="quest__count"></span></span>' +
+      '<span class="quest__icon">' + ICON + '</span><span class="quest__label"><span class="quest__name"></span><span class="quest__count"></span></span>' +
     '</button>';
   var toast = root.querySelector('.quest__toast');
   var panel = root.querySelector('.quest__panel');
@@ -169,7 +171,7 @@
     btn.type = 'button';
     btn.className = 'hidden-ghost';
     btn.setAttribute('aria-label', UI.ghostLabel);
-    btn.innerHTML = GHOST;
+    btn.innerHTML = ICON;
     btn.addEventListener('click', function () { btn.classList.add('is-found'); complete('ghost'); window.setTimeout(function () { btn.remove(); }, 900); });
     host.appendChild(btn);
   }

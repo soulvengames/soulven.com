@@ -741,7 +741,9 @@ dialog.sheet::backdrop { background: rgba(7,16,22,0.72); }
 .quest__pill:hover { border-color: var(--teal); }
 .quest__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) var(--quest-progress, 0deg), rgba(255,255,255,0.16) 0); }
 .quest__icon svg { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--ink); color: var(--teal); }
-.quest__pill:not(.is-active) .quest__icon svg { animation: quest-float 5s ease-in-out infinite; }
+/* the official Soulven icon, set into a black disc inside the progress ring */
+.quest__icon img { width: 30px; height: 30px; padding: 3px; border-radius: 50%; background: #000; object-fit: contain; }
+.quest__pill:not(.is-active) .quest__icon > * { animation: quest-float 5s ease-in-out infinite; }
 .quest__count { color: var(--teal); font-variant-numeric: tabular-nums; }
 @keyframes quest-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px) rotate(-4deg); } }
 .quest__panel { width: min(350px, calc(100vw - 32px)); max-height: calc(100vh - 150px - var(--consent-h, 0px)); overflow-y: auto; padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: var(--ink-2); color: #e7eeec; font-size: 0.95rem; line-height: 1.45; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
@@ -769,6 +771,8 @@ dialog.sheet::backdrop { background: rgba(7,16,22,0.72); }
 .quest__confetti { position: fixed; inset: 0; z-index: 400; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 /* The hidden ghost of the last mission sits between the two lines at the very end of a page. */
 .hidden-ghost { order: 1; width: 36px; height: 36px; margin: -8px 0; padding: 6px; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,0.3); cursor: pointer; transition: color .2s ease, transform .5s ease, opacity .5s ease; }
+.hidden-ghost img { display: block; width: 24px; height: 24px; border-radius: 6px; opacity: 0.32; transition: opacity .2s ease; }
+.hidden-ghost:hover img, .hidden-ghost:focus-visible img, .hidden-ghost.is-found img { opacity: 1; }
 .hidden-ghost:hover, .hidden-ghost:focus-visible { color: var(--teal); transform: translateY(-3px); }
 .hidden-ghost.is-found { color: var(--amber); transform: translateY(-26px) scale(1.5); opacity: 0; }
 .site-footer__bottom > p:last-of-type, .gateway-foot .wrap > ul { order: 2; }

@@ -43,7 +43,7 @@ const PAGES = {
   notFound:   { path: '404.html', theme: 'games', robots: 'noindex', consentPrompt: false, absolutePaths: true, quietQuest: true },
 };
 /* Optional extras that can be switched off in content/site.json ("site.features"). */
-const FEATURES = { quest: true, ...(site.features ?? {}) };
+const FEATURES = { quest: true, rememberBranch: true, ...(site.features ?? {}) };
 const GERMAN_TIME_ZONES = ['Europe/Berlin', 'Europe/Busingen', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz'];
 
 /* --------------------------------------------------------------------------
@@ -246,6 +246,7 @@ class Page {
     const t = (v) => this.text(v);
     const q = shared.quest;
     const quest = !FEATURES.quest || !q ? undefined : {
+      icon: images.questIcon ? this.root + images.questIcon.file : undefined,
       name: t(q.name), invitation: t(q.invitation.text), start: t(q.invitation.start), dismiss: t(q.invitation.dismiss),
       show: t(q.panel.show), hide: t(q.panel.hide), progress: t(q.panel.progress), levelLabel: t(q.panel.levelLabel),
       levels: q.panel.levels.map(t), missionComplete: t(q.panel.missionComplete), restart: t(q.panel.restart), end: t(q.panel.end),
@@ -368,11 +369,11 @@ ${structured}</head>
     const h = shared.header;
     let items = shared.navigation.site.items.map((i) => `<li>${this.navLink(i)}</li>\n`).join('');
     items += `<li class="nav-lang">${this.languageSwitch()}</li>\n`;
-    const cur = (b) => (this.cfg.branch === b ? ' aria-current="true"' : '');
+    const cur = (b) => (this.cfg.branch === b ? ' aria-current="true"' : '') + (FEATURES.rememberBranch ? ` data-set-branch="${b}"` : '');
     return `<a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
 <header class="site-header">
 <div class="wrap site-header__bar">
-<a class="site-logo" href="${this.href('page:home')}" aria-label="${this.plain(h.logoLabel)}">${this.logo()}</a>
+<a class="site-logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
 <div class="branch-switch" role="group" aria-label="${this.plain(h.branchSwitchLabel)}">
 <a href="${this.href('page:industrial')}"${cur('industrial')}>${esc(this.text(h.branches.industrial))}</a><a href="${this.href('page:games')}"${cur('games')}>${esc(this.text(h.branches.games))}</a>
 </div>
@@ -384,6 +385,16 @@ ${items}</ul>
 </div>
 </header>
 ${this.subnav()}`;
+  }
+
+  /** Inside Industrial or Games the logo leads to that area's main page, elsewhere to the start page. */
+  logoTarget() {
+    return this.cfg.branch ? `page:${this.cfg.branch}` : 'page:home';
+  }
+
+  logoLabel() {
+    const h = shared.header;
+    return this.plain(this.cfg.branch ? h.logoLabelInBranch[this.cfg.branch] : h.logoLabel);
   }
 
   subnav() {
@@ -417,7 +428,7 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
     return `<footer class="site-footer">
 <div class="wrap site-footer__grid">
 <div>
-<a class="site-footer__logo" href="${this.href('page:home')}" aria-label="${this.plain(shared.header.logoLabel)}">${this.logo()}</a>
+<a class="site-footer__logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
 <address>${this.inline(f.address)}</address>
 </div>
 ${f.columns.map(column).join('\n')}
@@ -481,7 +492,9 @@ ${this.legalLinks()}
   gateway(body) {
     const nav = shared.navigation.home;
     const f = shared.footer;
-    return this.head(LEGACY_ANCHORS)
+    const remembered = FEATURES.rememberBranch ? branchRedirect(this) : '';
+    if (FEATURES.rememberBranch) body = body.replace(/<a class="door door--(industrial|games)"/g, '<a class="door door--$1" data-set-branch="$1"');
+    return this.head(LEGACY_ANCHORS + remembered)
       + `<body class="gateway-body"${this.bodyAttributes()}>
 <a class="skip-link" href="#main">${esc(this.text(shared.skipLink))}</a>
 <header class="gateway-top">
@@ -528,21 +541,46 @@ const CONSENT_DEFAULT = `<script>
 /* German visitors are forwarded from an English page to its German counterpart.
    Decision order: stored choice (set only by clicking EN/DE) > browser language > time zone.
    Everything runs in the browser; no location service and no network request is involved. */
-function languageDetection(germanUrl) {
-  return `<script>
-  (function () {
-    try {
-      var stored = null;
+/* Sets the variable "german": the visitor chose German, or has not chosen and uses a German browser or time zone. */
+const GERMAN_CHECK = `var stored = null;
       try { stored = window.localStorage.getItem('soulven_lang'); } catch (e) {}
-      if (stored === 'en') return;
       var german = stored === 'de';
       if (!stored) {
         var lang = (navigator.language || '').toLowerCase();
         var zone = '';
         try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
         german = lang.indexOf('de') === 0 || ${JSON.stringify(GERMAN_TIME_ZONES).replace(/"/g, "'")}.indexOf(zone) !== -1;
-      }
+      }`;
+
+function languageDetection(germanUrl) {
+  return `<script>
+  (function () {
+    try {
+      ${GERMAN_CHECK}
       if (german) window.location.replace('${germanUrl}' + window.location.search + window.location.hash);
+    } catch (e) {}
+  })();
+</script>
+`;
+}
+
+/* Start page only. Visitors who have already chosen Industrial or Games (by clicking one of the
+   two halves, or the Industrial/Games switch in the header) are taken straight to that area.
+   The choice is kept in localStorage under "soulven_branch". Opening the start page with
+   "?choose" (soulven.com/?choose) always shows the choice again. */
+function branchRedirect(page) {
+  const english = page.lang === site.defaultLanguage;
+  const target = (b) => page.href(`page:${b}`);
+  const prefix = english ? `(german ? '${page.otherLangUrl}' : '') + ` : '';
+  return `<script>
+  (function () {
+    try {
+      if (/[?&]choose(=|&|$)/.test(window.location.search)) return;
+      var branch = window.localStorage.getItem('soulven_branch');
+      var targets = { industrial: '${target('industrial')}', games: '${target('games')}' };
+      if (!targets.hasOwnProperty(branch)) return;
+      ${english ? GERMAN_CHECK : ''}
+      window.location.replace(${prefix}targets[branch]);
     } catch (e) {}
   })();
 </script>

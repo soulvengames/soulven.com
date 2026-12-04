@@ -44,6 +44,13 @@ Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die
 `shared.quest`. Der Fortschritt wird erst nach Klick auf „Quest starten“ gespeichert, nur im Browser-Tab
 (`sessionStorage`, Schlüssel `soulven_quest`), und nicht an einen Server gesendet.
 
+`site.features.rememberBranch` merkt sich, ob ein Besucher Industrial oder Games gewählt hat, und leitet ihn
+beim nächsten Aufruf von soulven.com direkt dorthin, statt die Startseite mit der Auswahl noch einmal zu zeigen.
+Gespeichert wird nur beim Klick auf eine der beiden Hälften der Startseite oder auf den Umschalter
+Industrial/Games, und zwar im Browser des Besuchers (`localStorage`, Schlüssel `soulven_branch`, Wert
+`industrial` oder `games`). Mit `soulven.com/?choose` erscheint die Auswahl trotzdem. Mit `false` ist die
+Funktion aus.
+
 ## Texte und Sprachen
 
 Ein Text ist entweder ein Paar
