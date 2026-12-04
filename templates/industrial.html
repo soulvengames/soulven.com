@@ -1,0 +1,109 @@
+<section class="ind-hero">
+<div class="wrap ind-hero__grid">
+<div>
+<h1>{{t pages.industrial.hero.title}}</h1>
+<p class="lead">{{t pages.industrial.hero.lead}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:projectInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.industrial.hero.primaryButton}}</a>
+<a class="btn btn--outline" href="{{href #approach}}">{{t pages.industrial.hero.secondaryButton}}</a>
+</div>
+</div>
+<figure class="ind-hero__figure">
+<canvas aria-label="{{a pages.industrial.hero.modelDescription}}" data-color="#0b6b60" data-wireframe="" role="img" tabindex="0"></canvas>
+<figcaption>{{t pages.industrial.hero.modelCaption}}</figcaption>
+</figure>
+</div>
+<div class="facts-wrap">
+<dl class="wrap facts">
+{{#each pages.industrial.facts}}<div><dt>{{t .label}}</dt><dd>{{t .value}}</dd></div>{{/each}}
+</dl>
+</div>
+</section>
+<section class="sec" id="services">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.industrial.services.title}}</h2>
+<p>{{t pages.industrial.services.intro}}</p>
+</div>
+<ul class="spec-list">
+{{#each pages.industrial.services.items}}<li>
+<h3>{{t .title}}</h3>
+<div>
+<p>{{t .text}}</p>
+<p class="tech">{{t .details}}</p>
+</div>
+</li>{{/each}}
+</ul>
+</div>
+</section>
+<section class="sec sec--tint" id="approach">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.industrial.approach.title}}</h2>
+<p>{{t pages.industrial.approach.intro}}</p>
+</div>
+<div>
+<div class="twocol">
+{{#each pages.industrial.approach.principles}}<div>
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+</div>{{/each}}
+</div>
+</div>
+</div>
+</section>
+<section class="sec sec--ink" id="trust">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.industrial.aiAndDataProtection.title}}</h2>
+<p>{{t pages.industrial.aiAndDataProtection.intro}}</p>
+</div>
+<div>
+<ul class="rules">
+{{#each pages.industrial.aiAndDataProtection.rules}}<li><h3>{{t .title}}</h3><p>{{t .text}}</p></li>{{/each}}
+</ul>
+<div class="note">
+<p>{{t pages.industrial.aiAndDataProtection.legalNote}}</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" id="process">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.industrial.process.title}}</h2>
+<p>{{t pages.industrial.process.intro}}</p>
+</div>
+<ol class="steps">
+{{#each pages.industrial.process.steps}}<li><div><h3>{{t .title}}</h3><p>{{t .text}}</p></div></li>{{/each}}
+</ol>
+</div>
+</section>
+<section class="sec sec--tint" id="faq">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.industrial.faq.title}}</h2>
+</div>
+<div class="faq">
+{{#each pages.industrial.faq.questions}}<details><summary>{{t .question}}</summary><p>{{t .answer}}</p></details>{{/each}}
+</div>
+</div>
+</section>
+<section class="sec" id="contact">
+<div class="wrap">
+<div class="contact-band">
+<div>
+<h2>{{t pages.industrial.contact.title}}</h2>
+<p>{{t pages.industrial.contact.text}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:projectInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.industrial.contact.button}}</a>
+</div>
+</div>
+<dl>
+<dt>{{t pages.industrial.contact.emailLabel}}</dt><dd>{{email}}</dd>
+<dt>{{t pages.industrial.contact.officeLabel}}</dt><dd>{{t pages.industrial.contact.officeAddress}}</dd>
+<dt>{{t pages.industrial.contact.otherTopicsLabel}}</dt><dd><a href="{{href page:company#contact}}">{{t pages.industrial.contact.otherTopicsLink}}</a></dd>
+</dl>
+</div>
+</div>
+</section>

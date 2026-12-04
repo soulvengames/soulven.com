@@ -1,0 +1,95 @@
+<section class="page-hero">
+<div class="wrap">
+<h1>{{t pages.company.hero.title}}</h1>
+<p class="lead">{{t pages.company.hero.lead}}</p>
+</div>
+</section>
+<section class="sec" id="about">
+<div class="wrap split">
+<div>
+<h2>{{t pages.company.about.title}}</h2>
+{{#each pages.company.about.paragraphs}}<p>{{t .}}</p>{{/each}}
+</div>
+<figure>
+{{image frankfurtSkyline | loading="lazy"}}
+<figcaption>{{t pages.company.about.quote}}</figcaption>
+</figure>
+</div>
+</section>
+<section class="sec" id="values">
+<div class="wrap">
+<div class="sec__head"><h2>{{t pages.company.values.title}}</h2></div>
+<div class="pillars">
+{{#each pages.company.values.items}}<div><h3>{{t .name}}</h3><p>{{t .text}}</p></div>{{/each}}
+</div>
+</div>
+</section>
+<section class="sec sec--tint" id="branches">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t pages.company.branches.title}}</h2>
+<p>{{t pages.company.branches.intro}}</p>
+</div>
+<div class="branch-cards">
+<a class="branch-card branch-card--industrial" href="{{href page:industrial}}">
+<h3>{{t pages.company.branches.industrial.name}}</h3>
+<p>{{t pages.company.branches.industrial.text}}</p>
+<span class="btn">{{t pages.company.branches.industrial.button}}</span>
+</a>
+<a class="branch-card branch-card--games" href="{{href page:games}}">
+<h3>{{t pages.company.branches.games.name}}</h3>
+<p>{{t pages.company.branches.games.text}}</p>
+<span class="btn">{{t pages.company.branches.games.button}}</span>
+</a>
+</div>
+<div class="trio">
+{{#each pages.company.branches.areas}}<div><span class="trio__label">{{t .label}}</span><strong>{{t .text}}</strong></div>{{/each}}
+</div>
+</div>
+</section>
+<section class="sec" id="responsible-ai">
+<div class="wrap rail">
+<div class="rail__title">
+<h2>{{t pages.company.responsibleAi.title}}</h2>
+</div>
+<div>
+<p>{{t pages.company.responsibleAi.text}}</p>
+<p><a href="{{href page:industrial#trust}}">{{t pages.company.responsibleAi.linkLabel}}</a></p>
+</div>
+</div>
+</section>
+<section class="sec" id="contact">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t shared.contactPanels.title}}</h2>
+<p>{{t shared.contactPanels.intro}}</p>
+</div>
+<div class="panels"><article class="panel">
+<div aria-hidden="true" class="panel__icon"><i class="fa fa-handshake-o"></i></div>
+<h3>{{t shared.contactPanels.business.title}}</h3>
+<p>{{t shared.contactPanels.business.text}}</p>
+<ul>
+{{#each shared.contactPanels.business.topics}}<li>{{t .}}</li>{{/each}}
+</ul>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:businessInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t shared.contactPanels.business.inquiryButton}}</a>
+</div>
+</article><article class="panel">
+<div aria-hidden="true" class="panel__icon"><i class="fa fa-newspaper-o"></i></div>
+<h3>{{t shared.contactPanels.press.title}}</h3>
+<p>{{t shared.contactPanels.press.text}}</p>
+<ul>
+{{#each shared.contactPanels.press.topics}}<li>{{t .}}</li>{{/each}}
+</ul>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:pressInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t shared.contactPanels.press.inquiryButton}}</a>
+<a class="btn btn--outline" href="{{href link:pressKitMyDearEmma}}" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa fa-download"></i> {{t shared.contactPanels.press.pressKitButton}}</a>
+</div>
+</article></div>
+<div class="trio">
+<div><span class="trio__label">{{t pages.company.contact.details.companyLabel}}</span><strong>{{t pages.company.contact.details.companyName}}</strong><p>{{t pages.company.contact.details.companyAddress}}</p></div>
+<div><span class="trio__label">{{t pages.company.contact.details.emailLabel}}</span><strong>{{email}}</strong><p>{{t pages.company.contact.details.projectInquiryHint}}</p></div>
+<div><span class="trio__label">{{t pages.company.contact.details.legalLabel}}</span><strong><a href="{{href page:imprint}}">{{t pages.company.contact.details.imprintLink}}</a></strong><p>{{t pages.company.contact.details.legalText}}</p></div>
+</div>
+</div>
+</section>

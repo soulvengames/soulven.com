@@ -1,0 +1,41 @@
+<section class="sec">
+<div class="wrap creator-hero">
+<div>
+<p class="creator-card__label">{{t pages.join.hero.label}}</p>
+<h1>{{t pages.join.hero.title}}</h1>
+<p class="lead">{{t pages.join.hero.lead}}</p>
+<ul aria-label="{{a pages.join.hero.tagsLabel}}" class="tags">{{#each pages.join.hero.tags}}<li>{{t .}}</li>{{/each}}</ul>
+</div>
+<div class="creator-card">
+<span class="creator-card__label">{{t pages.join.quickActions.label}}</span>
+<h2>{{t pages.join.quickActions.title}}</h2>
+<p>{{t pages.join.quickActions.text}}</p>
+<div class="cta-stack">
+<a class="btn btn--discord" href="{{href link:discordInvite}}" rel="noopener" target="_blank" title="{{a pages.join.quickActions.discordButtonTitle}}">{{image discordIcon}} {{t pages.join.quickActions.discordButton}}</a>
+<a class="btn btn--steam" data-steam-utm="" href="{{href link:steam.myDearEmmaJoinPage}}" rel="noopener" target="_blank" title="{{a pages.join.quickActions.steamButtonTitle}}">{{image steamIcon}} {{t pages.join.quickActions.steamButton}}</a>
+</div>
+<p class="small muted">{{t pages.join.quickActions.note}}</p>
+</div>
+</div>
+</section>
+<section aria-label="{{a pages.join.reasons.label}}" class="sec">
+<div class="wrap join-cards">
+<article><i aria-hidden="true" class="fa fa-comments"></i><h2 class="h3">{{t pages.join.reasons.community.title}}</h2><p>{{t pages.join.reasons.community.text}}</p></article>
+<article><i aria-hidden="true" class="fa fa-steam"></i><h2 class="h3">{{t pages.join.reasons.wishlist.title}}</h2><p>{{t pages.join.reasons.wishlist.text}}</p></article>
+<article><i aria-hidden="true" class="fa fa-heart"></i><h2 class="h3">{{t pages.join.reasons.support.title}}</h2><p>{{t pages.join.reasons.support.text}}</p></article>
+</div>
+</section>
+<section aria-labelledby="join-contact-title" class="sec">
+<div class="wrap">
+<div class="community">
+<div>
+<h2 id="join-contact-title">{{t pages.join.contact.title}}</h2>
+<p class="muted">{{t pages.join.contact.text}}</p>
+</div>
+<div>
+<p><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.join.contact.email}}</p>
+<p><i aria-hidden="true" class="fa fa-map-marker"></i> {{t pages.join.contact.address}}</p>
+</div>
+</div>
+</div>
+</section>

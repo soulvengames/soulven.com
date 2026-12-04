@@ -1,0 +1,3134 @@
+{
+  "_about": [
+    "All texts, images and links of soulven.com live in this file. The HTML pages are generated from it.",
+    "",
+    "HOW TO CHANGE SOMETHING",
+    "1. Edit this file (content/site.json).",
+    "2. Run:  node build.mjs",
+    "3. Review the regenerated pages and commit them together with this file.",
+    "",
+    "LANGUAGES",
+    "Every text is either a pair  { \"en\": \"English text\", \"de\": \"Deutscher Text\" }",
+    "or, when it is the same in both languages (names, numbers), a plain string.",
+    "English pages are written to the site root, German pages to /de/.",
+    "",
+    "FORMATTING INSIDE TEXTS",
+    "**bold**                       bold text",
+    "==highlight==                  highlighted (red) text",
+    "[link text](page:privacy)      link to one of our own pages, see \"pages\" (optionally page:industrial#contact)",
+    "[link text](link:steam.absinth) link to an external address, see \"links\"",
+    "[link text](mail:pressInquiry)  e-mail link with a prepared template, see \"mail\"",
+    "{email}                        our e-mail address (protected against harvesting)",
+    "{email:reveal}                 a 'Show email' button",
+    "{call:deadline}                a date of the current application call, filled in automatically",
+    "{today}                        today's date",
+    "A text given as a list of lines  [\"line 1\", \"line 2\"]  is shown with line breaks.",
+    "",
+    "SECTIONS OF THIS FILE",
+    "site    basic facts: name, web address, e-mail, languages",
+    "links   every external hyperlink (Steam, YouTube, Discord, forms, press kit ...)",
+    "images  every picture: file, size and its description (alt text) in both languages",
+    "mail    prepared e-mail templates (subject and body) used by the contact buttons",
+    "shared  texts used on several pages: navigation, footer, cookie banner, contact panels",
+    "pages   the content of each page, in the order it appears on the page"
+  ],
+  "site": {
+    "name": "Soulven",
+    "company": "Soulven GmbH",
+    "baseUrl": "https://www.soulven.com/",
+    "email": "hello@soulven.com",
+    "defaultLanguage": "en",
+    "languages": {
+      "en": {
+        "label": "EN",
+        "name": "English",
+        "folder": ""
+      },
+      "de": {
+        "label": "DE",
+        "name": "Deutsch",
+        "folder": "de/"
+      }
+    }
+  },
+  "links": {
+    "discordInvite": "https://discord.gg/ZmhCk9Wppu",
+    "social": {
+      "youtube": "https://www.youtube.com/@soulvengames",
+      "instagram": "https://www.instagram.com/soulvengames/",
+      "tiktok": "https://www.tiktok.com/@soulvengames",
+      "bluesky": "https://bsky.app/profile/soulvengames.bsky.social",
+      "x": "https://x.com/devsoul6"
+    },
+    "steam": {
+      "myDearEmma": "https://store.steampowered.com/app/2577080/My_Dear_Emma/?utm_source=website&utm_medium=button&utm_campaign=mde_homepage",
+      "myDearEmmaPrologue": "https://store.steampowered.com/app/4345540/My_Dear_Emma_Prologue/?utm_source=website&utm_medium=button&utm_campaign=mde_homepage",
+      "myDearEmmaJoinPage": "https://store.steampowered.com/app/2577080/My_Dear_Emma/",
+      "persevera": "https://store.steampowered.com/app/2567070/PERSEVERA/?utm_source=website&utm_medium=button&utm_campaign=persevera_homepage",
+      "absinth": "https://store.steampowered.com/app/884990/Absinth/?utm_source=website&utm_medium=button&utm_campaign=absinth_homepage"
+    },
+    "videos": {
+      "myDearEmmaTeaser": "https://www.youtube.com/watch?v=XF2VSHSdlLg",
+      "perseveraTrailer": "https://www.youtube.com/watch?v=XJE9QAUwcos",
+      "absinthTrailer": "https://youtu.be/GZZ6ZJlxIYA"
+    },
+    "pressKitMyDearEmma": "https://soulven-my.sharepoint.com/:u:/p/e_zengin/IQBgsyT3AAI0Sr7WU7GXsNZGAX0iXHoB9ybTkNDRzNCslAY?e=tOf8rx",
+    "creatorProgram": {
+      "applicationForm": "https://forms.cloud.microsoft/e/EW1ba9HzUA",
+      "shareUrl": "https://www.soulven.com/creators"
+    },
+    "legalReferences": {
+      "mee6Terms": "https://mee6.xyz/terms.pdf",
+      "mee6Privacy": "https://mee6.xyz/privacy",
+      "discordPrivacy": "https://discord.com/privacy",
+      "hessenDataProtectionAuthority": "https://datenschutz.hessen.de"
+    }
+  },
+  "images": {
+    "logo": {
+      "file": "images/soulven-logo.png",
+      "width": 200,
+      "height": 51,
+      "alt": "Soulven"
+    },
+    "favicon": {
+      "file": "images/favicon/favicon.ico"
+    },
+    "appleTouchIcon": {
+      "file": "images/favicon/apple-touch-icon-180x180.png"
+    },
+    "socialPreview": {
+      "file": "images/official-soulven-banner.jpg",
+      "note": "Shown when a page is shared on social media or in messengers."
+    },
+    "gamesBackdrop": {
+      "file": "images/mydearemma_final_2.jpg",
+      "note": "Background of the Games entrance and the Games hero."
+    },
+    "heroSlideForest": {
+      "file": "images/mydearemma-800x690.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": {
+        "en": "My Dear Emma: a sunlit forest clearing with a small pond",
+        "de": "My Dear Emma: eine sonnige Waldlichtung mit kleinem Teich"
+      }
+    },
+    "heroSlideBeach": {
+      "file": "images/mydear-emma_800x690_v3.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": { "en": "My Dear Emma: a quiet beach scene", "de": "My Dear Emma: eine ruhige Strandszene" }
+    },
+    "heroSlideNotebook": {
+      "file": "images/mydear-emma_800x690_v2.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": {
+        "en": "My Dear Emma: an illustrated notebook page about the lotus flower",
+        "de": "My Dear Emma: eine illustrierte Notizbuchseite über die Lotosblume"
+      }
+    },
+    "myDearEmmaKeyArt": {
+      "file": "images/mydearemma_1920x1920_warm.jpg",
+      "width": 1673,
+      "height": 1920,
+      "alt": {
+        "en": "My Dear Emma key art: two sparrows on a branch in front of a half-timbered house",
+        "de": "Key-Art zu My Dear Emma: zwei Spatzen auf einem Ast vor einem Fachwerkhaus"
+      }
+    },
+    "myDearEmmaIcon": {
+      "file": "images/MyDearEmma_Logo.jpg",
+      "width": 196,
+      "height": 221,
+      "alt": ""
+    },
+    "perseveraScene": {
+      "file": "images/persevera-game-conceptart.jpg",
+      "width": 800,
+      "height": 690,
+      "alt": {
+        "en": "PERSEVERA: a dark corridor with the word Persevera written across the walls",
+        "de": "PERSEVERA: ein dunkler Korridor, dessen Wände mit dem Wort Persevera beschrieben sind"
+      }
+    },
+    "absinthScene": {
+      "file": "images/absinth-gameplay.jpg",
+      "width": 1920,
+      "height": 945,
+      "alt": {
+        "en": "ABSINTH: a dimly lit room seen through a camcorder overlay",
+        "de": "ABSINTH: ein schwach beleuchteter Raum, gesehen durch die Anzeige eines Camcorders"
+      }
+    },
+    "absinthIcon": {
+      "file": "images/absinth-gameicon.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": ""
+    },
+    "frankfurtSkyline": {
+      "file": "images/official-soulven-banner.jpg",
+      "width": 600,
+      "height": 400,
+      "alt": { "en": "Skyline of Frankfurt am Main", "de": "Skyline von Frankfurt am Main" }
+    },
+    "anniversaryStickerSmall": {
+      "file": "images/soulven-3rd-anniversary-sticker.jpg",
+      "width": 1638,
+      "height": 1465,
+      "alt": { "en": "Soulven 3rd Anniversary Edition sticker", "de": "Sticker der Soulven 3rd Anniversary Edition" }
+    },
+    "anniversaryStickerLarge": {
+      "file": "images/soulven-3rd-anniversary-sticker.jpg",
+      "width": 1638,
+      "height": 1465,
+      "alt": {
+        "en": "Soulven 3rd Anniversary Edition sticker with ghost and red hearts",
+        "de": "Sticker der Soulven 3rd Anniversary Edition mit Geist und roten Herzen"
+      }
+    },
+    "discordIcon": {
+      "file": "images/favicon/favicon_discord.png",
+      "width": 20,
+      "height": 20,
+      "alt": ""
+    },
+    "steamIcon": {
+      "file": "images/favicon/favicon_steam.ico",
+      "width": 20,
+      "height": 20,
+      "alt": ""
+    }
+  },
+  "mail": {
+    "address": "hello@soulven.com",
+    "templates": {
+      "projectInquiry": {
+        "subject": { "en": "Project inquiry for Soulven Industrial", "de": "Projektanfrage an Soulven Industrial" },
+        "body": {
+          "en": [
+            "Type of request: [Software Development] / [Real-Time 3D] / [Simulation or Training] / [Project Leadership] / [Other]",
+            "",
+            "Company (legal name): [YOUR COMPANY]",
+            "Location: [CITY], [COUNTRY]",
+            "",
+            "What would you like to build or improve?",
+            "[SHORT DESCRIPTION]",
+            "",
+            "Desired start and timeline: [TIMELINE]",
+            "",
+            "Preferred language: [German] / [English]",
+            "",
+            "Note: Please do not include confidential information or personal data of third parties in this first message."
+          ],
+          "de": [
+            "Art der Anfrage: [Softwareentwicklung] / [Echtzeit-3D] / [Simulation oder Training] / [Projektleitung] / [Sonstiges]",
+            "",
+            "Unternehmen (rechtlicher Name): [IHR UNTERNEHMEN]",
+            "Standort: [STADT], [LAND]",
+            "",
+            "Was möchten Sie entwickeln oder verbessern?",
+            "[KURZE BESCHREIBUNG]",
+            "",
+            "Gewünschter Start und Zeitrahmen: [ZEITRAHMEN]",
+            "",
+            "Bevorzugte Sprache: [Deutsch] / [Englisch]",
+            "",
+            "Hinweis: Bitte senden Sie in dieser ersten Nachricht keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
+          ]
+        }
+      },
+      "pressInquiry": {
+        "subject": { "en": "Press information needed from Soulven", "de": "Presseinformationen von Soulven benötigt" },
+        "body": {
+          "en": [
+            "Type of Press Request: I need a PressKit for a project / I need general information / I need both / Other",
+            "",
+            "For which of our projects would you like to get information? Absinth / PERSEVERA / My Dear Emma / Other",
+            "",
+            "Do you also need a general introduction to Soulven Games? Yes/No",
+            "",
+            "Do you also need logos and banners from us? Yes/No",
+            "",
+            "In which format (file and resolution) do you prefer to receive logos and banners?",
+            "",
+            "Your Legal Name: [YOUR COMPANY]",
+            "",
+            "Your Address and Location: [ADDRESS], [CITY]",
+            "",
+            "What is your reason for requesting press content? Where will it be published?",
+            "",
+            "Your Answer:"
+          ],
+          "de": [
+            "Art der Presseanfrage: Ich benötige ein Pressekit zu einem Projekt / Ich benötige allgemeine Informationen / Ich benötige beides / Sonstiges",
+            "",
+            "Zu welchem unserer Projekte möchten Sie Informationen erhalten? Absinth / PERSEVERA / My Dear Emma / Sonstiges",
+            "",
+            "Benötigen Sie auch eine allgemeine Vorstellung von Soulven Games? Ja/Nein",
+            "",
+            "Benötigen Sie auch Logos und Banner von uns? Ja/Nein",
+            "",
+            "In welchem Format (Datei und Auflösung) möchten Sie Logos und Banner erhalten?",
+            "",
+            "Ihr rechtlicher Name: [IHR UNTERNEHMEN]",
+            "",
+            "Ihre Adresse und Ihr Standort: [ADRESSE], [STADT]",
+            "",
+            "Aus welchem Grund fragen Sie Pressematerial an? Wo wird es veröffentlicht?",
+            "",
+            "Ihre Antwort:"
+          ]
+        }
+      },
+      "businessInquiry": {
+        "subject": { "en": "Business & partner inquiry for Soulven", "de": "Geschäfts- und Partneranfrage an Soulven" },
+        "body": {
+          "en": [
+            "Type of business request: [Investment] / [Publishing] / [Co-production] / [Software Development] / [Real-Time 3D] / [Other]",
+            "",
+            "Are you interested in one of our projects? [Yes]/[No]",
+            "Which project if yes: [PROJECT NAME]",
+            "",
+            "Your legal name: [YOUR COMPANY]",
+            "",
+            "Your address and location: [ADDRESS], [CITY]",
+            "",
+            "What are your expectations for connecting with us? How do you imagine collaborating with us?",
+            "",
+            "Your Answer: [ANSWER]"
+          ],
+          "de": [
+            "Art der Geschäftsanfrage: [Investment] / [Publishing] / [Koproduktion] / [Softwareentwicklung] / [Echtzeit-3D] / [Sonstiges]",
+            "",
+            "Interessieren Sie sich für eines unserer Projekte? [Ja]/[Nein]",
+            "Falls ja, welches Projekt: [PROJEKTNAME]",
+            "",
+            "Ihr rechtlicher Name: [IHR UNTERNEHMEN]",
+            "",
+            "Ihre Adresse und Ihr Standort: [ADRESSE], [STADT]",
+            "",
+            "Was erwarten Sie von einem Kontakt mit uns? Wie stellen Sie sich die Zusammenarbeit vor?",
+            "",
+            "Ihre Antwort: [ANTWORT]"
+          ]
+        }
+      },
+      "generalContact": {
+        "subject": { "en": "Contact Soulven", "de": "Kontakt zu Soulven" }
+      },
+      "applicationDeveloper": {
+        "subject": "WEBFORM:DEVELOPER"
+      },
+      "applicationMandatoryInternship": {
+        "subject": "WEBFORM:MANDATORY-INTERNSHIP"
+      },
+      "applicationVoluntaryInternship": {
+        "subject": "WEBFORM:VOLUNTARY-INTERNSHIP"
+      }
+    }
+  },
+  "shared": {
+    "skipLink": { "en": "Skip to content", "de": "Zum Inhalt springen" },
+    "languageSwitch": {
+      "label": "Language / Sprache"
+    },
+    "header": {
+      "logoLabel": {
+        "en": "Soulven start page: choose Industrial or Games",
+        "de": "Soulven-Startseite: Industrial oder Games wählen"
+      },
+      "branchSwitchLabel": { "en": "Switch branch", "de": "Bereich wechseln" },
+      "branches": {
+        "industrial": "Industrial",
+        "games": "Games"
+      },
+      "menuButton": { "en": "Menu", "de": "Menü" },
+      "navigationLabel": { "en": "Main", "de": "Hauptnavigation" }
+    },
+    "navigation": {
+      "industrial": {
+        "items": [
+          {
+            "label": { "en": "Services", "de": "Leistungen" },
+            "to": "page:industrial#services"
+          },
+          {
+            "label": { "en": "Approach", "de": "Arbeitsweise" },
+            "to": "page:industrial#approach"
+          },
+          {
+            "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
+            "to": "page:industrial#trust"
+          },
+          {
+            "label": { "en": "Process", "de": "Ablauf" },
+            "to": "page:industrial#process"
+          },
+          {
+            "label": { "en": "Company", "de": "Unternehmen" },
+            "to": "page:company"
+          },
+          {
+            "label": { "en": "Careers", "de": "Karriere" },
+            "to": "page:careers"
+          }
+        ],
+        "button": {
+          "label": { "en": "Project inquiry", "de": "Projektanfrage" },
+          "to": "page:industrial#contact"
+        }
+      },
+      "games": {
+        "items": [
+          {
+            "label": { "en": "Featured", "de": "Aktuell" },
+            "to": "page:games#featured"
+          },
+          {
+            "label": { "en": "Games", "de": "Spiele" },
+            "to": "page:games#games"
+          },
+          {
+            "label": "Community",
+            "to": "page:games#community"
+          },
+          {
+            "label": { "en": "Creators", "de": "Creator" },
+            "to": "page:creators"
+          },
+          {
+            "label": { "en": "Press", "de": "Presse" },
+            "to": "page:games#press"
+          },
+          {
+            "label": { "en": "Careers", "de": "Karriere" },
+            "to": "page:careers"
+          }
+        ],
+        "button": {
+          "label": { "en": "Join Discord", "de": "Discord beitreten" },
+          "to": "link:discordInvite"
+        }
+      },
+      "company": {
+        "items": [
+          {
+            "label": { "en": "Company", "de": "Unternehmen" },
+            "to": "page:company"
+          },
+          {
+            "label": { "en": "Careers", "de": "Karriere" },
+            "to": "page:careers"
+          },
+          {
+            "label": { "en": "Contact", "de": "Kontakt" },
+            "to": "page:company#contact"
+          }
+        ]
+      },
+      "home": {
+        "label": { "en": "Company", "de": "Unternehmen" },
+        "items": [
+          {
+            "label": { "en": "Company", "de": "Unternehmen" },
+            "to": "page:company"
+          },
+          {
+            "label": { "en": "Careers", "de": "Karriere" },
+            "to": "page:careers"
+          },
+          {
+            "label": { "en": "Contact", "de": "Kontakt" },
+            "to": "page:company#contact"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "address": {
+        "en": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Germany"],
+        "de": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Deutschland"]
+      },
+      "columns": [
+        {
+          "title": { "en": "Branches", "de": "Bereiche" },
+          "links": [
+            {
+              "label": "Soulven Industrial",
+              "to": "page:industrial"
+            },
+            {
+              "label": "Soulven Games",
+              "to": "page:games"
+            },
+            {
+              "label": { "en": "Creator Program", "de": "Creator-Programm" },
+              "to": "page:creators"
+            },
+            {
+              "label": { "en": "Join the community", "de": "Community beitreten" },
+              "to": "page:join"
+            }
+          ]
+        },
+        {
+          "title": { "en": "Company", "de": "Unternehmen" },
+          "links": [
+            {
+              "label": { "en": "About Soulven", "de": "Über Soulven" },
+              "to": "page:company"
+            },
+            {
+              "label": { "en": "Careers and internships", "de": "Karriere und Praktika" },
+              "to": "page:careers"
+            },
+            {
+              "label": { "en": "Press and business contact", "de": "Presse- und Geschäftskontakt" },
+              "to": "page:company#contact"
+            }
+          ]
+        }
+      ],
+      "legal": {
+        "title": { "en": "Legal", "de": "Rechtliches" },
+        "links": [
+          {
+            "label": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
+            "to": "page:privacy"
+          },
+          {
+            "label": { "en": "Terms & Conditions", "de": "Nutzungsbedingungen" },
+            "to": "page:terms"
+          },
+          {
+            "label": { "en": "Imprint", "de": "Impressum" },
+            "to": "page:imprint"
+          },
+          {
+            "label": { "en": "Discord rules and privacy", "de": "Discord-Regeln und Datenschutz" },
+            "to": "page:discord"
+          }
+        ],
+        "cookieSettings": { "en": "Cookie settings", "de": "Cookie-Einstellungen" }
+      },
+      "copyright": "© Soulven GmbH",
+      "location": { "en": "Frankfurt am Main, Germany", "de": "Frankfurt am Main, Deutschland" },
+      "homeLocation": "Frankfurt am Main"
+    },
+    "social": {
+      "label": {
+        "en": "Soulven community, contact and social links",
+        "de": "Soulven-Community, Kontakt und Social-Media-Links"
+      },
+      "discordLabel": {
+        "en": "Join the official Soulven Discord server",
+        "de": "Dem offiziellen Soulven-Discord-Server beitreten"
+      },
+      "emailLabel": { "en": "Contact Soulven by email", "de": "Soulven per E-Mail kontaktieren" },
+      "followLabel": { "en": "Follow Soulven on", "de": "Soulven folgen auf" },
+      "networks": {
+        "youtube": {
+          "name": "YouTube",
+          "icon": "fa-youtube-play"
+        },
+        "instagram": {
+          "name": "Instagram",
+          "icon": "fa-instagram"
+        },
+        "tiktok": {
+          "name": "TikTok",
+          "icon": "fa-music"
+        },
+        "bluesky": {
+          "name": "Bluesky",
+          "icon": null
+        },
+        "x": {
+          "name": "X",
+          "icon": "fa-twitter"
+        }
+      }
+    },
+    "consentBanner": {
+      "label": { "en": "Cookie consent", "de": "Cookie-Einwilligung" },
+      "text": {
+        "en": "We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details:",
+        "de": "Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details:"
+      },
+      "privacyLink": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
+      "decline": { "en": "Decline", "de": "Ablehnen" },
+      "accept": { "en": "Accept", "de": "Akzeptieren" }
+    },
+    "emailButton": {
+      "show": { "en": "Show email", "de": "E-Mail anzeigen" },
+      "withoutJavaScript": "hello [at] soulven.com"
+    },
+    "contactPanels": {
+      "title": { "en": "Connect with Soulven", "de": "Kontakt zu Soulven" },
+      "intro": {
+        "en": "For press, media, publishers, investors and business partners. Choose the path that fits your request best and we will get back to you with the right information.",
+        "de": "Für Presse, Medien, Publisher, Investoren und Geschäftspartner. Wählen Sie den Weg, der am besten zu Ihrem Anliegen passt, und wir melden uns mit den passenden Informationen."
+      },
+      "press": {
+        "title": {
+          "en": "Press and media: need assets or background information?",
+          "de": "Presse und Medien: Material oder Hintergrundinformationen gesucht?"
+        },
+        "text": {
+          "en": "Contact us for general press information or download the dedicated My Dear Emma press kit for immediate access to project assets.",
+          "de": "Schreiben Sie uns für allgemeine Presseinformationen oder laden Sie das Pressekit zu My Dear Emma herunter, um sofort auf Projektmaterial zuzugreifen."
+        },
+        "topics": [
+          { "en": "Press kits and logos", "de": "Pressekits und Logos" },
+          { "en": "Screenshots, trailers and project facts", "de": "Screenshots, Trailer und Projektfakten" },
+          {
+            "en": "Background information for articles or features",
+            "de": "Hintergrundinformationen für Artikel oder Features"
+          }
+        ],
+        "inquiryButton": { "en": "General press inquiry", "de": "Allgemeine Presseanfrage" },
+        "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" }
+      },
+      "business": {
+        "title": {
+          "en": "Business and partners: want to build, publish or collaborate?",
+          "de": "Business und Partner: gemeinsam entwickeln, veröffentlichen oder kooperieren?"
+        },
+        "text": {
+          "en": "Contact us for publishing, investment, co-production, real-time 3D, software development or project leadership inquiries.",
+          "de": "Schreiben Sie uns zu Publishing, Investment, Koproduktion, Echtzeit-3D, Softwareentwicklung oder Projektleitung."
+        },
+        "topics": [
+          {
+            "en": "Publishing, investment and co-production",
+            "de": "Publishing, Investment und Koproduktion"
+          },
+          {
+            "en": "Game development and real-time 3D applications",
+            "de": "Spieleentwicklung und Echtzeit-3D-Anwendungen"
+          },
+          {
+            "en": "Full-stack software engineering and project leadership",
+            "de": "Full-Stack-Softwareentwicklung und Projektleitung"
+          }
+        ],
+        "inquiryButton": { "en": "Start business inquiry", "de": "Geschäftsanfrage starten" }
+      }
+    },
+    "careers": {
+      "applicationCallBox": {
+        "en": [
+          "**Current call:** {call:current-range}",
+          "**Deadline:** {call:deadline}, 23:59 Berlin time",
+          "**Review & response:** {call:review-month}",
+          "**Next call:** {call:next-range}"
+        ],
+        "de": [
+          "**Aktuelle Runde:** {call:current-range}",
+          "**Frist:** {call:deadline}, 23:59 Uhr Berliner Zeit",
+          "**Prüfung und Rückmeldung:** {call:review-month}",
+          "**Nächste Runde:** {call:next-range}"
+        ]
+      },
+      "callFallback": {
+        "_note": "Shown for a moment until the dates of the current application call are calculated.",
+        "current-label": { "en": "Current quarter", "de": "Aktuelles Quartal" },
+        "current-range": { "en": "Current quarter", "de": "Aktuelles Quartal" },
+        "deadline": { "en": "end of the quarter", "de": "Ende des Quartals" },
+        "review-month": { "en": "the following month", "de": "im Folgemonat" },
+        "next-label": { "en": "Next quarter", "de": "Nächstes Quartal" },
+        "next-range": { "en": "the following quarter", "de": "im Folgequartal" }
+      }
+    },
+    "dynamicTexts": {
+      "_note": "Texts the page script inserts while the page is open.",
+      "monthsShort": {
+        "en": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "de": [
+          "Jan.",
+          "Feb.",
+          "März",
+          "Apr.",
+          "Mai",
+          "Juni",
+          "Juli",
+          "Aug.",
+          "Sept.",
+          "Okt.",
+          "Nov.",
+          "Dez."
+        ]
+      },
+      "months": {
+        "en": [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ],
+        "de": [
+          "Januar",
+          "Februar",
+          "März",
+          "April",
+          "Mai",
+          "Juni",
+          "Juli",
+          "August",
+          "September",
+          "Oktober",
+          "November",
+          "Dezember"
+        ]
+      },
+      "dayOfMonthSuffix": { "en": "", "de": "." },
+      "releaseStatus": {
+        "released": { "en": "Release in 2027", "de": "Release 2027" },
+        "inDevelopment": { "en": "In Development", "de": "In Entwicklung" }
+      },
+      "linkCopied": { "en": "Link copied", "de": "Link kopiert" },
+      "creatorFormTitle": {
+        "en": "Soulven Creator Program Application Form",
+        "de": "Bewerbungsformular für das Soulven Creator-Programm"
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "meta": {
+        "title": {
+          "en": "Soulven – Industrial Software, Real-Time 3D and Games from Frankfurt",
+          "de": "Soulven – Industriesoftware, Echtzeit-3D und Games aus Frankfurt"
+        },
+        "description": {
+          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial builds business software, real-time 3D applications and simulations for companies. Soulven Games creates story-driven games such as My Dear Emma.",
+          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial entwickelt Business-Software, Echtzeit-3D-Anwendungen und Simulationen für Unternehmen. Soulven Games entwickelt erzählerische Spiele wie My Dear Emma."
+        }
+      },
+      "screenReaderTitle": {
+        "en": "Soulven: choose between Soulven Industrial and Soulven Games",
+        "de": "Soulven: Wählen Sie zwischen Soulven Industrial und Soulven Games"
+      },
+      "industrial": {
+        "name": "Soulven Industrial",
+        "title": { "en": "Software and real-time 3D for industry", "de": "Software und Echtzeit-3D für die Industrie" },
+        "text": {
+          "en": "For companies and project partners: business applications, 3D tools and simulations, built by a small senior team that uses AI-assisted engineering under clear data-protection rules.",
+          "de": "Für Unternehmen und Projektpartner: Geschäftsanwendungen, 3D-Werkzeuge und Simulationen, entwickelt von einem kleinen, erfahrenen Team, das KI-gestützt und nach klaren Datenschutzregeln arbeitet."
+        },
+        "topics": [
+          { "en": "Business software", "de": "Business-Software" },
+          { "en": "Real-time 3D", "de": "Echtzeit-3D" },
+          { "en": "Simulation and training", "de": "Simulation und Training" },
+          { "en": "AI-assisted engineering", "de": "KI-gestützte Entwicklung" }
+        ],
+        "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
+      },
+      "games": {
+        "name": "Soulven Games",
+        "title": { "en": "Story-driven games with atmosphere", "de": "Erzählerische Spiele mit Atmosphäre" },
+        "text": {
+          "en": "For players, creators, press and publishers: our own worlds for PC, including My Dear Emma, PERSEVERA and ABSINTH.",
+          "de": "Für Spielerinnen und Spieler, Creator, Presse und Publisher: unsere eigenen Welten für PC, darunter My Dear Emma, PERSEVERA und ABSINTH."
+        },
+        "topics": [
+          "My Dear Emma",
+          "Community",
+          { "en": "Creator Program", "de": "Creator-Programm" },
+          { "en": "Press kit", "de": "Pressekit" }
+        ],
+        "button": { "en": "Enter Games", "de": "Zu Games" }
+      },
+      "topicsLabel": { "en": "Topics", "de": "Themen" }
+    },
+    "industrial": {
+      "meta": {
+        "title": {
+          "en": "Soulven Industrial – Business Software, Real-Time 3D and Simulations",
+          "de": "Soulven Industrial – Business-Software, Echtzeit-3D und Simulationen"
+        },
+        "description": {
+          "en": "Soulven Industrial builds business applications, real-time 3D tools and simulation and training environments for companies. Senior team in Frankfurt am Main, AI-assisted engineering under clear data-protection rules.",
+          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, Echtzeit-3D-Werkzeuge sowie Simulations- und Trainingsumgebungen für Unternehmen. Erfahrenes Team in Frankfurt am Main, KI-gestützte Entwicklung nach klaren Datenschutzregeln."
+        }
+      },
+      "hero": {
+        "title": {
+          "en": "Software and real-time 3D that industrial teams can rely on.",
+          "de": "Software und Echtzeit-3D, auf die sich Industrieteams verlassen können."
+        },
+        "lead": {
+          "en": "Soulven Industrial builds business applications, interactive 3D tools and simulations for companies. A small senior team in Frankfurt am Main, using AI-assisted engineering to move faster, with a human responsible for every result.",
+          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, interaktive 3D-Werkzeuge und Simulationen für Unternehmen. Ein kleines, erfahrenes Team in Frankfurt am Main, das mit KI-gestützter Entwicklung schneller vorankommt. Für jedes Ergebnis bleibt ein Mensch verantwortlich."
+        },
+        "primaryButton": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
+        "secondaryButton": { "en": "See how we work", "de": "So arbeiten wir" },
+        "modelDescription": {
+          "en": "Rotating wireframe model of two meshing gears. Drag or use the arrow keys to turn it.",
+          "de": "Rotierendes Drahtgittermodell zweier ineinandergreifender Zahnräder. Zum Drehen ziehen oder die Pfeiltasten verwenden."
+        },
+        "modelCaption": {
+          "en": "Rendered live in your browser. Drag to rotate.",
+          "de": "Live in Ihrem Browser gerendert. Zum Drehen ziehen."
+        }
+      },
+      "facts": [
+        {
+          "label": { "en": "Location", "de": "Standort" },
+          "value": { "en": "Frankfurt am Main, Germany", "de": "Frankfurt am Main, Deutschland" }
+        },
+        {
+          "label": { "en": "Project languages", "de": "Projektsprachen" },
+          "value": { "en": "German and English", "de": "Deutsch und Englisch" }
+        },
+        {
+          "label": { "en": "Core stack", "de": "Kern-Stack" },
+          "value": {
+            "en": "TypeScript, React or Angular, C# / .NET, Unity, Unreal Engine",
+            "de": "TypeScript, React oder Angular, C# / .NET, Unity, Unreal Engine"
+          }
+        }
+      ],
+      "services": {
+        "title": { "en": "Services", "de": "Leistungen" },
+        "intro": {
+          "en": "Four areas we take responsibility for, alone or in combination.",
+          "de": "Vier Bereiche, für die wir Verantwortung übernehmen, einzeln oder kombiniert."
+        },
+        "items": [
+          {
+            "title": { "en": "Industrial and business software", "de": "Industrie- und Unternehmenssoftware" },
+            "text": {
+              "en": "Web applications, APIs and backend services for internal tools and customer-facing products. We write readable, testable code and document it so your own team can maintain it.",
+              "de": "Webanwendungen, APIs und Backend-Dienste für interne Werkzeuge und kundennahe Produkte. Wir schreiben lesbaren, testbaren Code und dokumentieren ihn so, dass Ihr eigenes Team ihn weiterpflegen kann."
+            },
+            "details": {
+              "en": "**Typical technologies:** React or Angular, TypeScript, C# / .NET, REST APIs, Git-based workflows",
+              "de": "**Typische Technologien:** React oder Angular, TypeScript, C# / .NET, REST-APIs, Git-basierte Workflows"
+            }
+          },
+          {
+            "title": { "en": "Real-time 3D applications", "de": "Echtzeit-3D-Anwendungen" },
+            "text": {
+              "en": "Interactive environments and applied visualization that make complex products, sites and processes understandable. Built with the engines we also use for our own games.",
+              "de": "Interaktive Umgebungen und angewandte Visualisierung, die komplexe Produkte, Standorte und Abläufe verständlich machen. Gebaut mit den Engines, die wir auch für unsere eigenen Spiele einsetzen."
+            },
+            "details": {
+              "en": "**Typical technologies:** Unity, Unreal Engine, C#, C++",
+              "de": "**Typische Technologien:** Unity, Unreal Engine, C#, C++"
+            }
+          },
+          {
+            "title": { "en": "Simulation and training environments", "de": "Simulations- und Trainingsumgebungen" },
+            "text": {
+              "en": "Scenarios in which people can explore, practise and make mistakes safely before they work on the real system. We combine technical accuracy with interaction design that people actually enjoy using.",
+              "de": "Szenarien, in denen Menschen erkunden, üben und gefahrlos Fehler machen können, bevor sie am echten System arbeiten. Wir verbinden technische Genauigkeit mit einer Interaktionsgestaltung, die man gern benutzt."
+            },
+            "details": {
+              "en": "**Typical technologies:** Unity, Unreal Engine, connected backend services where needed",
+              "de": "**Typische Technologien:** Unity, Unreal Engine, bei Bedarf angebundene Backend-Dienste"
+            }
+          },
+          {
+            "title": { "en": "Technical project leadership", "de": "Technische Projektleitung" },
+            "text": {
+              "en": "Architecture, planning and delivery coordination for projects that need a responsible technical lead, not only additional developers. We work with your stakeholders and report in plain language.",
+              "de": "Architektur, Planung und Koordination der Umsetzung für Projekte, die eine verantwortliche technische Leitung brauchen und nicht nur zusätzliche Entwicklungskapazität. Wir arbeiten mit Ihren Stakeholdern und berichten in verständlicher Sprache."
+            },
+            "details": {
+              "en": "**Typical tasks:** requirements, architecture decisions, code reviews, release planning",
+              "de": "**Typische Aufgaben:** Anforderungen, Architekturentscheidungen, Code-Reviews, Release-Planung"
+            }
+          }
+        ]
+      },
+      "approach": {
+        "title": { "en": "How we work", "de": "So arbeiten wir" },
+        "intro": {
+          "en": "Faster where it is safe. Careful where it matters.",
+          "de": "Schneller, wo es sicher ist. Sorgfältig, wo es darauf ankommt."
+        },
+        "principles": [
+          {
+            "title": { "en": "AI-assisted, engineer-owned", "de": "KI-gestützt, von Menschen verantwortet" },
+            "text": {
+              "en": "We use AI tools to draft code, tests, documentation and analyses. An engineer reviews every result and remains responsible for what goes into your codebase.",
+              "de": "Wir nutzen KI-Werkzeuge, um Code, Tests, Dokumentation und Analysen zu entwerfen. Ein Mitglied unseres Entwicklungsteams prüft jedes Ergebnis und bleibt verantwortlich für das, was in Ihre Codebasis gelangt."
+            }
+          },
+          {
+            "title": { "en": "A small senior team", "de": "Ein kleines, erfahrenes Team" },
+            "text": {
+              "en": "You work directly with the people who design and build your product. Short paths, clear ownership of agreed deliverables and honest communication about status and risks.",
+              "de": "Sie arbeiten direkt mit den Menschen, die Ihr Produkt entwerfen und bauen. Kurze Wege, klare Verantwortung für vereinbarte Ergebnisse und offene Kommunikation über Stand und Risiken."
+            }
+          },
+          {
+            "title": { "en": "Built to last", "de": "Auf Dauer gebaut" },
+            "text": {
+              "en": "We prefer clear architecture, maintainable code and decisions that still make sense in a few years. Modern technology is chosen deliberately, not for its own sake.",
+              "de": "Wir bevorzugen klare Architektur, wartbaren Code und Entscheidungen, die auch in einigen Jahren noch sinnvoll sind. Moderne Technologie setzen wir gezielt ein, nicht um ihrer selbst willen."
+            }
+          },
+          {
+            "title": { "en": "Game-minded", "de": "Erfahrung aus der Spieleentwicklung" },
+            "text": {
+              "en": "We develop our own games. That experience with real-time performance, interaction and atmosphere flows into client work, especially in 3D and training applications.",
+              "de": "Wir entwickeln eigene Spiele. Diese Erfahrung mit Echtzeit-Performance, Interaktion und Atmosphäre fließt in Kundenprojekte ein, besonders bei 3D- und Trainingsanwendungen."
+            }
+          }
+        ]
+      },
+      "aiAndDataProtection": {
+        "title": { "en": "AI and data protection", "de": "KI und Datenschutz" },
+        "intro": {
+          "en": "We use AI under a written internal policy for AI governance and data protection. These are the rules we work by on client projects.",
+          "de": "Wir setzen KI auf Grundlage einer schriftlichen internen Richtlinie zu KI-Governance und Datenschutz ein. Nach diesen Regeln arbeiten wir in Kundenprojekten."
+        },
+        "rules": [
+          {
+            "title": { "en": "Your data, your decision", "de": "Ihre Daten, Ihre Entscheidung" },
+            "text": {
+              "en": "Customer data is only processed with AI tools if you have explicitly authorized it. You decide whether and for what AI is used in your project.",
+              "de": "Kundendaten werden nur dann mit KI-Werkzeugen verarbeitet, wenn Sie dem ausdrücklich zugestimmt haben. Sie entscheiden, ob und wofür KI in Ihrem Projekt eingesetzt wird."
+            }
+          },
+          {
+            "title": { "en": "Approved tools only", "de": "Nur freigegebene Werkzeuge" },
+            "text": {
+              "en": "We work with tools, connectors and services that our company has approved. Confidential information does not go into public search queries or unapproved services.",
+              "de": "Wir arbeiten mit Tools, Konnektoren und Diensten, die unser Unternehmen freigegeben hat. Vertrauliche Informationen gelangen nicht in öffentliche Suchanfragen oder nicht freigegebene Dienste."
+            }
+          },
+          {
+            "title": { "en": "No training on your data", "de": "Kein Training mit Ihren Daten" },
+            "text": {
+              "en": "We do not intentionally submit company or customer data for model training or public feedback.",
+              "de": "Wir geben Unternehmens- oder Kundendaten nicht bewusst für das Training von Modellen oder für öffentliches Feedback weiter."
+            }
+          },
+          {
+            "title": { "en": "People approve what ships", "de": "Menschen geben frei, was live geht" },
+            "text": {
+              "en": "No production change, publication or deletion without approval by a responsible person. AI output is checked before it is used.",
+              "de": "Keine Änderung an Produktivsystemen, keine Veröffentlichung und keine Löschung ohne Freigabe durch eine verantwortliche Person. KI-Ergebnisse werden geprüft, bevor sie verwendet werden."
+            }
+          },
+          {
+            "title": { "en": "As little data as possible", "de": "So wenig Daten wie möglich" },
+            "text": {
+              "en": "Privacy by design, data minimisation and purpose limitation. For development and testing we prefer synthetic, anonymised or aggregated data.",
+              "de": "Privacy by Design, Datenminimierung und Zweckbindung. Für Entwicklung und Tests bevorzugen wir synthetische, anonymisierte oder aggregierte Daten."
+            }
+          },
+          {
+            "title": { "en": "Confidential by default", "de": "Standardmäßig vertraulich" },
+            "text": {
+              "en": "Source code, designs, contracts and business information are treated as confidential. Projects and customers are kept separate from each other.",
+              "de": "Quellcode, Entwürfe, Verträge und Geschäftsinformationen behandeln wir vertraulich. Projekte und Kunden werden voneinander getrennt gehalten."
+            }
+          },
+          {
+            "title": { "en": "Secure engineering", "de": "Sichere Entwicklung" },
+            "text": {
+              "en": "Secure coding practices and least-privilege access. Credentials such as passwords, keys and tokens do not belong in prompts or repositories.",
+              "de": "Sichere Programmierpraktiken und Zugriff nach dem Prinzip der geringsten Rechte. Zugangsdaten wie Passwörter, Schlüssel und Tokens gehören weder in Prompts noch in Repositories."
+            }
+          },
+          {
+            "title": { "en": "Clear escalation", "de": "Klare Eskalation" },
+            "text": {
+              "en": "If we suspect a privacy or security incident, we stop the affected activity and escalate it to our management without delay.",
+              "de": "Bei Verdacht auf einen Datenschutz- oder Sicherheitsvorfall stoppen wir die betroffene Tätigkeit und eskalieren unverzüglich an unsere Geschäftsführung."
+            }
+          }
+        ],
+        "legalNote": {
+          "en": "We align our work with the GDPR, the German Federal Data Protection Act (BDSG) and the EU AI Act. Where we process personal data on your behalf, this is done on the basis of a data processing agreement under Art. 28 GDPR. If your project requires specific standards, certifications or hosting locations, ask us and we will tell you plainly what we can and cannot provide.",
+          "de": "Wir richten unsere Arbeit an der DSGVO, dem Bundesdatenschutzgesetz (BDSG) und der EU-KI-Verordnung aus. Wenn wir personenbezogene Daten in Ihrem Auftrag verarbeiten, geschieht das auf Grundlage eines Auftragsverarbeitungsvertrags nach Art. 28 DSGVO. Wenn Ihr Projekt bestimmte Standards, Zertifizierungen oder Hosting-Standorte erfordert, sprechen Sie uns an. Wir sagen Ihnen offen, was wir leisten können und was nicht."
+        }
+      },
+      "process": {
+        "title": { "en": "From first message to handover", "de": "Von der ersten Nachricht bis zur Übergabe" },
+        "intro": {
+          "en": "A typical project runs through five steps. Scope and details are agreed individually.",
+          "de": "Ein typisches Projekt durchläuft fünf Schritte. Umfang und Details werden individuell vereinbart."
+        },
+        "steps": [
+          {
+            "title": { "en": "Inquiry and first conversation", "de": "Anfrage und erstes Gespräch" },
+            "text": {
+              "en": "You describe your goal. We ask questions, tell you honestly whether we are a good fit and what a sensible first step would be.",
+              "de": "Sie beschreiben Ihr Ziel. Wir stellen Fragen und sagen Ihnen ehrlich, ob wir zusammenpassen und was ein sinnvoller erster Schritt wäre."
+            }
+          },
+          {
+            "title": { "en": "Scope and data check", "de": "Umfang und Daten-Check" },
+            "text": {
+              "en": "Together we define what will be built, which data is involved and which tools may be used. Confidentiality and data-protection terms are settled before work starts.",
+              "de": "Gemeinsam legen wir fest, was gebaut wird, welche Daten betroffen sind und welche Werkzeuge eingesetzt werden dürfen. Vertraulichkeit und Datenschutz werden geregelt, bevor die Arbeit beginnt."
+            }
+          },
+          {
+            "title": { "en": "Proposal", "de": "Angebot" },
+            "text": {
+              "en": "You receive a written proposal with scope, team, timeline and commercial terms as the basis for the contract.",
+              "de": "Sie erhalten ein schriftliches Angebot mit Umfang, Team, Zeitplan und kaufmännischen Konditionen als Grundlage für den Vertrag."
+            }
+          },
+          {
+            "title": { "en": "Iterative delivery", "de": "Iterative Umsetzung" },
+            "text": {
+              "en": "We deliver in short iterations with regular demos, so you see working software early and can steer priorities.",
+              "de": "Wir liefern in kurzen Iterationen mit regelmäßigen Demos. So sehen Sie früh funktionierende Software und können Prioritäten steuern."
+            }
+          },
+          {
+            "title": { "en": "Handover and support", "de": "Übergabe und Support" },
+            "text": {
+              "en": "Source code, documentation and knowledge transfer as agreed in the contract, so the result can be operated and developed further.",
+              "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit das Ergebnis betrieben und weiterentwickelt werden kann."
+            }
+          }
+        ]
+      },
+      "faq": {
+        "title": { "en": "Questions clients ask first", "de": "Was Kunden zuerst fragen" },
+        "questions": [
+          {
+            "question": { "en": "Do you use AI on every project?", "de": "Setzen Sie in jedem Projekt KI ein?" },
+            "answer": {
+              "en": "No. We use AI-assisted tools where they are useful and where you have agreed to it. If your policies do not allow certain tools or data in AI systems, we work without them.",
+              "de": "Nein. Wir nutzen KI-gestützte Werkzeuge dort, wo sie sinnvoll sind und Sie zugestimmt haben. Wenn Ihre Richtlinien bestimmte Tools oder Daten in KI-Systemen nicht erlauben, arbeiten wir ohne sie."
+            }
+          },
+          {
+            "question": {
+              "en": "Can we work under a non-disclosure agreement?",
+              "de": "Können wir unter einer Vertraulichkeitsvereinbarung arbeiten?"
+            },
+            "answer": {
+              "en": "Yes. We are used to handling confidential customer information and are happy to sign an NDA before you share details.",
+              "de": "Ja. Der Umgang mit vertraulichen Kundeninformationen gehört zu unserem Alltag. Gern unterzeichnen wir eine Vertraulichkeitsvereinbarung (NDA), bevor Sie Details teilen."
+            }
+          },
+          {
+            "question": {
+              "en": "Who owns the source code and the results?",
+              "de": "Wem gehören Quellcode und Ergebnisse?"
+            },
+            "answer": {
+              "en": "Ownership and rights of use are defined in the project contract before work begins, so there is no ambiguity later.",
+              "de": "Eigentum und Nutzungsrechte werden vor Arbeitsbeginn im Projektvertrag geregelt, damit später keine Unklarheiten entstehen."
+            }
+          },
+          {
+            "question": { "en": "In which languages do you work?", "de": "In welchen Sprachen arbeiten Sie?" },
+            "answer": {
+              "en": "German and English, in meetings as well as in documentation.",
+              "de": "Deutsch und Englisch, in Besprechungen ebenso wie in der Dokumentation."
+            }
+          },
+          {
+            "question": {
+              "en": "Is Soulven Industrial separate from Soulven Games?",
+              "de": "Ist Soulven Industrial von Soulven Games getrennt?"
+            },
+            "answer": {
+              "en": "Both are branches of the same company, Soulven GmbH. Client projects are kept strictly separate from our own game development and from other customers.",
+              "de": "Beide sind Bereiche desselben Unternehmens, der Soulven GmbH. Kundenprojekte werden strikt von unserer eigenen Spieleentwicklung und von anderen Kunden getrennt."
+            }
+          }
+        ]
+      },
+      "contact": {
+        "title": { "en": "Tell us what you want to build.", "de": "Erzählen Sie uns, was Sie bauen möchten." },
+        "text": {
+          "en": "Send us a short description of your project. The e-mail template asks for the few details we need for a first assessment. Please do not include confidential information or personal data of third parties in your first message.",
+          "de": "Schicken Sie uns eine kurze Beschreibung Ihres Vorhabens. Die E-Mail-Vorlage fragt die wenigen Angaben ab, die wir für eine erste Einschätzung brauchen. Bitte senden Sie in Ihrer ersten Nachricht keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
+        },
+        "button": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
+        "emailLabel": { "en": "E-mail", "de": "E-Mail" },
+        "officeLabel": { "en": "Office", "de": "Büro" },
+        "officeAddress": {
+          "en": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Germany",
+          "de": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Deutschland"
+        },
+        "otherTopicsLabel": { "en": "Other topics", "de": "Weitere Themen" },
+        "otherTopicsLink": { "en": "Press, publishing and investment", "de": "Presse, Publishing und Investment" }
+      }
+    },
+    "games": {
+      "meta": {
+        "title": {
+          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
+          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
+        },
+        "description": {
+          "en": "Soulven Games is an independent game studio from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
+          "de": "Soulven Games ist ein unabhängiges Spielestudio aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, tritt der Community auf Discord bei und finde Pressematerial."
+        }
+      },
+      "hero": {
+        "title": {
+          "en": "Where ideas become worlds that truly matter.",
+          "de": "Wo aus Ideen Welten werden, die wirklich zählen."
+        },
+        "rotatingWords": {
+          "en": ["Narrative adventures", "Atmospheric worlds", "Stories that stay with you"],
+          "de": ["Narrative Abenteuer", "Atmosphärische Welten", "Geschichten, die bleiben"]
+        },
+        "lead": {
+          "en": "Soulven Games is an independent studio from Frankfurt am Main. We create emotionally meaningful games for PC with a focus on atmosphere, story and exploration.",
+          "de": "Soulven Games ist ein unabhängiges Studio aus Frankfurt am Main. Wir entwickeln emotional bedeutsame Spiele für PC mit Fokus auf Atmosphäre, Story und Erkundung."
+        },
+        "primaryButton": { "en": "Discover My Dear Emma", "de": "My Dear Emma entdecken" },
+        "secondaryButton": { "en": "Press and business", "de": "Presse und Business" },
+        "slidesLabel": { "en": "Scenes from Soulven games", "de": "Szenen aus Soulven-Spielen" }
+      },
+      "featured": {
+        "title": { "en": "Featured project", "de": "Aktuelles Projekt" },
+        "intro": {
+          "en": "Our featured project brings together the heart of Soulven: emotional storytelling, atmospheric worldbuilding and modern real-time technology.",
+          "de": "Unser aktuelles Projekt vereint, wofür Soulven steht: emotionales Storytelling, atmosphärisches Worldbuilding und moderne Echtzeit-Technologie."
+        },
+        "myDearEmma": {
+          "trailerLinkTitle": {
+            "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+            "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+          },
+          "trailerLabel": { "en": "Watch teaser", "de": "Teaser ansehen" },
+          "name": "My Dear Emma",
+          "tags": [
+            { "en": "Narrative Adventure", "de": "Narratives Adventure" },
+            { "en": "Exploration", "de": "Erkundung" },
+            { "en": "Puzzle", "de": "Rätsel" },
+            "PC"
+          ],
+          "description": {
+            "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
+            "de": "My Dear Emma ist ein entspanntes First-Person-Erzählabenteuer über Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdecken Spielerinnen und Spieler Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+          },
+          "wishlistButton": { "en": "Add to Wishlist", "de": "Auf die Wunschliste" },
+          "prologueButton": { "en": "Play Prologue", "de": "Prolog spielen" },
+          "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" }
+        }
+      },
+      "moreGames": {
+        "title": { "en": "Our games", "de": "Unsere Spiele" },
+        "intro": {
+          "en": "A selection of Soulven projects, from released horror experiences to prototypes and showcases. Each project explores a different tone, but all share our focus on atmosphere, player emotion and carefully built interactive spaces.",
+          "de": "Eine Auswahl von Soulven-Projekten, von veröffentlichten Horror-Erlebnissen bis zu Prototypen und Showcases. Jedes Projekt hat einen eigenen Ton, alle teilen unseren Fokus auf Atmosphäre, Emotion und sorgfältig gebaute interaktive Räume."
+        },
+        "persevera": {
+          "trailerLinkTitle": {
+            "en": "Watch the PERSEVERA trailer on YouTube (external link)",
+            "de": "Trailer zu PERSEVERA auf YouTube ansehen (externer Link)"
+          },
+          "trailerLabel": { "en": "Watch trailer", "de": "Trailer ansehen" },
+          "name": "PERSEVERA PT",
+          "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
+          "tags": [
+            { "en": "Psychological Thriller", "de": "Psychothriller" },
+            { "en": "Prototype", "de": "Prototyp" },
+            "PC"
+          ],
+          "description": {
+            "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
+            "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
+          },
+          "steamButton": { "en": "Play the Showcase", "de": "Showcase spielen" },
+          "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
+        },
+        "absinth": {
+          "trailerLinkTitle": {
+            "en": "Watch the ABSINTH trailer on YouTube (external link)",
+            "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
+          },
+          "trailerLabel": { "en": "Watch trailer", "de": "Trailer ansehen" },
+          "name": "ABSINTH: Episode 1",
+          "status": { "en": "Available", "de": "Verfügbar" },
+          "tags": [
+            { "en": "Horror Adventure", "de": "Horror-Adventure" },
+            { "en": "Released 2018", "de": "Veröffentlicht 2018" },
+            "PC"
+          ],
+          "description": {
+            "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
+            "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Spiel und Realität verwischt. Spielerinnen und Spieler stellen sich den Ereignissen, die Zane Zaminskys Leben verändert haben, und decken durch Erkundung, Spannung und Atmosphäre eine verstörende Geschichte auf."
+          },
+          "steamButton": { "en": "View on Steam", "de": "Auf Steam ansehen" },
+          "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
+        }
+      },
+      "community": {
+        "title": { "en": "Follow the journey behind our worlds.", "de": "Begleite die Reise hinter unseren Welten." },
+        "text": {
+          "en": "Get closer to our projects with development updates, early impressions and direct conversations with the team.",
+          "de": "Komm unseren Projekten näher: mit Entwicklungs-Updates, ersten Eindrücken und direktem Austausch mit dem Team."
+        },
+        "discordButtonTitle": {
+          "en": "Join the official Soulven Discord server",
+          "de": "Dem offiziellen Soulven-Discord-Server beitreten"
+        },
+        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord beitreten" },
+        "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
+        "externalServicesNote": {
+          "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
+          "de": "Discord und die hier genannten Plattformen sind externe Dienste mit eigenen Nutzungsbedingungen und Datenschutzerklärungen. Siehe unsere [Discord-Regeln und Datenschutzhinweise](page:discord)."
+        },
+        "followTitle": { "en": "Follow Soulven", "de": "Soulven folgen" }
+      },
+      "labels": {
+        "projectTags": { "en": "Project tags", "de": "Projekt-Tags" }
+      }
+    },
+    "company": {
+      "meta": {
+        "title": {
+          "en": "About Soulven – Independent Studio in Frankfurt am Main",
+          "de": "Über Soulven – Unabhängiges Studio in Frankfurt am Main"
+        },
+        "description": {
+          "en": "Soulven GmbH is an independent game, real-time 3D and software development studio based in Frankfurt am Main, Germany. Learn about our values, our two branches and how to contact us.",
+          "de": "Die Soulven GmbH ist ein unabhängiges Studio für Spiele, Echtzeit-3D und Softwareentwicklung mit Sitz in Frankfurt am Main. Erfahren Sie mehr über unsere Werte, unsere zwei Bereiche und den Kontakt zu uns."
+        }
+      },
+      "hero": {
+        "title": {
+          "en": "An independent studio for meaningful interactive products.",
+          "de": "Ein unabhängiges Studio für bedeutsame interaktive Produkte."
+        },
+        "lead": {
+          "en": "Soulven GmbH is based in Frankfurt am Main, Germany. One company, two branches: Soulven Industrial for clients and Soulven Games for our own worlds.",
+          "de": "Die Soulven GmbH hat ihren Sitz in Frankfurt am Main. Ein Unternehmen, zwei Bereiche: Soulven Industrial für Kunden und Soulven Games für unsere eigenen Welten."
+        }
+      },
+      "about": {
+        "title": { "en": "About Soulven", "de": "Über Soulven" },
+        "paragraphs": [
+          {
+            "en": "Soulven is based in Frankfurt am Main, Germany. We are a focused team of developers, artists and technical designers working across games, real-time 3D and software development.",
+            "de": "Soulven hat seinen Sitz in Frankfurt am Main. Wir sind ein fokussiertes Team aus Entwicklern, Artists und Technical Designern und arbeiten in den Bereichen Spiele, Echtzeit-3D und Softwareentwicklung."
+          },
+          {
+            "en": "Our own games shape the standards we bring into every project: clear direction, strong atmosphere, responsible technology choices and a high level of craft. Alongside our original IPs, we selectively support organizations that need reliable full-stack development, applied 3D systems, simulations, training environments or technical project leadership.",
+            "de": "Unsere eigenen Spiele prägen die Standards, die wir in jedes Projekt einbringen: klare Richtung, starke Atmosphäre, verantwortungsvolle Technologieentscheidungen und ein hohes handwerkliches Niveau. Neben unseren eigenen IPs unterstützen wir ausgewählte Organisationen, die verlässliche Full-Stack-Entwicklung, angewandte 3D-Systeme, Simulationen, Trainingsumgebungen oder technische Projektleitung brauchen."
+          },
+          {
+            "en": "The name Soulven reflects our belief that the strongest products are built where human meaning meets invention. We value small senior teams, honest collaboration and long-term thinking over short-term production volume.",
+            "de": "Der Name Soulven steht für unsere Überzeugung, dass die stärksten Produkte dort entstehen, wo menschliche Bedeutung auf Erfindergeist trifft. Kleine, erfahrene Teams, ehrliche Zusammenarbeit und langfristiges Denken sind uns wichtiger als kurzfristiges Produktionsvolumen."
+          }
+        ],
+        "quote": "“Where ideas become worlds that truly matter.”"
+      },
+      "values": {
+        "title": { "en": "What guides our work", "de": "Was unsere Arbeit leitet" },
+        "items": [
+          {
+            "name": "Soul-Driven",
+            "text": {
+              "en": "We build around emotion, purpose and the people who will experience the final product.",
+              "de": "Wir bauen rund um Emotion, Sinn und die Menschen, die das fertige Produkt erleben."
+            }
+          },
+          {
+            "name": "Invention-Led",
+            "text": {
+              "en": "We use modern technology deliberately, with a focus on maintainability, scalability and impact.",
+              "de": "Wir setzen moderne Technologie gezielt ein, mit Blick auf Wartbarkeit, Skalierbarkeit und Wirkung."
+            }
+          },
+          {
+            "name": "Game-Minded",
+            "text": {
+              "en": "We bring atmosphere, interactivity and player-focused thinking into our games and client work.",
+              "de": "Wir bringen Atmosphäre, Interaktivität und spielerzentriertes Denken in unsere Spiele und in Kundenprojekte ein."
+            }
+          },
+          {
+            "name": "Built to Last",
+            "text": {
+              "en": "We prefer clear architecture, sustainable decisions and partnerships with real long-term value.",
+              "de": "Wir bevorzugen klare Architektur, nachhaltige Entscheidungen und Partnerschaften mit echtem langfristigem Wert."
+            }
+          }
+        ]
+      },
+      "branches": {
+        "title": { "en": "Two branches, one team", "de": "Zwei Bereiche, ein Team" },
+        "intro": {
+          "en": "Games, real-time 3D and software share the same craft. We keep the audiences apart so each finds what it needs.",
+          "de": "Spiele, Echtzeit-3D und Software teilen dasselbe Handwerk. Wir trennen die Zielgruppen, damit jede findet, was sie braucht."
+        },
+        "industrial": {
+          "name": "Soulven Industrial",
+          "text": {
+            "en": "Full-stack development, real-time 3D applications, simulations, training environments and technical project leadership for companies.",
+            "de": "Full-Stack-Entwicklung, Echtzeit-3D-Anwendungen, Simulationen, Trainingsumgebungen und technische Projektleitung für Unternehmen."
+          },
+          "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
+        },
+        "games": {
+          "name": "Soulven Games",
+          "text": {
+            "en": "Original IPs for PC with a focus on atmosphere, story and exploration: My Dear Emma, PERSEVERA and ABSINTH.",
+            "de": "Eigene IPs für PC mit Fokus auf Atmosphäre, Story und Erkundung: My Dear Emma, PERSEVERA und ABSINTH."
+          },
+          "button": { "en": "Enter Games", "de": "Zu Games" }
+        },
+        "areas": [
+          {
+            "label": { "en": "Games", "de": "Spiele" },
+            "text": {
+              "en": "Original IPs for PC with a focus on atmosphere, story and exploration.",
+              "de": "Eigene IPs für PC mit Fokus auf Atmosphäre, Story und Erkundung."
+            }
+          },
+          {
+            "label": { "en": "Real-Time 3D", "de": "Echtzeit-3D" },
+            "text": {
+              "en": "Interactive environments, simulations and applied visualization.",
+              "de": "Interaktive Umgebungen, Simulationen und angewandte Visualisierung."
+            }
+          },
+          {
+            "label": "Software",
+            "text": {
+              "en": "Full-stack development and project leadership for digital products.",
+              "de": "Full-Stack-Entwicklung und Projektleitung für digitale Produkte."
+            }
+          }
+        ]
+      },
+      "responsibleAi": {
+        "title": { "en": "Responsible use of AI", "de": "Verantwortungsvoller Einsatz von KI" },
+        "text": {
+          "en": "We use AI tools to work more efficiently, and we do so under a written internal policy for AI governance and data protection. People stay responsible for results, customer data is only used with authorization, and confidential information stays within approved tools.",
+          "de": "Wir nutzen KI-Werkzeuge, um effizienter zu arbeiten, und tun das auf Grundlage einer schriftlichen internen Richtlinie zu KI-Governance und Datenschutz. Menschen bleiben für die Ergebnisse verantwortlich, Kundendaten werden nur mit Zustimmung verwendet, und vertrauliche Informationen bleiben in freigegebenen Werkzeugen."
+        },
+        "linkLabel": { "en": "Read the rules we work by", "de": "Die Regeln, nach denen wir arbeiten" }
+      },
+      "contact": {
+        "details": {
+          "companyLabel": { "en": "Company", "de": "Unternehmen" },
+          "companyName": "Soulven GmbH",
+          "companyAddress": {
+            "en": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Germany",
+            "de": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Deutschland"
+          },
+          "emailLabel": { "en": "E-mail", "de": "E-Mail" },
+          "projectInquiryHint": {
+            "en": "For project inquiries use the template on the [Industrial page](page:industrial#contact).",
+            "de": "Für Projektanfragen nutzen Sie bitte die Vorlage auf der [Industrial-Seite](page:industrial#contact)."
+          },
+          "legalLabel": { "en": "Legal information", "de": "Rechtliche Angaben" },
+          "imprintLink": { "en": "Imprint", "de": "Impressum" },
+          "legalText": {
+            "en": "Commercial register, representation and VAT ID.",
+            "de": "Handelsregister, Vertretung und USt-IdNr."
+          }
+        }
+      }
+    },
+    "careers": {
+      "meta": {
+        "title": {
+          "en": "Careers and Internships at Soulven – Frankfurt am Main",
+          "de": "Karriere und Praktika bei Soulven – Frankfurt am Main"
+        },
+        "description": {
+          "en": "Open roles and internships at Soulven GmbH in Frankfurt am Main. Quarterly application calls for full-time positions, mandatory internships and voluntary internships.",
+          "de": "Offene Stellen und Praktika bei der Soulven GmbH in Frankfurt am Main. Quartalsweise Bewerbungsrunden für Festanstellungen, Pflichtpraktika und freiwillige Praktika."
+        }
+      },
+      "hero": {
+        "title": {
+          "en": "Build meaningful interactive products with us.",
+          "de": "Entwickle mit uns bedeutsame interaktive Produkte."
+        },
+        "lead": {
+          "en": "Careers and internships at Soulven GmbH in Frankfurt am Main. We hire in four application calls per year.",
+          "de": "Karriere und Praktika bei der Soulven GmbH in Frankfurt am Main. Wir stellen in vier Bewerbungsrunden pro Jahr ein."
+        }
+      },
+      "tabs": {
+        "label": { "en": "Careers information", "de": "Informationen zur Karriere" },
+        "overview": { "en": "Careers and internships", "de": "Karriere und Praktika" },
+        "applicationCalls": { "en": "Application calls", "de": "Bewerbungsrunden" }
+      },
+      "overview": {
+        "title": { "en": "Working at Soulven", "de": "Arbeiten bei Soulven" },
+        "paragraphs": [
+          {
+            "en": "We are an independent studio developing our own games and reliable software solutions for business clients. We value initiative, technical excellence, and thoughtful collaboration. All positions are based on-site at our office in Frankfurt am Main: we work together in the office 5 days a week, with the option to work remotely on up to 2 days per week.",
+            "de": "Wir sind ein unabhängiges Studio, das eigene Spiele und verlässliche Softwarelösungen für Geschäftskunden entwickelt. Wir schätzen Eigeninitiative, technische Exzellenz und durchdachte Zusammenarbeit. Alle Stellen sind vor Ort in unserem Büro in Frankfurt am Main angesiedelt: Wir arbeiten 5 Tage pro Woche gemeinsam im Büro, mit der Möglichkeit, an bis zu 2 Tagen pro Woche remote zu arbeiten."
+          },
+          {
+            "en": "We particularly appreciate candidates who live in or can easily commute to Frankfurt and communicate fluently in both German and English. Language requirements may vary depending on the role. Do you believe to be the right person for Soulven? Send a meaningful unsolicited application to {email}.",
+            "de": "Besonders freuen wir uns über Bewerberinnen und Bewerber, die in Frankfurt wohnen oder gut dorthin pendeln können und fließend Deutsch und Englisch sprechen. Die Sprachanforderungen können je nach Stelle variieren. Du glaubst, die richtige Person für Soulven zu sein? Dann sende eine aussagekräftige Initiativbewerbung an {email}."
+          }
+        ],
+        "mainFieldsNote": {
+          "en": "**Where you will mainly work:** Our main fields of work for all positions and internships are **industrial client projects and 3D applications** (e.g. real-time 3D, simulations, visualization and business software). Involvement in our own game projects is possible depending on current needs, but **generally cannot be guaranteed**.",
+          "de": "**Wo du hauptsächlich arbeitest:** Unsere Haupteinsatzfelder für alle Stellen und Praktika sind **Industrieprojekte für Kunden und 3D-Anwendungen** (z. B. Echtzeit-3D, Simulationen, Visualisierung und Business-Software). Eine Mitarbeit an unseren eigenen Games-Projekten ist je nach aktuellem Bedarf möglich, kann aber **grundsätzlich nicht garantiert werden**."
+        },
+        "tracks": [
+          {
+            "label": { "en": "Mandatory Internship", "de": "Pflichtpraktikum" },
+            "audience": { "en": "Students & school pupils only", "de": "Nur für Studierende und Schüler" },
+            "text": {
+              "en": "Internships required by your university or school curriculum. Minimum duration: **6 months**",
+              "de": "Praktika, die deine Hochschule oder Schule vorschreibt. Mindestdauer: **6 Monate**"
+            }
+          },
+          {
+            "label": { "en": "Voluntary Internship", "de": "Freiwilliges Praktikum" },
+            "audience": { "en": "1–2 years of industrial experience", "de": "1–2 Jahre industrielle Berufserfahrung" },
+            "text": {
+              "en": "Only for candidates with 1–2 years of verifiable industrial work experience. Minimum duration: **3 months**",
+              "de": "Nur mit 1–2 Jahren nachweisbarer industrieller Berufserfahrung. Mindestdauer: **3 Monate**"
+            }
+          },
+          {
+            "label": { "en": "Full-Time Position", "de": "Festanstellung" },
+            "audience": { "en": "3+ years of industrial experience", "de": "3+ Jahre industrielle Berufserfahrung" },
+            "text": {
+              "en": "Only for candidates with at least 3 years of verifiable industrial work experience.",
+              "de": "Nur mit mindestens 3 Jahren nachweisbarer industrieller Berufserfahrung."
+            }
+          }
+        ],
+        "applicationCallsButton": {
+          "en": "See current application call and deadline",
+          "de": "Aktuelle Bewerbungsrunde und Frist ansehen"
+        }
+      },
+      "applicationCalls": {
+        "title": { "en": "Quarterly application calls", "de": "Quartalsweise Bewerbungsrunden" },
+        "intro": { "en": "Four application calls per year.", "de": "Vier Bewerbungsrunden pro Jahr." },
+        "currentCallLabel": { "en": "Current call, accepting applications", "de": "Aktuelle Runde, Bewerbungen möglich" },
+        "reviewLabel": { "en": "Review and response period", "de": "Prüfung und Rückmeldung" },
+        "nextCallLabel": { "en": "Next application call", "de": "Nächste Bewerbungsrunde" },
+        "notes": [
+          {
+            "en": "**Submission deadline:** {call:deadline} (23:59, Berlin time). Applications submitted during a call are reviewed and answered in the **month following the end of that quarter**. Please submit all required documents together: **missing or incomplete documents may result in immediate rejection**, without an opportunity to provide them later.",
+            "de": "**Bewerbungsfrist:** {call:deadline} (23:59 Uhr, Berliner Zeit). Bewerbungen, die während einer Runde eingehen, werden im **Monat nach Ende des jeweiligen Quartals** geprüft und beantwortet. Bitte reiche alle erforderlichen Unterlagen gemeinsam ein: **Fehlende oder unvollständige Unterlagen können zur sofortigen Absage führen**, ohne Möglichkeit, sie nachzureichen."
+          },
+          {
+            "en": "Our annual call periods are **January–March, April–June, July–September, and October–December**. These dates apply to all positions and unsolicited applications.",
+            "de": "Unsere jährlichen Bewerbungszeiträume sind **Januar–März, April–Juni, Juli–September und Oktober–Dezember**. Diese Termine gelten für alle Stellen und Initiativbewerbungen."
+          },
+          {
+            "en": "**Planning horizon:** We recruit each quarter for the following quarter. We cannot make any commitments or statements about positions or internships that start further in the future than our current application call covers.",
+            "de": "**Planungshorizont:** Wir suchen in jedem Quartal für das Folgequartal. Zu Stellen oder Praktika, die weiter in der Zukunft beginnen, als unsere aktuelle Bewerbungsrunde abdeckt, können wir keine Zusagen oder Aussagen treffen."
+          }
+        ]
+      },
+      "openRoles": {
+        "title": { "en": "Open roles", "de": "Offene Stellen" },
+        "intro": {
+          "en": "All roles are on-site or hybrid at our Frankfurt am Main office.",
+          "de": "Alle Stellen sind vor Ort oder hybrid in unserem Büro in Frankfurt am Main."
+        },
+        "developer": {
+          "type": { "en": "Full-time position", "de": "Festanstellung" },
+          "title": {
+            "en": "Full-Stack Software & Game Developer (m/f/d)",
+            "de": "Full-Stack Software & Game Developer (m/w/d)"
+          },
+          "mustHave": {
+            "en": "Must have: fluent German and English (C1 or equivalent), at least 3 years of verifiable industrial work experience, and on-site work at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Voraussetzung: fließend Deutsch und Englisch (C1 oder vergleichbar), mindestens 3 Jahre nachweisbare industrielle Berufserfahrung und Arbeit vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+          },
+          "summary": {
+            "en": "Build reliable software products and 3D applications for our industrial clients. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed.",
+            "de": "Entwickle verlässliche Softwareprodukte und 3D-Anwendungen für unsere Industriekunden. Unsere Haupteinsatzfelder sind **Industrieprojekte und 3D-Anwendungen**; eine Mitarbeit an unseren eigenen Games-Projekten kann grundsätzlich nicht garantiert werden."
+          },
+          "requirementsLabel": { "en": "Mandatory role requirements", "de": "Zwingende Anforderungen" },
+          "requirements": [
+            { "en": "Fluent German & English, C1+", "de": "Fließend Deutsch & Englisch, C1+" },
+            { "en": "3+ years industrial, documented", "de": "3+ Jahre Industrie, nachgewiesen" },
+            {
+              "en": "On-site Frankfurt, up to 2 remote days",
+              "de": "Vor Ort in Frankfurt, bis zu 2 Remote-Tage"
+            }
+          ],
+          "skillsLabel": { "en": "Role skills", "de": "Kenntnisse" },
+          "skills": [
+            "React / Angular",
+            "TypeScript",
+            "C# / .NET",
+            { "en": "Unity / Unreal: plus", "de": "Unity / Unreal: von Vorteil" }
+          ],
+          "applicationInfo": {
+            "en": "**Application call:** {call:current-label}, apply by {call:deadline}\n**Review and response:** {call:review-month}\n**Next call:** {call:next-label}",
+            "de": "**Bewerbungsrunde:** {call:current-label}, Bewerbung bis {call:deadline}\n**Prüfung und Rückmeldung:** {call:review-month}\n**Nächste Runde:** {call:next-label}"
+          },
+          "details": {
+            "title": {
+              "en": "Full-Stack Software & Game Developer (m/f/d)",
+              "de": "Full-Stack Software & Game Developer (m/w/d)"
+            },
+            "content": {
+              "sections": [
+                {
+                  "heading": {
+                    "en": "ESSENTIAL REQUIREMENTS — PLEASE READ FIRST",
+                    "de": "Wesentliche Voraussetzungen: bitte zuerst lesen"
+                  },
+                  "content": [
+                    {
+                      "list": [
+                        {
+                          "en": "**Fluent German (C1 level or equivalent) is mandatory.** You can communicate confidently in spoken and written German, including technical discussions with German-speaking clients.",
+                          "de": "**Fließendes Deutsch (Niveau C1 oder vergleichbar) ist zwingend erforderlich.** Du kommunizierst sicher in Wort und Schrift auf Deutsch, auch in technischen Gesprächen mit deutschsprachigen Kunden."
+                        },
+                        {
+                          "en": "**At least 3 years of verifiable industrial work experience in software development are mandatory.** Relevant employment or paid freelance work in industry or client projects counts; university coursework, personal projects and internships alone do not meet this requirement. Candidates with 1–2 years of industrial experience are welcome to apply for our voluntary internship instead.",
+                          "de": "**Mindestens 3 Jahre nachweisbare industrielle Berufserfahrung in der Softwareentwicklung sind zwingend erforderlich.** Es zählen einschlägige Anstellungen oder bezahlte freiberufliche Tätigkeiten in Industrie- oder Kundenprojekten; Studienleistungen, private Projekte und Praktika allein erfüllen diese Anforderung nicht. Mit 1–2 Jahren industrieller Erfahrung kannst du dich stattdessen gern auf unser freiwilliges Praktikum bewerben."
+                        },
+                        {
+                          "en": "**Evidence of your professional experience must be included with your application.** Examples: employment references, employer or client confirmations, or appropriately redacted contracts and project records. Confidential client information may be anonymized.",
+                          "de": "**Nachweise deiner Berufserfahrung müssen der Bewerbung beiliegen.** Beispiele: Arbeitszeugnisse, Bestätigungen von Arbeitgebern oder Kunden oder angemessen geschwärzte Verträge und Projektunterlagen. Vertrauliche Kundeninformationen dürfen anonymisiert werden."
+                        },
+                        {
+                          "en": "**On-site work in Frankfurt am Main is mandatory:** this is an on-site position at our Frankfurt office, based on 5 office days per week. You have the option to work remotely on up to 2 days per week; at least 3 days per week are always spent in the Frankfurt office.",
+                          "de": "**Arbeit vor Ort in Frankfurt am Main ist zwingend erforderlich:** Dies ist eine Vor-Ort-Stelle in unserem Frankfurter Büro mit 5 Bürotagen pro Woche. Du kannst an bis zu 2 Tagen pro Woche remote arbeiten; mindestens 3 Tage pro Woche bist du immer im Frankfurter Büro."
+                        },
+                        {
+                          "en": "You are legally eligible to work in Germany.",
+                          "de": "Du darfst rechtlich in Deutschland arbeiten."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "YOUR WORK AT SOULVEN", "de": "Deine Arbeit bei Soulven" },
+                  "content": [
+                    {
+                      "note": {
+                        "en": "**Main fields of work:** industrial client projects and 3D applications (e.g. real-time 3D, simulations, visualization and business software). Involvement in our own game projects is possible depending on current needs, but **generally cannot be guaranteed**.",
+                        "de": "**Haupteinsatzfelder:** Unsere Haupteinsatzfelder sind **Industrieprojekte für Kunden und 3D-Anwendungen** (z. B. Echtzeit-3D, Simulationen, Visualisierung und Business-Software). Eine Mitarbeit an unseren eigenen Games-Projekten ist je nach aktuellem Bedarf möglich, kann aber **grundsätzlich nicht garantiert werden**."
+                      }
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "Develop and maintain modern web applications, APIs, backend services and 3D applications for real-world industrial customer projects.",
+                          "de": "Du entwickelst und pflegst moderne Webanwendungen, APIs, Backend-Dienste und 3D-Anwendungen für reale Projekte von Industriekunden."
+                        },
+                        {
+                          "en": "Write readable, testable and maintainable code; participate in code reviews, debugging, documentation and iterative delivery.",
+                          "de": "Du schreibst lesbaren, testbaren und wartbaren Code und beteiligst dich an Code-Reviews, Debugging, Dokumentation und iterativer Auslieferung."
+                        },
+                        {
+                          "en": "Collaborate with developers, designers and project leads in a small team, taking ownership of agreed deliverables.",
+                          "de": "Du arbeitest in einem kleinen Team mit Entwicklern, Designern und Projektleitern zusammen und übernimmst Verantwortung für vereinbarte Ergebnisse."
+                        },
+                        {
+                          "en": "Handle customer requirements, confidential information and security-conscious development practices responsibly.",
+                          "de": "Du gehst verantwortungsvoll mit Kundenanforderungen, vertraulichen Informationen und sicherheitsbewusster Entwicklung um."
+                        },
+                        {
+                          "en": "Be comfortable working primarily on industrial and client projects; this is not a games position. Contributions to in-house games are possible depending on project allocation, but not guaranteed.",
+                          "de": "Du arbeitest gern überwiegend an Industrie- und Kundenprojekten; dies ist keine Games-Stelle. Beiträge zu hauseigenen Spielen sind je nach Projektzuteilung möglich, aber nicht garantiert."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "TECHNICAL PROFILE", "de": "Technisches Profil" },
+                  "content": [
+                    {
+                      "list": [
+                        {
+                          "en": "Solid hands-on experience with **React or Angular, TypeScript and C# / .NET**, including object-oriented programming and API development.",
+                          "de": "Fundierte praktische Erfahrung mit **React oder Angular, TypeScript und C# / .NET**, einschließlich objektorientierter Programmierung und API-Entwicklung."
+                        },
+                        {
+                          "en": "Practical knowledge of Git, software architecture, debugging and collaborative development workflows.",
+                          "de": "Praktische Kenntnisse in Git, Softwarearchitektur, Debugging und kollaborativen Entwicklungsabläufen."
+                        },
+                        {
+                          "en": "Good analytical problem-solving skills, clear communication and an agile, accountable way of working.",
+                          "de": "Gute analytische Problemlösungsfähigkeit, klare Kommunikation und eine agile, verantwortungsbewusste Arbeitsweise."
+                        },
+                        {
+                          "en": "**Nice to have:** Unity or Unreal Engine, especially Unity / C# gameplay programming; multiplayer/co-op systems, automated testing, CI/CD or secure enterprise software delivery.",
+                          "de": "**Von Vorteil:** Unity oder Unreal Engine, insbesondere Gameplay-Programmierung mit Unity / C#; Multiplayer-/Koop-Systeme, automatisierte Tests, CI/CD oder sichere Auslieferung von Unternehmenssoftware."
+                        },
+                        {
+                          "en": "Experience with AI-assisted development tools is welcome when paired with thoughtful code review and appropriate data-protection practices.",
+                          "de": "Erfahrung mit KI-gestützten Entwicklungswerkzeugen ist willkommen, wenn sie mit sorgfältigem Code-Review und angemessenem Datenschutz einhergeht."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "APPLICATION PROCESS", "de": "Bewerbungsprozess" },
+                  "content": [
+                    {
+                      "applicationCallBox": true
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "Use **WEBFORM:DEVELOPER** in your email subject.",
+                          "de": "Verwende **WEBFORM:DEVELOPER** im Betreff deiner E-Mail."
+                        },
+                        {
+                          "en": "Include a CV showing employment periods and responsibilities, plus **supporting evidence for at least 3 years of industrial work experience**.",
+                          "de": "Füge einen Lebenslauf mit Beschäftigungszeiträumen und Aufgaben bei sowie **Nachweise über mindestens 3 Jahre industrielle Berufserfahrung**."
+                        },
+                        {
+                          "en": "Include a portfolio, GitHub link, project case studies or redacted work samples that demonstrate your contribution. Respect existing confidentiality agreements.",
+                          "de": "Füge ein Portfolio, einen GitHub-Link, Projekt-Fallstudien oder geschwärzte Arbeitsproben bei, die deinen Beitrag zeigen. Beachte bestehende Vertraulichkeitsvereinbarungen."
+                        },
+                        {
+                          "en": "In a short introduction, tell us which technologies you have used professionally, why working on industrial projects and 3D applications appeals to you, and confirm that you can work on-site at our Frankfurt am Main office (5 days per week, with the option of up to 2 remote days).",
+                          "de": "Beschreibe in einer kurzen Einleitung, welche Technologien du beruflich eingesetzt hast und warum dich die Arbeit an Industrieprojekten und 3D-Anwendungen reizt, und bestätige, dass du vor Ort in unserem Büro in Frankfurt am Main arbeiten kannst (5 Tage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+                        },
+                        {
+                          "en": "We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). **All applications received during a call are reviewed and answered in the month following the end of that quarter.**",
+                          "de": "Wir nehmen Bewerbungen in vier Quartalsrunden an (Januar–März, April–Juni, Juli–September und Oktober–Dezember). **Alle Bewerbungen, die während einer Runde eingehen, werden im Monat nach Ende des jeweiligen Quartals geprüft und beantwortet.**"
+                        },
+                        {
+                          "en": "**Ensure your application is complete when submitted.** Missing required documents or information may lead to immediate rejection without a request for additional materials.",
+                          "de": "**Achte darauf, dass deine Bewerbung beim Einreichen vollständig ist.** Fehlende Unterlagen oder Angaben können ohne Nachforderung zur sofortigen Absage führen."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "HOW TO APPLY", "de": "So bewirbst du dich" },
+                  "content": [
+                    {
+                      "paragraph": {
+                        "en": "Send your application and supporting documents to {email}.",
+                        "de": "Sende deine Bewerbung und die Nachweise an {email}."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "mandatoryInternship": {
+          "type": { "en": "Mandatory internship", "de": "Pflichtpraktikum" },
+          "title": {
+            "en": "Mandatory Internship in Software, 3D & Industrial Projects (m/f/d)",
+            "de": "Pflichtpraktikum in Software, 3D & Industrieprojekten (m/w/d)"
+          },
+          "mustHave": {
+            "en": "For students and school pupils only. Minimum duration: 6 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Nur für Studierende und Schüler. Mindestdauer: 6 Monate. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+          },
+          "summary": {
+            "en": "We support students and school pupils with mandatory internships required by their study or school curriculum. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed.",
+            "de": "Wir unterstützen Studierende sowie Schülerinnen und Schüler mit Pflichtpraktika, die ihre Studien- oder Schulordnung vorschreibt. Unsere Haupteinsatzfelder sind **Industrieprojekte und 3D-Anwendungen**; eine Mitarbeit an unseren eigenen Games-Projekten kann grundsätzlich nicht garantiert werden."
+          },
+          "requirementsLabel": { "en": "Internship requirements", "de": "Anforderungen an das Praktikum" },
+          "requirements": [
+            { "en": "Students & pupils only", "de": "Nur Studierende & Schüler" },
+            { "en": "Min. 6 months", "de": "Mind. 6 Monate" },
+            {
+              "en": "On-site Frankfurt, up to 2 remote days",
+              "de": "Vor Ort in Frankfurt, bis zu 2 Remote-Tage"
+            }
+          ],
+          "skillsLabel": { "en": "Internship areas", "de": "Bereiche" },
+          "skills": [
+            "Software",
+            { "en": "3D Applications", "de": "3D-Anwendungen" },
+            "Frontend",
+            "C# / C++"
+          ],
+          "applicationInfo": {
+            "en": "**Application call:** {call:current-label}, apply by {call:deadline}\n**Review and response:** {call:review-month}\n**Next call:** {call:next-label}\n**Planning horizon:** We recruit quarterly for the following quarter only.",
+            "de": "**Bewerbungsrunde:** {call:current-label}, Bewerbung bis {call:deadline}\n**Prüfung und Rückmeldung:** {call:review-month}\n**Nächste Runde:** {call:next-label}\n**Planungshorizont:** Wir suchen quartalsweise nur für das Folgequartal."
+          },
+          "details": {
+            "title": {
+              "en": "Mandatory Internship // Software, 3D & Industrial Projects (m/f/d)",
+              "de": "Pflichtpraktikum // Software, 3D & Industrieprojekte (m/w/d)"
+            },
+            "content": {
+              "sections": [
+                {
+                  "heading": {
+                    "en": "ELIGIBILITY, DURATION & FORMAT — PLEASE READ FIRST",
+                    "de": "Voraussetzungen, Dauer und Format: bitte zuerst lesen"
+                  },
+                  "content": [
+                    {
+                      "list": [
+                        {
+                          "en": "**For students and school pupils only:** we offer students and school pupils **mandatory internships only**, i.e. internships required by your study regulations or school curriculum. Please include proof that the internship is mandatory (e.g. confirmation from your university or school, or the relevant study regulations).",
+                          "de": "**Nur für Studierende sowie Schülerinnen und Schüler:** Wir bieten Studierenden und Schülern **ausschließlich Pflichtpraktika** an, also Praktika, die deine Studien- oder Schulordnung vorschreibt. Bitte füge einen Nachweis bei, dass das Praktikum verpflichtend ist (z. B. eine Bestätigung deiner Hochschule oder Schule oder die einschlägige Studienordnung)."
+                        },
+                        {
+                          "en": "**Minimum duration: 6 months.** We do not accept mandatory internships shorter than 6 months.",
+                          "de": "**Mindestdauer: 6 Monate.** Pflichtpraktika mit weniger als 6 Monaten Dauer nehmen wir nicht an."
+                        },
+                        {
+                          "en": "**On-site in Frankfurt am Main:** the internship takes place at our Frankfurt office, based on **5 office days per week**. You may work remotely on **up to 2 days per week**; at least 3 days per week are always spent in the Frankfurt office. Please make sure you can commute to Frankfurt for the entire internship.",
+                          "de": "**Vor Ort in Frankfurt am Main:** Das Praktikum findet in unserem Frankfurter Büro statt, mit **5 Bürotagen pro Woche**. Du kannst an **bis zu 2 Tagen pro Woche** remote arbeiten; mindestens 3 Tage pro Woche bist du immer im Frankfurter Büro. Bitte stelle sicher, dass du während des gesamten Praktikums nach Frankfurt pendeln kannst."
+                        },
+                        {
+                          "en": "No prior professional experience or fluent German is required for this internship.",
+                          "de": "Für dieses Praktikum sind weder Berufserfahrung noch fließendes Deutsch erforderlich."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "MAIN FIELDS OF WORK", "de": "Haupteinsatzfelder" },
+                  "content": [
+                    {
+                      "note": {
+                        "en": "Our main fields of work are **industrial client projects and 3D applications** (e.g. real-time 3D, simulations, visualization and business software). Involvement in our own game projects is possible depending on current needs, but **generally cannot be guaranteed**.",
+                        "de": "Unsere Haupteinsatzfelder sind **Industrieprojekte für Kunden und 3D-Anwendungen** (z. B. Echtzeit-3D, Simulationen, Visualisierung und Business-Software). Eine Mitarbeit an unseren eigenen Games-Projekten ist je nach aktuellem Bedarf möglich, kann aber **grundsätzlich nicht garantiert werden**."
+                      }
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "**Software Development:** basic skills in React or Angular, TypeScript, C# / .NET, web applications or APIs.",
+                          "de": "**Softwareentwicklung:** Grundkenntnisse in React oder Angular, TypeScript, C# / .NET, Webanwendungen oder APIs."
+                        },
+                        {
+                          "en": "**3D Applications & Real-Time 3D:** Unity or Unreal Engine, C# or C++, simulations, visualization or related tooling.",
+                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity oder Unreal Engine, C# oder C++, Simulationen, Visualisierung oder zugehörige Tools."
+                        },
+                        {
+                          "en": "**3D Art & Design:** practical work in Blender, Maya or 3ds Max, modeling, texturing, animation or UI assets.",
+                          "de": "**3D-Art und Design:** praktische Arbeit in Blender, Maya oder 3ds Max, Modellierung, Texturierung, Animation oder UI-Assets."
+                        },
+                        {
+                          "en": "You only need relevant skills for **your chosen area**; you are not expected to cover all disciplines.",
+                          "de": "Du brauchst nur die Kenntnisse für **deinen gewählten Bereich**; es wird nicht erwartet, dass du alle Disziplinen abdeckst."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "WHAT WE VALUE", "de": "Was uns wichtig ist" },
+                  "content": [
+                    {
+                      "list": [
+                        {
+                          "en": "Motivation to learn, thoughtful feedback, reliable communication and the ability to manage your work independently, both in the office and on remote days.",
+                          "de": "Lernbereitschaft, durchdachtes Feedback, verlässliche Kommunikation und die Fähigkeit, deine Arbeit selbstständig zu organisieren, im Büro wie an Remote-Tagen."
+                        },
+                        {
+                          "en": "Willingness to use collaborative tools, share progress regularly and ask questions when blocked.",
+                          "de": "Die Bereitschaft, kollaborative Werkzeuge zu nutzen, regelmäßig über deinen Fortschritt zu berichten und nachzufragen, wenn du nicht weiterkommst."
+                        },
+                        {
+                          "en": "Personal, academic or school projects that show curiosity and practical ability. Professional work experience is not necessary.",
+                          "de": "Private, akademische oder schulische Projekte, die Neugier und praktisches Können zeigen. Berufserfahrung ist nicht notwendig."
+                        },
+                        {
+                          "en": "A small skills-based exercise or portfolio discussion may be part of the selection process.",
+                          "de": "Eine kleine praktische Aufgabe oder ein Gespräch über dein Portfolio kann Teil des Auswahlverfahrens sein."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "APPLICATION PROCESS", "de": "Bewerbungsprozess" },
+                  "content": [
+                    {
+                      "applicationCallBox": true
+                    },
+                    {
+                      "note": {
+                        "en": "**Planning horizon:** We recruit on a quarterly basis for the following quarter. We therefore **cannot make any commitments or statements about internships that start further in the future** than our current application call covers. If your internship starts later, please apply in the corresponding later call.",
+                        "de": "**Planungshorizont:** Wir suchen quartalsweise für das jeweilige Folgequartal. Deshalb können wir **keine Zusagen oder Aussagen zu Praktika treffen, die weiter in der Zukunft beginnen**, als unsere aktuelle Bewerbungsrunde abdeckt. Wenn dein Praktikum später beginnt, bewirb dich bitte in der entsprechenden späteren Runde."
+                      }
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "Use **WEBFORM:MANDATORY-INTERNSHIP** in your email subject.",
+                          "de": "Verwende **WEBFORM:MANDATORY-INTERNSHIP** im Betreff deiner E-Mail."
+                        },
+                        {
+                          "en": "Send your CV, portfolio or example work, **proof that the internship is mandatory**, and a brief note explaining your preferred area, your planned start date and duration (at least 6 months), and **confirmation that you can work on-site in Frankfurt am Main** (5 days per week, with the option of up to 2 remote days).",
+                          "de": "Sende deinen Lebenslauf, ein Portfolio oder Arbeitsbeispiele, den **Nachweis, dass das Praktikum verpflichtend ist**, und eine kurze Nachricht mit deinem bevorzugten Bereich, dem geplanten Beginn und der Dauer (mindestens 6 Monate) sowie der **Bestätigung, dass du vor Ort in Frankfurt am Main arbeiten kannst** (5 Tage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+                        },
+                        {
+                          "en": "We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). **All applications received during a call are reviewed and answered in the month following the end of that quarter.**",
+                          "de": "Wir nehmen Bewerbungen in vier Quartalsrunden an (Januar–März, April–Juni, Juli–September und Oktober–Dezember). **Alle Bewerbungen, die während einer Runde eingehen, werden im Monat nach Ende des jeweiligen Quartals geprüft und beantwortet.**"
+                        },
+                        {
+                          "en": "**Ensure your application is complete when submitted.** Missing required documents or information may lead to immediate rejection without a request for additional materials.",
+                          "de": "**Achte darauf, dass deine Bewerbung beim Einreichen vollständig ist.** Fehlende Unterlagen oder Angaben können ohne Nachforderung zur sofortigen Absage führen."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "HOW TO APPLY", "de": "So bewirbst du dich" },
+                  "content": [
+                    {
+                      "paragraph": { "en": "Send your application to {email}.", "de": "Sende deine Bewerbung an {email}." }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "voluntaryInternship": {
+          "type": { "en": "Voluntary internship", "de": "Freiwilliges Praktikum" },
+          "title": {
+            "en": "Voluntary Internship for Early-Career Professionals (m/f/d)",
+            "de": "Freiwilliges Praktikum für Berufseinsteiger (m/w/d)"
+          },
+          "mustHave": {
+            "en": "Only for candidates with 1–2 years of verifiable industrial work experience. Minimum duration: 3 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Nur mit 1–2 Jahren nachweisbarer industrieller Berufserfahrung. Mindestdauer: 3 Monate. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+          },
+          "summary": {
+            "en": "Deepen your industrial experience in real client projects. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed. Students and school pupils please see our mandatory internship.",
+            "de": "Vertiefe deine industrielle Erfahrung in echten Kundenprojekten. Unsere Haupteinsatzfelder sind **Industrieprojekte und 3D-Anwendungen**; eine Mitarbeit an unseren eigenen Games-Projekten kann grundsätzlich nicht garantiert werden. Studierende und Schüler: Bitte seht euch unser Pflichtpraktikum an."
+          },
+          "requirementsLabel": { "en": "Internship requirements", "de": "Anforderungen an das Praktikum" },
+          "requirements": [
+            { "en": "1–2 years industrial, documented", "de": "1–2 Jahre Industrie, nachgewiesen" },
+            { "en": "Min. 3 months", "de": "Mind. 3 Monate" },
+            {
+              "en": "On-site Frankfurt, up to 2 remote days",
+              "de": "Vor Ort in Frankfurt, bis zu 2 Remote-Tage"
+            }
+          ],
+          "skillsLabel": { "en": "Internship areas", "de": "Bereiche" },
+          "skills": [
+            "Software",
+            { "en": "3D Applications", "de": "3D-Anwendungen" },
+            "React / Angular",
+            "C# / .NET"
+          ],
+          "applicationInfo": {
+            "en": "**Application call:** {call:current-label}, apply by {call:deadline}\n**Review and response:** {call:review-month}\n**Next call:** {call:next-label}\n**Planning horizon:** We recruit quarterly for the following quarter only.",
+            "de": "**Bewerbungsrunde:** {call:current-label}, Bewerbung bis {call:deadline}\n**Prüfung und Rückmeldung:** {call:review-month}\n**Nächste Runde:** {call:next-label}\n**Planungshorizont:** Wir suchen quartalsweise nur für das Folgequartal."
+          },
+          "details": {
+            "title": {
+              "en": "Voluntary Internship // Early-Career Professionals (m/f/d)",
+              "de": "Freiwilliges Praktikum // Berufseinsteiger (m/w/d)"
+            },
+            "content": {
+              "sections": [
+                {
+                  "heading": {
+                    "en": "ELIGIBILITY, DURATION & FORMAT — PLEASE READ FIRST",
+                    "de": "Voraussetzungen, Dauer und Format: bitte zuerst lesen"
+                  },
+                  "content": [
+                    {
+                      "list": [
+                        {
+                          "en": "**1–2 years of verifiable industrial work experience are mandatory.** Relevant employment or paid freelance work in industry or client projects counts; university coursework, personal projects and previous internships alone do not meet this requirement.",
+                          "de": "**1–2 Jahre nachweisbare industrielle Berufserfahrung sind zwingend erforderlich.** Es zählen einschlägige Anstellungen oder bezahlte freiberufliche Tätigkeiten in Industrie- oder Kundenprojekten; Studienleistungen, private Projekte und frühere Praktika allein erfüllen diese Anforderung nicht."
+                        },
+                        {
+                          "en": "**Not for students or school pupils:** we offer students and school pupils mandatory internships only. Please apply for our mandatory internship instead.",
+                          "de": "**Nicht für Studierende oder Schüler:** Studierenden und Schülern bieten wir ausschließlich Pflichtpraktika an. Bitte bewirb dich stattdessen auf unser Pflichtpraktikum."
+                        },
+                        {
+                          "en": "Candidates with **3 or more years** of industrial experience are welcome to apply for our full-time position instead.",
+                          "de": "Mit **3 oder mehr Jahren** industrieller Erfahrung kannst du dich stattdessen gern auf unsere Festanstellung bewerben."
+                        },
+                        { "en": "**Minimum duration: 3 months.**", "de": "**Mindestdauer: 3 Monate.**" },
+                        {
+                          "en": "**On-site in Frankfurt am Main:** the internship takes place at our Frankfurt office, based on **5 office days per week**. You may work remotely on **up to 2 days per week**; at least 3 days per week are always spent in the Frankfurt office.",
+                          "de": "**Vor Ort in Frankfurt am Main:** Das Praktikum findet in unserem Frankfurter Büro statt, mit **5 Bürotagen pro Woche**. Du kannst an **bis zu 2 Tagen pro Woche** remote arbeiten; mindestens 3 Tage pro Woche bist du immer im Frankfurter Büro."
+                        },
+                        {
+                          "en": "You are legally eligible to work in Germany.",
+                          "de": "Du darfst rechtlich in Deutschland arbeiten."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "MAIN FIELDS OF WORK", "de": "Haupteinsatzfelder" },
+                  "content": [
+                    {
+                      "note": {
+                        "en": "Our main fields of work are **industrial client projects and 3D applications** (e.g. real-time 3D, simulations, visualization and business software). Involvement in our own game projects is possible depending on current needs, but **generally cannot be guaranteed**.",
+                        "de": "Unsere Haupteinsatzfelder sind **Industrieprojekte für Kunden und 3D-Anwendungen** (z. B. Echtzeit-3D, Simulationen, Visualisierung und Business-Software). Eine Mitarbeit an unseren eigenen Games-Projekten ist je nach aktuellem Bedarf möglich, kann aber **grundsätzlich nicht garantiert werden**."
+                      }
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "**Software Development:** React or Angular, TypeScript, C# / .NET, web applications, APIs and backend services.",
+                          "de": "**Softwareentwicklung:** React oder Angular, TypeScript, C# / .NET, Webanwendungen, APIs und Backend-Dienste."
+                        },
+                        {
+                          "en": "**3D Applications & Real-Time 3D:** Unity or Unreal Engine, C# or C++, simulations, visualization or related tooling.",
+                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity oder Unreal Engine, C# oder C++, Simulationen, Visualisierung oder zugehörige Tools."
+                        },
+                        {
+                          "en": "Write readable, maintainable code and handle customer requirements and confidential information responsibly.",
+                          "de": "Du schreibst lesbaren, wartbaren Code und gehst verantwortungsvoll mit Kundenanforderungen und vertraulichen Informationen um."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "APPLICATION PROCESS", "de": "Bewerbungsprozess" },
+                  "content": [
+                    {
+                      "applicationCallBox": true
+                    },
+                    {
+                      "note": {
+                        "en": "**Planning horizon:** We recruit on a quarterly basis for the following quarter. We therefore **cannot make any commitments or statements about internships that start further in the future** than our current application call covers. If your internship starts later, please apply in the corresponding later call.",
+                        "de": "**Planungshorizont:** Wir suchen quartalsweise für das jeweilige Folgequartal. Deshalb können wir **keine Zusagen oder Aussagen zu Praktika treffen, die weiter in der Zukunft beginnen**, als unsere aktuelle Bewerbungsrunde abdeckt. Wenn dein Praktikum später beginnt, bewirb dich bitte in der entsprechenden späteren Runde."
+                      }
+                    },
+                    {
+                      "list": [
+                        {
+                          "en": "Use **WEBFORM:VOLUNTARY-INTERNSHIP** in your email subject.",
+                          "de": "Verwende **WEBFORM:VOLUNTARY-INTERNSHIP** im Betreff deiner E-Mail."
+                        },
+                        {
+                          "en": "Include a CV showing employment periods and responsibilities, plus **supporting evidence for 1–2 years of industrial work experience** (e.g. employment references, employer or client confirmations, or appropriately redacted contracts). Confidential client information may be anonymized.",
+                          "de": "Füge einen Lebenslauf mit Beschäftigungszeiträumen und Aufgaben bei sowie **Nachweise über 1–2 Jahre industrielle Berufserfahrung** (z. B. Arbeitszeugnisse, Bestätigungen von Arbeitgebern oder Kunden oder angemessen geschwärzte Verträge). Vertrauliche Kundeninformationen dürfen anonymisiert werden."
+                        },
+                        {
+                          "en": "Add a portfolio, GitHub link or redacted work samples, plus a brief note on your preferred area, your planned start date and duration (at least 3 months), and **confirmation that you can work on-site in Frankfurt am Main** (5 days per week, with the option of up to 2 remote days).",
+                          "de": "Ergänze ein Portfolio, einen GitHub-Link oder geschwärzte Arbeitsproben sowie eine kurze Nachricht mit deinem bevorzugten Bereich, dem geplanten Beginn und der Dauer (mindestens 3 Monate) und der **Bestätigung, dass du vor Ort in Frankfurt am Main arbeiten kannst** (5 Tage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+                        },
+                        {
+                          "en": "We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). **All applications received during a call are reviewed and answered in the month following the end of that quarter.**",
+                          "de": "Wir nehmen Bewerbungen in vier Quartalsrunden an (Januar–März, April–Juni, Juli–September und Oktober–Dezember). **Alle Bewerbungen, die während einer Runde eingehen, werden im Monat nach Ende des jeweiligen Quartals geprüft und beantwortet.**"
+                        },
+                        {
+                          "en": "**Ensure your application is complete when submitted.** Missing required documents or information may lead to immediate rejection without a request for additional materials.",
+                          "de": "**Achte darauf, dass deine Bewerbung beim Einreichen vollständig ist.** Fehlende Unterlagen oder Angaben können ohne Nachforderung zur sofortigen Absage führen."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "heading": { "en": "HOW TO APPLY", "de": "So bewirbst du dich" },
+                  "content": [
+                    {
+                      "paragraph": {
+                        "en": "Send your application and supporting documents to {email}.",
+                        "de": "Sende deine Bewerbung und die Nachweise an {email}."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "applicantDataNote": {
+          "en": "**Your application data:** If you apply by e-mail, we process the personal data you send us only to handle your application. Please do not include sensitive information that is not needed for the application, such as health data or copies of identity documents. Details on your rights are in our [Privacy Policy](page:privacy). We welcome applications from all people regardless of gender, origin, religion, disability, age or sexual identity.",
+          "de": "**Deine Bewerbungsdaten:** Wenn du dich per E-Mail bewirbst, verarbeiten wir die personenbezogenen Daten, die du uns sendest, ausschließlich zur Bearbeitung deiner Bewerbung. Bitte sende keine sensiblen Informationen, die für die Bewerbung nicht nötig sind, etwa Gesundheitsdaten oder Ausweiskopien. Einzelheiten zu deinen Rechten findest du in unserer [Datenschutzerklärung](page:privacy). Wir freuen uns über Bewerbungen aller Menschen, unabhängig von Geschlecht, Herkunft, Religion, Behinderung, Alter oder sexueller Identität."
+        }
+      },
+      "labels": {
+        "viewDetails": { "en": "View details", "de": "Details ansehen" },
+        "close": { "en": "Close", "de": "Schließen" },
+        "applyByEmail": { "en": "Apply by e-mail", "de": "Per E-Mail bewerben" }
+      }
+    },
+    "creators": {
+      "meta": {
+        "title": { "en": "Soulven Creator Program", "de": "Soulven Creator-Programm" },
+        "description": {
+          "en": "Join the Soulven Creator Program and collaborate with us around atmospheric, narrative indie games like My Dear Emma.",
+          "de": "Werde Teil des Soulven Creator-Programms und arbeite mit uns rund um atmosphärische, erzählerische Indie-Games wie My Dear Emma zusammen."
+        }
+      },
+      "countdown": {
+        "title": {
+          "en": "Time until the Content Creator Program unlocks",
+          "de": "Zeit bis zum Start des Content-Creator-Programms"
+        },
+        "timerLabel": {
+          "en": "Countdown until creator program applications unlock",
+          "de": "Countdown bis zur Freischaltung der Bewerbung für das Creator-Programm"
+        },
+        "days": { "en": "Days", "de": "Tage" },
+        "hours": { "en": "Hours", "de": "Stunden" },
+        "minutes": { "en": "Minutes", "de": "Minuten" },
+        "seconds": { "en": "Seconds", "de": "Sekunden" },
+        "note": {
+          "en": "The Content Creator Program unlocks Sunday at 23:00 CEST.",
+          "de": "Das Content-Creator-Programm startet am Sonntag um 23:00 Uhr MESZ."
+        }
+      },
+      "beforeLaunch": {
+        "eyebrow": { "en": "Soulven Creator Program", "de": "Soulven Creator-Programm" },
+        "title": { "en": "Join our Creator Program", "de": "Werde Teil unseres Creator-Programms" },
+        "lead": {
+          "en": "We are opening applications for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.",
+          "de": "Wir öffnen die Bewerbung für Creator, die atmosphärische Indie-Games, emotionales Storytelling, gemütliches Erkunden und ehrliches Community-Feedback lieben."
+        },
+        "text": {
+          "en": "The registration form unlocks on **==Sunday, June 7, 2026==** at **23:00 CEST**. From that moment on, creators can apply directly through the registration area below.",
+          "de": "Das Anmeldeformular wird am **==Sonntag, 7. Juni 2026==** um **23:00 Uhr MESZ** freigeschaltet. Ab dann können sich Creator direkt im Anmeldebereich unten bewerben."
+        },
+        "card": {
+          "label": { "en": "Opening soon", "de": "Startet bald" },
+          "title": { "en": "Creator Program Sign-up", "de": "Anmeldung zum Creator-Programm" },
+          "text": {
+            "en": "The first ==100== eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.",
+            "de": "Die ersten ==100== berechtigten Anmeldungen können einen exklusiven Sticker der Soulven 3rd Anniversary Edition erhalten."
+          },
+          "stickerCaption": { "en": "Exclusive sticker reward", "de": "Exklusive Sticker-Belohnung" },
+          "button": { "en": "Go to registration area", "de": "Zum Anmeldebereich" }
+        }
+      },
+      "afterLaunch": {
+        "_note": "Replaces the texts of \"beforeLaunch\" automatically once applications are open.",
+        "eyebrow": { "en": "Applications are now open", "de": "Die Bewerbung ist jetzt geöffnet" },
+        "title": {
+          "en": "Apply for the Soulven Creator Program",
+          "de": "Bewirb dich für das Soulven Creator-Programm"
+        },
+        "lead": {
+          "en": "The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.",
+          "de": "Das Soulven Creator-Programm ist gestartet. Wir suchen Creator, die atmosphärische Indie-Games, emotionales Storytelling, gemütliches Erkunden und ehrliches Community-Feedback lieben."
+        },
+        "text": {
+          "en": "Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. ==Applications are open now.==",
+          "de": "Fülle das Bewerbungsformular unten aus, um Teil unseres Creator-Programms zu werden und mit uns rund um kommende Soulven-Projekte, Demos und Community-Aktionen zusammenzuarbeiten. ==Die Bewerbung ist jetzt geöffnet.=="
+        },
+        "card": {
+          "label": { "en": "Live now", "de": "Jetzt live" },
+          "title": { "en": "Creator applications are ==open==", "de": "Creator-Bewerbungen sind ==geöffnet==" },
+          "text": {
+            "en": "Apply now through the registration form below. The first ==100== eligible sign-ups can receive an exclusive Soulven 3rd Anniversary Edition sticker.",
+            "de": "Bewirb dich jetzt über das Anmeldeformular unten. Die ersten ==100== berechtigten Anmeldungen können einen exklusiven Sticker der Soulven 3rd Anniversary Edition erhalten."
+          },
+          "button": { "en": "Apply now", "de": "Jetzt bewerben" }
+        }
+      },
+      "benefits": {
+        "title": { "en": "Program benefits", "de": "Vorteile des Programms" },
+        "unreleasedBuilds": {
+          "en": "Exclusive access to unreleased game builds",
+          "de": "Exklusiver Zugang zu unveröffentlichten Spiel-Builds"
+        },
+        "communityEvents": {
+          "en": "Exclusive community events with your audience",
+          "de": "Exklusive Community-Events mit deinem Publikum"
+        },
+        "creatorDiscounts": {
+          "en": "Exclusive discounted offers for content creators",
+          "de": "Exklusive Rabattangebote für Content Creator"
+        }
+      },
+      "bonus": {
+        "label": { "en": "Limited launch bonus", "de": "Limitierter Start-Bonus" },
+        "title": { "en": "First ==100== sign-ups", "de": "Die ersten ==100== Anmeldungen" },
+        "lead": {
+          "en": "Receive ==10x== exclusive Soulven 3rd Anniversary Edition stickers. We ship them to you.",
+          "de": "Erhalte ==10x== exklusive Sticker der Soulven 3rd Anniversary Edition. Wir schicken sie dir zu."
+        },
+        "points": [
+          {
+            "en": "==Red-heart themed== reward tied to the anniversary visual.",
+            "de": "Belohnung im ==Rote-Herzen-Look==, passend zum Jubiläumsmotiv."
+          },
+          {
+            "en": "Perfect for creators who want a small collectible from the program launch.",
+            "de": "Ideal für Creator, die ein kleines Sammlerstück vom Programmstart möchten."
+          },
+          {
+            "en": "Available for the first eligible applications after the program goes live.",
+            "de": "Erhältlich für die ersten berechtigten Bewerbungen nach dem Start des Programms."
+          }
+        ],
+        "stickerCaption": {
+          "en": "10x Exclusive Soulven 3rd Anniversary Edition Stickers",
+          "de": "10x exklusive Sticker der Soulven 3rd Anniversary Edition"
+        }
+      },
+      "registration": {
+        "title": { "en": "Creator registration", "de": "Creator-Anmeldung" },
+        "closedTitle": { "en": "Registration is not open yet", "de": "Die Anmeldung ist noch nicht geöffnet" },
+        "closedText": {
+          "en": "The application form will appear here automatically on Sunday, June 7, 2026 at 23:00 CEST. Please come back when the countdown reaches zero.",
+          "de": "Das Bewerbungsformular erscheint hier automatisch am Sonntag, 7. Juni 2026 um 23:00 Uhr MESZ. Bitte komm wieder, wenn der Countdown bei null ist."
+        },
+        "openTitle": { "en": "Applications are ==open==", "de": "Die Bewerbung ist ==geöffnet==" },
+        "formPrivacyNotice": {
+          "en": "The application form is provided through **Microsoft Forms**. When you load it, your browser connects to Microsoft and data such as your IP address is transmitted. The information you enter is processed as described in section 7 of our [Privacy Policy](page:privacy).",
+          "de": "Das Bewerbungsformular wird über **Microsoft Forms** bereitgestellt. Beim Laden verbindet sich dein Browser mit Microsoft, dabei werden Daten wie deine IP-Adresse übertragen. Die Angaben, die du einträgst, werden wie in Abschnitt 7 unserer [Datenschutzerklärung](page:privacy) beschrieben verarbeitet. Das Formular selbst ist auf Englisch."
+        },
+        "loadFormButton": { "en": "Load application form", "de": "Bewerbungsformular laden" },
+        "openInNewTabButton": { "en": "Open the form in a new tab", "de": "Formular in neuem Tab öffnen" },
+        "loadingHint": {
+          "en": "The embedded form may take a moment to load. If the form does not load, [open the application form in a new tab](link:creatorProgram.applicationForm).",
+          "de": "Das eingebettete Formular braucht eventuell einen Moment zum Laden. Falls es nicht lädt, [öffne das Bewerbungsformular in einem neuen Tab](link:creatorProgram.applicationForm)."
+        }
+      },
+      "share": {
+        "copyButtonLabel": { "en": "Copy creator program link", "de": "Link zum Creator-Programm kopieren" },
+        "copyButton": { "en": "Copy & Share", "de": "Kopieren & Teilen" },
+        "linkText": "www.soulven.com/creators"
+      }
+    },
+    "join": {
+      "meta": {
+        "title": { "en": "Soulven - Join Us", "de": "Soulven – Mach mit" },
+        "description": {
+          "en": "Join the Soulven community on Discord and wishlist My Dear Emma on Steam.",
+          "de": "Tritt der Soulven-Community auf Discord bei und setze My Dear Emma auf deine Steam-Wunschliste."
+        }
+      },
+      "hero": {
+        "label": "Soulven Community",
+        "title": {
+          "en": "Join our journey and help My Dear Emma grow.",
+          "de": "Begleite unsere Reise und hilf My Dear Emma zu wachsen."
+        },
+        "lead": {
+          "en": "Get closer to our projects, meet the team and support our upcoming narrative adventure directly on Steam.",
+          "de": "Komm unseren Projekten näher, lerne das Team kennen und unterstütze unser kommendes Erzählabenteuer direkt auf Steam."
+        },
+        "tagsLabel": { "en": "What you can do on this page", "de": "Was du auf dieser Seite tun kannst" },
+        "tags": [
+          { "en": "Discord Community", "de": "Discord-Community" },
+          { "en": "Steam Wishlist", "de": "Steam-Wunschliste" },
+          { "en": "Indie Game Updates", "de": "Indie-Game-Updates" }
+        ]
+      },
+      "quickActions": {
+        "label": { "en": "Quick actions", "de": "Schnellaktionen" },
+        "title": { "en": "Support Soulven in two clicks", "de": "Unterstütze Soulven mit zwei Klicks" },
+        "text": {
+          "en": "Join the Discord to follow development and wishlist My Dear Emma on Steam to help the project become more visible.",
+          "de": "Tritt dem Discord bei, um die Entwicklung zu verfolgen, und setze My Dear Emma auf deine Steam-Wunschliste, damit das Projekt sichtbarer wird."
+        },
+        "discordButtonTitle": { "en": "Join our Discord Community", "de": "Unserer Discord-Community beitreten" },
+        "discordButton": { "en": "Join our Discord ♥", "de": "Unserem Discord beitreten ♥" },
+        "steamButtonTitle": { "en": "Visit our Steam Store Page", "de": "Unsere Steam-Shopseite besuchen" },
+        "steamButton": { "en": "Wishlist on Steam ♥", "de": "Auf die Steam-Wunschliste ♥" },
+        "note": {
+          "en": "Your wishlist and feedback make a real difference for a small indie studio.",
+          "de": "Deine Wunschliste und dein Feedback machen für ein kleines Indie-Studio einen echten Unterschied."
+        }
+      },
+      "reasons": {
+        "label": { "en": "Why join Soulven", "de": "Warum du bei Soulven mitmachen solltest" },
+        "community": {
+          "title": { "en": "Join the community", "de": "Werde Teil der Community" },
+          "text": {
+            "en": "Follow development updates, share feedback and talk with people who enjoy atmospheric, emotional and story-driven games.",
+            "de": "Verfolge Entwicklungs-Updates, teile Feedback und tausche dich mit Menschen aus, die atmosphärische, emotionale und storygetriebene Spiele mögen."
+          }
+        },
+        "wishlist": {
+          "title": { "en": "Wishlist My Dear Emma", "de": "My Dear Emma auf die Wunschliste" },
+          "text": {
+            "en": "Wishlisting helps Steam understand that players care about the game and gives the project more visibility before release.",
+            "de": "Die Wunschliste zeigt Steam, dass Spielerinnen und Spielern das Spiel wichtig ist, und verschafft dem Projekt vor dem Release mehr Sichtbarkeit."
+          }
+        },
+        "support": {
+          "title": { "en": "Support our indie studio", "de": "Unterstütze unser Indie-Studio" },
+          "text": {
+            "en": "Soulven is building meaningful games with a small team. Every follow, wishlist and conversation helps us continue.",
+            "de": "Soulven entwickelt bedeutsame Spiele mit einem kleinen Team. Jeder Follow, jede Wunschliste und jedes Gespräch hilft uns weiterzumachen."
+          }
+        }
+      },
+      "contact": {
+        "title": { "en": "Get in touch", "de": "Kontakt" },
+        "text": {
+          "en": "Questions, press or business topics? Reach out directly if you want to talk about Soulven, My Dear Emma, press material, partnerships or community topics.",
+          "de": "Fragen, Presse- oder Geschäftsthemen? Melde dich direkt, wenn du über Soulven, My Dear Emma, Pressematerial, Partnerschaften oder Community-Themen sprechen möchtest."
+        },
+        "email": { "en": "Email: {email}", "de": "E-Mail: {email}" },
+        "address": {
+          "en": "Address: Hanauer Landstr. 521, 60386 Frankfurt am Main",
+          "de": "Adresse: Hanauer Landstr. 521, 60386 Frankfurt am Main"
+        }
+      }
+    },
+    "discord": {
+      "meta": {
+        "title": {
+          "en": "Soulven - Discord Privacy Policy and Community Rules",
+          "de": "Soulven – Discord-Regeln und Datenschutzhinweise"
+        },
+        "description": {
+          "en": "Community rules and privacy information for the official Soulven Discord server.",
+          "de": "Community-Regeln und Datenschutzhinweise für den offiziellen Soulven-Discord-Server."
+        }
+      },
+      "title": { "en": "Community Rules & Privacy Policy", "de": "Community-Regeln & Datenschutzhinweise" },
+      "sections": [
+        {
+          "heading": { "en": "📜 Server Rules", "de": "📜 Server-Regeln" },
+          "content": [
+            {
+              "list": [
+                {
+                  "en": "😃 1. Be cool, kind, and respectful to one another.",
+                  "de": "😃 1. Seid cool, freundlich und respektvoll zueinander."
+                },
+                {
+                  "en": "📇 2. Keep your Discord profile appropriate.",
+                  "de": "📇 2. Haltet euer Discord-Profil angemessen."
+                },
+                { "en": "✉️ 3. Do not spam.", "de": "✉️ 3. Kein Spam." },
+                {
+                  "en": "🔔 4. Do not @mention or direct message the staff. See Mods below in the channel for exceptions.",
+                  "de": "🔔 4. Erwähnt das Team nicht per @mention und schreibt ihm keine Direktnachrichten. Ausnahmen findet ihr unten im Kanal unter „Mods“."
+                },
+                {
+                  "en": "📣 5. No self-promotion or advertisements.",
+                  "de": "📣 5. Keine Eigenwerbung und keine Anzeigen."
+                },
+                { "en": "🛡️ 6. No personal information.", "de": "🛡️ 6. Keine persönlichen Informationen." },
+                {
+                  "en": "🤬 7. No hate speech or harmful language.",
+                  "de": "🤬 7. Keine Hassrede und keine verletzende Sprache."
+                },
+                {
+                  "en": "🏛️ 8. No political or religious topics.",
+                  "de": "🏛️ 8. Keine politischen oder religiösen Themen."
+                },
+                {
+                  "en": "🚨 9. No piracy, sexual, NSFW, or otherwise suspicious content.",
+                  "de": "🚨 9. Keine Piraterie, keine sexuellen, NSFW- oder anderweitig verdächtigen Inhalte."
+                },
+                {
+                  "en": "🤔 10. Rules are subject to common sense.",
+                  "de": "🤔 10. Für alle Regeln gilt der gesunde Menschenverstand."
+                }
+              ],
+              "style": "rules"
+            }
+          ]
+        },
+        {
+          "heading": "📜 Mods",
+          "content": [
+            {
+              "paragraph": {
+                "en": "Our moderation team is here to make sure this cozy little corner of Discord stays warm and safe for everyone. 🍵",
+                "de": "Unser Moderationsteam sorgt dafür, dass diese gemütliche kleine Ecke von Discord für alle warm und sicher bleibt. 🍵"
+              }
+            },
+            {
+              "paragraph": {
+                "en": "If you ever come across any problems related to our server, don't hesitate to tag them in the channel. ❤️",
+                "de": "Wenn euch Probleme auf unserem Server auffallen, markiert das Team gern im Kanal. ❤️"
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Quick heads-up: The moderation team won't handle issues through DMs between members. If you run into any trouble there, it's best to report it directly to Discord's Trust & Safety and block the user.",
+                "de": "Kurzer Hinweis: Das Moderationsteam kümmert sich nicht um Probleme in Direktnachrichten zwischen Mitgliedern. Wenn ihr dort Ärger habt, meldet es am besten direkt an Discords Trust & Safety und blockiert die Person."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "📜 Privacy Policy for Discord", "de": "📜 Datenschutzhinweise für Discord" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "This Discord server is operated by Soulven Games, an independent game development studio based in Germany. We use this server as an official communication platform for our community, players, and partners.",
+                "de": "Dieser Discord-Server wird von Soulven Games betrieben, einem unabhängigen Spieleentwicklungsstudio mit Sitz in Deutschland. Wir nutzen diesen Server als offizielle Kommunikationsplattform für unsere Community, Spielerinnen und Spieler sowie Partner."
+              }
+            },
+            {
+              "subheading": { "en": "Data Controller", "de": "Verantwortlicher" }
+            },
+            {
+              "paragraph": {
+                "en": "In accordance with the EU General Data Protection Regulation (GDPR), we are the data controller for personal data processed in connection with this server.",
+                "de": "Im Sinne der EU-Datenschutz-Grundverordnung (DSGVO) sind wir Verantwortlicher für die personenbezogenen Daten, die im Zusammenhang mit diesem Server verarbeitet werden."
+              }
+            },
+            {
+              "subheading": { "en": "What Data Is Collected", "de": "Welche Daten erhoben werden" }
+            },
+            {
+              "paragraph": {
+                "en": "When participating in our Discord server, the following types of data may be processed:",
+                "de": "Bei der Teilnahme an unserem Discord-Server können folgende Arten von Daten verarbeitet werden:"
+              }
+            },
+            {
+              "list": [
+                {
+                  "en": "Your Discord username, user ID, and profile picture",
+                  "de": "dein Discord-Benutzername, deine Benutzer-ID und dein Profilbild"
+                },
+                {
+                  "en": "Messages and content you share on the server",
+                  "de": "Nachrichten und Inhalte, die du auf dem Server teilst"
+                },
+                {
+                  "en": "Roles, join date, and interactions",
+                  "de": "Rollen, Beitrittsdatum und Interaktionen"
+                },
+                {
+                  "en": "Activity statistics (e.g., participation, XP level)",
+                  "de": "Aktivitätsstatistiken (z. B. Beteiligung, XP-Level)"
+                },
+                {
+                  "en": "Responses to moderation commands, forms, or custom commands",
+                  "de": "Antworten auf Moderationsbefehle, Formulare oder benutzerdefinierte Befehle"
+                }
+              ]
+            },
+            {
+              "subheading": { "en": "Bot Usage Notice:", "de": "Hinweis zur Bot-Nutzung:" }
+            },
+            {
+              "paragraph": {
+                "en": "We use Mee6 Bot to manage community features such as leveling, moderation, welcome messages, and event organization. Mee6 may process data related to your:",
+                "de": "Wir nutzen den Mee6-Bot für Community-Funktionen wie Level-System, Moderation, Willkommensnachrichten und die Organisation von Events. Mee6 kann Daten verarbeiten zu:"
+              }
+            },
+            {
+              "list": [
+                { "en": "Username and Discord ID", "de": "deinem Benutzernamen und deiner Discord-ID" },
+                {
+                  "en": "Activity on the server (e.g., messages sent, time online)",
+                  "de": "deiner Aktivität auf dem Server (z. B. gesendete Nachrichten, Online-Zeit)"
+                },
+                {
+                  "en": "Participation in automated features (e.g., XP system, ranks, polls)",
+                  "de": "deiner Teilnahme an automatisierten Funktionen (z. B. XP-System, Ränge, Umfragen)"
+                }
+              ]
+            },
+            {
+              "paragraph": {
+                "en": "Please refer to the Mee6 privacy policy for details on their own data practices:\n👉 [https://mee6.xyz/terms.pdf](link:legalReferences.mee6Terms)",
+                "de": "Einzelheiten zu den Datenpraktiken von Mee6 findest du in deren Datenschutzbestimmungen:\n👉 [https://mee6.xyz/terms.pdf](link:legalReferences.mee6Terms)"
+              }
+            },
+            {
+              "subheading": { "en": "Purpose of Data Processing", "de": "Zweck der Datenverarbeitung" }
+            },
+            {
+              "paragraph": {
+                "en": "Your data is processed exclusively for:",
+                "de": "Deine Daten werden ausschließlich verarbeitet für:"
+              }
+            },
+            {
+              "list": [
+                { "en": "Community management and moderation", "de": "Community-Management und Moderation" },
+                {
+                  "en": "Enhancing server engagement (e.g., XP system)",
+                  "de": "mehr Beteiligung auf dem Server (z. B. XP-System)"
+                },
+                {
+                  "en": "Organizing events, rewards, or community milestones",
+                  "de": "die Organisation von Events, Belohnungen oder Community-Meilensteinen"
+                },
+                {
+                  "en": "Preventing misuse and maintaining a safe environment",
+                  "de": "die Verhinderung von Missbrauch und den Erhalt einer sicheren Umgebung"
+                }
+              ]
+            },
+            {
+              "subheading": { "en": "Legal Basis", "de": "Rechtsgrundlage" }
+            },
+            {
+              "paragraph": {
+                "en": "Processing is carried out based on:",
+                "de": "Die Verarbeitung erfolgt auf Grundlage von:"
+              }
+            },
+            {
+              "list": [
+                {
+                  "en": "Art. 6(1)(b) GDPR – to fulfill community participation as a user-initiated service",
+                  "de": "Art. 6 Abs. 1 lit. b DSGVO – zur Ermöglichung der Community-Teilnahme als vom Nutzer gewünschter Dienst"
+                },
+                {
+                  "en": "Art. 6(1)(f) GDPR – our legitimate interest in providing a functional and safe Discord server",
+                  "de": "Art. 6 Abs. 1 lit. f DSGVO – unserem berechtigten Interesse, einen funktionierenden und sicheren Discord-Server bereitzustellen"
+                }
+              ]
+            },
+            {
+              "subheading": { "en": "Data Retention", "de": "Speicherdauer" }
+            },
+            {
+              "paragraph": {
+                "en": "We retain user data as long as necessary for the above purposes. You can request deletion of your personal data or posted content at any time via the contact email listed below.",
+                "de": "Wir speichern Nutzerdaten so lange, wie es für die oben genannten Zwecke erforderlich ist. Du kannst jederzeit über die unten genannte Kontakt-E-Mail die Löschung deiner personenbezogenen Daten oder deiner veröffentlichten Inhalte verlangen."
+              }
+            },
+            {
+              "subheading": { "en": "Your Rights (under GDPR)", "de": "Deine Rechte (nach der DSGVO)" }
+            },
+            {
+              "paragraph": { "en": "You have the right to:", "de": "Du hast das Recht," }
+            },
+            {
+              "list": [
+                { "en": "Request access to your data,", "de": "Auskunft über deine Daten zu verlangen," },
+                { "en": "Request correction or deletion,", "de": "Berichtigung oder Löschung zu verlangen," },
+                { "en": "Object to processing,", "de": "der Verarbeitung zu widersprechen," },
+                { "en": "Request data portability or", "de": "Datenübertragbarkeit zu verlangen oder" },
+                {
+                  "en": "Lodge a complaint with a supervisory authority",
+                  "de": "Beschwerde bei einer Aufsichtsbehörde einzulegen."
+                }
+              ]
+            },
+            {
+              "subheading": { "en": "Third-Party Services", "de": "Dienste Dritter" }
+            },
+            {
+              "paragraph": {
+                "en": "This server is hosted on Discord Inc. (USA-based). See: [https://discord.com/privacy](link:legalReferences.discordPrivacy)\nWe use Mee6 Bot by MEE6 SAS (France-based). See: [https://mee6.xyz/privacy](link:legalReferences.mee6Privacy)\nYour data may be processed outside the EU under appropriate safeguards (e.g., Standard Contractual Clauses).",
+                "de": "Dieser Server wird von Discord Inc. (Sitz in den USA) gehostet. Siehe: [https://discord.com/privacy](link:legalReferences.discordPrivacy)\nWir nutzen den Mee6-Bot der MEE6 SAS (Sitz in Frankreich). Siehe: [https://mee6.xyz/privacy](link:legalReferences.mee6Privacy)\nDeine Daten können unter geeigneten Garantien (z. B. Standardvertragsklauseln) außerhalb der EU verarbeitet werden."
+              }
+            },
+            {
+              "subheading": { "en": "Changes to This Policy", "de": "Änderungen dieser Hinweise" }
+            },
+            {
+              "paragraph": {
+                "en": "We may update this policy at any time. The current version is always available on this website.",
+                "de": "Wir können diese Hinweise jederzeit aktualisieren. Die aktuelle Fassung ist stets auf dieser Website verfügbar."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "Contact & Supervisory Authority", "de": "Kontakt & Aufsichtsbehörde" },
+          "content": [
+            {
+              "paragraph": { "en": "Contact us at {email:reveal}.", "de": "Kontaktiere uns unter {email:reveal}." }
+            },
+            {
+              "paragraph": {
+                "en": "You also have the right to lodge a complaint with the Hessian Data Protection Authority ([datenschutz.hessen.de](link:legalReferences.hessenDataProtectionAuthority)).",
+                "de": "Du hast außerdem das Recht, Beschwerde beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit einzulegen ([datenschutz.hessen.de](link:legalReferences.hessenDataProtectionAuthority))."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "meta": {
+        "title": { "en": "Soulven - Privacy Policy", "de": "Soulven – Datenschutzerklärung" },
+        "description": { "en": "Privacy Policy of Soulven GmbH.", "de": "Datenschutzerklärung der Soulven GmbH." }
+      },
+      "title": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
+      "subtitle": "Soulven GmbH",
+      "sections": [
+        {
+          "heading": { "en": "1. Introduction", "de": "1. Einleitung" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Soulven GmbH (\"we\", \"our\", \"us\") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard information when you use our website, engage with our community, or access our games and related services.",
+                "de": "Die Soulven GmbH („wir“, „unser“, „uns“) respektiert Ihre Privatsphäre und verpflichtet sich, Ihre personenbezogenen Daten zu schützen. Diese Datenschutzerklärung erläutert, wie wir Informationen erheben, nutzen und schützen, wenn Sie unsere Website nutzen, mit unserer Community interagieren oder auf unsere Spiele und zugehörigen Dienste zugreifen."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "This Policy is compliant with the General Data Protection Regulation (GDPR) and applicable German data protection law.",
+                "de": "Diese Erklärung steht im Einklang mit der Datenschutz-Grundverordnung (DSGVO) und dem anwendbaren deutschen Datenschutzrecht."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "2. Data We Collect", "de": "2. Daten, die wir erheben" },
+          "content": [
+            {
+              "list": [
+                {
+                  "en": "**Technical data:** IP address, browser type, operating system, device identifiers, and referrer URLs.",
+                  "de": "**Technische Daten:** IP-Adresse, Browsertyp, Betriebssystem, Gerätekennungen und Referrer-URLs."
+                },
+                {
+                  "en": "**Usage data:** Pages visited, links clicked (including external links such as Steam, Discord, social media), and session duration.",
+                  "de": "**Nutzungsdaten:** besuchte Seiten, angeklickte Links (einschließlich externer Links wie Steam, Discord, soziale Medien) und Sitzungsdauer."
+                },
+                {
+                  "en": "**Marketing & analytics data:** Information provided by tracking technologies (see Section 4).",
+                  "de": "**Marketing- und Analysedaten:** Informationen, die durch Tracking-Technologien bereitgestellt werden (siehe Abschnitt 4)."
+                },
+                {
+                  "en": "**Voluntary data:** Information you choose to share with us, e.g., when joining our Discord, signing up for a newsletter, or contacting us via email.",
+                  "de": "**Freiwillige Angaben:** Informationen, die Sie uns freiwillig mitteilen, z. B. wenn Sie unserem Discord beitreten, sich für einen Newsletter anmelden oder uns per E-Mail kontaktieren."
+                }
+              ]
+            },
+            {
+              "paragraph": {
+                "en": "We do not knowingly collect personal data from children under the age of 16.",
+                "de": "Wir erheben nicht wissentlich personenbezogene Daten von Kindern unter 16 Jahren."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "3. How We Use Your Data", "de": "3. Wie wir Ihre Daten verwenden" },
+          "content": [
+            {
+              "list": [
+                {
+                  "en": "To operate and improve our website and services.",
+                  "de": "Um unsere Website und unsere Dienste zu betreiben und zu verbessern."
+                },
+                {
+                  "en": "To analyze website traffic and user behavior.",
+                  "de": "Um den Website-Verkehr und das Nutzerverhalten zu analysieren."
+                },
+                {
+                  "en": "To measure the effectiveness of marketing campaigns.",
+                  "de": "Um die Wirksamkeit von Marketingkampagnen zu messen."
+                },
+                {
+                  "en": "To enable community features (Discord, social media integrations).",
+                  "de": "Um Community-Funktionen zu ermöglichen (Discord, Social-Media-Integrationen)."
+                },
+                {
+                  "en": "To comply with legal obligations.",
+                  "de": "Um rechtliche Verpflichtungen zu erfüllen."
+                }
+              ]
+            },
+            {
+              "paragraph": {
+                "en": "We will never sell your personal data to third parties.",
+                "de": "Wir werden Ihre personenbezogenen Daten niemals an Dritte verkaufen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "4. Tracking & Analytics Technologies", "de": "4. Tracking- und Analysetechnologien" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Our website uses cookies, tracking pixels, and UTM parameters to measure traffic and improve marketing performance. The following tools are in use or may be used in the future:",
+                "de": "Unsere Website verwendet Cookies, Tracking-Pixel und UTM-Parameter, um den Verkehr zu messen und die Marketingleistung zu verbessern. Die folgenden Werkzeuge sind im Einsatz oder können künftig eingesetzt werden:"
+              }
+            },
+            {
+              "list": [
+                {
+                  "en": "**Google Analytics** (Google LLC) – to analyze website traffic.",
+                  "de": "**Google Analytics** (Google LLC) – zur Analyse des Website-Verkehrs."
+                },
+                {
+                  "en": "**Google Tag Manager** (Google Ireland Ltd.) – to manage and integrate tags.",
+                  "de": "**Google Tag Manager** (Google Ireland Ltd.) – zur Verwaltung und Einbindung von Tags."
+                },
+                {
+                  "en": "**Meta Pixel** – to measure ad performance on Meta platforms.",
+                  "de": "**Meta Pixel** – zur Messung der Anzeigenleistung auf Meta-Plattformen."
+                },
+                {
+                  "en": "**TikTok Pixel** – to track ad conversions from TikTok.",
+                  "de": "**TikTok Pixel** – zur Erfassung von Anzeigen-Conversions von TikTok."
+                },
+                {
+                  "en": "**Reddit Pixel** – to measure Reddit Ads campaigns.",
+                  "de": "**Reddit Pixel** – zur Messung von Reddit-Ads-Kampagnen."
+                },
+                {
+                  "en": "**Steam Referrer Tracking** (Valve Corporation) – UTM parameters passed when visiting our Steam Store page.",
+                  "de": "**Steam Referrer Tracking** (Valve Corporation) – UTM-Parameter, die beim Besuch unserer Steam-Shopseite übergeben werden."
+                }
+              ]
+            },
+            {
+              "paragraph": {
+                "en": "You can control cookies and tracking via your browser settings or by using the opt-out mechanisms provided by each platform. We also use Google Consent Mode to respect your choices; analytics and advertising storage remain denied until you provide consent.",
+                "de": "Sie können Cookies und Tracking über Ihre Browsereinstellungen oder über die Opt-out-Mechanismen der jeweiligen Plattform steuern. Außerdem verwenden wir den Google Consent Mode, um Ihre Entscheidung zu respektieren; Analyse- und Werbespeicher bleiben abgelehnt, bis Sie Ihre Einwilligung erteilen."
+              }
+            },
+            {
+              "subheading": { "en": "4.1 Cookies & Technologies Used", "de": "4.1 Verwendete Cookies und Technologien" }
+            },
+            {
+              "paragraph": {
+                "en": "The following cookies/technologies may be used on our website. Exact names and lifetimes can change by the provider.",
+                "de": "Die folgenden Cookies/Technologien können auf unserer Website verwendet werden. Genaue Namen und Laufzeiten können sich je nach Anbieter ändern."
+              }
+            },
+            {
+              "table": {
+                "columns": [
+                  { "en": "Name / Technology", "de": "Name / Technologie" },
+                  { "en": "Provider", "de": "Anbieter" },
+                  { "en": "Purpose", "de": "Zweck" },
+                  { "en": "Type", "de": "Typ" },
+                  { "en": "Retention", "de": "Speicherdauer" },
+                  { "en": "Category", "de": "Kategorie" }
+                ],
+                "rows": [
+                  [
+                    "Google Tag Manager",
+                    "Google Ireland Ltd.",
+                    {
+                      "en": "Container to manage tags. Does not set its own cookies but may load other tags after consent.",
+                      "de": "Container zur Verwaltung von Tags. Setzt selbst keine Cookies, kann aber nach Einwilligung weitere Tags laden."
+                    },
+                    "Loader",
+                    "—",
+                    { "en": "Essential / Manager", "de": "Essenziell / Verwaltung" }
+                  ],
+                  [
+                    "_ga",
+                    "Google Analytics 4",
+                    {
+                      "en": "Distinguish users for aggregated analytics (only after consent).",
+                      "de": "Unterscheidung von Nutzern für aggregierte Analysen (nur nach Einwilligung)."
+                    },
+                    { "en": "HTTP Cookie", "de": "HTTP-Cookie" },
+                    { "en": "2 years", "de": "2 Jahre" },
+                    { "en": "Analytics", "de": "Analyse" }
+                  ],
+                  [
+                    "_ga_<container-id>",
+                    "Google Analytics 4",
+                    {
+                      "en": "Maintain session state (only after consent).",
+                      "de": "Aufrechterhaltung des Sitzungsstatus (nur nach Einwilligung)."
+                    },
+                    { "en": "HTTP Cookie", "de": "HTTP-Cookie" },
+                    { "en": "2 years", "de": "2 Jahre" },
+                    { "en": "Analytics", "de": "Analyse" }
+                  ],
+                  [
+                    "_gid",
+                    "Google Analytics 4",
+                    {
+                      "en": "Distinguish users on a 24h basis (only after consent).",
+                      "de": "Unterscheidung von Nutzern auf 24-Stunden-Basis (nur nach Einwilligung)."
+                    },
+                    { "en": "HTTP Cookie", "de": "HTTP-Cookie" },
+                    { "en": "24 hours", "de": "24 Stunden" },
+                    { "en": "Analytics", "de": "Analyse" }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "5. Legal Basis for Processing", "de": "5. Rechtsgrundlagen der Verarbeitung" },
+          "content": [
+            {
+              "list": [
+                {
+                  "en": "**Consent** (Art. 6(1)(a) GDPR)",
+                  "de": "**Einwilligung** (Art. 6 Abs. 1 lit. a DSGVO)"
+                },
+                {
+                  "en": "**Legitimate interests** (Art. 6(1)(f) GDPR)",
+                  "de": "**Berechtigte Interessen** (Art. 6 Abs. 1 lit. f DSGVO)"
+                },
+                {
+                  "en": "**Contractual necessity** (Art. 6(1)(b) GDPR)",
+                  "de": "**Vertragliche Erforderlichkeit** (Art. 6 Abs. 1 lit. b DSGVO)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": { "en": "6. Data Sharing", "de": "6. Weitergabe von Daten" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "We may share data with trusted service providers. All such providers process data on our behalf and under GDPR agreements.",
+                "de": "Wir können Daten an vertrauenswürdige Dienstleister weitergeben. Alle diese Dienstleister verarbeiten Daten in unserem Auftrag und auf Grundlage DSGVO-konformer Vereinbarungen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "7. Applications for the Soulven Content Creator Program",
+            "de": "7. Bewerbungen für das Soulven Content-Creator-Programm"
+          },
+          "content": [
+            {
+              "paragraph": {
+                "en": "If you apply for the Soulven Content Creator Program through our Microsoft Forms application form, Soulven GmbH processes the information you provide for the purpose of reviewing your application, contacting you regarding your application, managing participation in the creator program and, where applicable, arranging creator-related opportunities, access rights, rewards, discounts or communication.",
+                "de": "Wenn Sie sich über unser Bewerbungsformular in Microsoft Forms für das Soulven Content-Creator-Programm bewerben, verarbeitet die Soulven GmbH die von Ihnen angegebenen Informationen, um Ihre Bewerbung zu prüfen, Sie zu Ihrer Bewerbung zu kontaktieren, die Teilnahme am Creator-Programm zu verwalten und gegebenenfalls Creator-bezogene Möglichkeiten, Zugriffsrechte, Belohnungen, Rabatte oder Kommunikation zu organisieren."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "The data processed may include, depending on the information requested in the form: your creator or channel name, first name, last name, date of birth, e-mail address, Discord username, country of residence, active content platforms, channel URLs, approximate follower count, peak viewer information, average views, content language, content categories, application text, information about your suitability for the program, your confirmations regarding program rules and any other information you voluntarily provide in the application form.",
+                "de": "Zu den verarbeiteten Daten können, je nach den im Formular abgefragten Angaben, gehören: Ihr Creator- oder Kanalname, Vorname, Nachname, Geburtsdatum, E-Mail-Adresse, Discord-Benutzername, Wohnsitzland, aktive Content-Plattformen, Kanal-URLs, ungefähre Followerzahl, Angaben zu Spitzen-Zuschauerzahlen, durchschnittliche Aufrufe, Sprache der Inhalte, Content-Kategorien, Bewerbungstext, Angaben zu Ihrer Eignung für das Programm, Ihre Bestätigungen zu den Programmregeln und alle weiteren Informationen, die Sie im Bewerbungsformular freiwillig angeben."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "We process this data in order to review whether an applicant is suitable for the Soulven Content Creator Program, to communicate with applicants, to manage the creator relationship if an applicant is selected and to document confirmations regarding program participation, activity expectations, content usage permission and conduct rules.",
+                "de": "Wir verarbeiten diese Daten, um zu prüfen, ob eine Bewerberin oder ein Bewerber für das Soulven Content-Creator-Programm geeignet ist, um mit Bewerberinnen und Bewerbern zu kommunizieren, um die Creator-Beziehung zu verwalten, falls eine Auswahl erfolgt, und um Bestätigungen zur Programmteilnahme, zu Aktivitätserwartungen, zur Erlaubnis der Inhaltenutzung und zu Verhaltensregeln zu dokumentieren."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "The legal basis for this processing is Art. 6(1)(b) GDPR, insofar as the processing is necessary to take steps prior to entering into a possible creator program relationship or to manage such a relationship. In addition, Art. 6(1)(f) GDPR may apply where processing is necessary for our legitimate interests in reviewing applications, organizing the creator program, documenting program-related confirmations and protecting Soulven GmbH, its projects and its community from misuse or reputational harm. Where we ask for separate consent, Art. 6(1)(a) GDPR applies.",
+                "de": "Rechtsgrundlage dieser Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Verarbeitung erforderlich ist, um Schritte vor der Aufnahme einer möglichen Creator-Programm-Beziehung zu unternehmen oder eine solche Beziehung zu verwalten. Darüber hinaus kann Art. 6 Abs. 1 lit. f DSGVO Anwendung finden, wenn die Verarbeitung für unsere berechtigten Interessen erforderlich ist, Bewerbungen zu prüfen, das Creator-Programm zu organisieren, programmbezogene Bestätigungen zu dokumentieren und die Soulven GmbH, ihre Projekte und ihre Community vor Missbrauch oder Rufschädigung zu schützen. Wenn wir um eine gesonderte Einwilligung bitten, gilt Art. 6 Abs. 1 lit. a DSGVO."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "The application form is provided through Microsoft Forms, a service of Microsoft. Data entered into the form may therefore be processed by Microsoft as a service provider on our behalf. We use Microsoft Forms to collect and manage application responses.",
+                "de": "Das Bewerbungsformular wird über Microsoft Forms bereitgestellt, einen Dienst von Microsoft. In das Formular eingegebene Daten können daher von Microsoft als Dienstleister in unserem Auftrag verarbeitet werden. Wir nutzen Microsoft Forms, um Bewerbungsantworten zu erfassen und zu verwalten."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Access to the application data is limited to persons at Soulven GmbH who are involved in reviewing applications, managing the creator program, community management, marketing, communication or legal and administrative matters. We do not sell application data to third parties.",
+                "de": "Der Zugriff auf die Bewerbungsdaten ist auf Personen bei der Soulven GmbH beschränkt, die an der Prüfung von Bewerbungen, der Verwaltung des Creator-Programms, am Community-Management, an Marketing, Kommunikation oder rechtlichen und administrativen Angelegenheiten beteiligt sind. Wir verkaufen Bewerbungsdaten nicht an Dritte."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "If an application is rejected or not pursued, we generally delete or anonymize the application data after a reasonable review and documentation period, unless statutory retention obligations, legal claims or our legitimate interest in documenting the application process require longer storage. If an applicant is accepted into the program, we may store the relevant data for the duration of the creator program relationship and for an appropriate period afterwards, where this is necessary for documentation, legal, administrative or communication purposes.",
+                "de": "Wird eine Bewerbung abgelehnt oder nicht weiterverfolgt, löschen oder anonymisieren wir die Bewerbungsdaten in der Regel nach einer angemessenen Prüf- und Dokumentationsfrist, sofern nicht gesetzliche Aufbewahrungspflichten, Rechtsansprüche oder unser berechtigtes Interesse an der Dokumentation des Bewerbungsverfahrens eine längere Speicherung erfordern. Wird eine Bewerberin oder ein Bewerber in das Programm aufgenommen, können wir die relevanten Daten für die Dauer der Creator-Programm-Beziehung und für einen angemessenen Zeitraum danach speichern, soweit dies für Dokumentations-, Rechts-, Verwaltungs- oder Kommunikationszwecke erforderlich ist."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Applicants may request access to their personal data, correction of inaccurate data, deletion, restriction of processing, data portability and, where applicable, object to processing or withdraw consent with future effect. The general data subject rights described in this Privacy Policy also apply to creator program applicants.",
+                "de": "Bewerberinnen und Bewerber können Auskunft über ihre personenbezogenen Daten, die Berichtigung unrichtiger Daten, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie gegebenenfalls der Verarbeitung widersprechen oder eine Einwilligung mit Wirkung für die Zukunft widerrufen. Die in dieser Datenschutzerklärung beschriebenen allgemeinen Betroffenenrechte gelten auch für Bewerberinnen und Bewerber des Creator-Programms."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Please do not submit sensitive personal information, confidential third-party information or information that is not required for the application process.",
+                "de": "Bitte übermitteln Sie keine sensiblen personenbezogenen Informationen, keine vertraulichen Informationen Dritter und keine Informationen, die für das Bewerbungsverfahren nicht erforderlich sind."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "8. Data Retention", "de": "8. Speicherdauer" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "We retain personal data only as long as necessary for the purposes described or as required by law. Analytics cookies are typically stored 14–26 months.",
+                "de": "Wir speichern personenbezogene Daten nur so lange, wie es für die beschriebenen Zwecke erforderlich oder gesetzlich vorgeschrieben ist. Analyse-Cookies werden in der Regel 14–26 Monate gespeichert."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "9. Your Rights (GDPR)", "de": "9. Ihre Rechte (DSGVO)" },
+          "content": [
+            {
+              "list": [
+                { "en": "Right of access", "de": "Recht auf Auskunft" },
+                { "en": "Right to rectification", "de": "Recht auf Berichtigung" },
+                { "en": "Right to erasure", "de": "Recht auf Löschung" },
+                {
+                  "en": "Right to restriction of processing",
+                  "de": "Recht auf Einschränkung der Verarbeitung"
+                },
+                { "en": "Right to data portability", "de": "Recht auf Datenübertragbarkeit" },
+                { "en": "Right to object", "de": "Widerspruchsrecht" },
+                { "en": "Right to withdraw consent", "de": "Recht auf Widerruf der Einwilligung" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": { "en": "10. International Transfers", "de": "10. Internationale Datenübermittlungen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Some providers (e.g., Google) process data outside the EU/EEA. We rely on SCCs and safeguards to protect your data.",
+                "de": "Einige Anbieter (z. B. Google) verarbeiten Daten außerhalb der EU bzw. des EWR. Wir stützen uns auf Standardvertragsklauseln und weitere Garantien, um Ihre Daten zu schützen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "11. Security Measures", "de": "11. Sicherheitsmaßnahmen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "We use encryption, restricted access, and continual updates. No system is 100% secure, but we take appropriate measures.",
+                "de": "Wir setzen Verschlüsselung, Zugriffsbeschränkungen und laufende Aktualisierungen ein. Kein System ist zu 100 % sicher, aber wir treffen angemessene Maßnahmen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "12. Changes to this Privacy Policy", "de": "12. Änderungen dieser Datenschutzerklärung" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "We may update this Policy. Latest version applies. Last updated: {today}.",
+                "de": "Wir können diese Erklärung aktualisieren. Es gilt die jeweils aktuelle Fassung. Zuletzt aktualisiert: {today}."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "13. Contact & Supervisory Authority", "de": "13. Kontakt & Aufsichtsbehörde" },
+          "content": [
+            {
+              "paragraph": { "en": "Contact us at {email:reveal}.", "de": "Kontaktieren Sie uns unter {email:reveal}." }
+            },
+            {
+              "paragraph": {
+                "en": "You also have the right to lodge a complaint with the Hessian Data Protection Authority ([datenschutz.hessen.de](link:legalReferences.hessenDataProtectionAuthority)).",
+                "de": "Sie haben außerdem das Recht, Beschwerde beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit einzulegen ([datenschutz.hessen.de](link:legalReferences.hessenDataProtectionAuthority))."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": { "en": "Soulven - Terms & Conditions", "de": "Soulven – Nutzungsbedingungen" },
+        "description": { "en": "Terms and Conditions of Soulven GmbH.", "de": "Nutzungsbedingungen der Soulven GmbH." }
+      },
+      "title": { "en": "Terms & Conditions", "de": "Nutzungsbedingungen" },
+      "subtitle": "Soulven GmbH",
+      "sections": [
+        {
+          "heading": { "en": "1. Scope of Application", "de": "1. Geltungsbereich" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "These Terms and Conditions (\"Terms\") apply to the use of the website of Soulven GmbH, Hanauer Landstr. 521, 60386 Frankfurt am Main, Germany (“Soulven,” “we,” “us,” or “our”), including all digital products, promotional content, community interactions, and business-related activities provided through our platforms.",
+                "de": "Diese Nutzungsbedingungen („Bedingungen“) gelten für die Nutzung der Website der Soulven GmbH, Hanauer Landstr. 521, 60386 Frankfurt am Main, Deutschland („Soulven“, „wir“, „uns“ oder „unser“), einschließlich aller digitalen Produkte, Werbeinhalte, Community-Interaktionen und geschäftsbezogenen Aktivitäten, die über unsere Plattformen bereitgestellt werden."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "By accessing or using our website, purchasing or accessing our products, or engaging with our community, you agree to be bound by these Terms.",
+                "de": "Indem Sie auf unsere Website zugreifen oder sie nutzen, unsere Produkte erwerben oder nutzen oder mit unserer Community interagieren, erklären Sie sich mit diesen Bedingungen einverstanden."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "2. Intellectual Property Rights", "de": "2. Rechte an geistigem Eigentum" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "All trademarks, logos, designs, graphics, texts, game assets, and other content displayed on our website and related platforms are the exclusive property of Soulven GmbH or its licensors.",
+                "de": "Alle Marken, Logos, Designs, Grafiken, Texte, Spiel-Assets und sonstigen Inhalte, die auf unserer Website und zugehörigen Plattformen dargestellt werden, sind ausschließliches Eigentum der Soulven GmbH oder ihrer Lizenzgeber."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Unauthorized reproduction, distribution, or modification of such content is strictly prohibited.",
+                "de": "Die unbefugte Vervielfältigung, Verbreitung oder Veränderung solcher Inhalte ist streng untersagt."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Users submitting content (e.g., fan art, community contributions, comments, or uploads on Discord or other linked platforms) grant Soulven GmbH a non-exclusive, worldwide, royalty-free right to use, display, reproduce, and share such content for promotional and community purposes, without transferring ownership of the user’s intellectual property.",
+                "de": "Nutzer, die Inhalte einreichen (z. B. Fan-Art, Community-Beiträge, Kommentare oder Uploads auf Discord oder anderen verlinkten Plattformen), räumen der Soulven GmbH ein nicht ausschließliches, weltweites, unentgeltliches Recht ein, diese Inhalte zu Werbe- und Community-Zwecken zu nutzen, darzustellen, zu vervielfältigen und zu teilen, ohne dass das Eigentum am geistigen Eigentum des Nutzers übertragen wird."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "3. Website Use & Restrictions", "de": "3. Nutzung der Website und Beschränkungen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Our website may provide links to or embedded content from third-party platforms such as Steam, Discord, YouTube, TikTok, Microsoft Forms and other social media or service platforms. When you interact with third-party platforms, embedded forms or external services, the respective terms, privacy policies and technical conditions of those third-party providers may apply. Soulven GmbH has no full control over third-party services and is not responsible for their availability, content, functionality or data processing outside our own area of responsibility.",
+                "de": "Unsere Website kann Links zu oder eingebettete Inhalte von Drittplattformen wie Steam, Discord, YouTube, TikTok, Microsoft Forms und anderen Social-Media- oder Service-Plattformen enthalten. Wenn Sie mit Drittplattformen, eingebetteten Formularen oder externen Diensten interagieren, können die jeweiligen Bedingungen, Datenschutzerklärungen und technischen Voraussetzungen dieser Drittanbieter gelten. Die Soulven GmbH hat keine vollständige Kontrolle über Dienste Dritter und ist nicht verantwortlich für deren Verfügbarkeit, Inhalte, Funktionalität oder Datenverarbeitung außerhalb unseres eigenen Verantwortungsbereichs."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "You agree not to misuse the website, including but not limited to attempts to hack, disrupt, spam, or post illegal, abusive, or offensive content.",
+                "de": "Sie verpflichten sich, die Website nicht zu missbrauchen. Dazu gehören insbesondere Versuche, die Website zu hacken oder zu stören, Spam zu versenden oder rechtswidrige, beleidigende oder anstößige Inhalte zu veröffentlichen."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Soulven reserves the right to restrict or terminate access in cases of misuse.",
+                "de": "Soulven behält sich das Recht vor, den Zugang bei Missbrauch einzuschränken oder zu beenden."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "4. Community Guidelines", "de": "4. Community-Richtlinien" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "When participating in our community channels (including Discord, social media, and forums linked through our website), users must follow these rules:",
+                "de": "Bei der Teilnahme an unseren Community-Kanälen (einschließlich Discord, sozialer Medien und über unsere Website verlinkter Foren) müssen Nutzer folgende Regeln einhalten:"
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Be respectful to others; no hate speech, harassment, spam, or offensive content is permitted.",
+                "de": "Seien Sie respektvoll gegenüber anderen; Hassrede, Belästigung, Spam oder anstößige Inhalte sind nicht gestattet."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Do not post illegal, harmful, or infringing content.",
+                "de": "Veröffentlichen Sie keine rechtswidrigen, schädlichen oder rechtsverletzenden Inhalte."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Respect intellectual property rights of others.",
+                "de": "Respektieren Sie die Rechte anderer an geistigem Eigentum."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Moderators and Soulven GmbH reserve the right to remove content and/or ban users who violate these guidelines.",
+                "de": "Die Moderatoren und die Soulven GmbH behalten sich das Recht vor, Inhalte zu entfernen und/oder Nutzer zu sperren, die gegen diese Richtlinien verstoßen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "5. Purchases & Payments", "de": "5. Käufe und Zahlungen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Currently, purchases of our games are only available through third-party platforms such as Steam.",
+                "de": "Derzeit sind unsere Spiele ausschließlich über Drittplattformen wie Steam erhältlich."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "In the future, we may enable purchases directly via our website (e.g., digital game keys, merchandise, donations). If so, we plan to support Klarna, PayPal, and major credit cards as payment methods.",
+                "de": "Künftig ermöglichen wir möglicherweise Käufe direkt über unsere Website (z. B. digitale Spiele-Keys, Merchandise, Spenden). In diesem Fall planen wir, Klarna, PayPal und gängige Kreditkarten als Zahlungsmethoden zu unterstützen."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Any such future sales will be subject to applicable consumer rights and EU withdrawal/cancellation policies, which will be clearly communicated at the time of purchase.",
+                "de": "Solche künftigen Verkäufe unterliegen den geltenden Verbraucherrechten und den EU-Regelungen zu Widerruf und Rücktritt, die zum Zeitpunkt des Kaufs klar kommuniziert werden."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "6. Liability Disclaimer", "de": "6. Haftungsausschluss" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Our website and all content are provided “as is” and without warranties of any kind, whether express or implied.",
+                "de": "Unsere Website und alle Inhalte werden „wie besehen“ und ohne ausdrückliche oder stillschweigende Gewährleistungen jeglicher Art bereitgestellt."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "While we strive to ensure accuracy, Soulven GmbH assumes no liability for errors, downtime, or incomplete information.",
+                "de": "Obwohl wir uns um Richtigkeit bemühen, übernimmt die Soulven GmbH keine Haftung für Fehler, Ausfallzeiten oder unvollständige Informationen."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "External links (e.g., Steam, Discord, Social Media) are provided for convenience. We have no control over and accept no responsibility for the content, policies, or practices of third-party sites.",
+                "de": "Externe Links (z. B. Steam, Discord, soziale Medien) werden als Service bereitgestellt. Wir haben keinen Einfluss auf die Inhalte, Richtlinien oder Praktiken von Websites Dritter und übernehmen dafür keine Verantwortung."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Soulven GmbH shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of our website, products, or community channels.",
+                "de": "Die Soulven GmbH haftet nicht für unmittelbare, mittelbare, beiläufige oder Folgeschäden, die aus der Nutzung unserer Website, unserer Produkte oder unserer Community-Kanäle entstehen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "7. Privacy & Data Protection (GDPR)", "de": "7. Privatsphäre und Datenschutz (DSGVO)" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Soulven GmbH processes personal data in compliance with the General Data Protection Regulation (GDPR) and applicable German data protection law. Our website may use cookies, tracking technologies and third-party services such as analytics, marketing pixels and embedded forms only where legally permitted or where the required consent has been obtained. For full details regarding personal data processing, cookies, tracking technologies, Microsoft Forms and your rights, please refer to our separate [Privacy Policy](page:privacy).",
+                "de": "Die Soulven GmbH verarbeitet personenbezogene Daten im Einklang mit der Datenschutz-Grundverordnung (DSGVO) und dem anwendbaren deutschen Datenschutzrecht. Unsere Website kann Cookies, Tracking-Technologien und Dienste Dritter wie Analyse, Marketing-Pixel und eingebettete Formulare nur dort einsetzen, wo dies rechtlich zulässig ist oder die erforderliche Einwilligung eingeholt wurde. Vollständige Informationen zur Verarbeitung personenbezogener Daten, zu Cookies, Tracking-Technologien, Microsoft Forms und Ihren Rechten finden Sie in unserer separaten [Datenschutzerklärung](page:privacy)."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "8. Governing Law & Jurisdiction", "de": "8. Anwendbares Recht und Gerichtsstand" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "These Terms are governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods. Jurisdiction for all disputes shall be Frankfurt am Main, Germany, provided the user is a merchant, legal entity, or has no general place of jurisdiction within Germany.",
+                "de": "Diese Bedingungen unterliegen dem Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Gerichtsstand für alle Streitigkeiten ist Frankfurt am Main, Deutschland, sofern der Nutzer Kaufmann oder eine juristische Person ist oder keinen allgemeinen Gerichtsstand in Deutschland hat."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "9. Changes to the Terms", "de": "9. Änderungen der Bedingungen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "Soulven GmbH reserves the right to update or modify these Terms at any time. Changes will be effective upon posting on the website. Continued use of our services constitutes acceptance of the updated Terms.",
+                "de": "Die Soulven GmbH behält sich das Recht vor, diese Bedingungen jederzeit zu aktualisieren oder zu ändern. Änderungen werden mit ihrer Veröffentlichung auf der Website wirksam. Die fortgesetzte Nutzung unserer Dienste gilt als Zustimmung zu den aktualisierten Bedingungen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "10. Contact Information", "de": "10. Kontaktinformationen" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "If you have any questions regarding these Terms, please contact us at:",
+                "de": "Wenn Sie Fragen zu diesen Bedingungen haben, kontaktieren Sie uns bitte unter:"
+              }
+            },
+            {
+              "address": {
+                "en": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Germany"],
+                "de": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Deutschland"]
+              }
+            },
+            {
+              "paragraph": { "en": "Email: {email:reveal}", "de": "E-Mail: {email:reveal}" }
+            }
+          ]
+        }
+      ]
+    },
+    "imprint": {
+      "meta": {
+        "title": { "en": "Soulven - Imprint", "de": "Soulven – Impressum" },
+        "description": { "en": "Imprint of Soulven GmbH.", "de": "Impressum der Soulven GmbH." }
+      },
+      "title": { "en": "Imprint", "de": "Impressum" },
+      "sections": [
+        {
+          "heading": { "en": "Information according to Section 5 DDG", "de": "Angaben gemäß § 5 DDG" },
+          "content": [
+            {
+              "address": {
+                "en": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Germany"],
+                "de": ["Soulven GmbH", "Hanauer Landstr. 521", "60386 Frankfurt am Main", "Deutschland"]
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Commercial Register: HRB 129770\nRegister Court: Local Court of Frankfurt am Main",
+                "de": "Handelsregister: HRB 129770\nRegistergericht: Amtsgericht Frankfurt am Main"
+              }
+            },
+            {
+              "paragraph": { "en": "**Represented by:**\nEyüp Zengin", "de": "**Vertreten durch:**\nEyüp Zengin" }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "Contact", "de": "Kontakt" },
+          "content": [
+            {
+              "paragraph": { "en": "E-mail: {email:reveal}", "de": "E-Mail: {email:reveal}" }
+            }
+          ]
+        },
+        {
+          "heading": { "en": "VAT ID", "de": "Umsatzsteuer-ID" },
+          "content": [
+            {
+              "paragraph": {
+                "en": "VAT identification number according to Section 27a of the German VAT Act:\nDE359134693",
+                "de": "Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:\nDE359134693"
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Consumer dispute resolution / Universal Arbitration Board",
+            "de": "Verbraucherstreitbeilegung / Universalschlichtungsstelle"
+          },
+          "content": [
+            {
+              "paragraph": {
+                "en": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+                "de": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "meta": {
+        "title": { "en": "Page not found – Soulven", "de": "Seite nicht gefunden – Soulven" },
+        "description": { "en": "This page could not be found.", "de": "Diese Seite wurde nicht gefunden." }
+      },
+      "title": "Game over",
+      "text": {
+        "en": "Error 404: this page could not be found.",
+        "de": "Fehler 404: Diese Seite wurde nicht gefunden."
+      },
+      "homeButton": { "en": "Take me home", "de": "Zur Startseite" },
+      "industrialButton": "Industrial",
+      "gamesButton": "Games"
+    }
+  }
+}

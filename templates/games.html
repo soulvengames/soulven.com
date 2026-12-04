@@ -1,0 +1,139 @@
+<section class="games-hero">
+<span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
+<div class="wrap games-hero__grid">
+<div>
+<h1>{{t pages.games.hero.title}}</h1>
+<p aria-hidden="true" class="rotator" data-words="{{a pages.games.hero.rotatingWords}}">{{first pages.games.hero.rotatingWords}}</p>
+<p class="lead">{{t pages.games.hero.lead}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href #featured}}">{{t pages.games.hero.primaryButton}}</a>
+<a class="btn btn--outline" href="{{href #press}}">{{t pages.games.hero.secondaryButton}}</a>
+</div>
+</div>
+<figure aria-label="{{a pages.games.hero.slidesLabel}}" class="games-hero__slides">
+{{image heroSlideForest | class="is-active"}}
+{{image heroSlideBeach | loading="lazy"}}
+{{image heroSlideNotebook | loading="lazy"}}
+</figure>
+</div>
+</section>
+<section class="sec" id="featured">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t pages.games.featured.title}}</h2>
+<p>{{t pages.games.featured.intro}}</p>
+</div>
+<article class="game game--featured">
+<a class="game__media" href="{{href link:videos.myDearEmmaTeaser}}" rel="noopener" target="_blank" title="{{a pages.games.featured.myDearEmma.trailerLinkTitle}}">
+{{image myDearEmmaKeyArt | loading="lazy"}}
+<span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.featured.myDearEmma.trailerLabel}}</span>
+</a>
+<div>
+<div class="game__head">
+<h3>{{image myDearEmmaIcon}} {{t pages.games.featured.myDearEmma.name}}</h3>
+<span class="status"><span id="mde-release-status">{{t shared.dynamicTexts.releaseStatus.released}}</span></span>
+</div>
+<ul aria-label="{{a pages.games.labels.projectTags}}" class="tags">{{#each pages.games.featured.myDearEmma.tags}}<li>{{t .}}</li>{{/each}}</ul>
+<p>{{t pages.games.featured.myDearEmma.description}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href link:steam.myDearEmma}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-steam"></i> {{t pages.games.featured.myDearEmma.wishlistButton}}</a>
+<a class="btn btn--outline" href="{{href link:steam.myDearEmmaPrologue}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-gamepad"></i> {{t pages.games.featured.myDearEmma.prologueButton}}</a>
+<a class="btn btn--quiet" href="{{href link:videos.myDearEmmaTeaser}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube-play"></i> {{t pages.games.featured.myDearEmma.teaserButton}}</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="sec" id="games">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t pages.games.moreGames.title}}</h2>
+<p>{{t pages.games.moreGames.intro}}</p>
+</div>
+<article class="game">
+<a class="game__media" href="{{href link:videos.perseveraTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.persevera.trailerLinkTitle}}">
+{{image perseveraScene | loading="lazy"}}
+<span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.moreGames.persevera.trailerLabel}}</span>
+</a>
+<div>
+<div class="game__head">
+<h3>{{t pages.games.moreGames.persevera.name}}</h3>
+<span class="status">{{t pages.games.moreGames.persevera.status}}</span>
+</div>
+<ul aria-label="{{a pages.games.labels.projectTags}}" class="tags">{{#each pages.games.moreGames.persevera.tags}}<li>{{t .}}</li>{{/each}}</ul>
+<p>{{t pages.games.moreGames.persevera.description}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href link:steam.persevera}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-steam"></i> {{t pages.games.moreGames.persevera.steamButton}}</a>
+<a class="btn btn--quiet" href="{{href link:videos.perseveraTrailer}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube-play"></i> {{t pages.games.moreGames.persevera.trailerButton}}</a>
+</div>
+</div>
+</article>
+<article class="game">
+<a class="game__media" href="{{href link:videos.absinthTrailer}}" rel="noopener" target="_blank" title="{{a pages.games.moreGames.absinth.trailerLinkTitle}}">
+{{image absinthScene | loading="lazy"}}
+<span class="game__play"><i aria-hidden="true" class="fa fa-play"></i> {{t pages.games.moreGames.absinth.trailerLabel}}</span>
+</a>
+<div>
+<div class="game__head">
+<h3>{{image absinthIcon}} {{t pages.games.moreGames.absinth.name}}</h3>
+<span class="status">{{t pages.games.moreGames.absinth.status}}</span>
+</div>
+<ul aria-label="{{a pages.games.labels.projectTags}}" class="tags">{{#each pages.games.moreGames.absinth.tags}}<li>{{t .}}</li>{{/each}}</ul>
+<p>{{t pages.games.moreGames.absinth.description}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href link:steam.absinth}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-steam"></i> {{t pages.games.moreGames.absinth.steamButton}}</a>
+<a class="btn btn--quiet" href="{{href link:videos.absinthTrailer}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube-play"></i> {{t pages.games.moreGames.absinth.trailerButton}}</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="sec" id="community">
+<div class="wrap">
+<div class="community">
+<div>
+<h2>{{t pages.games.community.title}}</h2>
+<p class="muted">{{t pages.games.community.text}}</p>
+<div class="btn-row">
+<a class="btn btn--discord" href="{{href link:discordInvite}}" rel="noopener" target="_blank" title="{{a pages.games.community.discordButtonTitle}}"><i aria-hidden="true" class="fa fa-comments"></i> {{t pages.games.community.discordButton}}</a>
+<a class="btn btn--outline" href="{{href page:creators}}">{{t pages.games.community.creatorProgramButton}}</a>
+</div>
+<p class="small muted" style="margin-top:14px">{{t pages.games.community.externalServicesNote}}</p>
+</div>
+<div>
+<h3>{{t pages.games.community.followTitle}}</h3>
+<ul class="follow-links"><li><a href="{{href link:social.youtube}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube-play"></i> {{t shared.social.networks.youtube.name}}</a></li><li><a href="{{href link:social.instagram}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-instagram"></i> {{t shared.social.networks.instagram.name}}</a></li><li><a href="{{href link:social.tiktok}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-music"></i> {{t shared.social.networks.tiktok.name}}</a></li><li><a href="{{href link:social.bluesky}}" rel="noopener" target="_blank">{{t shared.social.networks.bluesky.name}}</a></li><li><a href="{{href link:social.x}}" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-twitter"></i> {{t shared.social.networks.x.name}}</a></li></ul>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" id="press">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t shared.contactPanels.title}}</h2>
+<p>{{t shared.contactPanels.intro}}</p>
+</div>
+<div class="panels"><article class="panel">
+<div aria-hidden="true" class="panel__icon"><i class="fa fa-newspaper-o"></i></div>
+<h3>{{t shared.contactPanels.press.title}}</h3>
+<p>{{t shared.contactPanels.press.text}}</p>
+<ul>
+{{#each shared.contactPanels.press.topics}}<li>{{t .}}</li>{{/each}}
+</ul>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:pressInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t shared.contactPanels.press.inquiryButton}}</a>
+<a class="btn btn--outline" href="{{href link:pressKitMyDearEmma}}" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa fa-download"></i> {{t shared.contactPanels.press.pressKitButton}}</a>
+</div>
+</article><article class="panel">
+<div aria-hidden="true" class="panel__icon"><i class="fa fa-handshake-o"></i></div>
+<h3>{{t shared.contactPanels.business.title}}</h3>
+<p>{{t shared.contactPanels.business.text}}</p>
+<ul>
+{{#each shared.contactPanels.business.topics}}<li>{{t .}}</li>{{/each}}
+</ul>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:businessInquiry}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t shared.contactPanels.business.inquiryButton}}</a>
+</div>
+</article></div>
+</div>
+</section>

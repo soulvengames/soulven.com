@@ -1,0 +1,502 @@
+/* ==========================================================================
+   Soulven GmbH – shared site script (no dependencies, no third-party requests)
+   Sections:
+     1. Consent (Google Consent Mode + Tag Manager, loaded only after opt-in)
+     2. Navigation, year, e-mail links
+     3. Tabs and dialogs
+     4. Careers: quarterly application calls
+     5. Games: release status, hero slider, rotating words, Steam UTM (join page)
+     6. Creator program: countdown, click-to-load form, copy link
+     7. Language switch (EN/DE)
+   Texts created by this script are not written here: they come from
+   content/site.json (see "var T" below).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var doc = document;
+  function $(sel, root) { return (root || doc).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LANG = (doc.documentElement.getAttribute('lang') || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+
+  /* Every text this script inserts comes from content/site.json. The build
+     embeds the texts for the page language as JSON in <script id="soulven-ui">. */
+  var T = {};
+  try { T = JSON.parse(doc.getElementById('soulven-ui').textContent); } catch (e) { /* no UI texts on this page */ }
+  T.creator = T.creator || {};
+
+  /* ------------------------------------------------------------------------
+     1. Consent
+     - The consent default ("denied") is set inline in each page <head>.
+     - Google Tag Manager is only requested after the visitor clicks "Accept".
+     - The choice (granted / denied) is stored in localStorage under
+       "cookie_consent" so the visitor is not asked again on every page.
+     - "Cookie settings" in the footer re-opens the banner; declining there
+       withdraws consent and reloads the page so already loaded tags stop.
+     ------------------------------------------------------------------------ */
+  var GTM_ID = 'GTM-WWQHNJD9';
+  var CONSENT_KEY = 'cookie_consent';
+  var gtmLoaded = false;
+
+  function gtag() { (window.dataLayer = window.dataLayer || []).push(arguments); }
+
+  function readConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function writeConsent(value) {
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* storage unavailable */ }
+  }
+  function updateConsentMode(state) {
+    gtag('consent', 'update', {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state
+    });
+  }
+  function loadGTM() {
+    if (gtmLoaded) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = doc.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    doc.head.appendChild(s);
+  }
+
+  var banner = null;
+  function buildBanner() {
+    if (banner) return banner;
+    var privacyHref = (doc.body.getAttribute('data-lang-root') || doc.body.getAttribute('data-root') || '') + 'privacy.html';
+    banner = doc.createElement('div');
+    banner.className = 'consent';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', T.consentLabel);
+    banner.innerHTML =
+      '<div class="wrap consent__inner">' +
+        '<p>' + T.consentText + '<a href="' + privacyHref + '">' + T.privacy + '</a>.</p>' +
+        '<div class="consent__actions">' +
+          '<button type="button" class="consent__decline">' + T.decline + '</button>' +
+          '<button type="button" class="consent__accept">' + T.accept + '</button>' +
+        '</div>' +
+      '</div>';
+    doc.body.appendChild(banner);
+
+    $('.consent__accept', banner).addEventListener('click', function () {
+      writeConsent('granted');
+      updateConsentMode('granted');
+      loadGTM();
+      hideBanner();
+    });
+    $('.consent__decline', banner).addEventListener('click', function () {
+      var hadConsent = readConsent() === 'granted';
+      writeConsent('denied');
+      updateConsentMode('denied');
+      hideBanner();
+      if (hadConsent || gtmLoaded) window.location.reload();
+    });
+    return banner;
+  }
+  function showBanner() {
+    buildBanner().hidden = false;
+    padFooter();
+  }
+  function hideBanner() {
+    if (banner) banner.hidden = true;
+    padFooter();
+  }
+  function padFooter() {
+    var footer = $('.site-footer') || $('.gateway-foot');
+    if (!footer) return;
+    var visible = banner && !banner.hidden;
+    footer.style.paddingBottom = visible ? Math.ceil(banner.getBoundingClientRect().height) + 'px' : '';
+  }
+  window.addEventListener('resize', padFooter);
+
+  function initConsent() {
+    var stored = readConsent();
+    if (stored === 'granted') {
+      updateConsentMode('granted');
+      loadGTM();
+    } else if (stored !== 'denied' && doc.body.getAttribute('data-consent-prompt') !== 'off') {
+      showBanner();
+    }
+    $all('[data-consent-settings]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        showBanner();
+        var first = $('.consent__decline', banner);
+        if (first) first.focus();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Navigation, year, e-mail links
+     ------------------------------------------------------------------------ */
+  function initNav() {
+    var toggle = $('.nav-toggle');
+    var nav = $('.site-nav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  function initYear() {
+    $all('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+    $all('[data-today]').forEach(function (el) { el.textContent = new Date().toISOString().slice(0, 10); });
+  }
+
+  /* E-mail addresses are assembled in the browser to reduce address harvesting.
+     <a class="js-mail" data-u="hello" data-d="soulven.com" data-subject="..." data-body="..."> */
+  function initMail() {
+    $all('a.js-mail').forEach(function (a) {
+      var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+      var q = [];
+      if (a.getAttribute('data-subject')) q.push('subject=' + encodeURIComponent(a.getAttribute('data-subject')));
+      if (a.getAttribute('data-body')) q.push('body=' + encodeURIComponent(a.getAttribute('data-body')));
+      a.href = 'mailto:' + addr + (q.length ? '?' + q.join('&') : '');
+      if (a.hasAttribute('data-show')) a.textContent = addr;
+    });
+    $all('[data-reveal-mail]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var slot = btn.nextElementSibling;
+        if (!slot || slot.querySelector('a')) return;
+        var addr = btn.getAttribute('data-u') + '@' + btn.getAttribute('data-d');
+        var a = doc.createElement('a');
+        a.href = 'mailto:' + addr;
+        a.rel = 'nofollow noopener';
+        a.textContent = addr;
+        slot.appendChild(a);
+        btn.hidden = true;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Tabs and dialogs
+     ------------------------------------------------------------------------ */
+  function initTabs() {
+    $all('[data-tabs]').forEach(function (root) {
+      var tabs = $all('[role="tab"]', root);
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.tabIndex = active ? 0 : -1;
+          var panel = doc.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !active;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') next = tabs[0];
+          if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); select(next, true); }
+        });
+      });
+      $all('[data-tab-target]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var target = doc.getElementById(link.getAttribute('data-tab-target'));
+          if (!target) return;
+          select(target, false);
+          root.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+      /* Deep link: /careers/#calls opens the application-calls tab */
+      var hash = window.location.hash.replace('#', '');
+      if (hash) {
+        var byHash = tabs.filter(function (t) { return t.getAttribute('data-hash') === hash; })[0];
+        if (byHash) select(byHash, false);
+      }
+    });
+  }
+
+  function initDialogs() {
+    $all('[data-dialog-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dlg = doc.getElementById(btn.getAttribute('data-dialog-open'));
+        if (!dlg) return;
+        if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+        dlg.scrollTop = 0;
+      });
+    });
+    $all('dialog').forEach(function (dlg) {
+      $all('[data-dialog-close]', dlg).forEach(function (btn) {
+        btn.addEventListener('click', function () { dlg.close(); });
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Careers: quarterly application calls (Europe/Berlin calendar)
+     ------------------------------------------------------------------------ */
+  function initRecruitment() {
+    if (!$('[data-recruitment]')) return;
+    var months = T.months;
+    var fullMonths = T.fullMonths;
+    var day = function (d) { return d + (T.daySuffix || ''); };
+
+    function berlinYearMonth() {
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric' }).formatToParts(new Date());
+        var y, m;
+        parts.forEach(function (p) { if (p.type === 'year') y = Number(p.value); if (p.type === 'month') m = Number(p.value) - 1; });
+        return { year: y, month: m };
+      } catch (e) {
+        var d = new Date();
+        return { year: d.getFullYear(), month: d.getMonth() };
+      }
+    }
+    function lastDay(year, monthIndex) { return new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate(); }
+
+    function calculateCall() {
+      var now = berlinYearMonth();
+      var quarter = Math.floor(now.month / 3);
+      var first = quarter * 3;
+      var last = first + 2;
+      var nextQuarter = (quarter + 1) % 4;
+      var nextYear = now.year + (quarter === 3 ? 1 : 0);
+      var nextFirst = nextQuarter * 3;
+      var nextLast = nextFirst + 2;
+      var responseMonthIndex = (last + 1) % 12;
+      var responseYear = now.year + (last === 11 ? 1 : 0);
+      var deadlineDay = lastDay(now.year, last);
+      return {
+        'current-label': 'Q' + (quarter + 1) + ' ' + now.year,
+        'current-range': 'Q' + (quarter + 1) + ' ' + now.year + ': ' + day(1) + ' ' + months[first] + ' – ' + day(deadlineDay) + ' ' + months[last] + ' ' + now.year,
+        'review-month': fullMonths[responseMonthIndex] + ' ' + responseYear,
+        'next-label': 'Q' + (nextQuarter + 1) + ' ' + nextYear,
+        'next-range': 'Q' + (nextQuarter + 1) + ' ' + nextYear + ': ' + day(1) + ' ' + months[nextFirst] + ' – ' + day(lastDay(nextYear, nextLast)) + ' ' + months[nextLast] + ' ' + nextYear,
+        'deadline': day(deadlineDay) + ' ' + months[last] + ' ' + now.year
+      };
+    }
+    function update() {
+      var call = calculateCall();
+      $all('[data-recruitment]').forEach(function (el) {
+        var key = el.getAttribute('data-recruitment');
+        if (Object.prototype.hasOwnProperty.call(call, key)) el.textContent = call[key];
+      });
+    }
+    update();
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) update(); });
+    window.setInterval(update, 60 * 60 * 1000);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Games
+     ------------------------------------------------------------------------ */
+  function initReleaseStatus() {
+    var el = doc.getElementById('mde-release-status');
+    if (!el) return;
+    /* 7 June 2026, 23:00 Europe/Berlin (CEST) */
+    var switchTime = new Date('2026-06-07T23:00:00+02:00').getTime();
+    function update() { el.textContent = Date.now() >= switchTime ? T.released : T.inDev; }
+    update();
+    window.setInterval(update, 60000);
+  }
+
+  function initHeroSlider() {
+    var slides = $all('.games-hero__slides img');
+    var rotator = $('.rotator');
+    var words = rotator ? (rotator.getAttribute('data-words') || '').split('|').filter(Boolean) : [];
+    if (reduceMotion || (slides.length < 2 && words.length < 2)) return;
+    var i = 0;
+    window.setInterval(function () {
+      i += 1;
+      if (slides.length > 1) {
+        slides.forEach(function (img, n) { img.classList.toggle('is-active', n === i % slides.length); });
+      }
+      if (words.length > 1) {
+        rotator.classList.add('is-fading');
+        window.setTimeout(function () {
+          rotator.textContent = words[i % words.length];
+          rotator.classList.remove('is-fading');
+        }, 500);
+      }
+    }, 5000);
+  }
+
+  /* Join page: attach campaign parameters to the Steam wishlist link */
+  function initSteamUtm() {
+    var link = $('a[data-steam-utm]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (/[?&]utm_source=/i.test(href)) return;
+    var qs = window.location.search.toLowerCase();
+    var hash = window.location.hash.toLowerCase();
+    var utm;
+    if (qs.indexOf('?utm_source=reddit') !== -1) utm = 'utm_source=reddit&utm_medium=cpc&utm_campaign=website-join-reddit';
+    else if (hash.indexOf('#meta') !== -1) utm = 'utm_source=meta&utm_medium=cpc&utm_campaign=website-join-meta';
+    else if (hash.indexOf('#google') !== -1) utm = 'utm_source=google&utm_medium=cpc&utm_campaign=website-join-google';
+    else if (hash.indexOf('#tiktok') !== -1) utm = 'utm_source=tiktok&utm_medium=cpc&utm_campaign=website-join-tiktok';
+    else utm = 'utm_source=website&utm_medium=button&utm_campaign=mde_joinpage';
+    link.setAttribute('href', href + (href.indexOf('?') !== -1 ? '&' : '?') + utm);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Creator program
+     ------------------------------------------------------------------------ */
+  function initCreators() {
+    var section = doc.getElementById('creator-countdown');
+    if (!section) return;
+    var launchDate = new Date('2026-06-07T23:00:00+02:00').getTime();
+    var FORM_URL = T.formUrl;
+    var ids = ['days', 'hours', 'minutes', 'seconds'];
+    var els = {};
+    ids.forEach(function (id) { els[id] = doc.getElementById('countdown-' + id); });
+    var lockedEl = doc.getElementById('registration-locked');
+    var openEl = doc.getElementById('registration-open');
+    var frameEl = $('.form-frame');
+    var timer = null;
+    var opened = false;
+
+    function pad(v) { return String(v).padStart(2, '0'); }
+    function setText(id, html) { var el = doc.getElementById(id); if (el) el.innerHTML = html; }
+
+    function resizeForm() {
+      var iframe = frameEl && $('iframe', frameEl);
+      if (!iframe) return;
+      var w = window.innerWidth || doc.documentElement.clientWidth;
+      var h = window.innerHeight || doc.documentElement.clientHeight;
+      var target;
+      if (w < 576) target = Math.max(1650, Math.round(h * 1.95));
+      else if (w < 992) target = Math.max(1450, Math.round(h * 1.75));
+      else target = Math.max(1180, Math.round(h * 1.45));
+      iframe.style.height = target + 'px';
+    }
+
+    function openRegistration() {
+      if (opened) return;
+      opened = true;
+      if (timer) window.clearInterval(timer);
+      section.hidden = true;
+      if (lockedEl) lockedEl.hidden = true;
+      if (openEl) openEl.hidden = false;
+      var card = doc.getElementById('creator-highlight-card');
+      if (card) card.classList.add('is-live');
+      var c = T.creator;
+      setText('creator-hero-eyebrow', c.eyebrow);
+      setText('creator-hero-title', c.title);
+      setText('creator-hero-lead', c.lead);
+      setText('creator-hero-copy', c.copy);
+      setText('creator-card-label', c.label);
+      setText('creator-card-title', c.cardTitle);
+      setText('creator-card-copy', c.cardCopy);
+      setText('creator-card-link', c.link + ' <i class="fa fa-arrow-down" aria-hidden="true"></i>');
+    }
+
+    function tick() {
+      var distance = launchDate - Date.now();
+      if (distance <= 0) { openRegistration(); return; }
+      els.days.textContent = pad(Math.floor(distance / 86400000));
+      els.hours.textContent = pad(Math.floor((distance % 86400000) / 3600000));
+      els.minutes.textContent = pad(Math.floor((distance % 3600000) / 60000));
+      els.seconds.textContent = pad(Math.floor((distance % 60000) / 1000));
+    }
+    tick();
+    if (!opened) timer = window.setInterval(tick, 1000);
+
+    /* The Microsoft Forms iframe is only requested after an explicit click,
+       so no data is sent to Microsoft just by visiting the page. */
+    var loadBtn = doc.getElementById('creator-form-load');
+    if (loadBtn && frameEl) {
+      loadBtn.addEventListener('click', function () {
+        if ($('iframe', frameEl)) return;
+        var iframe = doc.createElement('iframe');
+        iframe.id = 'creator-application-iframe';
+        iframe.title = T.formTitle;
+        iframe.src = FORM_URL + '?embed=true';
+        iframe.setAttribute('allowfullscreen', '');
+        frameEl.appendChild(iframe);
+        frameEl.hidden = false;
+        var gate = doc.getElementById('creator-form-gate');
+        if (gate) gate.hidden = true;
+        resizeForm();
+      });
+      var t;
+      window.addEventListener('resize', function () { window.clearTimeout(t); t = window.setTimeout(resizeForm, 150); });
+      window.addEventListener('orientationchange', function () { window.setTimeout(resizeForm, 350); });
+    }
+
+    var copyBtn = doc.getElementById('creator-copy-link');
+    if (copyBtn) {
+      var original = copyBtn.textContent;
+      var url = copyBtn.getAttribute('data-copy-url');
+      var copied = function () {
+        copyBtn.textContent = T.copied;
+        window.setTimeout(function () { copyBtn.textContent = original; }, 2200);
+      };
+      var fallback = function () {
+        var ta = doc.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        doc.body.appendChild(ta);
+        ta.select();
+        try { doc.execCommand('copy'); copied(); } finally { doc.body.removeChild(ta); }
+      };
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(copied).catch(fallback);
+        else fallback();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Language switch
+     The choice is stored (localStorage "soulven_lang") only when the visitor
+     clicks EN or DE. Without a stored choice, English pages forward German
+     browsers and German-speaking time zones to /de/ (inline script in <head>).
+     ------------------------------------------------------------------------ */
+  function initLangSwitch() {
+    $all('[data-set-lang]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var target = link.getAttribute('data-set-lang');
+        try { window.localStorage.setItem('soulven_lang', target); } catch (err) { /* storage unavailable */ }
+        if (target === LANG) { e.preventDefault(); return; }
+        var href = link.getAttribute('href');
+        if (window.location.hash && href.indexOf('#') === -1) link.setAttribute('href', href + window.location.hash);
+      });
+    });
+  }
+
+  function init() {
+    initLangSwitch();
+    initConsent();
+    initNav();
+    initYear();
+    initMail();
+    initTabs();
+    initDialogs();
+    initRecruitment();
+    initReleaseStatus();
+    initHeroSlider();
+    initSteamUtm();
+    initCreators();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})();

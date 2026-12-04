@@ -1,0 +1,109 @@
+<section class="page-hero">
+<div class="wrap">
+<h1>{{t pages.careers.hero.title}}</h1>
+<p class="lead">{{t pages.careers.hero.lead}}</p>
+</div>
+</section>
+<section class="sec" id="careers">
+<div class="wrap" data-tabs="">
+<div aria-label="{{a pages.careers.tabs.label}}" class="tabs__list" role="tablist">
+<button aria-controls="panel-overview" aria-selected="true" class="tabs__tab" data-hash="overview" id="tab-overview" role="tab" type="button"><i aria-hidden="true" class="fa fa-briefcase"></i> {{t pages.careers.tabs.overview}}</button>
+<button aria-controls="panel-calls" aria-selected="false" class="tabs__tab" data-hash="calls" id="tab-calls" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa fa-calendar"></i> {{t pages.careers.tabs.applicationCalls}} <span class="pill" data-recruitment="current-label">{{callFallback current-label}}</span></button>
+</div>
+<div aria-labelledby="tab-overview" id="panel-overview" role="tabpanel">
+<h2>{{t pages.careers.overview.title}}</h2>
+{{#each pages.careers.overview.paragraphs}}<p>{{t .}}</p>{{/each}}
+<div class="callout">
+<p>{{t pages.careers.overview.mainFieldsNote}}</p>
+</div>
+<div class="trio">
+{{#each pages.careers.overview.tracks}}<div><span class="trio__label">{{t .label}}</span><strong>{{t .audience}}</strong><p>{{t .text}}</p></div>{{/each}}
+</div>
+<p style="margin-top:22px"><button class="btn btn--outline" data-tab-target="tab-calls" type="button">{{t pages.careers.overview.applicationCallsButton}}</button></p>
+</div>
+<div aria-labelledby="tab-calls" hidden="" id="panel-calls" role="tabpanel">
+<h2>{{t pages.careers.applicationCalls.title}}</h2>
+<p class="muted">{{t pages.careers.applicationCalls.intro}}</p>
+<div aria-live="polite" class="trio">
+<div><span class="trio__label">{{t pages.careers.applicationCalls.currentCallLabel}}</span><strong data-recruitment="current-range">{{callFallback current-range}}</strong></div>
+<div><span class="trio__label">{{t pages.careers.applicationCalls.reviewLabel}}</span><strong data-recruitment="review-month">{{callFallback review-month}}</strong></div>
+<div><span class="trio__label">{{t pages.careers.applicationCalls.nextCallLabel}}</span><strong data-recruitment="next-range">{{callFallback next-range}}</strong></div>
+</div>
+{{#each pages.careers.applicationCalls.notes}}<p class="fineprint">{{t .}}</p>{{/each}}
+</div>
+</div>
+</section>
+<section class="sec sec--tint" id="open-roles">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t pages.careers.openRoles.title}}</h2>
+<p>{{t pages.careers.openRoles.intro}}</p>
+</div>
+<div class="jobs">
+<article class="job">
+<p class="job__type">{{t pages.careers.openRoles.developer.type}}</p>
+<h3>{{t pages.careers.openRoles.developer.title}}</h3>
+<p class="job__must">{{t pages.careers.openRoles.developer.mustHave}}</p>
+<p>{{t pages.careers.openRoles.developer.summary}}</p>
+<ul aria-label="{{a pages.careers.openRoles.developer.requirementsLabel}}" class="chips">{{#each pages.careers.openRoles.developer.requirements}}<li>{{t .}}</li>{{/each}}</ul>
+<ul aria-label="{{a pages.careers.openRoles.developer.skillsLabel}}" class="chips">{{#each pages.careers.openRoles.developer.skills}}<li>{{t .}}</li>{{/each}}</ul>
+<p class="job__call">{{t pages.careers.openRoles.developer.applicationInfo}}</p>
+<button class="btn btn--primary" data-dialog-open="job-developer" type="button">{{t pages.careers.labels.viewDetails}}</button>
+</article>
+<article class="job">
+<p class="job__type">{{t pages.careers.openRoles.mandatoryInternship.type}}</p>
+<h3>{{t pages.careers.openRoles.mandatoryInternship.title}}</h3>
+<p class="job__must">{{t pages.careers.openRoles.mandatoryInternship.mustHave}}</p>
+<p>{{t pages.careers.openRoles.mandatoryInternship.summary}}</p>
+<ul aria-label="{{a pages.careers.openRoles.mandatoryInternship.requirementsLabel}}" class="chips">{{#each pages.careers.openRoles.mandatoryInternship.requirements}}<li>{{t .}}</li>{{/each}}</ul>
+<ul aria-label="{{a pages.careers.openRoles.mandatoryInternship.skillsLabel}}" class="chips">{{#each pages.careers.openRoles.mandatoryInternship.skills}}<li>{{t .}}</li>{{/each}}</ul>
+<p class="job__call">{{t pages.careers.openRoles.mandatoryInternship.applicationInfo}}</p>
+<button class="btn btn--primary" data-dialog-open="job-mandatory" type="button">{{t pages.careers.labels.viewDetails}}</button>
+</article>
+<article class="job">
+<p class="job__type">{{t pages.careers.openRoles.voluntaryInternship.type}}</p>
+<h3>{{t pages.careers.openRoles.voluntaryInternship.title}}</h3>
+<p class="job__must">{{t pages.careers.openRoles.voluntaryInternship.mustHave}}</p>
+<p>{{t pages.careers.openRoles.voluntaryInternship.summary}}</p>
+<ul aria-label="{{a pages.careers.openRoles.voluntaryInternship.requirementsLabel}}" class="chips">{{#each pages.careers.openRoles.voluntaryInternship.requirements}}<li>{{t .}}</li>{{/each}}</ul>
+<ul aria-label="{{a pages.careers.openRoles.voluntaryInternship.skillsLabel}}" class="chips">{{#each pages.careers.openRoles.voluntaryInternship.skills}}<li>{{t .}}</li>{{/each}}</ul>
+<p class="job__call">{{t pages.careers.openRoles.voluntaryInternship.applicationInfo}}</p>
+<button class="btn btn--primary" data-dialog-open="job-voluntary" type="button">{{t pages.careers.labels.viewDetails}}</button>
+</article>
+</div>
+<div class="note">
+<p>{{t pages.careers.openRoles.applicantDataNote}}</p>
+</div>
+</div>
+</section>
+<dialog aria-labelledby="job-developer-title" class="sheet" id="job-developer">
+<div class="sheet__head">
+<h2 id="job-developer-title">{{t pages.careers.openRoles.developer.details.title}}</h2>
+<button aria-label="{{a pages.careers.labels.close}}" class="sheet__close" data-dialog-close="" type="button">×</button>
+</div>
+<div class="sheet__body">{{document pages.careers.openRoles.developer.details.content h3}}</div>
+<div class="sheet__foot">
+<a class="btn btn--primary" href="{{href mail:applicationDeveloper}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.careers.labels.applyByEmail}}</a>
+<button class="btn btn--outline" data-dialog-close="" type="button">{{t pages.careers.labels.close}}</button>
+</div>
+</dialog><dialog aria-labelledby="job-mandatory-title" class="sheet" id="job-mandatory">
+<div class="sheet__head">
+<h2 id="job-mandatory-title">{{t pages.careers.openRoles.mandatoryInternship.details.title}}</h2>
+<button aria-label="{{a pages.careers.labels.close}}" class="sheet__close" data-dialog-close="" type="button">×</button>
+</div>
+<div class="sheet__body">{{document pages.careers.openRoles.mandatoryInternship.details.content h3}}</div>
+<div class="sheet__foot">
+<a class="btn btn--primary" href="{{href mail:applicationMandatoryInternship}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.careers.labels.applyByEmail}}</a>
+<button class="btn btn--outline" data-dialog-close="" type="button">{{t pages.careers.labels.close}}</button>
+</div>
+</dialog><dialog aria-labelledby="job-voluntary-title" class="sheet" id="job-voluntary">
+<div class="sheet__head">
+<h2 id="job-voluntary-title">{{t pages.careers.openRoles.voluntaryInternship.details.title}}</h2>
+<button aria-label="{{a pages.careers.labels.close}}" class="sheet__close" data-dialog-close="" type="button">×</button>
+</div>
+<div class="sheet__body">{{document pages.careers.openRoles.voluntaryInternship.details.content h3}}</div>
+<div class="sheet__foot">
+<a class="btn btn--primary" href="{{href mail:applicationVoluntaryInternship}}"><i aria-hidden="true" class="fa fa-envelope"></i> {{t pages.careers.labels.applyByEmail}}</a>
+<button class="btn btn--outline" data-dialog-close="" type="button">{{t pages.careers.labels.close}}</button>
+</div>
+</dialog>

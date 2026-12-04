@@ -1,0 +1,81 @@
+<section class="sec" id="creator-countdown">
+<div class="wrap">
+<h2>{{t pages.creators.countdown.title}}</h2>
+<div aria-label="{{a pages.creators.countdown.timerLabel}}" class="countdown" role="timer">
+<div><span id="countdown-days">00</span><small>{{t pages.creators.countdown.days}}</small></div>
+<div><span id="countdown-hours">00</span><small>{{t pages.creators.countdown.hours}}</small></div>
+<div><span id="countdown-minutes">00</span><small>{{t pages.creators.countdown.minutes}}</small></div>
+<div><span id="countdown-seconds">00</span><small>{{t pages.creators.countdown.seconds}}</small></div>
+</div>
+<p class="muted">{{t pages.creators.countdown.note}}</p>
+</div>
+</section>
+<section class="sec" id="creator-hero">
+<div class="wrap creator-hero">
+<div>
+<p class="creator-card__label" id="creator-hero-eyebrow">{{t pages.creators.beforeLaunch.eyebrow}}</p>
+<h1 id="creator-hero-title">{{t pages.creators.beforeLaunch.title}}</h1>
+<p class="lead" id="creator-hero-lead">{{t pages.creators.beforeLaunch.lead}}</p>
+<p id="creator-hero-copy">{{t pages.creators.beforeLaunch.text}}</p>
+</div>
+<div class="creator-card" id="creator-highlight-card">
+<span class="creator-card__label" id="creator-card-label">{{t pages.creators.beforeLaunch.card.label}}</span>
+<h2 id="creator-card-title">{{t pages.creators.beforeLaunch.card.title}}</h2>
+<p id="creator-card-copy">{{t pages.creators.beforeLaunch.card.text}}</p>
+<figure class="sticker sticker--small">{{image anniversaryStickerSmall | loading="lazy"}}<figcaption>{{t pages.creators.beforeLaunch.card.stickerCaption}}</figcaption></figure>
+<a class="btn btn--primary" href="{{href #creator-registration}}" id="creator-card-link">{{t pages.creators.beforeLaunch.card.button}} <i aria-hidden="true" class="fa fa-arrow-down"></i></a>
+</div>
+</div>
+</section>
+<section class="sec" id="creator-program">
+<div class="wrap">
+<div class="sec__head"><h2>{{t pages.creators.benefits.title}}</h2></div>
+<div class="benefits">
+<div><i aria-hidden="true" class="fa fa-archive"></i><h3>{{t pages.creators.benefits.unreleasedBuilds}}</h3></div>
+<div><i aria-hidden="true" class="fa fa-users"></i><h3>{{t pages.creators.benefits.communityEvents}}</h3></div>
+<div><i aria-hidden="true" class="fa fa-tags"></i><h3>{{t pages.creators.benefits.creatorDiscounts}}</h3></div>
+</div>
+</div>
+</section>
+<section class="sec" id="creator-bonus">
+<div class="wrap creator-hero">
+<div>
+<p class="creator-card__label">{{t pages.creators.bonus.label}}</p>
+<h2>{{t pages.creators.bonus.title}}</h2>
+<p class="lead">{{t pages.creators.bonus.lead}}</p>
+<ul>
+{{#each pages.creators.bonus.points}}<li>{{t .}}</li>{{/each}}
+</ul>
+</div>
+<figure class="sticker">{{image anniversaryStickerLarge | loading="lazy"}}<figcaption>{{t pages.creators.bonus.stickerCaption}}</figcaption></figure>
+</div>
+</section>
+<section class="sec" id="creator-registration">
+<div class="wrap">
+<div class="sec__head"><h2>{{t pages.creators.registration.title}}</h2></div>
+<div id="registration-locked">
+<h3>{{t pages.creators.registration.closedTitle}}</h3>
+<p>{{t pages.creators.registration.closedText}}</p>
+</div>
+<div hidden="" id="registration-open">
+<h3>{{t pages.creators.registration.openTitle}}</h3>
+<div class="form-gate" id="creator-form-gate">
+<p>{{t pages.creators.registration.formPrivacyNotice}}</p>
+<div class="btn-row">
+<button class="btn btn--primary" id="creator-form-load" type="button">{{t pages.creators.registration.loadFormButton}}</button>
+<a class="btn btn--outline" href="{{href link:creatorProgram.applicationForm}}" rel="noopener" target="_blank">{{t pages.creators.registration.openInNewTabButton}}</a>
+</div>
+</div>
+<div class="form-frame" hidden=""></div>
+<p class="small muted" style="margin-top:14px">{{t pages.creators.registration.loadingHint}}</p>
+</div>
+</div>
+</section>
+<section class="sec" id="creator-url">
+<div class="wrap">
+<div class="share-bar">
+<button aria-label="{{a pages.creators.share.copyButtonLabel}}" class="btn btn--primary" data-copy-url="{{href link:creatorProgram.shareUrl}}" id="creator-copy-link" type="button">{{t pages.creators.share.copyButton}}</button>
+<a href="{{href link:creatorProgram.shareUrl}}" rel="noopener" target="_blank">{{t pages.creators.share.linkText}}</a>
+</div>
+</div>
+</section>
