@@ -362,6 +362,23 @@ canvas.fireflies { position: absolute; inset: 0; z-index: -1; width: 100%; heigh
 .gateway-foot ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; margin: 0; padding: 0; }
 .gateway-foot li { margin: 0; }
 .gateway-foot a { color: rgba(255,255,255,0.86); text-decoration: none; }
+/* Side-by-side layout (desktop): each choice sits in the middle of its half, vertically and
+   horizontally, so both options are equally easy to pick. The stacked phone layout keeps its
+   left-aligned text. */
+@media (min-width: 861px) {
+  .door { justify-content: center; align-items: center; text-align: center; padding-top: 104px; padding-bottom: 104px; }
+  .door__title, .door__text { margin-left: auto; margin-right: auto; }
+  .door__enter { align-self: center; }
+  /* the wave hides half of the overlap on each side: shift the content so it is centred in the visible part */
+  .gateway.has-seam .door--industrial { padding-right: calc(clamp(22px, 5vw, 72px) + var(--seam) / 2); }
+  .gateway.has-seam .door--games { padding-left: calc(clamp(22px, 5vw, 72px) + var(--seam) / 2); }
+  /* the gear model turns centred above the headline; on low windows it shrinks to the room that is left there */
+  .door--industrial .door__figure {
+    --fig: clamp(200px, calc(100vh - 600px), min(30vw, 520px));
+    left: calc(50% - var(--fig) / 2); bottom: calc(100% - 0.3 * var(--fig));
+  }
+}
+
 .gateway-foot a:hover { color: #fff; text-decoration: underline; }
 .gateway-foot p { margin: 0; }
 @media (max-width: 860px) {
