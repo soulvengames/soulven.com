@@ -372,11 +372,20 @@ canvas.fireflies { position: absolute; inset: 0; z-index: -1; width: 100%; heigh
   /* the wave hides half of the overlap on each side: shift the content so it is centred in the visible part */
   .gateway.has-seam .door--industrial { padding-right: calc(clamp(22px, 5vw, 72px) + var(--seam) / 2); }
   .gateway.has-seam .door--games { padding-left: calc(clamp(22px, 5vw, 72px) + var(--seam) / 2); }
-  /* the gear model turns centred above the headline; on low windows it shrinks to the room that is left there */
+  /* tall windows: the gear model turns centred above the headline */
   .door--industrial .door__figure {
-    --fig: clamp(200px, calc(100vh - 600px), min(30vw, 520px));
+    --fig: clamp(260px, calc(100vh - 600px), min(30vw, 520px));
     left: calc(50% - var(--fig) / 2); bottom: calc(100% - 0.3 * var(--fig));
   }
+}
+/* low windows (most laptops): there is no room above the headline, so the model sits
+   small to the right of the button instead ... */
+@media (min-width: 1180px) and (max-height: 859px) {
+  .door--industrial .door__figure { --fig: 170px; left: calc(50% + 84px); bottom: calc(24px - var(--fig) / 2); }
+}
+/* ... and where even that would run into the dividing line, it is left out */
+@media (min-width: 861px) and (max-width: 1179px) and (max-height: 859px) {
+  .door--industrial .door__figure { display: none; }
 }
 
 .gateway-foot a:hover { color: #fff; text-decoration: underline; }
