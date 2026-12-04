@@ -209,7 +209,7 @@
         "subject": { "en": "Project inquiry for Soulven Industrial", "de": "Projektanfrage an Soulven Industrial" },
         "body": {
           "en": [
-            "Type of request: [Software Development] / [Real-Time 3D] / [Simulation or Training] / [Project Leadership] / [Other]",
+            "Type of request: [Software Development] / [Real-Time 3D] / [Serious Game or Simulation] / [Gamification] / [Project Leadership] / [Other]",
             "",
             "Company (legal name): [YOUR COMPANY]",
             "Location: [CITY], [COUNTRY]",
@@ -224,7 +224,7 @@
             "Note: Please do not include confidential information or personal data of third parties in this first message."
           ],
           "de": [
-            "Art der Anfrage: [Softwareentwicklung] / [Echtzeit-3D] / [Simulation oder Training] / [Projektleitung] / [Sonstiges]",
+            "Art der Anfrage: [Softwareentwicklung] / [Echtzeit-3D] / [Serious Game oder Simulation] / [Gamification] / [Projektleitung] / [Sonstiges]",
             "",
             "Unternehmen (rechtlicher Name): [IHR UNTERNEHMEN]",
             "Standort: [STADT], [LAND]",
@@ -384,11 +384,11 @@
       "games": {
         "items": [
           {
-            "label": { "en": "Featured", "de": "Aktuell" },
+            "label": "Featured",
             "to": "page:games#featured"
           },
           {
-            "label": { "en": "Games", "de": "Spiele" },
+            "label": "Games",
             "to": "page:games#games"
           },
           {
@@ -409,7 +409,7 @@
           }
         ],
         "button": {
-          "label": { "en": "Join Discord", "de": "Discord beitreten" },
+          "label": { "en": "Join Discord", "de": "Discord joinen" },
           "to": "link:discordInvite"
         }
       },
@@ -725,8 +725,8 @@
           "de": "Soulven – Industriesoftware, Echtzeit-3D und Games aus Frankfurt"
         },
         "description": {
-          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial builds business software, real-time 3D applications and simulations for companies. Soulven Games creates story-driven games such as My Dear Emma.",
-          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial entwickelt Business-Software, Echtzeit-3D-Anwendungen und Simulationen für Unternehmen. Soulven Games entwickelt erzählerische Spiele wie My Dear Emma."
+          "en": "Soulven GmbH is an independent studio in Frankfurt am Main with two branches: Soulven Industrial builds business software, real-time 3D applications, serious games and gamification for companies. Soulven Games creates story-driven games such as My Dear Emma.",
+          "de": "Die Soulven GmbH ist ein unabhängiges Studio in Frankfurt am Main mit zwei Bereichen: Soulven Industrial entwickelt Business-Software, Echtzeit-3D-Anwendungen, Serious Games und Gamification für Unternehmen. Soulven Games entwickelt Story-Games wie My Dear Emma."
         }
       },
       "screenReaderTitle": {
@@ -737,29 +737,30 @@
         "name": "Soulven Industrial",
         "title": { "en": "Software and real-time 3D for industry", "de": "Software und Echtzeit-3D für die Industrie" },
         "text": {
-          "en": "For companies and project partners: business applications, 3D tools and simulations, built by a small senior team that uses AI-assisted engineering under clear data-protection rules.",
-          "de": "Für Unternehmen und Projektpartner: Geschäftsanwendungen, 3D-Werkzeuge und Simulationen, entwickelt von einem kleinen, erfahrenen Team, das KI-gestützt und nach klaren Datenschutzregeln arbeitet."
+          "en": "For companies and project partners: business applications, 3D tools, serious games and gamification, built by a small senior team that uses AI-assisted engineering and plans for GDPR compliance from day one.",
+          "de": "Für Unternehmen und Projektpartner: Geschäftsanwendungen, 3D-Werkzeuge, Serious Games und Gamification, entwickelt von einem kleinen, erfahrenen Team, das KI-gestützt arbeitet und DSGVO-Konformität von Anfang an mitplant."
         },
         "topics": [
           { "en": "Business software", "de": "Business-Software" },
           { "en": "Real-time 3D", "de": "Echtzeit-3D" },
-          { "en": "Simulation and training", "de": "Simulation und Training" },
+          "Serious Games",
+          "Gamification",
           { "en": "AI-assisted engineering", "de": "KI-gestützte Entwicklung" }
         ],
         "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
       },
       "games": {
         "name": "Soulven Games",
-        "title": { "en": "Story-driven games with atmosphere", "de": "Erzählerische Spiele mit Atmosphäre" },
+        "title": { "en": "Story-driven games with atmosphere", "de": "Story-Games mit Atmosphäre" },
         "text": {
           "en": "For players, creators, press and publishers: our own worlds for PC, including My Dear Emma, PERSEVERA and ABSINTH.",
-          "de": "Für Spielerinnen und Spieler, Creator, Presse und Publisher: unsere eigenen Welten für PC, darunter My Dear Emma, PERSEVERA und ABSINTH."
+          "de": "Für Gamer, Creator, Presse und Publisher: unsere eigenen Welten für PC, darunter My Dear Emma, PERSEVERA und ABSINTH."
         },
         "topics": [
           "My Dear Emma",
           "Community",
           { "en": "Creator Program", "de": "Creator-Programm" },
-          { "en": "Press kit", "de": "Pressekit" }
+          { "en": "Press kit", "de": "Press Kit" }
         ],
         "button": { "en": "Enter Games", "de": "Zu Games" }
       },
@@ -768,12 +769,12 @@
     "industrial": {
       "meta": {
         "title": {
-          "en": "Soulven Industrial – Business Software, Real-Time 3D and Simulations",
-          "de": "Soulven Industrial – Business-Software, Echtzeit-3D und Simulationen"
+          "en": "Soulven Industrial – Business Software, Real-Time 3D, Serious Games and Gamification",
+          "de": "Soulven Industrial – Business-Software, Echtzeit-3D, Serious Games und Gamification"
         },
         "description": {
-          "en": "Soulven Industrial builds business applications, real-time 3D tools and simulation and training environments for companies. Senior team in Frankfurt am Main, AI-assisted engineering under clear data-protection rules.",
-          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, Echtzeit-3D-Werkzeuge sowie Simulations- und Trainingsumgebungen für Unternehmen. Erfahrenes Team in Frankfurt am Main, KI-gestützte Entwicklung nach klaren Datenschutzregeln."
+          "en": "Soulven Industrial builds business applications, real-time 3D tools, serious games and gamification for companies. Senior team in Frankfurt am Main, AI-assisted engineering and development geared to GDPR compliance.",
+          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, Echtzeit-3D-Werkzeuge, Serious Games und Gamification für Unternehmen. Erfahrenes Team in Frankfurt am Main, KI-gestützte Entwicklung, auf DSGVO-Konformität ausgelegt."
         }
       },
       "hero": {
@@ -782,8 +783,8 @@
           "de": "Software und Echtzeit-3D, auf die sich Industrieteams verlassen können."
         },
         "lead": {
-          "en": "Soulven Industrial builds business applications, interactive 3D tools and simulations for companies. A small senior team in Frankfurt am Main, using AI-assisted engineering to move faster, with a human responsible for every result.",
-          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, interaktive 3D-Werkzeuge und Simulationen für Unternehmen. Ein kleines, erfahrenes Team in Frankfurt am Main, das mit KI-gestützter Entwicklung schneller vorankommt. Für jedes Ergebnis bleibt ein Mensch verantwortlich."
+          "en": "Soulven Industrial builds business applications, interactive 3D tools, serious games and gamification for companies. A small senior team in Frankfurt am Main, using AI-assisted engineering to move faster, with a human responsible for every result and GDPR compliance planned in from the first workshop.",
+          "de": "Soulven Industrial entwickelt Geschäftsanwendungen, interaktive 3D-Werkzeuge, Serious Games und Gamification für Unternehmen. Ein kleines, erfahrenes Team in Frankfurt am Main, das mit KI-gestützter Entwicklung schneller vorankommt. Für jedes Ergebnis bleibt ein Mensch verantwortlich, und DSGVO-Konformität planen wir vom ersten Workshop an mit."
         },
         "primaryButton": { "en": "Start a project inquiry", "de": "Projektanfrage starten" },
         "secondaryButton": { "en": "See how we work", "de": "So arbeiten wir" },
@@ -816,8 +817,8 @@
       "services": {
         "title": { "en": "Services", "de": "Leistungen" },
         "intro": {
-          "en": "Four areas we take responsibility for, alone or in combination.",
-          "de": "Vier Bereiche, für die wir Verantwortung übernehmen, einzeln oder kombiniert."
+          "en": "Five areas we take responsibility for, alone or in combination.",
+          "de": "Fünf Bereiche, für die wir Verantwortung übernehmen, einzeln oder kombiniert."
         },
         "items": [
           {
@@ -834,8 +835,8 @@
           {
             "title": { "en": "Real-time 3D applications", "de": "Echtzeit-3D-Anwendungen" },
             "text": {
-              "en": "Interactive environments and applied visualization that make complex products, sites and processes understandable. Built with the engines we also use for our own games.",
-              "de": "Interaktive Umgebungen und angewandte Visualisierung, die komplexe Produkte, Standorte und Abläufe verständlich machen. Gebaut mit den Engines, die wir auch für unsere eigenen Spiele einsetzen."
+              "en": "Interactive environments and applied visualization that make complex products, sites and processes understandable. Built on Unity and Unreal Engine, the real-time engines that also power modern serious games.",
+              "de": "Interaktive Umgebungen und angewandte Visualisierung, die komplexe Produkte, Standorte und Abläufe verständlich machen. Gebaut mit Unity und Unreal Engine, den Echtzeit-Engines, auf denen auch moderne Serious Games laufen."
             },
             "details": {
               "en": "**Typical technologies:** Unity, Unreal Engine, C#, C++",
@@ -843,14 +844,25 @@
             }
           },
           {
-            "title": { "en": "Simulation and training environments", "de": "Simulations- und Trainingsumgebungen" },
+            "title": { "en": "Serious games, simulation and training", "de": "Serious Games, Simulation und Training" },
             "text": {
-              "en": "Scenarios in which people can explore, practise and make mistakes safely before they work on the real system. We combine technical accuracy with interaction design that people actually enjoy using.",
-              "de": "Szenarien, in denen Menschen erkunden, üben und gefahrlos Fehler machen können, bevor sie am echten System arbeiten. Wir verbinden technische Genauigkeit mit einer Interaktionsgestaltung, die man gern benutzt."
+              "en": "Serious games and simulations in which people can explore, practise and make mistakes safely before they work on the real system. We combine technical accuracy with interaction design that people actually enjoy using.",
+              "de": "Serious Games und Simulationen, in denen Menschen erkunden, üben und gefahrlos Fehler machen können, bevor sie am echten System arbeiten. Wir verbinden technische Genauigkeit mit einer Interaktionsgestaltung, die man gern benutzt."
             },
             "details": {
               "en": "**Typical technologies:** Unity, Unreal Engine, connected backend services where needed",
               "de": "**Typische Technologien:** Unity, Unreal Engine, bei Bedarf angebundene Backend-Dienste"
+            }
+          },
+          {
+            "title": "Gamification",
+            "text": {
+              "en": "Game mechanics such as goals, progress, feedback and rewards, built into training, onboarding and business applications so that people stay motivated and finish what they start. We use them where they support the task, not as decoration.",
+              "de": "Spielmechaniken wie Ziele, Fortschritt, Feedback und Belohnungen, eingebaut in Trainings, Onboarding und Geschäftsanwendungen, damit Menschen motiviert bleiben und zu Ende bringen, was sie anfangen. Wir setzen sie dort ein, wo sie die Aufgabe unterstützen, nicht als Dekoration."
+            },
+            "details": {
+              "en": "**Typical use cases:** onboarding, e-learning, safety training, internal tools",
+              "de": "**Typische Einsatzfelder:** Onboarding, E-Learning, Sicherheitsunterweisungen, interne Werkzeuge"
             }
           },
           {
@@ -895,10 +907,10 @@
             }
           },
           {
-            "title": { "en": "Game-minded", "de": "Erfahrung aus der Spieleentwicklung" },
+            "title": { "en": "Serious games know-how", "de": "Serious-Games-Know-how" },
             "text": {
-              "en": "We develop our own games. That experience with real-time performance, interaction and atmosphere flows into client work, especially in 3D and training applications.",
-              "de": "Wir entwickeln eigene Spiele. Diese Erfahrung mit Echtzeit-Performance, Interaktion und Atmosphäre fließt in Kundenprojekte ein, besonders bei 3D- und Trainingsanwendungen."
+              "en": "Serious games and gamification need more than software engineering. We bring real-time performance, interaction design and motivation mechanics into client projects, especially in 3D and training applications.",
+              "de": "Serious Games und Gamification brauchen mehr als Softwareentwicklung. Wir bringen Echtzeit-Performance, Interaktionsdesign und Motivationsmechaniken in Kundenprojekte ein, besonders bei 3D- und Trainingsanwendungen."
             }
           }
         ]
@@ -906,8 +918,8 @@
       "aiAndDataProtection": {
         "title": { "en": "AI and data protection", "de": "KI und Datenschutz" },
         "intro": {
-          "en": "We use AI under a written internal policy for AI governance and data protection. These are the rules we work by on client projects.",
-          "de": "Wir setzen KI auf Grundlage einer schriftlichen internen Richtlinie zu KI-Governance und Datenschutz ein. Nach diesen Regeln arbeiten wir in Kundenprojekten."
+          "en": "We use AI under a written internal policy for AI governance and data protection, and we plan every project with GDPR compliance as a requirement. These are the rules we work by on client projects.",
+          "de": "Wir setzen KI auf Grundlage einer schriftlichen internen Richtlinie zu KI-Governance und Datenschutz ein und planen jedes Projekt mit DSGVO-Konformität als Anforderung. Nach diesen Regeln arbeiten wir in Kundenprojekten."
         },
         "rules": [
           {
@@ -939,10 +951,10 @@
             }
           },
           {
-            "title": { "en": "As little data as possible", "de": "So wenig Daten wie möglich" },
+            "title": { "en": "GDPR compliance by design", "de": "DSGVO-Konformität by Design" },
             "text": {
-              "en": "Privacy by design, data minimisation and purpose limitation. For development and testing we prefer synthetic, anonymised or aggregated data.",
-              "de": "Privacy by Design, Datenminimierung und Zweckbindung. Für Entwicklung und Tests bevorzugen wir synthetische, anonymisierte oder aggregierte Daten."
+              "en": "Privacy by design, data minimisation and purpose limitation are part of the architecture from the start. For development and testing we prefer synthetic, anonymised or aggregated data.",
+              "de": "Privacy by Design, Datenminimierung und Zweckbindung gehören von Anfang an zur Architektur. Für Entwicklung und Tests bevorzugen wir synthetische, anonymisierte oder aggregierte Daten."
             }
           },
           {
@@ -1020,6 +1032,26 @@
         "title": { "en": "Questions clients ask first", "de": "Was Kunden zuerst fragen" },
         "questions": [
           {
+            "question": {
+              "en": "Do you build serious games and gamification for companies?",
+              "de": "Entwickeln Sie Serious Games und Gamification für Unternehmen?"
+            },
+            "answer": {
+              "en": "Yes. We develop serious games, simulations and gamified training and business applications, from the concept to the finished product. They run on the same real-time technology as our 3D applications.",
+              "de": "Ja. Wir entwickeln Serious Games, Simulationen sowie gamifizierte Trainings- und Geschäftsanwendungen, vom Konzept bis zum fertigen Produkt. Sie basieren auf derselben Echtzeit-Technologie wie unsere 3D-Anwendungen."
+            }
+          },
+          {
+            "question": {
+              "en": "Is the software you build GDPR compliant?",
+              "de": "Ist die Software, die Sie entwickeln, DSGVO-konform?"
+            },
+            "answer": {
+              "en": "We design and build for GDPR compliance: privacy by design, data minimisation and, where we process personal data on your behalf, a data processing agreement under Art. 28 GDPR. Whether a product is compliant in operation also depends on how it is hosted and used. That is why we coordinate with your data protection officer and document what is needed.",
+              "de": "Wir konzipieren und entwickeln auf DSGVO-Konformität hin: Privacy by Design, Datenminimierung und, wenn wir personenbezogene Daten in Ihrem Auftrag verarbeiten, ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Ob ein Produkt im Betrieb konform ist, hängt auch von Hosting und Nutzung ab. Deshalb stimmen wir uns mit Ihrem Datenschutzbeauftragten ab und dokumentieren, was dafür nötig ist."
+            }
+          },
+          {
             "question": { "en": "Do you use AI on every project?", "de": "Setzen Sie in jedem Projekt KI ein?" },
             "answer": {
               "en": "No. We use AI-assisted tools where they are useful and where you have agreed to it. If your policies do not allow certain tools or data in AI systems, we work without them.",
@@ -1090,7 +1122,7 @@
         },
         "description": {
           "en": "Soulven Games is an independent game studio from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
-          "de": "Soulven Games ist ein unabhängiges Spielestudio aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, tritt der Community auf Discord bei und finde Pressematerial."
+          "de": "Soulven Games ist ein Indie-Game-Studio aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
         }
       },
       "hero": {
@@ -1100,21 +1132,21 @@
         },
         "rotatingWords": {
           "en": ["Narrative adventures", "Atmospheric worlds", "Stories that stay with you"],
-          "de": ["Narrative Abenteuer", "Atmosphärische Welten", "Geschichten, die bleiben"]
+          "de": ["Narrative Adventures", "Atmosphärische Welten", "Storys, die bleiben"]
         },
         "lead": {
           "en": "Soulven Games is an independent studio from Frankfurt am Main. We create emotionally meaningful games for PC with a focus on atmosphere, story and exploration.",
-          "de": "Soulven Games ist ein unabhängiges Studio aus Frankfurt am Main. Wir entwickeln emotional bedeutsame Spiele für PC mit Fokus auf Atmosphäre, Story und Erkundung."
+          "de": "Soulven Games ist ein Indie-Studio aus Frankfurt am Main. Wir entwickeln emotionale Games für PC mit Fokus auf Atmosphäre, Story und Exploration."
         },
         "primaryButton": { "en": "Discover My Dear Emma", "de": "My Dear Emma entdecken" },
         "secondaryButton": { "en": "Press and business", "de": "Presse und Business" },
         "slidesLabel": { "en": "Scenes from Soulven games", "de": "Szenen aus Soulven-Spielen" }
       },
       "featured": {
-        "title": { "en": "Featured project", "de": "Aktuelles Projekt" },
+        "title": { "en": "Featured project", "de": "Featured Game" },
         "intro": {
           "en": "Our featured project brings together the heart of Soulven: emotional storytelling, atmospheric worldbuilding and modern real-time technology.",
-          "de": "Unser aktuelles Projekt vereint, wofür Soulven steht: emotionales Storytelling, atmosphärisches Worldbuilding und moderne Echtzeit-Technologie."
+          "de": "Unser Featured Game vereint, wofür Soulven steht: emotionales Storytelling, atmosphärisches Worldbuilding und moderne Real-Time-Technologie."
         },
         "myDearEmma": {
           "trailerLinkTitle": {
@@ -1123,26 +1155,21 @@
           },
           "trailerLabel": { "en": "Watch teaser", "de": "Teaser ansehen" },
           "name": "My Dear Emma",
-          "tags": [
-            { "en": "Narrative Adventure", "de": "Narratives Adventure" },
-            { "en": "Exploration", "de": "Erkundung" },
-            { "en": "Puzzle", "de": "Rätsel" },
-            "PC"
-          ],
+          "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
           "description": {
             "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
-            "de": "My Dear Emma ist ein entspanntes First-Person-Erzählabenteuer über Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdecken Spielerinnen und Spieler Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+            "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
           },
-          "wishlistButton": { "en": "Add to Wishlist", "de": "Auf die Wunschliste" },
-          "prologueButton": { "en": "Play Prologue", "de": "Prolog spielen" },
+          "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
+          "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
           "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" }
         }
       },
       "moreGames": {
-        "title": { "en": "Our games", "de": "Unsere Spiele" },
+        "title": { "en": "Our games", "de": "Unsere Games" },
         "intro": {
           "en": "A selection of Soulven projects, from released horror experiences to prototypes and showcases. Each project explores a different tone, but all share our focus on atmosphere, player emotion and carefully built interactive spaces.",
-          "de": "Eine Auswahl von Soulven-Projekten, von veröffentlichten Horror-Erlebnissen bis zu Prototypen und Showcases. Jedes Projekt hat einen eigenen Ton, alle teilen unseren Fokus auf Atmosphäre, Emotion und sorgfältig gebaute interaktive Räume."
+          "de": "Eine Auswahl unserer Projekte, von veröffentlichten Horror-Games bis zu Prototypen und Showcases. Jedes Game hat seinen eigenen Ton, alle teilen unseren Fokus auf Atmosphäre, Emotion und liebevoll gebaute Spielwelten."
         },
         "persevera": {
           "trailerLinkTitle": {
@@ -1159,7 +1186,7 @@
           ],
           "description": {
             "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
-            "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
+            "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
           },
           "steamButton": { "en": "Play the Showcase", "de": "Showcase spielen" },
           "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
@@ -1174,28 +1201,25 @@
           "status": { "en": "Available", "de": "Verfügbar" },
           "tags": [
             { "en": "Horror Adventure", "de": "Horror-Adventure" },
-            { "en": "Released 2018", "de": "Veröffentlicht 2018" },
+            { "en": "Released 2018", "de": "Release 2018" },
             "PC"
           ],
           "description": {
             "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
-            "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Spiel und Realität verwischt. Spielerinnen und Spieler stellen sich den Ereignissen, die Zane Zaminskys Leben verändert haben, und decken durch Erkundung, Spannung und Atmosphäre eine verstörende Geschichte auf."
+            "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
           },
           "steamButton": { "en": "View on Steam", "de": "Auf Steam ansehen" },
           "trailerButton": { "en": "Watch Trailer", "de": "Trailer ansehen" }
         }
       },
       "community": {
-        "title": { "en": "Follow the journey behind our worlds.", "de": "Begleite die Reise hinter unseren Welten." },
+        "title": { "en": "Follow the journey behind our worlds.", "de": "Folge der Journey hinter unseren Welten." },
         "text": {
           "en": "Get closer to our projects with development updates, early impressions and direct conversations with the team.",
-          "de": "Komm unseren Projekten näher: mit Entwicklungs-Updates, ersten Eindrücken und direktem Austausch mit dem Team."
+          "de": "Komm näher ran an unsere Projekte: mit Dev-Updates, Sneak Peeks und direktem Austausch mit dem Dev-Team."
         },
-        "discordButtonTitle": {
-          "en": "Join the official Soulven Discord server",
-          "de": "Dem offiziellen Soulven-Discord-Server beitreten"
-        },
-        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord beitreten" },
+        "discordButtonTitle": { "en": "Join the official Soulven Discord server", "de": "Dem offiziellen Soulven-Discord joinen" },
+        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord joinen" },
         "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
         "externalServicesNote": {
           "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
@@ -1288,8 +1312,8 @@
         "industrial": {
           "name": "Soulven Industrial",
           "text": {
-            "en": "Full-stack development, real-time 3D applications, simulations, training environments and technical project leadership for companies.",
-            "de": "Full-Stack-Entwicklung, Echtzeit-3D-Anwendungen, Simulationen, Trainingsumgebungen und technische Projektleitung für Unternehmen."
+            "en": "Full-stack development, real-time 3D applications, serious games, gamification, simulations and technical project leadership for companies.",
+            "de": "Full-Stack-Entwicklung, Echtzeit-3D-Anwendungen, Serious Games, Gamification, Simulationen und technische Projektleitung für Unternehmen."
           },
           "button": { "en": "Enter Industrial", "de": "Zu Industrial" }
         },
@@ -1312,8 +1336,8 @@
           {
             "label": { "en": "Real-Time 3D", "de": "Echtzeit-3D" },
             "text": {
-              "en": "Interactive environments, simulations and applied visualization.",
-              "de": "Interaktive Umgebungen, Simulationen und angewandte Visualisierung."
+              "en": "Interactive environments, serious games, simulations and applied visualization.",
+              "de": "Interaktive Umgebungen, Serious Games, Simulationen und angewandte Visualisierung."
             }
           },
           {
@@ -1984,13 +2008,13 @@
         "title": { "en": "Soulven Creator Program", "de": "Soulven Creator-Programm" },
         "description": {
           "en": "Join the Soulven Creator Program and collaborate with us around atmospheric, narrative indie games like My Dear Emma.",
-          "de": "Werde Teil des Soulven Creator-Programms und arbeite mit uns rund um atmosphärische, erzählerische Indie-Games wie My Dear Emma zusammen."
+          "de": "Werde Teil des Soulven Creator-Programms und arbeite mit uns rund um atmosphärische Narrative-Indie-Games wie My Dear Emma zusammen."
         }
       },
       "countdown": {
         "title": {
           "en": "Time until the Content Creator Program unlocks",
-          "de": "Zeit bis zum Start des Content-Creator-Programms"
+          "de": "Countdown bis zum Launch des Content-Creator-Programms"
         },
         "timerLabel": {
           "en": "Countdown until creator program applications unlock",
@@ -2002,7 +2026,7 @@
         "seconds": { "en": "Seconds", "de": "Sekunden" },
         "note": {
           "en": "The Content Creator Program unlocks Sunday at 23:00 CEST.",
-          "de": "Das Content-Creator-Programm startet am Sonntag um 23:00 Uhr MESZ."
+          "de": "Das Content-Creator-Programm launcht am Sonntag um 23:00 Uhr MESZ."
         }
       },
       "beforeLaunch": {
@@ -2010,7 +2034,7 @@
         "title": { "en": "Join our Creator Program", "de": "Werde Teil unseres Creator-Programms" },
         "lead": {
           "en": "We are opening applications for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.",
-          "de": "Wir öffnen die Bewerbung für Creator, die atmosphärische Indie-Games, emotionales Storytelling, gemütliches Erkunden und ehrliches Community-Feedback lieben."
+          "de": "Wir öffnen die Bewerbung für Creator, die atmosphärische Indie-Games, emotionales Storytelling, cozy Exploration und ehrliches Community-Feedback lieben."
         },
         "text": {
           "en": "The registration form unlocks on **==Sunday, June 7, 2026==** at **23:00 CEST**. From that moment on, creators can apply directly through the registration area below.",
@@ -2036,7 +2060,7 @@
         },
         "lead": {
           "en": "The Soulven Creator Program is now live. We are looking for creators who love atmospheric indie games, emotional storytelling, cozy exploration and honest community feedback.",
-          "de": "Das Soulven Creator-Programm ist gestartet. Wir suchen Creator, die atmosphärische Indie-Games, emotionales Storytelling, gemütliches Erkunden und ehrliches Community-Feedback lieben."
+          "de": "Das Soulven Creator-Programm ist live. Wir suchen Creator, die atmosphärische Indie-Games, emotionales Storytelling, cozy Exploration und ehrliches Community-Feedback lieben."
         },
         "text": {
           "en": "Fill out the application form below to join our creator program and collaborate with us around upcoming Soulven projects, demos and community activities. ==Applications are open now.==",
@@ -2056,19 +2080,19 @@
         "title": { "en": "Program benefits", "de": "Vorteile des Programms" },
         "unreleasedBuilds": {
           "en": "Exclusive access to unreleased game builds",
-          "de": "Exklusiver Zugang zu unveröffentlichten Spiel-Builds"
+          "de": "Exklusiver Early Access zu unreleased Game-Builds"
         },
         "communityEvents": {
           "en": "Exclusive community events with your audience",
-          "de": "Exklusive Community-Events mit deinem Publikum"
+          "de": "Exklusive Events mit deiner Community"
         },
         "creatorDiscounts": {
           "en": "Exclusive discounted offers for content creators",
-          "de": "Exklusive Rabattangebote für Content Creator"
+          "de": "Exklusive Deals für Content Creator"
         }
       },
       "bonus": {
-        "label": { "en": "Limited launch bonus", "de": "Limitierter Start-Bonus" },
+        "label": { "en": "Limited launch bonus", "de": "Limitierter Launch-Bonus" },
         "title": { "en": "First ==100== sign-ups", "de": "Die ersten ==100== Anmeldungen" },
         "lead": {
           "en": "Receive ==10x== exclusive Soulven 3rd Anniversary Edition stickers. We ship them to you.",
@@ -2081,11 +2105,11 @@
           },
           {
             "en": "Perfect for creators who want a small collectible from the program launch.",
-            "de": "Ideal für Creator, die ein kleines Sammlerstück vom Programmstart möchten."
+            "de": "Ideal für Creator, die ein kleines Collectible vom Programm-Launch möchten."
           },
           {
             "en": "Available for the first eligible applications after the program goes live.",
-            "de": "Erhältlich für die ersten berechtigten Bewerbungen nach dem Start des Programms."
+            "de": "Erhältlich für die ersten berechtigten Bewerbungen nach dem Launch des Programms."
           }
         ],
         "stickerCaption": {
@@ -2123,7 +2147,7 @@
         "title": { "en": "Soulven - Join Us", "de": "Soulven – Mach mit" },
         "description": {
           "en": "Join the Soulven community on Discord and wishlist My Dear Emma on Steam.",
-          "de": "Tritt der Soulven-Community auf Discord bei und setze My Dear Emma auf deine Steam-Wunschliste."
+          "de": "Komm in die Soulven-Community auf Discord und wishliste My Dear Emma auf Steam."
         }
       },
       "hero": {
@@ -2134,29 +2158,29 @@
         },
         "lead": {
           "en": "Get closer to our projects, meet the team and support our upcoming narrative adventure directly on Steam.",
-          "de": "Komm unseren Projekten näher, lerne das Team kennen und unterstütze unser kommendes Erzählabenteuer direkt auf Steam."
+          "de": "Komm näher ran an unsere Projekte, lerne das Dev-Team kennen und supporte unser kommendes Narrative Adventure direkt auf Steam."
         },
         "tagsLabel": { "en": "What you can do on this page", "de": "Was du auf dieser Seite tun kannst" },
         "tags": [
           { "en": "Discord Community", "de": "Discord-Community" },
-          { "en": "Steam Wishlist", "de": "Steam-Wunschliste" },
+          { "en": "Steam Wishlist", "de": "Steam-Wishlist" },
           { "en": "Indie Game Updates", "de": "Indie-Game-Updates" }
         ]
       },
       "quickActions": {
         "label": { "en": "Quick actions", "de": "Schnellaktionen" },
-        "title": { "en": "Support Soulven in two clicks", "de": "Unterstütze Soulven mit zwei Klicks" },
+        "title": { "en": "Support Soulven in two clicks", "de": "Supporte Soulven mit zwei Klicks" },
         "text": {
           "en": "Join the Discord to follow development and wishlist My Dear Emma on Steam to help the project become more visible.",
-          "de": "Tritt dem Discord bei, um die Entwicklung zu verfolgen, und setze My Dear Emma auf deine Steam-Wunschliste, damit das Projekt sichtbarer wird."
+          "de": "Join unserem Discord, um die Entwicklung zu verfolgen, und wishliste My Dear Emma auf Steam, damit das Game sichtbarer wird."
         },
-        "discordButtonTitle": { "en": "Join our Discord Community", "de": "Unserer Discord-Community beitreten" },
-        "discordButton": { "en": "Join our Discord ♥", "de": "Unserem Discord beitreten ♥" },
-        "steamButtonTitle": { "en": "Visit our Steam Store Page", "de": "Unsere Steam-Shopseite besuchen" },
-        "steamButton": { "en": "Wishlist on Steam ♥", "de": "Auf die Steam-Wunschliste ♥" },
+        "discordButtonTitle": { "en": "Join our Discord Community", "de": "Unserer Discord-Community joinen" },
+        "discordButton": { "en": "Join our Discord ♥", "de": "Unserem Discord joinen ♥" },
+        "steamButtonTitle": { "en": "Visit our Steam Store Page", "de": "Unsere Steam-Page besuchen" },
+        "steamButton": { "en": "Wishlist on Steam ♥", "de": "Auf Steam wishlisten ♥" },
         "note": {
           "en": "Your wishlist and feedback make a real difference for a small indie studio.",
-          "de": "Deine Wunschliste und dein Feedback machen für ein kleines Indie-Studio einen echten Unterschied."
+          "de": "Deine Wishlist und dein Feedback machen für ein kleines Indie-Studio einen echten Unterschied."
         }
       },
       "reasons": {
@@ -2165,21 +2189,21 @@
           "title": { "en": "Join the community", "de": "Werde Teil der Community" },
           "text": {
             "en": "Follow development updates, share feedback and talk with people who enjoy atmospheric, emotional and story-driven games.",
-            "de": "Verfolge Entwicklungs-Updates, teile Feedback und tausche dich mit Menschen aus, die atmosphärische, emotionale und storygetriebene Spiele mögen."
+            "de": "Verfolge Dev-Updates, teile Feedback und tausche dich mit Leuten aus, die atmosphärische, emotionale und story-driven Games mögen."
           }
         },
         "wishlist": {
-          "title": { "en": "Wishlist My Dear Emma", "de": "My Dear Emma auf die Wunschliste" },
+          "title": { "en": "Wishlist My Dear Emma", "de": "My Dear Emma wishlisten" },
           "text": {
             "en": "Wishlisting helps Steam understand that players care about the game and gives the project more visibility before release.",
-            "de": "Die Wunschliste zeigt Steam, dass Spielerinnen und Spielern das Spiel wichtig ist, und verschafft dem Projekt vor dem Release mehr Sichtbarkeit."
+            "de": "Jede Wishlist zeigt Steam, dass Gamern das Game wichtig ist, und bringt dem Projekt vor dem Release mehr Sichtbarkeit."
           }
         },
         "support": {
-          "title": { "en": "Support our indie studio", "de": "Unterstütze unser Indie-Studio" },
+          "title": { "en": "Support our indie studio", "de": "Supporte unser Indie-Studio" },
           "text": {
             "en": "Soulven is building meaningful games with a small team. Every follow, wishlist and conversation helps us continue.",
-            "de": "Soulven entwickelt bedeutsame Spiele mit einem kleinen Team. Jeder Follow, jede Wunschliste und jedes Gespräch hilft uns weiterzumachen."
+            "de": "Soulven entwickelt Games mit Bedeutung in einem kleinen Team. Jeder Follow, jede Wishlist und jedes Gespräch hilft uns weiterzumachen."
           }
         }
       },
@@ -2225,11 +2249,11 @@
                 { "en": "✉️ 3. Do not spam.", "de": "✉️ 3. Kein Spam." },
                 {
                   "en": "🔔 4. Do not @mention or direct message the staff. See Mods below in the channel for exceptions.",
-                  "de": "🔔 4. Erwähnt das Team nicht per @mention und schreibt ihm keine Direktnachrichten. Ausnahmen findet ihr unten im Kanal unter „Mods“."
+                  "de": "🔔 4. Pingt das Team nicht per @mention und schreibt ihm keine DMs. Ausnahmen findet ihr unten im Kanal unter „Mods“."
                 },
                 {
                   "en": "📣 5. No self-promotion or advertisements.",
-                  "de": "📣 5. Keine Eigenwerbung und keine Anzeigen."
+                  "de": "📣 5. Keine Self-Promo und keine Werbung."
                 },
                 { "en": "🛡️ 6. No personal information.", "de": "🛡️ 6. Keine persönlichen Informationen." },
                 {
@@ -2242,7 +2266,7 @@
                 },
                 {
                   "en": "🚨 9. No piracy, sexual, NSFW, or otherwise suspicious content.",
-                  "de": "🚨 9. Keine Piraterie, keine sexuellen, NSFW- oder anderweitig verdächtigen Inhalte."
+                  "de": "🚨 9. Keine Piraterie, kein sexueller, NSFW- oder anderweitig verdächtiger Content."
                 },
                 {
                   "en": "🤔 10. Rules are subject to common sense.",
@@ -2271,7 +2295,7 @@
             {
               "paragraph": {
                 "en": "Quick heads-up: The moderation team won't handle issues through DMs between members. If you run into any trouble there, it's best to report it directly to Discord's Trust & Safety and block the user.",
-                "de": "Kurzer Hinweis: Das Moderationsteam kümmert sich nicht um Probleme in Direktnachrichten zwischen Mitgliedern. Wenn ihr dort Ärger habt, meldet es am besten direkt an Discords Trust & Safety und blockiert die Person."
+                "de": "Kurzer Hinweis: Das Mod-Team kümmert sich nicht um Probleme in DMs zwischen Mitgliedern. Wenn ihr dort Ärger habt, meldet es am besten direkt an Discords Trust & Safety und blockiert die Person."
               }
             }
           ]

@@ -101,6 +101,7 @@ h1, h2, h3, h4 {
   line-height: 1.1;
   margin: 0 0 0.5em;
   text-wrap: balance;
+  overflow-wrap: break-word;   /* long words never run out of their column */
 }
 h1 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); }
 h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
@@ -223,9 +224,11 @@ button.btn { font-family: var(--font-text); }
 .sec__head p { color: var(--muted); font-size: 1.12rem; }
 
 /* Industrial "spec sheet" layout: section title in a left rail */
-.rail { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.rail { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .rail__title { position: sticky; top: calc(var(--header-h) + 28px); }
-.rail__title h2 { margin-bottom: 0.4em; }
+.rail__title h2 { margin-bottom: 0.4em; font-size: clamp(1.6rem, 2.5vw, 2.15rem); }
+/* Headings in narrow columns: long (German) words are hyphenated instead of being cut mid-word. */
+.rail__title h2, .spec-list h3, .twocol h3, .rules h3, .pillars h3, .steps h3, .job h3, .panel h3, .branch-card h3, .benefits h3 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 .rail__title p { color: var(--muted); font-size: 1.02rem; }
 @media (max-width: 900px) {
   .rail { grid-template-columns: 1fr; gap: 20px; }
