@@ -30,10 +30,10 @@ Die erzeugten Seiten (`index.html`, `worlds/`, `consulting/`, `blog/`, `careers/
 
 | Seite | Adresse | Inhalt in `site.json` |
 |-------|---------|-----------------------|
-| Startseite (The Soulven Group) | `/` | `pages.home` |
-| Soulven Worlds | `/worlds/` | `pages.worlds` |
+| Startseite | `/` | `pages.home` |
+| Privatkunden | `/worlds/` | `pages.worlds` |
 | Spielseite My Dear Emma | `/worlds/my-dear-emma/` | `pages.gameMyDearEmma` |
-| Soulven Consulting | `/consulting/` | `pages.consulting` |
+| Geschäftskunden | `/consulting/` | `pages.consulting` |
 | Stellen (eine Seite je Stelle) | `/careers/<slug>/` | `pages.careers.openRoles` |
 | Insights (Übersicht und Artikel) | `/blog/`, `/blog/<slug>/` | `pages.blog` |
 | Creator-Programm, Join, Discord-Regeln, Rechtliches | wie bisher | `pages.creators` usw. |
@@ -51,16 +51,20 @@ anlegen und im Artikel `"image": "<Name des Eintrags>"` ergänzen. Die Karten sc
 Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die Karte das gezeichnete Cover.
 
 **Neue Stelle:** in `pages.careers.openRoles` einen Eintrag mit eigenem `slug` und `mail` ergänzen und in
-`mail.templates` die passende Bewerbungs-E-Mail anlegen. Die Karte auf der Consulting-Seite und die Seite
+`mail.templates` die passende Bewerbungs-E-Mail anlegen. Die Karte auf der Geschäftskunden-Seite und die Seite
 `/careers/<slug>/` entstehen beim Build.
 
 ## Kopfbereich und Navigation
 
-- `shared.header` – die obere Leiste, auf jeder Seite gleich: Logo, Umschalter Worlds/Consulting, Sprachwahl
-  und der Button „Termin buchen“ (öffnet die E-Mail-Vorlage `mail.templates.bookMeeting`).
+- Die beiden Bereiche heißen für Besucher **Geschäftskunden** und **Privatkunden**. Ihre Adressen und ihre Namen
+  in `site.json` sind unverändert `/consulting/` (`consulting`) und `/worlds/` (`worlds`).
+- `shared.header` – die obere Leiste: Logo, Umschalter Geschäftskunden/Privatkunden (`branches`) und Sprachwahl.
+  Den Button „Termin buchen“ (öffnet die E-Mail-Vorlage `mail.templates.bookMeeting`) zeigt nur der
+  Geschäftskundenbereich.
 - `shared.navigation.onThisPage.worlds` und `.consulting` – **Sprungziele innerhalb der Seite**
-  (`"to": "#services"`). Sie stehen in der Leiste „Auf dieser Seite“ direkt darunter und verlassen die Seite nie.
-  `otherPages` (z. B. Creator-Programm) und `button` stehen rechts in dieser Leiste.
+  (`"to": "#services"`). Sie stehen in der Leiste direkt unter dem Kopfbereich und verlassen die Seite nie.
+  `otherPages` (z. B. Creator-Programm) und `button` stehen rechts in dieser Leiste. `label` („Auf dieser Seite“)
+  wird nicht angezeigt; Screenreader nutzen es als Namen der Leiste.
 - `shared.footer` – die Spalten des Footers. Die Social-Media-Links kommen aus `links.social`, ihre Namen aus
   `shared.social.networks`.
 
@@ -71,14 +75,18 @@ Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die
 `shared.quest`. Der Fortschritt wird erst nach Klick auf „Quest starten“ gespeichert, nur im Browser-Tab
 (`sessionStorage`, Schlüssel `soulven_quest`), und nicht an einen Server gesendet.
 
-`site.features.rememberBranch` ist **aus** (`false`): Die Startseite leitet niemanden automatisch weiter.
-Mit `true` würde sich die Website merken, ob ein Besucher zuletzt Worlds oder Consulting gewählt hat
-(`localStorage`, Schlüssel `soulven_branch`), und ihn beim nächsten Aufruf von soulven.com direkt dorthin leiten.
-Vor dem Einschalten müsste das in die Datenschutzerklärung.
+`site.features.rememberBranch` ist **an** (`true`): Die Website merkt sich, ob ein Besucher Geschäftskunden
+oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven.com direkt in diesen Bereich.
+- Gespeichert wird nur beim Klick auf eine der beiden Hälften der Startseite oder auf den Umschalter im
+  Kopfbereich, und zwar im Browser des Besuchers (`localStorage`, Schlüssel `soulven_branch`, Wert `consulting`
+  oder `worlds`). An einen Server wird nichts gesendet.
+- Weitergeleitet wird nur, wer von außen auf die Startseite kommt (Adresse eingetippt, Lesezeichen, fremder
+  Link). Links innerhalb der Website öffnen die Startseite weiterhin, ebenso `soulven.com/?choose`.
+- Dieser Eintrag gehört in die Datenschutzerklärung. Mit `false` ist die Funktion aus.
 
 ## Formular „Angebot anfragen“ und „Termin buchen“
 
-Beides sendet nichts an einen Server und speichert nichts. Das Formular auf der Consulting-Seite schreibt die
+Beides sendet nichts an einen Server und speichert nichts. Das Formular auf der Geschäftskunden-Seite schreibt die
 Eingaben in eine vorbereitete E-Mail und öffnet das E-Mail-Programm des Besuchers; abgeschickt wird erst dort.
 Die Auswahllisten (Projektart, Zusammenarbeit, Budgetrahmen) stehen in `pages.consulting.contact.form`.
 
@@ -114,7 +122,7 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
   sie werden mit `{{include insights}}` eingebunden.
 - Kopfbereich, Navigation, Footer und technische Seiteneinstellungen stehen in `build.mjs`. Dort steht bei
   jeder Seite auch ihr Farbschema: `dark`, `light` oder `auto` (folgt der Systemeinstellung des Besuchers).
-  Worlds ist immer dunkel, Consulting immer hell, die Startseite `auto`.
+  Privatkunden ist immer dunkel, Geschäftskunden immer hell, die Startseite `auto`.
 - Farben, Schriften und Layout stehen in `assets/css/soulven.css`. Die Werte am Anfang der Datei (Markenfarbe
   `#15A1A1`, dunkles und helles Schema, Abstände, Radien) entsprechen dem Designsystem „Soulven Relaunch“.
   Ein einzelner Abschnitt kann mit `data-theme="dark"` oder `data-theme="light"` vom Schema der Seite abweichen.
@@ -124,7 +132,7 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 - Bewegung und 3D (ohne fremde Bibliotheken, alles wird im Browser gezeichnet):
   - `assets/js/wireframe.js` – die drehbaren Linienmodelle. Im Template genügt
     `<canvas data-wireframe="gears">`; es gibt `gears`, `layers`, `network`, `vault` und `path`.
-  - `assets/js/ambient.js` – die bewegte Trennlinie der Startseite, die Lichtpunkte auf den Worlds-Seiten
+  - `assets/js/ambient.js` – die bewegte Trennlinie der Startseite, die Lichtpunkte auf den Privatkunden-Seiten
     und die leichte Neigung der Bilder.
   - `assets/js/quest.js` – die Soulven Quest.
   Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, sieht Standbilder statt Animationen.

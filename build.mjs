@@ -65,7 +65,7 @@ for (const article of pages.blog.articles) {
 const REDIRECTS = [
   { from: 'industrial/index.html', to: 'consulting', anchors: { '#approach': '#engagement' } },
   { from: 'games/index.html', to: 'worlds', anchors: { '#games': '#showcases' } },
-  { from: 'company/index.html', to: 'home', anchor: '#manifesto', anchors: { '#contact': '#press' } },
+  { from: 'company/index.html', to: 'home', anchor: '#manifesto', anchors: { '#contact': '#manifesto' } },
   { from: 'careers/index.html', to: 'consulting', anchor: '#careers', anchors: { '#calls': '#careers', '#open-roles': '#careers', '#overview': '#careers' } },
 ];
 
@@ -222,7 +222,9 @@ class Page {
   /** The photo at the top of an article page, uncropped. Nothing without a photo. */
   articleFigure(article) {
     if (!article.image || !images[article.image]) return '';
-    return `<figure class="article-figure">${this.image(article.image)}</figure>\n`;
+    const img = images[article.image];
+    const portrait = img.height > img.width ? ' article-figure--portrait' : '';
+    return `<figure class="article-figure${portrait}">${this.image(article.image)}</figure>\n`;
   }
 
   /** Long-form content: legal texts and job details. */
@@ -300,6 +302,7 @@ class Page {
         case 'iconOf': return icon(lookup(arg, scope, this.where), this.where);
         case 'hrefOf': return escAttr(this.href(lookup(arg, scope, this.where) ?? '#'));
         case 'ext': return this.isExternal(lookup(arg, scope, this.where) ?? '') ? ' target="_blank" rel="noopener"' : '';
+        case 'setBranch': return FEATURES.rememberBranch ? ` data-set-branch="${arg}"` : '';
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);
         case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
@@ -330,7 +333,7 @@ class Page {
     };
     return {
       quest,
-      consentLabel: t(c.label), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
+      consentLabel: t(c.label), consentTitle: t(c.title), consentIcon: icon('cookie', 'cookie banner'), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
       months: pick(d.monthsShort, this.lang), fullMonths: pick(d.months, this.lang), daySuffix: t(d.dayOfMonthSuffix),
       released: t(d.releaseStatus.released), inDev: t(d.releaseStatus.inDevelopment),
       copied: t(d.linkCopied), formTitle: t(d.creatorFormTitle), formUrl: links.creatorProgram.applicationForm,
@@ -446,7 +449,7 @@ ${structured}</head>
 
   /**
    * Two levels of navigation:
-   *   top bar  = the whole site (logo, Worlds/Consulting, language, "Book meeting")
+   *   top bar  = the whole site (logo, business/private customers, language; "Book meeting" only in the business area)
    *   sub bar  = sections of the page you are on (only on the Worlds and Consulting pages)
    */
   header() {
@@ -458,14 +461,13 @@ ${structured}</head>
 <div class="wrap site-header__bar">
 <a class="site-logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
 <div class="branch-switch" role="group" aria-label="${this.plain(h.branchSwitchLabel)}">
-<a href="${this.href('page:worlds')}"${cur('worlds')}>${esc(this.text(h.branches.worlds))}</a><a href="${this.href('page:consulting')}"${cur('consulting')}>${esc(this.text(h.branches.consulting))}</a>
+<a href="${this.href('page:consulting')}"${cur('consulting')}>${esc(this.text(h.branches.consulting))}</a><a href="${this.href('page:worlds')}"${cur('worlds')}>${esc(this.text(h.branches.worlds))}</a>
 </div>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${this.plain(h.menuButton)}">${icon('menu', this.where)}</button>
 <nav class="site-nav" id="site-nav" aria-label="${this.plain(h.navigationLabel)}">
 <ul>
 <li class="nav-lang">${this.languageSwitch()}</li>
-<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>
-</ul>
+${this.cfg.branch === 'consulting' ? `<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>\n` : ''}</ul>
 </nav>
 </div>
 </header>
@@ -492,7 +494,6 @@ ${this.subnav()}`;
     if (nav.button) side += (side ? '\n' : '') + this.navLink(nav.button).replace('<a ', '<a class="subnav__cta" ');
     return `<nav class="subnav" aria-label="${escAttr(label)}: ${escAttr(this.text(nav.title))}">
 <div class="wrap subnav__bar">
-<span class="subnav__label" aria-hidden="true">${esc(label)}</span>
 <ul class="subnav__links">
 ${links}
 </ul>
@@ -630,7 +631,9 @@ function branchRedirect(page) {
   return `<script>
   (function () {
     try {
-      if (/[?&]choose(=|&|$)/.test(window.location.search)) return;
+      if (/[?&]choose(=|&|$)/.test(window.location.search) || window.location.hash) return;
+      /* Only visitors who arrive from outside are forwarded. Links inside the website still open the start page. */
+      if (document.referrer && document.referrer.indexOf(window.location.origin + '/') === 0) return;
       var branch = window.localStorage.getItem('soulven_branch');
       var targets = { worlds: '${target('worlds')}', consulting: '${target('consulting')}' };
       if (!targets.hasOwnProperty(branch)) return;

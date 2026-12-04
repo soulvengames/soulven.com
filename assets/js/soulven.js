@@ -75,13 +75,16 @@
     banner.className = 'consent';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', T.consentLabel);
+    /* A card in the lower left corner. Accept and Decline look the same on purpose. */
     banner.innerHTML =
-      '<div class="wrap consent__inner">' +
-        '<p>' + T.consentText + '<a href="' + privacyHref + '">' + T.privacy + '</a>.</p>' +
-        '<div class="consent__actions">' +
-          '<button type="button" class="consent__decline">' + T.decline + '</button>' +
-          '<button type="button" class="consent__accept">' + T.accept + '</button>' +
-        '</div>' +
+      '<span class="consent__icon" aria-hidden="true">' + (T.consentIcon || '') + '</span>' +
+      '<div class="consent__body">' +
+        '<p class="consent__title">' + T.consentTitle + '</p>' +
+        '<p class="consent__text">' + T.consentText + '<a href="' + privacyHref + '">' + T.privacy + '</a>.</p>' +
+      '</div>' +
+      '<div class="consent__actions">' +
+        '<button type="button" class="consent__accept">' + T.accept + '</button>' +
+        '<button type="button" class="consent__decline">' + T.decline + '</button>' +
       '</div>';
     doc.body.appendChild(banner);
 
@@ -108,13 +111,15 @@
     if (banner) banner.hidden = true;
     padFooter();
   }
+  /* On wide screens the card floats in the lower left corner and covers nothing important. On
+     phones it spans the width: there the end of the page and the quest button make room for it. */
   function padFooter() {
     var footer = $('.site-footer');
-    if (!footer) return;
     var visible = banner && !banner.hidden;
-    var height = visible ? Math.ceil(banner.getBoundingClientRect().height) : 0;
-    footer.style.paddingBottom = height ? height + 'px' : '';
-    doc.documentElement.style.setProperty('--consent-h', height + 'px');   /* floating elements stay above the banner */
+    var narrow = window.innerWidth <= 760;
+    var height = visible && narrow ? Math.ceil(banner.getBoundingClientRect().height) + 24 : 0;
+    if (footer) footer.style.paddingBottom = height ? height + 'px' : '';
+    doc.documentElement.style.setProperty('--consent-h', height + 'px');
   }
   window.addEventListener('resize', padFooter);
 

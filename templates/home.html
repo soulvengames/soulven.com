@@ -1,5 +1,14 @@
 <section class="gateway" aria-label="{{a pages.home.entries.label}}">
-<a class="door door--worlds" data-theme="dark" href="{{href page:worlds}}">
+<a class="door door--consulting" data-theme="light" href="{{href page:consulting}}"{{setBranch consulting}}>
+<span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
+<span class="door__content">
+<span class="eyebrow">{{icon users}} {{t pages.home.entries.consulting.eyebrow}}</span>
+<strong class="door__title">{{t pages.home.entries.consulting.title}}</strong>
+<span class="door__text">{{t pages.home.entries.consulting.text}}</span>
+<span class="link-cta">{{t pages.home.entries.consulting.button}} {{icon arrow-right}}</span>
+</span>
+</a>
+<a class="door door--worlds door--right" data-theme="dark" href="{{href page:worlds}}"{{setBranch worlds}}>
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl myDearEmmaGameplay}}')"></span>
 <canvas class="fireflies" aria-hidden="true" data-count="16"></canvas>
 <span class="door__content">
@@ -9,33 +18,13 @@
 <span class="link-cta">{{t pages.home.entries.worlds.button}} {{icon arrow-right}}</span>
 </span>
 </a>
-<a class="door door--consulting door--right" data-theme="light" href="{{href page:consulting}}">
-<span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
-<span class="door__content">
-<span class="eyebrow">{{icon users}} {{t pages.home.entries.consulting.eyebrow}}</span>
-<strong class="door__title">{{t pages.home.entries.consulting.title}}</strong>
-<span class="door__text">{{t pages.home.entries.consulting.text}}</span>
-<span class="link-cta">{{t pages.home.entries.consulting.button}} {{icon arrow-right}}</span>
-</span>
-</a>
 <canvas class="seam" aria-hidden="true"></canvas>
-</section>
-<section class="sec" id="group">
-<div class="wrap manifesto manifesto--flip">
-<div>
-<p class="eyebrow">{{t pages.home.group.eyebrow}}</p>
-<h1>{{#each pages.home.group.titleLines}}<span>{{t .}}</span> {{/each}}</h1>
-</div>
-<div class="manifesto__text">
-<p>{{t pages.home.group.lead}}</p>
-</div>
-</div>
 </section>
 <section class="sec" id="manifesto">
 <div class="wrap manifesto">
 <div>
 <p class="eyebrow">{{t pages.home.manifesto.eyebrow}}</p>
-<h2>{{t pages.home.manifesto.title}}</h2>
+<h1>{{t pages.home.manifesto.title}}</h1>
 </div>
 <div class="manifesto__text">
 {{#each pages.home.manifesto.paragraphs}}<p>{{t .}}</p>
@@ -43,4 +32,3 @@
 </div>
 </section>
 {{include insights}}
-{{include press}}

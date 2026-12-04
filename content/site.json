@@ -59,7 +59,7 @@
     "features": {
       "_note": "Set a feature to false and run the build to switch it off everywhere.",
       "quest": true,
-      "rememberBranch": false
+      "rememberBranch": true
     }
   },
   "links": {
@@ -122,8 +122,8 @@
       "width": 1200,
       "height": 630,
       "alt": {
-        "en": "Soulven: a 3D line model of two gears for Soulven Consulting on the left, a forest scene from our games for Soulven Worlds on the right, the Soulven ghost in the middle.",
-        "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Soulven Consulting, rechts eine Waldszene aus unseren Spielen für Soulven Worlds, in der Mitte der Soulven-Geist."
+        "en": "Soulven: a 3D line model of two gears for business customers on the left, a forest scene from our games for private customers on the right, the Soulven ghost in the middle.",
+        "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Geschäftskunden, rechts eine Waldszene aus unseren Spielen für Privatkunden, in der Mitte der Soulven-Geist."
       },
       "note": "Shown when a link to our website is shared (Teams, LinkedIn, WhatsApp, Slack ...). 1200 x 630 pixels; small previews show only the middle, so the important content sits there."
     },
@@ -300,6 +300,42 @@
         "de": "Aufgefächerte Tauschkarten mit Symbolen wie einem Gamecontroller auf einem Holztisch."
       }
     },
+    "articleIndieShowcase": {
+      "file": "images/blog/german-indie-showcase-2026.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": {
+        "en": "Key visual of the Deutsche Indie Showcase: the lettering \"deutsche indie showcase\" between colourful floating shapes.",
+        "de": "Key Visual der Deutschen Indie Showcase: der Schriftzug „deutsche indie showcase“ zwischen bunten, schwebenden Formen."
+      }
+    },
+    "articleGamesComposed": {
+      "file": "images/blog/games-composed-in-germany-steam-event.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "en": "Poster: My Dear Emma at \"Games Composed in Germany\" by Games Germany, July 20 to 27 on Steam.",
+        "de": "Plakat: My Dear Emma bei „Games Composed in Germany“ von Games Germany, 20. bis 27. Juli auf Steam."
+      }
+    },
+    "articleZestum": {
+      "file": "images/blog/my-dear-emma-zestum-scentbar-gamescom-2026.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": {
+        "en": "Announcement graphic: My Dear Emma with the ZESTUM Scentbar at gamescom 2026, showing the house, the forest and the beach; 26 to 30 August 2026, hall 10.2, D06, Indie Burg.",
+        "de": "Ankündigungsgrafik: My Dear Emma mit der ZESTUM Scentbar auf der gamescom 2026, mit Haus, Wald und Strand; 26. bis 30. August 2026, Halle 10.2, D06, Indie Burg."
+      }
+    },
+    "articleCaggtus": {
+      "file": "images/blog/caggtus-2026-recap.jpg",
+      "width": 1440,
+      "height": 664,
+      "alt": {
+        "en": "An interviewer with a GameStar microphone talks to two members of the Soulven team at the My Dear Emma stand.",
+        "de": "Eine Interviewerin mit GameStar-Mikrofon spricht am Stand von My Dear Emma mit zwei Mitgliedern des Soulven-Teams."
+      }
+    },
     "myDearEmmaWide": {
       "file": "images/mydearemma_1920x1080_warm.jpg",
       "width": 1920,
@@ -320,7 +356,7 @@
     "address": "hello@soulven.com",
     "templates": {
       "projectInquiry": {
-        "subject": { "en": "Project inquiry for Soulven Consulting", "de": "Projektanfrage an Soulven Consulting" },
+        "subject": { "en": "Project inquiry for Soulven", "de": "Projektanfrage an Soulven" },
         "body": {
           "en": [
             "Field: [AI Development] / [Backend] / [Frontend] / [App] / [VR/AR] / [Serious Game] / [Gamification] / [3D Rendering] / [IT Project Management] / [Business Analysis] / [Other]",
@@ -366,7 +402,7 @@
             "",
             "For which of our projects would you like to get information? Absinth / PERSEVERA / My Dear Emma / Other",
             "",
-            "Do you also need a general introduction to Soulven Worlds? Yes/No",
+            "Do you also need a general introduction to Soulven? Yes/No",
             "",
             "Do you also need logos and banners from us? Yes/No",
             "",
@@ -385,7 +421,7 @@
             "",
             "Zu welchem unserer Projekte möchten Sie Informationen erhalten? Absinth / PERSEVERA / My Dear Emma / Sonstiges",
             "",
-            "Benötigen Sie auch eine allgemeine Vorstellung von Soulven Worlds? Ja/Nein",
+            "Benötigen Sie auch eine allgemeine Vorstellung von Soulven? Ja/Nein",
             "",
             "Benötigen Sie auch Logos und Banner von uns? Ja/Nein",
             "",
@@ -485,13 +521,13 @@
     "header": {
       "logoLabel": { "en": "Soulven start page", "de": "Soulven-Startseite" },
       "logoLabelInBranch": {
-        "worlds": { "en": "Soulven Worlds: main page", "de": "Soulven Worlds: Hauptseite" },
-        "consulting": { "en": "Soulven Consulting: main page", "de": "Soulven Consulting: Hauptseite" }
+        "worlds": { "en": "Soulven for private customers: main page", "de": "Soulven für Privatkunden: Hauptseite" },
+        "consulting": { "en": "Soulven for business customers: main page", "de": "Soulven für Geschäftskunden: Hauptseite" }
       },
       "branchSwitchLabel": { "en": "Switch area", "de": "Bereich wechseln" },
       "branches": {
-        "worlds": "Worlds",
-        "consulting": "Consulting"
+        "consulting": { "en": "Business", "de": "Geschäftskunden" },
+        "worlds": { "en": "Private", "de": "Privatkunden" }
       },
       "bookMeeting": {
         "label": { "en": "Book meeting", "de": "Termin buchen" },
@@ -502,13 +538,13 @@
     },
     "navigation": {
       "_note": [
-        "The top bar is the same on every page: logo, the switch between Worlds and Consulting, language, \"Book meeting\".",
-        "\"onThisPage\" is the bar below it on the Worlds and Consulting pages. Its \"items\" only jump to sections of that page."
+        "The top bar is the same on every page: logo, the switch between business customers and private customers, language. \"Book meeting\" only appears in the business area.",
+        "\"onThisPage\" is the bar below it on the two area pages. Its \"items\" only jump to sections of that page. \"label\" is not shown; screen readers use it as the name of the bar."
       ],
       "onThisPage": {
         "label": { "en": "On this page", "de": "Auf dieser Seite" },
         "worlds": {
-          "title": "Soulven Worlds",
+          "title": { "en": "Private customers", "de": "Privatkunden" },
           "items": [
             {
               "label": { "en": "Featured", "de": "Featured" },
@@ -521,6 +557,10 @@
             {
               "label": { "en": "Community", "de": "Community" },
               "to": "#community"
+            },
+            {
+              "label": "Blog",
+              "to": "#insights"
             },
             {
               "label": { "en": "Press", "de": "Presse" },
@@ -539,7 +579,7 @@
           }
         },
         "consulting": {
-          "title": "Soulven Consulting",
+          "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "items": [
             {
               "label": { "en": "Services", "de": "Leistungen" },
@@ -568,6 +608,10 @@
             {
               "label": { "en": "Contact", "de": "Kontakt" },
               "to": "#contact"
+            },
+            {
+              "label": "Blog",
+              "to": "#insights"
             }
           ],
           "button": {
@@ -601,12 +645,12 @@
             },
             {
               "label": { "en": "Press", "de": "Presse" },
-              "to": "page:home#press"
+              "to": "page:worlds#press"
             }
           ]
         },
         {
-          "title": "Worlds",
+          "title": { "en": "Private customers", "de": "Privatkunden" },
           "links": [
             {
               "label": { "en": "Featured", "de": "Featured" },
@@ -631,7 +675,7 @@
           ]
         },
         {
-          "title": "Consulting",
+          "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "links": [
             {
               "label": { "en": "Services", "de": "Leistungen" },
@@ -719,13 +763,14 @@
     },
     "consentBanner": {
       "label": { "en": "Cookie consent", "de": "Cookie-Einwilligung" },
+      "title": { "en": "Cookie settings", "de": "Cookie-Einstellungen" },
       "text": {
         "en": "We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details:",
         "de": "Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details:"
       },
       "privacyLink": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
-      "decline": { "en": "Decline", "de": "Ablehnen" },
-      "accept": { "en": "Accept", "de": "Akzeptieren" }
+      "accept": { "en": "Accept all", "de": "Alle akzeptieren" },
+      "decline": { "en": "Decline", "de": "Ablehnen" }
     },
     "quest": {
       "_note": "The small exploration game offered on every page. Switch it off with site.features.quest.",
@@ -756,11 +801,17 @@
       "missions": {
         "pickSide": {
           "title": { "en": "Pick a side", "de": "Eine Seite wählen" },
-          "hint": { "en": "Enter Worlds or Consulting.", "de": "Worlds oder Consulting betreten." }
+          "hint": {
+            "en": "Enter the area for private or for business customers.",
+            "de": "Den Bereich Privatkunden oder Geschäftskunden betreten."
+          }
         },
         "bothWorlds": {
           "title": { "en": "Both worlds", "de": "Beide Welten" },
-          "hint": { "en": "Visit Worlds and Consulting.", "de": "Worlds und Consulting besuchen." }
+          "hint": {
+            "en": "Visit both areas: private customers and business customers.",
+            "de": "Beide Bereiche besuchen: Privatkunden und Geschäftskunden."
+          }
         },
         "spinIt": {
           "title": { "en": "Spin it", "de": "Dreh dran" },
@@ -769,22 +820,22 @@
         "playbook": {
           "title": { "en": "Read the playbook", "de": "Das Playbook lesen" },
           "hint": {
-            "en": "Scroll through every section of the Consulting page.",
-            "de": "Durch alle Abschnitte der Consulting-Seite scrollen."
+            "en": "Scroll through every section of the business customers page.",
+            "de": "Durch alle Abschnitte der Geschäftskunden-Seite scrollen."
           }
         },
         "gamesTour": {
           "title": { "en": "Meet the games", "de": "Die Games kennenlernen" },
           "hint": {
-            "en": "Scroll through every section of the Worlds page.",
-            "de": "Durch alle Abschnitte der Worlds-Seite scrollen."
+            "en": "Scroll through every section of the private customers page.",
+            "de": "Durch alle Abschnitte der Privatkunden-Seite scrollen."
           }
         },
         "curious": {
           "title": { "en": "Curious mind", "de": "Neugierig" },
           "hint": {
-            "en": "Open an answer in the questions section of the Consulting page.",
-            "de": "Eine Antwort bei den Fragen auf der Consulting-Seite öffnen."
+            "en": "Open an answer in the questions section of the business customers page.",
+            "de": "Eine Antwort bei den Fragen auf der Geschäftskunden-Seite öffnen."
           }
         },
         "bilingual": {
@@ -997,46 +1048,29 @@
           "de": "Soulven – Creating Realities, Empowering People"
         },
         "description": {
-          "en": "Soulven GmbH from Frankfurt am Main: Soulven Worlds creates story-driven games such as My Dear Emma. Soulven Consulting offers AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
-          "de": "Soulven GmbH aus Frankfurt am Main: Soulven Worlds entwickelt Story-Games wie My Dear Emma. Soulven Consulting bietet KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
+          "en": "Soulven GmbH from Frankfurt am Main. For private customers: story-driven games such as My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
+          "de": "Soulven GmbH aus Frankfurt am Main. Für Privatkunden: Story-Games wie My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
         }
       },
       "entries": {
         "label": { "en": "Choose your area", "de": "Bereich wählen" },
-        "worlds": {
-          "eyebrow": "Entertainment & Simulation",
-          "title": "Soulven Worlds",
-          "text": {
-            "en": "Discover our narrative-driven games and the worlds behind them.",
-            "de": "Entdecke unsere Story-Games und die Welten dahinter."
-          },
-          "button": { "en": "Enter Worlds", "de": "Zu Worlds" }
-        },
         "consulting": {
-          "eyebrow": {
-            "en": "Business & Technology",
-            "de": "Business & Technologie"
-          },
-          "title": "Soulven Consulting",
+          "eyebrow": { "en": "Business & Technology", "de": "Business & Technologie" },
+          "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "text": {
             "en": "Software, AI, XR and 3D development: as a complete project or with consultants who strengthen your team.",
             "de": "Software, KI, XR und 3D-Entwicklung: als komplettes Projekt oder mit Consultants, die Ihr Team verstärken."
           },
-          "button": { "en": "Visit Consulting", "de": "Zu Consulting" }
-        }
-      },
-      "group": {
-        "eyebrow": "The Soulven Group",
-        "titleLines": ["Creating Realities", "Empowering People"],
-        "lead": {
-          "en": [
-            "We are a creative ecosystem.",
-            "We build immersive 3D worlds and bring the experts who shape them into your projects."
-          ],
-          "de": [
-            "Wir sind ein kreatives Ökosystem.",
-            "Wir bauen immersive 3D-Welten und bringen die Menschen, die sie gestalten, in die Projekte unserer Kunden."
-          ]
+          "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
+        },
+        "worlds": {
+          "eyebrow": "Games & Entertainment",
+          "title": { "en": "Private customers", "de": "Privatkunden" },
+          "text": {
+            "en": "Discover our narrative-driven games and the worlds behind them.",
+            "de": "Entdecke unsere Story-Games und die Welten dahinter."
+          },
+          "button": { "en": "To the private area", "de": "Zum Privatkundenbereich" }
         }
       },
       "manifesto": {
@@ -1060,32 +1094,26 @@
     "worlds": {
       "meta": {
         "title": {
-          "en": "Soulven Worlds – My Dear Emma, PERSEVERA and ABSINTH",
-          "de": "Soulven Worlds – My Dear Emma, PERSEVERA und ABSINTH"
+          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
+          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
         },
         "description": {
-          "en": "Soulven Worlds: story-driven games and real-time 3D worlds from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
-          "de": "Soulven Worlds: Story-Games und Echtzeit-3D-Welten aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
+          "en": "Soulven for private customers: story-driven games from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
+          "de": "Soulven für Privatkunden: Story-Games aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
         }
       },
       "hero": {
-        "eyebrow": "Soulven Worlds",
-        "title": {
-          "en": "Building Immersive 3D Worlds",
-          "de": "Wir bauen immersive 3D-Welten"
-        },
+        "eyebrow": { "en": "For private customers", "de": "Für Privatkunden" },
+        "title": { "en": "Building Immersive 3D Worlds", "de": "Wir bauen immersive 3D-Welten" },
         "lead": {
-          "en": "Simulations, trainings and games. We create digital realities for the future.",
-          "de": "Simulationen, Trainings und Games. Wir erschaffen digitale Realitäten für die Zukunft."
+          "en": "Story-driven games and worlds to lose yourself in. Discover our games and become part of the community.",
+          "de": "Story-Games und Welten zum Eintauchen. Entdecke unsere Spiele und werde Teil der Community."
         },
         "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
         "secondaryButton": "Community"
       },
       "featured": {
-        "eyebrow": {
-          "en": "Featured",
-          "de": "Im Fokus"
-        },
+        "eyebrow": { "en": "Featured", "de": "Im Fokus" },
         "title": "My Dear Emma",
         "statusLabel": { "en": "Status", "de": "Status" },
         "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
@@ -1105,10 +1133,7 @@
       },
       "showcases": {
         "eyebrow": "Portfolio",
-        "title": {
-          "en": "Showcases & Games",
-          "de": "Showcases & Spiele"
-        },
+        "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
         "intro": {
           "en": "Where ideas become worlds that truly matter. We are soul-driven and invention-led.",
           "de": "Wo aus Ideen Welten werden, die wirklich zählen. Wir arbeiten mit Seele und Erfindergeist."
@@ -1193,13 +1218,13 @@
         ]
       },
       "customSolution": {
-        "eyebrow": "Soulven Consulting",
+        "eyebrow": { "en": "Business customers", "de": "Geschäftskunden" },
         "title": { "en": "Need a Custom Solution?", "de": "Sie brauchen eine individuelle Lösung?" },
         "text": {
           "en": "We help companies create immersive 3D experiences, XR applications, serious games and gamification. Book our experts for your project.",
           "de": "Wir unterstützen Unternehmen bei immersiven 3D-Erlebnissen, XR-Anwendungen, Serious Games und Gamification. Buchen Sie unsere Experten für Ihr Projekt."
         },
-        "button": { "en": "Go to Consulting", "de": "Zu Consulting" }
+        "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
       },
       "community": {
         "eyebrow": "Social Hub",
@@ -1283,17 +1308,11 @@
       },
       "media": {
         "eyebrow": { "en": "Visual Experience", "de": "Visuelle Eindrücke" },
-        "title": {
-          "en": "Media & Gameplay",
-          "de": "Medien & Gameplay"
-        },
+        "title": { "en": "Media & Gameplay", "de": "Medien & Gameplay" },
         "images": ["myDearEmmaWide", "heroSlideForest", "myDearEmmaGameplay"]
       },
       "info": {
-        "title": {
-          "en": "Game Info",
-          "de": "Infos zum Spiel"
-        },
+        "title": { "en": "Game Info", "de": "Infos zum Spiel" },
         "rows": [
           {
             "label": { "en": "Title", "de": "Titel" },
@@ -1333,20 +1352,17 @@
     "consulting": {
       "meta": {
         "title": {
-          "en": "Soulven Consulting – Software, AI Integrations, VR/AR, Serious Games and Gamification",
-          "de": "Soulven Consulting – Software, KI-Integration, VR/AR, Serious Games und Gamification"
+          "en": "Soulven for business customers – Software, AI Integrations, VR/AR, Serious Games and Gamification",
+          "de": "Soulven für Geschäftskunden – Software, KI-Integration, VR/AR, Serious Games und Gamification"
         },
         "description": {
-          "en": "Soulven Consulting: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
-          "de": "Soulven Consulting: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
+          "en": "Soulven for business customers: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
+          "de": "Soulven für Geschäftskunden: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
         }
       },
       "hero": {
-        "eyebrow": "Soulven Consulting",
-        "title": {
-          "en": "Experts for Digital Transformation",
-          "de": "Experten für die digitale Transformation"
-        },
+        "eyebrow": { "en": "For business customers", "de": "Für Geschäftskunden" },
+        "title": { "en": "Experts for Digital Transformation", "de": "Experten für die digitale Transformation" },
         "lead": {
           "en": "We strengthen your team with specialised consultants for 3D development, web technology and digital project management, or deliver your project as a whole.",
           "de": "Wir verstärken Ihr Team mit spezialisierten Consultants für 3D-Entwicklung, Web-Technologie und digitales Projektmanagement oder setzen Ihr Projekt komplett um."
@@ -1519,10 +1535,7 @@
       },
       "references": {
         "eyebrow": { "en": "Projects", "de": "Projekte" },
-        "title": {
-          "en": "Selected Work",
-          "de": "Ausgewählte Arbeiten"
-        },
+        "title": { "en": "Selected Work", "de": "Ausgewählte Arbeiten" },
         "intro": {
           "en": "Our own productions show how we build: real-time 3D worlds with story, atmosphere and technical depth. We present client work only with the client's approval.",
           "de": "Unsere Eigenproduktionen zeigen, wie wir bauen: Echtzeit-3D-Welten mit Story, Atmosphäre und technischer Tiefe. Kundenprojekte zeigen wir nur mit Freigabe des Kunden."
@@ -1788,12 +1801,12 @@
           },
           {
             "question": {
-              "en": "Is Soulven Consulting separate from Soulven Worlds?",
-              "de": "Ist Soulven Consulting von Soulven Worlds getrennt?"
+              "en": "Are client projects kept separate from Soulven's own games?",
+              "de": "Sind Kundenprojekte von Soulvens eigenen Spielen getrennt?"
             },
             "answer": {
-              "en": "Both are branches of the same company, Soulven GmbH. Client projects are kept strictly separate from our own game development and from other customers.",
-              "de": "Beide sind Bereiche desselben Unternehmens, der Soulven GmbH. Kundenprojekte werden strikt von unserer eigenen Spieleentwicklung und von anderen Kunden getrennt."
+              "en": "Yes. The business area and our own games belong to the same company, Soulven GmbH. Client projects are nevertheless kept strictly separate from our own game development and from other customers.",
+              "de": "Ja. Der Geschäftskundenbereich und unsere eigenen Spiele gehören zum selben Unternehmen, der Soulven GmbH. Kundenprojekte werden dennoch strikt von unserer eigenen Spieleentwicklung und von anderen Kunden getrennt."
             }
           }
         ],
@@ -1801,10 +1814,7 @@
       },
       "careers": {
         "eyebrow": { "en": "We're Hiring", "de": "Wir stellen ein" },
-        "title": {
-          "en": "Join the Mission",
-          "de": "Werde Teil der Mission"
-        },
+        "title": { "en": "Join the Mission", "de": "Werde Teil der Mission" },
         "viewDetails": { "en": "View details", "de": "Details ansehen" },
         "callsTitle": { "en": "Quarterly application calls", "de": "Quartalsweise Bewerbungsrunden" }
       },
@@ -1861,7 +1871,7 @@
             "en": "This opens your e-mail program with your inquiry filled in. Nothing is sent or stored by this page. Please do not include confidential information or personal data of third parties.",
             "de": "Das öffnet Ihr E-Mail-Programm mit der ausgefüllten Anfrage. Diese Seite sendet und speichert nichts. Bitte senden Sie keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
           },
-          "subject": { "en": "Project inquiry for Soulven Consulting", "de": "Projektanfrage an Soulven Consulting" }
+          "subject": { "en": "Project inquiry for Soulven", "de": "Projektanfrage an Soulven" }
         }
       }
     },
@@ -2490,10 +2500,7 @@
           "de": "Blicke hinter die Kulissen, Devlogs und Ankündigungen vom Soulven-Team aus Frankfurt am Main."
         }
       },
-      "title": {
-        "en": "Blog & Updates",
-        "de": "Blog & Neuigkeiten"
-      },
+      "title": { "en": "Blog & Updates", "de": "Blog & Neuigkeiten" },
       "lead": {
         "en": "Behind the scenes, devlogs, and announcements from the Soulven team.",
         "de": "Blicke hinter die Kulissen, Devlogs und Ankündigungen vom Soulven-Team."
@@ -2671,6 +2678,131 @@
           }
         },
         {
+          "slug": "my-dear-emma-zestum-scentbar-gamescom-2026",
+          "image": "articleZestum",
+          "category": "Events",
+          "date": { "en": "Aug 26, 2026", "de": "26. August 2026" },
+          "isoDate": "2026-08-26",
+          "title": {
+            "en": "My Dear Emma for more of your senses: the ZESTUM Scentbar at gamescom 2026",
+            "de": "My Dear Emma mit mehr Sinnen: die ZESTUM Scentbar auf der gamescom 2026"
+          },
+          "excerpt": {
+            "en": "From 26 to 30 August 2026, visitors to gamescom could not only see and hear My Dear Emma, but smell it too.",
+            "de": "Vom 26. bis 30. August 2026 ließ sich My Dear Emma auf der gamescom nicht nur sehen und hören, sondern auch riechen."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "Together with ZESTUM we brought a new layer of immersion to My Dear Emma at gamescom 2026. From 26 to 30 August, visitors to stand D06 in the Indie Burg in hall 10.2 could step into the world of My Dear Emma and experience selected scenes not only through visuals and sound, but also through matching scents from the ZESTUM Scentbar.",
+                  "de": "Gemeinsam mit ZESTUM haben wir My Dear Emma auf der gamescom 2026 um eine neue Ebene der Immersion erweitert. Vom 26. bis 30. August konnten Besucherinnen und Besucher am Stand D06 in der Indie Burg in Halle 10.2 in die Welt von My Dear Emma eintauchen und ausgewählte Szenen nicht nur über Bild und Ton erleben, sondern auch über passende Düfte aus der ZESTUM Scentbar."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "House, forest and beach", "de": "Haus, Wald und Strand" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "For the fair we chose three scenes: the house, the forest and the beach. Each of them came with a scent of its own, so that the places of the game could be discovered through more of the senses.",
+                      "de": "Für die Messe haben wir drei Szenen ausgewählt: das Haus, den Wald und den Strand. Zu jeder gab es einen eigenen Duft, sodass sich die Orte des Spiels mit mehr Sinnen entdecken ließen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "What the Scentbar is", "de": "Was die Scentbar ist" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "[ZESTUM](https://zestum.tech/) is a start-up from North Rhine-Westphalia. According to the manufacturer, the Scentbar is connected to a PC or console and releases scents that match what is happening in the game; its software triggers them at the right moment.",
+                      "de": "[ZESTUM](https://zestum.tech/) ist ein Start-up aus Nordrhein-Westfalen. Die Scentbar wird nach Angaben des Herstellers an PC oder Konsole angeschlossen und gibt Düfte ab, die zum Geschehen im Spiel passen; die Software löst sie im richtigen Moment aus."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Discovering My Dear Emma through more of your senses: that was the idea behind this collaboration. You can find the game on [Steam](link:steam.myDearEmma).",
+                      "de": "My Dear Emma mit mehr Sinnen entdecken: Das war die Idee hinter dieser Zusammenarbeit. Das Spiel findest du auf [Steam](link:steam.myDearEmma)."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "games-composed-in-germany-steam-event",
+          "image": "articleGamesComposed",
+          "category": "Games",
+          "date": { "en": "Jul 20, 2026", "de": "20. Juli 2026" },
+          "isoDate": "2026-07-20",
+          "title": {
+            "en": "My Dear Emma at \"Games Composed in Germany\" on Steam",
+            "de": "My Dear Emma bei „Games Composed in Germany“ auf Steam"
+          },
+          "excerpt": {
+            "en": "From 20 to 27 July 2026, My Dear Emma was part of the Steam event by Games Germany, alongside more than 400 games made in Germany.",
+            "de": "Vom 20. bis 27. Juli 2026 war My Dear Emma Teil des Steam-Events von Games Germany, zusammen mit mehr als 400 Spielen aus Deutschland."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "We were happy to be part of it: from 20 to 27 July 2026, My Dear Emma took part in the Steam event \"Games Composed in Germany\". Players could discover the game alongside a diverse selection of games made in Germany, with showcases, broadcasts, special offers and more.",
+                  "de": "Wir haben uns sehr gefreut, dabei zu sein: Vom 20. bis 27. Juli 2026 war My Dear Emma Teil des Steam-Events „Games Composed in Germany“. Spielerinnen und Spieler konnten das Spiel neben einer vielfältigen Auswahl an Games aus Deutschland entdecken, mit Showcases, Broadcasts, Sonderangeboten und mehr."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "More than 400 games made in Germany", "de": "Mehr als 400 Spiele made in Germany" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "\"Games Composed in Germany\" was the motto of the fifth \"Games Made in Germany\" Steam sale. It is [organised by Games Germany](https://gamecity-hamburg.de/press/fifth-games-made-in-germany-steam-sale-featuring-over-400-games-and-a-showcase-kicks-off-on-july-20/), an association of German games funding agencies and networks, and presented more than 400 games developed in Germany, including a digital showcase on the Steam event page.",
+                      "de": "„Games Composed in Germany“ war das Motto des fünften Steam-Sales „Games Made in Germany“. [Organisiert wird er von Games Germany](https://gamecity-hamburg.de/press/fifth-games-made-in-germany-steam-sale-featuring-over-400-games-and-a-showcase-kicks-off-on-july-20/), einem Zusammenschluss deutscher Games-Förderungen und Netzwerke. Präsentiert wurden mehr als 400 in Deutschland entwickelte Spiele, dazu ein digitaler Showcase auf der Event-Seite bei Steam."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "You can find My Dear Emma on [Steam](link:steam.myDearEmma).",
+                      "de": "My Dear Emma findest du auf [Steam](link:steam.myDearEmma)."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Thank you to the organisers", "de": "Danke an die Organisatoren" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "A special thank-you for organising this event and for giving German game studios this opportunity goes to:",
+                      "de": "Ein besonderer Dank für die Organisation dieses Events und für diese Möglichkeit für deutsche Game-Studios geht an:"
+                    }
+                  },
+                  {
+                    "list": [
+                      "Film- und Medienstiftung NRW",
+                      "FilmFernsehFonds Bayern",
+                      "Gamecity Hamburg",
+                      "Games/Bavaria",
+                      "HA Hessen Agentur GmbH",
+                      "Hessen Film & Medien",
+                      "Medienboard Berlin-Brandenburg",
+                      "MFG Medien- und Filmgesellschaft Baden-Württemberg",
+                      "Mitteldeutsche Medienförderung (MDM)",
+                      "nordmedia – Film- und Mediengesellschaft",
+                      "WERK1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "slug": "visit-computerspielemuseum-berlin",
           "image": "articleMuseum",
           "category": { "en": "Culture", "de": "Kultur" },
@@ -2810,6 +2942,116 @@
                     "paragraph": {
                       "en": "For us the day was a good opportunity to maintain contacts and make new ones. Thank you to the game team for organising it.",
                       "de": "Für uns war der Tag eine gute Gelegenheit, Kontakte zu pflegen und neue zu knüpfen. Danke an das Team des game für die Organisation."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "german-indie-showcase-2026",
+          "image": "articleIndieShowcase",
+          "category": "Events",
+          "date": { "en": "Jun 7, 2026", "de": "7. Juni 2026" },
+          "isoDate": "2026-06-07",
+          "title": {
+            "en": "Soulven at the Deutsche Indie Showcase 2026",
+            "de": "Soulven bei der Deutschen Indie Showcase 2026"
+          },
+          "excerpt": {
+            "en": "On 7 June 2026 Soulven was part of the Deutsche Indie Showcase, which for the first time was officially listed as part of Summer Game Fest.",
+            "de": "Am 7. Juni 2026 war Soulven Teil der Deutschen Indie Showcase, die erstmals offiziell zum Summer Game Fest gehörte."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "On Sunday, 7 June 2026, at 11 pm CEST, the Deutsche Indie Showcase went on air, and Soulven was part of it with My Dear Emma: Prologue.",
+                  "de": "Am Sonntag, 7. Juni 2026, um 23 Uhr lief die Deutsche Indie Showcase, und Soulven war mit My Dear Emma: Prologue dabei."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": {
+                  "en": "Part of Summer Game Fest for the first time",
+                  "de": "Erstmals Teil des Summer Game Fest"
+                },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "The show has been produced by 1UP MANAGEMENT since 2024. In 2026 it was [officially listed as part of Summer Game Fest for the first time](https://www.gameswirtschaft.de/events/deutscher-indie-showcase-summer-game-fest-2026-210526/) and shared internationally. The German broadcast ran on the channels of Gronkh and PhunkRoyal, the English version on the YouTube channel of The Game Awards. 44 games were shown, selected from more than 80 applications.",
+                      "de": "Die Show wird seit 2024 von 1UP MANAGEMENT produziert. 2026 war sie [zum ersten Mal offiziell Teil des Summer Game Fest](https://www.gameswirtschaft.de/events/deutscher-indie-showcase-summer-game-fest-2026-210526/) und damit international sichtbar. Die deutsche Ausstrahlung lief über die Kanäle von Gronkh und PhunkRoyal, die englische Fassung auf dem YouTube-Kanal der Game Awards. Gezeigt wurden 44 Spiele, ausgewählt aus mehr als 80 Bewerbungen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Thank you", "de": "Danke" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "We are truly grateful for the opportunity to be part of a format that celebrates the creativity and diversity of indie games from Germany. A heartfelt thank-you to the entire 1UP MANAGEMENT team.",
+                      "de": "Wir sind sehr dankbar, Teil eines Formats zu sein, das die Kreativität und Vielfalt der Indie-Games aus Deutschland feiert. Ein herzliches Dankeschön an das gesamte Team von 1UP MANAGEMENT."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "caggtus-2026-recap",
+          "image": "articleCaggtus",
+          "category": "Community",
+          "date": { "en": "Apr 20, 2026", "de": "20. April 2026" },
+          "isoDate": "2026-04-20",
+          "title": { "en": "CAGGTUS 2026: thank you, Leipzig!", "de": "CAGGTUS 2026: Danke, Leipzig!" },
+          "excerpt": {
+            "en": "Cozy Game Lounge, passionate players and inspiring creators: looking back on our days with My Dear Emma at CAGGTUS 2026.",
+            "de": "Cozy Game Lounge, leidenschaftliche Spielerinnen und Spieler und inspirierende Creator: unser Rückblick auf die Tage mit My Dear Emma auf der CAGGTUS 2026."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "What an unforgettable time at CAGGTUS 2026! From 17 to 19 April the community gaming festival took place on the grounds of Leipziger Messe, and we were there with My Dear Emma. We loved every moment. Meeting so many passionate players and inspiring content creators and sharing My Dear Emma with them meant a lot to us.",
+                  "de": "Was für eine unvergessliche Zeit auf der CAGGTUS 2026! Vom 17. bis 19. April fand das Community-Gaming-Festival auf dem Gelände der Leipziger Messe statt, und wir waren mit My Dear Emma dabei. Wir haben jeden Moment genossen. So viele leidenschaftliche Spielerinnen und Spieler und inspirierende Content Creator zu treffen und My Dear Emma mit ihnen zu teilen, hat uns viel bedeutet."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "A home for cozy games", "de": "Ein Zuhause für Cozy Games" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "With the Cozy Game Lounge, the Leipziger Messe team created something truly special: a space where cozy games can shine and naturally feel at home. Our heartfelt thanks go to the team, especially Michelle Hammer and Samantha Hartmann, for organising it.",
+                      "de": "Mit der Cozy Game Lounge hat das Team der Leipziger Messe etwas ganz Besonderes geschaffen: einen Ort, an dem Cozy Games glänzen können und sich wie zu Hause fühlen. Unser herzlicher Dank gilt dem Team, allen voran Michelle Hammer und Samantha Hartmann, für die Organisation."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Thank you to creators and media", "de": "Danke an Creator und Medien" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "A very special thank-you goes to JustAnDorfGurl, Kairparavrll.ttv, Sarah_Habits, Kaipai and Drotak. It was a pleasure to meet you, and we are looking forward to future collaborations.",
+                      "de": "Ein ganz besonderes Dankeschön geht an JustAnDorfGurl, Kairparavrll.ttv, Sarah_Habits, Kaipai und Drotak. Es war uns eine Freude, euch kennenzulernen, und wir freuen uns auf künftige Zusammenarbeit."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Special thanks as well to the entire GameStar Plus team and Ann-Kathrin Kuhls, and to the Game2Gether team for the wonderful interview. We truly appreciate the opportunity and your support.",
+                      "de": "Ein besonderer Dank auch an das gesamte Team von GameStar Plus und Ann-Kathrin Kuhls sowie an das Team von Game2Gether für das schöne Interview. Wir wissen diese Möglichkeit und eure Unterstützung sehr zu schätzen."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "We are already looking forward to the next CAGGTUS and would love to be part of it again.",
+                      "de": "Wir freuen uns schon auf die nächste CAGGTUS und wären gern wieder dabei."
                     }
                   }
                 ]
@@ -4355,8 +4597,8 @@
         "de": "Fehler 404: Diese Seite wurde nicht gefunden."
       },
       "homeButton": { "en": "Take me home", "de": "Zur Startseite" },
-      "worldsButton": "Worlds",
-      "consultingButton": "Consulting"
+      "worldsButton": { "en": "Private customers", "de": "Privatkunden" },
+      "consultingButton": { "en": "Business customers", "de": "Geschäftskunden" }
     }
   }
 }

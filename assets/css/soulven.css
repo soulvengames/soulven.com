@@ -7,7 +7,7 @@
    Fonts are self-hosted (see assets/fonts/LICENSES.txt). No third-party CSS.
 
    Contents
-     1. Fonts and tokens           8. Start page: doors, two text blocks
+     1. Fonts and tokens           8. Start page: doors, who we are
      2. Themes                     9. Worlds and game page
      3. Base                      10. Consulting
      4. Buttons, badges, tags     11. Job pages, Insights, articles
@@ -281,7 +281,7 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
 .lang-switch a[aria-current="true"] { background: var(--fg); color: var(--bg); }
 .nav-toggle { display: none; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border: 1px solid var(--border-2); border-radius: var(--r-md); background: transparent; color: var(--fg); cursor: pointer; }
 .nav-toggle .icon { width: 22px; height: 22px; }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   :root { --header-h: 64px; }
   .site-header .site-logo__mark { height: 34px; }
   .nav-toggle { display: inline-flex; }
@@ -291,25 +291,26 @@ a.link-cta:hover .icon, a:hover .link-cta .icon { transform: translateX(3px); }
   .site-nav.is-open { display: block; }
   .site-nav ul { justify-content: space-between; padding: 16px var(--gutter); }
 }
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .site-header .site-logo__mark { aspect-ratio: 149 / 160; }      /* the ghost alone */
   .site-header__bar { gap: 10px; }
+  .branch-switch a { padding: 8px 9px; font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
 }
 
 .subnav { position: sticky; top: var(--header-h); z-index: 90; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
 .subnav__bar { display: flex; align-items: center; gap: 20px; height: var(--subnav-h); }
-.subnav__label { flex: none; font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .subnav__links { display: flex; align-items: stretch; gap: 4px; flex: 1; min-width: 0; height: 100%; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
 .subnav__links::-webkit-scrollbar { display: none; }
 .subnav__links li { margin: 0; flex: none; }
 .subnav__links a { display: flex; align-items: center; height: 100%; padding: 0 12px; font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .subnav__links a:hover { color: var(--fg); }
 .subnav__links a[aria-current="location"] { color: var(--fg); border-bottom-color: var(--brand); }
+.subnav__links li:first-child a { padding-left: 0; }
 .subnav__side { display: flex; align-items: center; gap: 18px; flex: none; }
 .subnav__page { font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; }
 .subnav__page:hover { color: var(--fg); }
 .subnav__cta { font: 700 0.75rem/1.2 var(--font-text); letter-spacing: 0.9px; text-transform: uppercase; color: var(--accent-text); text-decoration: none; }
-@media (max-width: 900px) { .subnav__label, .subnav__page { display: none; } .subnav__bar { gap: 8px; } .subnav__links a { padding: 0 10px; } .subnav__links li:first-child a { padding-left: 0; } }
+@media (max-width: 900px) { .subnav__page { display: none; } .subnav__bar { gap: 8px; } .subnav__links a { padding: 0 10px; } }
 @media (max-width: 560px) { .subnav__side { display: none; } }
 
 /* ---------- 6. Footer ---------- */
@@ -413,7 +414,7 @@ a.card:hover { color: var(--fg); border-color: var(--brand); transform: translat
 .article-card--plain .article-card__body { padding: 24px; }
 .article-card--plain .badge { align-self: flex-start; }
 
-/* ---------- 8. Start page: doors, two text blocks ---------- */
+/* ---------- 8. Start page: doors, who we are ---------- */
 .hero { position: relative; }
 .hero--image { isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(78vh, 760px); }
 .backdrop { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; }
@@ -432,7 +433,7 @@ canvas.fireflies { position: absolute; inset: 0; z-index: -1; width: 100%; heigh
 .hero__lead { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 300; line-height: 1.5; color: #ffffffd1; max-width: 46ch; }
 [data-theme="light"] .hero__lead { color: var(--muted); }
 
-/* The two doors. The right door overlaps the left one by --seam; its edge is cut into a
+/* The two doors: Consulting on the left, Worlds on the right. The right door overlaps the left one by --seam; its edge is cut into a
    slowly moving wave and a glowing line follows it (assets/js/ambient.js). */
 .gateway { position: relative; display: flex; --seam: 72px; --door-pad: clamp(24px, 5vw, 72px); background: #171717; }
 .door {
@@ -476,18 +477,9 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 
 .manifesto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
 .manifesto h1, .manifesto h2 { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 700; }
-.manifesto h1 span { display: block; }
 .manifesto__text p { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--muted); }
 .manifesto__text p:last-child { margin-bottom: 0; }
 @media (max-width: 800px) { .manifesto { grid-template-columns: 1fr; } }
-/* The same block mirrored: text on the left, headline on the right. In the page the headline
-   still comes first, so on phones it stands above its text. */
-@media (min-width: 801px) {
-  .manifesto--flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .manifesto--flip > :first-child { order: 2; text-align: right; }
-  .manifesto--flip > :first-child .eyebrow { justify-content: flex-end; }
-}
-#group { padding-bottom: 0; }
 
 /* ---------- 9. Worlds and game page ---------- */
 [data-tilt] { transition: transform .35s ease; will-change: transform; }
@@ -651,6 +643,7 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .job-detail .note { margin: 32px 0; }
 .article-figure { margin: 0 0 clamp(24px, 4vw, 40px); border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-2); }
 .article-figure img { width: 100%; height: auto; }
+.article-figure--portrait { max-width: 420px; margin-inline: auto; }      /* posters and other upright pictures */
 .article-body { padding-block: clamp(24px, 4vw, 40px) clamp(56px, 8vw, 96px); font-size: 1.0625rem; line-height: 1.75; }
 
 /* ---------- 12. Text pages, Creator Program, Join ---------- */
@@ -704,16 +697,30 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 @media (max-width: 800px) { .join-cards { grid-template-columns: 1fr; } }
 
 /* ---------- 13. Cookie banner, Soulven Quest ---------- */
-.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; background: #141414; color: #fff; border-top: 1px solid #ffffff29; box-shadow: 0 -12px 40px #00000059; }
-.consent__inner { display: flex; align-items: center; gap: 16px 28px; padding-block: 18px; flex-wrap: wrap; }
-.consent p { margin: 0; flex: 1 1 420px; max-width: 78ch; font-size: 0.9375rem; line-height: 1.5; color: #d8dce4; }
-.consent a { color: #7fe3e3; }
-.consent__actions { display: flex; gap: 10px; flex: none; }
-.consent__actions button { min-height: 46px; min-width: 128px; padding: 0 18px; border-radius: var(--r-md); font: 700 0.875rem/1 var(--font-text); letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; border: 1.5px solid #fff; }
+.consent {
+  position: fixed; left: 24px; bottom: 24px; z-index: 300;
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px 18px;
+  padding: 24px; border-radius: var(--r-xl);
+  background: #1a1a1a; color: #fff; border: 1px solid #ffffff26; box-shadow: 0 24px 60px #00000080;
+}
+.consent__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #2a2a2a; color: #fff; }
+.consent__icon .icon { width: 24px; height: 24px; }
+.consent__title { margin: 0 0 8px; font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: #fff; }
+.consent__text { margin: 0; max-width: none; font-size: 0.9375rem; line-height: 1.55; color: #b9bdc7; }
+.consent a { color: var(--accent-light); font-weight: 600; text-decoration: none; }
+.consent a:hover { text-decoration: underline; }
+.consent__actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
 /* Decline and Accept are deliberately given the same visual weight. */
-.consent__decline, .consent__accept { background: #fff; color: #171717; }
-.consent__decline:hover, .consent__accept:hover { background: #d7f3f3; }
-@media (max-width: 560px) { .consent__actions { width: 100%; } .consent__actions button { flex: 1; } }
+.consent__actions button {
+  min-height: 48px; padding: 0 12px; border-radius: var(--r-md); border: 1.5px solid var(--brand);
+  background: var(--brand); color: #171717; cursor: pointer;
+  font: 700 0.875rem/1.2 var(--font-text); letter-spacing: 0.9px; text-transform: uppercase;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.consent__actions button:hover { background: var(--accent-light); border-color: var(--accent-light); }
+@media (max-width: 760px) { .consent { left: 16px; bottom: 16px; padding: 20px; } }
+@media (max-width: 400px) { .consent { grid-template-columns: minmax(0, 1fr); } .consent__icon { display: none; } }
 
 /* Soulven Quest (assets/js/quest.js) – the small exploration game. Always dark. */
 .quest { position: fixed; right: 16px; bottom: calc(16px + var(--consent-h, 0px)); z-index: 250; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-family: var(--font-text); pointer-events: none; }
