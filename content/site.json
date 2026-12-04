@@ -15,7 +15,7 @@
     "FORMATTING INSIDE TEXTS",
     "**bold**                       bold text",
     "==highlight==                  highlighted (red) text",
-    "[link text](page:privacy)      link to one of our own pages, see \"pages\" (optionally page:consulting#contact)",
+    "[link text](page:privacy)      link to one of our own pages, see \"pages\" (optionally page:business#contact)",
     "[link text](link:steam.absinth) link to an external address, see \"links\"",
     "[link text](mail:pressInquiry)  e-mail link with a prepared template, see \"mail\"",
     "{email}                        our e-mail address (protected against harvesting)",
@@ -122,7 +122,7 @@
       "width": 1200,
       "height": 630,
       "alt": {
-        "en": "Soulven: a 3D line model of two gears for business customers on the left, a forest scene from our games for private customers on the right, the Soulven ghost in the middle.",
+        "en": "Soulven: a 3D line model of two gears for business customers on the left, a forest scene from our games for consumers on the right, the Soulven ghost in the middle.",
         "de": "Soulven: links ein 3D-Linienmodell zweier Zahnräder für Geschäftskunden, rechts eine Waldszene aus unseren Spielen für Privatkunden, in der Mitte der Soulven-Geist."
       },
       "note": "Shown when a link to our website is shared (Teams, LinkedIn, WhatsApp, Slack ...). 1200 x 630 pixels; small previews show only the middle, so the important content sits there."
@@ -350,6 +350,30 @@
       "width": 800,
       "height": 690,
       "alt": { "en": "Gameplay scene from My Dear Emma", "de": "Spielszene aus My Dear Emma" }
+    },
+    "partnerGame": {
+      "file": "images/partners/game.png",
+      "width": 379,
+      "height": 144,
+      "alt": {
+        "en": "Logo of game, the German Games Industry Association",
+        "de": "Logo des game, Verband der deutschen Games-Branche"
+      }
+    },
+    "partnerWifoe": {
+      "file": "images/partners/wirtschaftsfoerderung-frankfurt.png",
+      "width": 217,
+      "height": 120,
+      "alt": {
+        "en": "Logo of Wirtschaftsförderung Frankfurt, the city's economic development agency",
+        "de": "Logo der Wirtschaftsförderung Frankfurt"
+      }
+    },
+    "partnerKompass": {
+      "file": "images/partners/kompass-frankfurt.png",
+      "width": 609,
+      "height": 120,
+      "alt": { "en": "Logo of KompassFrankfurt", "de": "Logo von KompassFrankfurt" }
     }
   },
   "mail": {
@@ -521,14 +545,28 @@
     "header": {
       "logoLabel": { "en": "Soulven start page", "de": "Soulven-Startseite" },
       "logoLabelInBranch": {
-        "worlds": { "en": "Soulven for private customers: main page", "de": "Soulven für Privatkunden: Hauptseite" },
-        "consulting": { "en": "Soulven for business customers: main page", "de": "Soulven für Geschäftskunden: Hauptseite" }
+        "business": { "en": "Soulven for business customers: main page", "de": "Soulven für Geschäftskunden: Hauptseite" },
+        "consumer": { "en": "Soulven for consumers: main page", "de": "Soulven für Privatkunden: Hauptseite" }
       },
       "branchSwitchLabel": { "en": "Switch area", "de": "Bereich wechseln" },
       "branches": {
-        "consulting": { "en": "Business", "de": "Geschäftskunden" },
-        "worlds": { "en": "Private", "de": "Privatkunden" }
+        "business": { "en": "Business", "de": "Geschäftskunden" },
+        "consumer": { "en": "Consumer", "de": "Privatkunden" }
       },
+      "links": [
+        {
+          "label": { "en": "Careers", "de": "Karriere" },
+          "to": "page:careers"
+        },
+        {
+          "label": "Blog",
+          "to": "page:blog"
+        },
+        {
+          "label": { "en": "Press", "de": "Presse" },
+          "to": "page:press"
+        }
+      ],
       "bookMeeting": {
         "label": { "en": "Book meeting", "de": "Termin buchen" },
         "to": "mail:bookMeeting"
@@ -538,47 +576,12 @@
     },
     "navigation": {
       "_note": [
-        "The top bar is the same on every page: logo, the switch between business customers and private customers, language. \"Book meeting\" only appears in the business area.",
+        "The top bar: logo, the switch between business customers and consumers (not on the start page, where the two halves do that job), the links to Careers, Blog and Press, language. \"Book meeting\" only appears in the business area.",
         "\"onThisPage\" is the bar below it on the two area pages. Its \"items\" only jump to sections of that page. \"label\" is not shown; screen readers use it as the name of the bar."
       ],
       "onThisPage": {
         "label": { "en": "On this page", "de": "Auf dieser Seite" },
-        "worlds": {
-          "title": { "en": "Private customers", "de": "Privatkunden" },
-          "items": [
-            {
-              "label": { "en": "Featured", "de": "Featured" },
-              "to": "#featured"
-            },
-            {
-              "label": { "en": "Showcases", "de": "Showcases" },
-              "to": "#showcases"
-            },
-            {
-              "label": { "en": "Community", "de": "Community" },
-              "to": "#community"
-            },
-            {
-              "label": "Blog",
-              "to": "#insights"
-            },
-            {
-              "label": { "en": "Press", "de": "Presse" },
-              "to": "#press"
-            }
-          ],
-          "otherPages": [
-            {
-              "label": { "en": "Creator Program", "de": "Creator-Programm" },
-              "to": "page:creators"
-            }
-          ],
-          "button": {
-            "label": { "en": "Join Discord", "de": "Zum Discord" },
-            "to": "link:discordInvite"
-          }
-        },
-        "consulting": {
+        "business": {
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "items": [
             {
@@ -602,10 +605,6 @@
               "to": "#faq"
             },
             {
-              "label": { "en": "Careers", "de": "Karriere" },
-              "to": "#careers"
-            },
-            {
               "label": { "en": "Contact", "de": "Kontakt" },
               "to": "#contact"
             },
@@ -618,21 +617,61 @@
             "label": { "en": "Project inquiry", "de": "Projektanfrage" },
             "to": "#contact"
           }
+        },
+        "consumer": {
+          "title": { "en": "Consumers", "de": "Privatkunden" },
+          "items": [
+            {
+              "label": { "en": "Featured", "de": "Featured" },
+              "to": "#featured"
+            },
+            {
+              "label": { "en": "Showcases", "de": "Showcases" },
+              "to": "#showcases"
+            },
+            {
+              "label": { "en": "Community", "de": "Community" },
+              "to": "#community"
+            },
+            {
+              "label": "Blog",
+              "to": "#insights"
+            }
+          ],
+          "otherPages": [
+            {
+              "label": { "en": "Creator Program", "de": "Creator-Programm" },
+              "to": "page:creators"
+            }
+          ],
+          "button": {
+            "label": { "en": "Join Discord", "de": "Zum Discord" },
+            "to": "link:discordInvite"
+          }
         }
       }
     },
     "footer": {
       "tagline": {
-        "en": "We build immersive digital worlds and strengthen teams with specialised consultants. Where ideas become worlds that truly matter.",
-        "de": "Wir bauen immersive digitale Welten und verstärken Teams mit spezialisierten Consultants. Wo aus Ideen Welten werden, die wirklich zählen."
+        "en": "For business customers we build software, AI and 3D applications. For consumers we create story-driven games. Where ideas become worlds that truly matter.",
+        "de": "Für Geschäftskunden entwickeln wir Software, KI- und 3D-Anwendungen. Für Privatkunden entstehen bei uns Story-Games. Wo aus Ideen Welten werden, die wirklich zählen."
       },
       "socialLabel": { "en": "Soulven on social media", "de": "Soulven in sozialen Medien" },
+      "membership": {
+        "showOn": ["home", "consumer"],
+        "image": "partnerGame",
+        "text": {
+          "en": "Member of game – the German Games Industry Association",
+          "de": "Mitglied im game – Verband der deutschen Games-Branche"
+        },
+        "to": "https://www.game.de/"
+      },
       "columns": [
         {
           "title": { "en": "Company", "de": "Unternehmen" },
           "links": [
             {
-              "label": { "en": "The Soulven Group", "de": "The Soulven Group" },
+              "label": { "en": "Start page", "de": "Startseite" },
               "to": "page:home"
             },
             {
@@ -640,37 +679,16 @@
               "to": "page:home#manifesto"
             },
             {
-              "label": { "en": "Insights", "de": "Insights" },
+              "label": { "en": "Careers", "de": "Karriere" },
+              "to": "page:careers"
+            },
+            {
+              "label": "Blog",
               "to": "page:blog"
             },
             {
               "label": { "en": "Press", "de": "Presse" },
-              "to": "page:worlds#press"
-            }
-          ]
-        },
-        {
-          "title": { "en": "Private customers", "de": "Privatkunden" },
-          "links": [
-            {
-              "label": { "en": "Featured", "de": "Featured" },
-              "to": "page:worlds#featured"
-            },
-            {
-              "label": { "en": "Showcases", "de": "Showcases" },
-              "to": "page:worlds#showcases"
-            },
-            {
-              "label": { "en": "Community", "de": "Community" },
-              "to": "page:worlds#community"
-            },
-            {
-              "label": { "en": "Creator Program", "de": "Creator-Programm" },
-              "to": "page:creators"
-            },
-            {
-              "label": { "en": "Discord rules", "de": "Discord-Regeln" },
-              "to": "page:discord"
+              "to": "page:press"
             }
           ]
         },
@@ -679,23 +697,48 @@
           "links": [
             {
               "label": { "en": "Services", "de": "Leistungen" },
-              "to": "page:consulting#services"
+              "to": "page:business#services"
             },
             {
               "label": { "en": "Projects", "de": "Projekte" },
-              "to": "page:consulting#references"
+              "to": "page:business#references"
             },
             {
               "label": { "en": "Process", "de": "Ablauf" },
-              "to": "page:consulting#process"
+              "to": "page:business#process"
             },
             {
-              "label": { "en": "Careers", "de": "Karriere" },
-              "to": "page:consulting#careers"
+              "label": { "en": "AI and data protection", "de": "KI und Datenschutz" },
+              "to": "page:business#trust"
             },
             {
               "label": { "en": "Contact", "de": "Kontakt" },
-              "to": "page:consulting#contact"
+              "to": "page:business#contact"
+            }
+          ]
+        },
+        {
+          "title": { "en": "Consumers", "de": "Privatkunden" },
+          "links": [
+            {
+              "label": { "en": "Featured", "de": "Im Fokus" },
+              "to": "page:consumer#featured"
+            },
+            {
+              "label": { "en": "Games", "de": "Spiele" },
+              "to": "page:consumer#showcases"
+            },
+            {
+              "label": "Community",
+              "to": "page:consumer#community"
+            },
+            {
+              "label": { "en": "Creator Program", "de": "Creator-Programm" },
+              "to": "page:creators"
+            },
+            {
+              "label": { "en": "Discord rules", "de": "Discord-Regeln" },
+              "to": "page:discord"
             }
           ]
         }
@@ -802,14 +845,14 @@
         "pickSide": {
           "title": { "en": "Pick a side", "de": "Eine Seite wählen" },
           "hint": {
-            "en": "Enter the area for private or for business customers.",
+            "en": "Enter the area for business customers or for consumers.",
             "de": "Den Bereich Privatkunden oder Geschäftskunden betreten."
           }
         },
         "bothWorlds": {
           "title": { "en": "Both worlds", "de": "Beide Welten" },
           "hint": {
-            "en": "Visit both areas: private customers and business customers.",
+            "en": "Visit both areas: business customers and consumers.",
             "de": "Beide Bereiche besuchen: Privatkunden und Geschäftskunden."
           }
         },
@@ -827,7 +870,7 @@
         "gamesTour": {
           "title": { "en": "Meet the games", "de": "Die Games kennenlernen" },
           "hint": {
-            "en": "Scroll through every section of the private customers page.",
+            "en": "Scroll through every section of the consumer page.",
             "de": "Durch alle Abschnitte der Privatkunden-Seite scrollen."
           }
         },
@@ -858,7 +901,7 @@
         },
         "button": {
           "label": { "en": "Talk to us about gamification", "de": "Über Gamification sprechen" },
-          "to": "page:consulting#contact"
+          "to": "page:business#contact"
         }
       },
       "hiddenGhostLabel": { "en": "A little ghost is hiding here", "de": "Hier versteckt sich ein kleiner Geist" }
@@ -1017,16 +1060,6 @@
         "de": "Bewerbungsformular für das Soulven Creator-Programm"
       }
     },
-    "pressPanel": {
-      "eyebrow": { "en": "Press & Media", "de": "Presse & Medien" },
-      "title": { "en": "Media Inquiries & Press Kit", "de": "Medienanfragen & Pressekit" },
-      "text": {
-        "en": "Let's tell your story together: press kit access and direct contact with the team.",
-        "de": "Erzählen wir die Geschichte gemeinsam: Zugang zum Pressekit und direkter Kontakt zum Team."
-      },
-      "inquiryButton": { "en": "Contact media team", "de": "Medienteam kontaktieren" },
-      "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" }
-    },
     "insights": {
       "eyebrow": "Insights",
       "title": { "en": "Latest Articles", "de": "Neueste Artikel" },
@@ -1034,6 +1067,35 @@
       "readMore": { "en": "Read more", "de": "Weiterlesen" },
       "previous": { "en": "Previous articles", "de": "Vorherige Artikel" },
       "next": { "en": "Next articles", "de": "Nächste Artikel" }
+    },
+    "network": {
+      "eyebrow": { "en": "Network & location", "de": "Netzwerk & Standort" },
+      "title": {
+        "en": "We help shape Frankfurt as a games location.",
+        "de": "Wir gestalten den Games-Standort Frankfurt mit."
+      },
+      "items": [
+        {
+          "logos": ["partnerGame"],
+          "title": { "en": "Member of the game association", "de": "Mitglied im game-Verband" },
+          "text": {
+            "en": "Soulven is a member of game – the German Games Industry Association. Together with the other members, we work for better conditions for games made in Germany.",
+            "de": "Soulven ist Mitglied im game – Verband der deutschen Games-Branche. Gemeinsam mit den anderen Mitgliedern setzen wir uns für bessere Rahmenbedingungen für Games aus Deutschland ein."
+          },
+          "button": { "en": "Visit the association", "de": "Zum Verband" },
+          "to": "https://www.game.de/"
+        },
+        {
+          "logos": ["partnerWifoe", "partnerKompass"],
+          "title": { "en": "Supporter of the Games Hub Frankfurt", "de": "Unterstützer des Games Hub Frankfurt" },
+          "text": {
+            "en": "As an up-and-coming company, we decided in 2025 to support the Games Hub Frankfurt as an anchor tenant. We contribute our knowledge and experience from the games industry and from industrial projects, so that the initiative succeeds and a strong games ecosystem grows in Frankfurt.",
+            "de": "Als aufstrebendes Unternehmen haben wir uns 2025 entschieden, den Games Hub Frankfurt als Ankermieter zu unterstützen. Wir bringen unser Wissen und unsere Erfahrung aus Games-Branche und Industrie ein, damit die Initiative ein Erfolg wird und in Frankfurt ein starkes Games-Ökosystem entsteht."
+          },
+          "button": { "en": "Visit the Games Hub", "de": "Zum Games Hub" },
+          "to": "https://www.frankfurt-business.net/standort-frankfurt/branchenfokus/kreativwirtschaft/games-hub/"
+        }
+      ]
     },
     "carousel": {
       "previous": { "en": "Scroll left", "de": "Nach links" },
@@ -1048,13 +1110,13 @@
           "de": "Soulven – Creating Realities, Empowering People"
         },
         "description": {
-          "en": "Soulven GmbH from Frankfurt am Main. For private customers: story-driven games such as My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
+          "en": "Soulven GmbH from Frankfurt am Main. For consumers: story-driven games such as My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
           "de": "Soulven GmbH aus Frankfurt am Main. Für Privatkunden: Story-Games wie My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
         }
       },
       "entries": {
         "label": { "en": "Choose your area", "de": "Bereich wählen" },
-        "consulting": {
+        "business": {
           "eyebrow": { "en": "Business & Technology", "de": "Business & Technologie" },
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "text": {
@@ -1063,14 +1125,14 @@
           },
           "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
         },
-        "worlds": {
+        "consumer": {
           "eyebrow": "Games & Entertainment",
-          "title": { "en": "Private customers", "de": "Privatkunden" },
+          "title": { "en": "Consumers", "de": "Privatkunden" },
           "text": {
             "en": "Discover our narrative-driven games and the worlds behind them.",
             "de": "Entdecke unsere Story-Games und die Welten dahinter."
           },
-          "button": { "en": "To the private area", "de": "Zum Privatkundenbereich" }
+          "button": { "en": "To the consumer area", "de": "Zum Privatkundenbereich" }
         }
       },
       "manifesto": {
@@ -1091,265 +1153,7 @@
         ]
       }
     },
-    "worlds": {
-      "meta": {
-        "title": {
-          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
-          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
-        },
-        "description": {
-          "en": "Soulven for private customers: story-driven games from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
-          "de": "Soulven für Privatkunden: Story-Games aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
-        }
-      },
-      "hero": {
-        "eyebrow": { "en": "For private customers", "de": "Für Privatkunden" },
-        "title": { "en": "Building Immersive 3D Worlds", "de": "Wir bauen immersive 3D-Welten" },
-        "lead": {
-          "en": "Story-driven games and worlds to lose yourself in. Discover our games and become part of the community.",
-          "de": "Story-Games und Welten zum Eintauchen. Entdecke unsere Spiele und werde Teil der Community."
-        },
-        "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
-        "secondaryButton": "Community"
-      },
-      "featured": {
-        "eyebrow": { "en": "Featured", "de": "Im Fokus" },
-        "title": "My Dear Emma",
-        "statusLabel": { "en": "Status", "de": "Status" },
-        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
-        "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
-        "description": {
-          "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
-          "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
-        },
-        "detailsButton": { "en": "View game", "de": "Zum Spiel" },
-        "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
-        "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
-        "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
-        "teaserLinkTitle": {
-          "en": "Watch the My Dear Emma teaser on YouTube (external link)",
-          "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
-        }
-      },
-      "showcases": {
-        "eyebrow": "Portfolio",
-        "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
-        "intro": {
-          "en": "Where ideas become worlds that truly matter. We are soul-driven and invention-led.",
-          "de": "Wo aus Ideen Welten werden, die wirklich zählen. Wir arbeiten mit Seele und Erfindergeist."
-        },
-        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
-        "items": [
-          {
-            "name": "My Dear Emma",
-            "image": "heroSlideForest",
-            "statusId": "mde-release-status",
-            "status": { "en": "Release in 2027", "de": "Release 2027" },
-            "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
-            "description": {
-              "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
-              "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
-            },
-            "primary": {
-              "label": { "en": "View game", "de": "Zum Spiel" },
-              "to": "page:gameMyDearEmma"
-            },
-            "secondary": {
-              "label": { "en": "Watch Teaser", "de": "Teaser ansehen" },
-              "to": "link:videos.myDearEmmaTeaser",
-              "title": {
-                "en": "Watch the My Dear Emma teaser on YouTube (external link)",
-                "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
-              }
-            }
-          },
-          {
-            "name": "PERSEVERA PT",
-            "image": "perseveraScene",
-            "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
-            "tags": [
-              { "en": "Psychological Thriller", "de": "Psychothriller" },
-              { "en": "Prototype", "de": "Prototyp" },
-              "PC"
-            ],
-            "description": {
-              "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
-              "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
-            },
-            "primary": {
-              "label": { "en": "Play the Showcase", "de": "Showcase spielen" },
-              "to": "link:steam.persevera"
-            },
-            "secondary": {
-              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
-              "to": "link:videos.perseveraTrailer",
-              "title": {
-                "en": "Watch the PERSEVERA trailer on YouTube (external link)",
-                "de": "Trailer zu PERSEVERA auf YouTube ansehen (externer Link)"
-              }
-            }
-          },
-          {
-            "name": "ABSINTH: Episode 1",
-            "image": "absinthScene",
-            "status": { "en": "Available", "de": "Verfügbar" },
-            "tags": [
-              { "en": "Horror Adventure", "de": "Horror-Adventure" },
-              { "en": "Released 2018", "de": "Release 2018" },
-              "PC"
-            ],
-            "description": {
-              "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
-              "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
-            },
-            "primary": {
-              "label": { "en": "View on Steam", "de": "Auf Steam ansehen" },
-              "to": "link:steam.absinth"
-            },
-            "secondary": {
-              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
-              "to": "link:videos.absinthTrailer",
-              "title": {
-                "en": "Watch the ABSINTH trailer on YouTube (external link)",
-                "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
-              }
-            }
-          }
-        ]
-      },
-      "customSolution": {
-        "eyebrow": { "en": "Business customers", "de": "Geschäftskunden" },
-        "title": { "en": "Need a Custom Solution?", "de": "Sie brauchen eine individuelle Lösung?" },
-        "text": {
-          "en": "We help companies create immersive 3D experiences, XR applications, serious games and gamification. Book our experts for your project.",
-          "de": "Wir unterstützen Unternehmen bei immersiven 3D-Erlebnissen, XR-Anwendungen, Serious Games und Gamification. Buchen Sie unsere Experten für Ihr Projekt."
-        },
-        "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
-      },
-      "community": {
-        "eyebrow": "Social Hub",
-        "title": { "en": "Follow Our Journey", "de": "Begleite unsere Reise" },
-        "text": {
-          "en": "Stay connected with our latest updates, behind-the-scenes moments, and community highlights across all our platforms.",
-          "de": "Bleib auf dem Laufenden: Updates, Blicke hinter die Kulissen und Community-Highlights auf all unseren Kanälen."
-        },
-        "channelsLabel": { "en": "Our channels", "de": "Unsere Kanäle" },
-        "joinTitle": { "en": "Join Us", "de": "Sei dabei" },
-        "joinText": {
-          "en": "Join our Discord. Wishlist the game on Steam. Your voice matters and helps us continue.",
-          "de": "Komm auf unseren Discord. Setz das Spiel auf deine Steam-Wishlist. Deine Stimme zählt und hilft uns weiterzumachen."
-        },
-        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord joinen" },
-        "discordButtonTitle": { "en": "Join the official Soulven Discord server", "de": "Dem offiziellen Soulven-Discord joinen" },
-        "wishlistButton": { "en": "Wishlist on Steam", "de": "Auf die Steam-Wishlist" },
-        "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
-        "externalServicesNote": {
-          "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
-          "de": "Discord und die hier genannten Plattformen sind externe Dienste mit eigenen Nutzungsbedingungen und Datenschutzerklärungen. Siehe unsere [Discord-Regeln und Datenschutzhinweise](page:discord)."
-        }
-      }
-    },
-    "gameMyDearEmma": {
-      "meta": {
-        "title": {
-          "en": "My Dear Emma – Narrative Adventure by Soulven",
-          "de": "My Dear Emma – Story-Adventure von Soulven"
-        },
-        "description": {
-          "en": "My Dear Emma is a narrative first-person adventure about Emma, a young biologist and photographer, and the legacy of her grandfather. Wishlist it on Steam or play the prologue.",
-          "de": "My Dear Emma ist ein narratives First-Person-Adventure über Emma, eine junge Biologin und Fotografin, und das Vermächtnis ihres Großvaters. Jetzt auf die Steam-Wishlist setzen oder den Prolog spielen."
-        }
-      },
-      "back": { "en": "Back to games", "de": "Zurück zu den Games" },
-      "title": "My Dear Emma",
-      "tagline": {
-        "en": "Explore beautiful landscapes and the local wildlife. An adventure to relax, feel and slow down.",
-        "de": "Erkunde wunderschöne Landschaften und die lokale Tierwelt. Ein Abenteuer zum Entspannen, Fühlen und Entschleunigen."
-      },
-      "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
-      "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
-      "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
-      "teaserLinkTitle": {
-        "en": "Watch the My Dear Emma teaser on YouTube (external link)",
-        "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
-      },
-      "story": {
-        "eyebrow": "My Dear Emma",
-        "title": { "en": "The Story", "de": "Die Geschichte" },
-        "paragraphs": [
-          {
-            "en": "My Dear Emma is a heartfelt narrative adventure that weaves the emotional journey of Emma, a young biologist and photographer, together with the lasting legacy of her late grandfather. Inspired by real stories, this deeply personal tale invites players to uncover memories, family secrets and reflections on love, loss and the bonds that shape us.",
-            "de": "My Dear Emma ist ein herzergreifendes narratives Abenteuer, das die emotionale Reise von Emma, einer jungen Biologin und Fotografin, mit dem bleibenden Vermächtnis ihres verstorbenen Großvaters verknüpft. Inspiriert von realen Geschichten lädt diese zutiefst persönliche Erzählung dazu ein, Erinnerungen, Familiengeheimnisse und Gedanken über Liebe, Verlust und die Bindungen, die uns prägen, aufzudecken."
-          },
-          {
-            "en": "After inheriting her grandparents' old house, Emma returns to the countryside to begin a new chapter of her life. Immerse yourself in a beautifully crafted world seen through Emma's eyes, where exploring intimate moments is seamlessly interwoven with important themes such as sustainability and animal welfare.",
-            "de": "Nachdem sie das alte Haus ihrer Großeltern geerbt hat, kehrt Emma aufs Land zurück, um ein neues Kapitel in ihrem Leben zu beginnen. Tauche ein in eine wunderschön gestaltete Welt, gesehen durch Emmas Augen, in der das Erkunden intimer Momente nahtlos mit wichtigen Themen wie Nachhaltigkeit und Tierschutz verknüpft ist."
-          }
-        ],
-        "featuresTitle": { "en": "Key features", "de": "Hauptmerkmale" },
-        "features": [
-          {
-            "en": "Emotional, character-driven storytelling inspired by true events",
-            "de": "Emotionale, charakterbasierte Erzählung, inspiriert von wahren Begebenheiten"
-          },
-          {
-            "en": "Stunning, atmospheric environments full of detail",
-            "de": "Atemberaubende, atmosphärische Umgebungen voller Details"
-          },
-          {
-            "en": "Exploring important themes: sustainability and animal welfare",
-            "de": "Erkundung wichtiger Themen: Nachhaltigkeit und Tierschutz"
-          },
-          {
-            "en": "A unique blend of storytelling, education and personal reflection",
-            "de": "Eine einzigartige Mischung aus Erzählkunst, Bildung und persönlicher Reflexion"
-          }
-        ]
-      },
-      "media": {
-        "eyebrow": { "en": "Visual Experience", "de": "Visuelle Eindrücke" },
-        "title": { "en": "Media & Gameplay", "de": "Medien & Gameplay" },
-        "images": ["myDearEmmaWide", "heroSlideForest", "myDearEmmaGameplay"]
-      },
-      "info": {
-        "title": { "en": "Game Info", "de": "Infos zum Spiel" },
-        "rows": [
-          {
-            "label": { "en": "Title", "de": "Titel" },
-            "value": "My Dear Emma"
-          },
-          {
-            "label": "Genre",
-            "value": { "en": "Adventure, Indie, Narrative", "de": "Abenteuer, Indie, Narrative" }
-          },
-          {
-            "label": { "en": "Developer", "de": "Entwickler" },
-            "value": "Soulven Games"
-          },
-          {
-            "label": "Publisher",
-            "value": "Soulven Games"
-          },
-          {
-            "label": { "en": "Platform", "de": "Plattform" },
-            "value": "PC"
-          }
-        ],
-        "statusLabel": { "en": "Release", "de": "Veröffentlichung" },
-        "requirementsNote": {
-          "en": "You can find the current system requirements on the [Steam page](link:steam.myDearEmma).",
-          "de": "Die aktuellen Systemanforderungen findest du auf der [Steam-Seite](link:steam.myDearEmma)."
-        }
-      },
-      "closing": {
-        "title": { "en": "Play the prologue on Steam", "de": "Spiel den Prolog auf Steam" },
-        "text": {
-          "en": "Your wishlist entry helps a small studio more than you might think.",
-          "de": "Dein Wishlist-Eintrag hilft einem kleinen Studio mehr, als du denkst."
-        }
-      }
-    },
-    "consulting": {
+    "business": {
       "meta": {
         "title": {
           "en": "Soulven for business customers – Software, AI Integrations, VR/AR, Serious Games and Gamification",
@@ -1812,12 +1616,6 @@
         ],
         "eyebrow": { "en": "Questions", "de": "Fragen" }
       },
-      "careers": {
-        "eyebrow": { "en": "We're Hiring", "de": "Wir stellen ein" },
-        "title": { "en": "Join the Mission", "de": "Werde Teil der Mission" },
-        "viewDetails": { "en": "View details", "de": "Details ansehen" },
-        "callsTitle": { "en": "Quarterly application calls", "de": "Quartalsweise Bewerbungsrunden" }
-      },
       "contact": {
         "eyebrow": { "en": "Contact", "de": "Kontakt" },
         "title": { "en": "Start Your Project Today", "de": "Starten Sie Ihr Projekt" },
@@ -1875,6 +1673,264 @@
         }
       }
     },
+    "consumer": {
+      "meta": {
+        "title": {
+          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
+          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
+        },
+        "description": {
+          "en": "Soulven for consumers: story-driven games from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
+          "de": "Soulven für Privatkunden: Story-Games aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
+        }
+      },
+      "hero": {
+        "eyebrow": { "en": "For consumers", "de": "Für Privatkunden" },
+        "title": { "en": "Building Immersive 3D Worlds", "de": "Wir bauen immersive 3D-Welten" },
+        "lead": {
+          "en": "Story-driven games and worlds to lose yourself in. Discover our games and become part of the community.",
+          "de": "Story-Games und Welten zum Eintauchen. Entdecke unsere Spiele und werde Teil der Community."
+        },
+        "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
+        "secondaryButton": "Community"
+      },
+      "featured": {
+        "eyebrow": { "en": "Featured", "de": "Im Fokus" },
+        "title": "My Dear Emma",
+        "statusLabel": { "en": "Status", "de": "Status" },
+        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
+        "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+        "description": {
+          "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
+          "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+        },
+        "detailsButton": { "en": "View game", "de": "Zum Spiel" },
+        "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
+        "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
+        "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+        "teaserLinkTitle": {
+          "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+          "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+        }
+      },
+      "showcases": {
+        "eyebrow": "Portfolio",
+        "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
+        "intro": {
+          "en": "Where ideas become worlds that truly matter. We are soul-driven and invention-led.",
+          "de": "Wo aus Ideen Welten werden, die wirklich zählen. Wir arbeiten mit Seele und Erfindergeist."
+        },
+        "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
+        "items": [
+          {
+            "name": "My Dear Emma",
+            "image": "heroSlideForest",
+            "statusId": "mde-release-status",
+            "status": { "en": "Release in 2027", "de": "Release 2027" },
+            "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+            "description": {
+              "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
+              "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
+            },
+            "primary": {
+              "label": { "en": "View game", "de": "Zum Spiel" },
+              "to": "page:gameMyDearEmma"
+            },
+            "secondary": {
+              "label": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+              "to": "link:videos.myDearEmmaTeaser",
+              "title": {
+                "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+                "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+              }
+            }
+          },
+          {
+            "name": "PERSEVERA PT",
+            "image": "perseveraScene",
+            "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
+            "tags": [
+              { "en": "Psychological Thriller", "de": "Psychothriller" },
+              { "en": "Prototype", "de": "Prototyp" },
+              "PC"
+            ],
+            "description": {
+              "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
+              "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
+            },
+            "primary": {
+              "label": { "en": "Play the Showcase", "de": "Showcase spielen" },
+              "to": "link:steam.persevera"
+            },
+            "secondary": {
+              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
+              "to": "link:videos.perseveraTrailer",
+              "title": {
+                "en": "Watch the PERSEVERA trailer on YouTube (external link)",
+                "de": "Trailer zu PERSEVERA auf YouTube ansehen (externer Link)"
+              }
+            }
+          },
+          {
+            "name": "ABSINTH: Episode 1",
+            "image": "absinthScene",
+            "status": { "en": "Available", "de": "Verfügbar" },
+            "tags": [
+              { "en": "Horror Adventure", "de": "Horror-Adventure" },
+              { "en": "Released 2018", "de": "Release 2018" },
+              "PC"
+            ],
+            "description": {
+              "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
+              "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
+            },
+            "primary": {
+              "label": { "en": "View on Steam", "de": "Auf Steam ansehen" },
+              "to": "link:steam.absinth"
+            },
+            "secondary": {
+              "label": { "en": "Watch Trailer", "de": "Trailer ansehen" },
+              "to": "link:videos.absinthTrailer",
+              "title": {
+                "en": "Watch the ABSINTH trailer on YouTube (external link)",
+                "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
+              }
+            }
+          }
+        ]
+      },
+      "customSolution": {
+        "eyebrow": { "en": "Business customers", "de": "Geschäftskunden" },
+        "title": { "en": "Need a Custom Solution?", "de": "Sie brauchen eine individuelle Lösung?" },
+        "text": {
+          "en": "We help companies create immersive 3D experiences, XR applications, serious games and gamification. Book our experts for your project.",
+          "de": "Wir unterstützen Unternehmen bei immersiven 3D-Erlebnissen, XR-Anwendungen, Serious Games und Gamification. Buchen Sie unsere Experten für Ihr Projekt."
+        },
+        "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
+      },
+      "community": {
+        "eyebrow": "Social Hub",
+        "title": { "en": "Follow Our Journey", "de": "Begleite unsere Reise" },
+        "text": {
+          "en": "Stay connected with our latest updates, behind-the-scenes moments, and community highlights across all our platforms.",
+          "de": "Bleib auf dem Laufenden: Updates, Blicke hinter die Kulissen und Community-Highlights auf all unseren Kanälen."
+        },
+        "channelsLabel": { "en": "Our channels", "de": "Unsere Kanäle" },
+        "joinTitle": { "en": "Join Us", "de": "Sei dabei" },
+        "joinText": {
+          "en": "Join our Discord. Wishlist the game on Steam. Your voice matters and helps us continue.",
+          "de": "Komm auf unseren Discord. Setz das Spiel auf deine Steam-Wishlist. Deine Stimme zählt und hilft uns weiterzumachen."
+        },
+        "discordButton": { "en": "Join our Discord", "de": "Unserem Discord joinen" },
+        "discordButtonTitle": { "en": "Join the official Soulven Discord server", "de": "Dem offiziellen Soulven-Discord joinen" },
+        "wishlistButton": { "en": "Wishlist on Steam", "de": "Auf die Steam-Wishlist" },
+        "creatorProgramButton": { "en": "Creator Program", "de": "Creator-Programm" },
+        "externalServicesNote": {
+          "en": "Discord and the platforms listed here are external services with their own terms and privacy policies. See our [Discord rules and privacy information](page:discord).",
+          "de": "Discord und die hier genannten Plattformen sind externe Dienste mit eigenen Nutzungsbedingungen und Datenschutzerklärungen. Siehe unsere [Discord-Regeln und Datenschutzhinweise](page:discord)."
+        }
+      }
+    },
+    "gameMyDearEmma": {
+      "meta": {
+        "title": {
+          "en": "My Dear Emma – Narrative Adventure by Soulven",
+          "de": "My Dear Emma – Story-Adventure von Soulven"
+        },
+        "description": {
+          "en": "My Dear Emma is a narrative first-person adventure about Emma, a young biologist and photographer, and the legacy of her grandfather. Wishlist it on Steam or play the prologue.",
+          "de": "My Dear Emma ist ein narratives First-Person-Adventure über Emma, eine junge Biologin und Fotografin, und das Vermächtnis ihres Großvaters. Jetzt auf die Steam-Wishlist setzen oder den Prolog spielen."
+        }
+      },
+      "back": { "en": "Back to games", "de": "Zurück zu den Games" },
+      "title": "My Dear Emma",
+      "tagline": {
+        "en": "Explore beautiful landscapes and the local wildlife. An adventure to relax, feel and slow down.",
+        "de": "Erkunde wunderschöne Landschaften und die lokale Tierwelt. Ein Abenteuer zum Entspannen, Fühlen und Entschleunigen."
+      },
+      "wishlistButton": { "en": "Add to Wishlist", "de": "Jetzt wishlisten" },
+      "prologueButton": { "en": "Play Prologue", "de": "Prologue spielen" },
+      "teaserButton": { "en": "Watch Teaser", "de": "Teaser ansehen" },
+      "teaserLinkTitle": {
+        "en": "Watch the My Dear Emma teaser on YouTube (external link)",
+        "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
+      },
+      "story": {
+        "eyebrow": "My Dear Emma",
+        "title": { "en": "The Story", "de": "Die Geschichte" },
+        "paragraphs": [
+          {
+            "en": "My Dear Emma is a heartfelt narrative adventure that weaves the emotional journey of Emma, a young biologist and photographer, together with the lasting legacy of her late grandfather. Inspired by real stories, this deeply personal tale invites players to uncover memories, family secrets and reflections on love, loss and the bonds that shape us.",
+            "de": "My Dear Emma ist ein herzergreifendes narratives Abenteuer, das die emotionale Reise von Emma, einer jungen Biologin und Fotografin, mit dem bleibenden Vermächtnis ihres verstorbenen Großvaters verknüpft. Inspiriert von realen Geschichten lädt diese zutiefst persönliche Erzählung dazu ein, Erinnerungen, Familiengeheimnisse und Gedanken über Liebe, Verlust und die Bindungen, die uns prägen, aufzudecken."
+          },
+          {
+            "en": "After inheriting her grandparents' old house, Emma returns to the countryside to begin a new chapter of her life. Immerse yourself in a beautifully crafted world seen through Emma's eyes, where exploring intimate moments is seamlessly interwoven with important themes such as sustainability and animal welfare.",
+            "de": "Nachdem sie das alte Haus ihrer Großeltern geerbt hat, kehrt Emma aufs Land zurück, um ein neues Kapitel in ihrem Leben zu beginnen. Tauche ein in eine wunderschön gestaltete Welt, gesehen durch Emmas Augen, in der das Erkunden intimer Momente nahtlos mit wichtigen Themen wie Nachhaltigkeit und Tierschutz verknüpft ist."
+          }
+        ],
+        "featuresTitle": { "en": "Key features", "de": "Hauptmerkmale" },
+        "features": [
+          {
+            "en": "Emotional, character-driven storytelling inspired by true events",
+            "de": "Emotionale, charakterbasierte Erzählung, inspiriert von wahren Begebenheiten"
+          },
+          {
+            "en": "Stunning, atmospheric environments full of detail",
+            "de": "Atemberaubende, atmosphärische Umgebungen voller Details"
+          },
+          {
+            "en": "Exploring important themes: sustainability and animal welfare",
+            "de": "Erkundung wichtiger Themen: Nachhaltigkeit und Tierschutz"
+          },
+          {
+            "en": "A unique blend of storytelling, education and personal reflection",
+            "de": "Eine einzigartige Mischung aus Erzählkunst, Bildung und persönlicher Reflexion"
+          }
+        ]
+      },
+      "media": {
+        "eyebrow": { "en": "Visual Experience", "de": "Visuelle Eindrücke" },
+        "title": { "en": "Media & Gameplay", "de": "Medien & Gameplay" },
+        "images": ["myDearEmmaWide", "heroSlideForest", "myDearEmmaGameplay"]
+      },
+      "info": {
+        "title": { "en": "Game Info", "de": "Infos zum Spiel" },
+        "rows": [
+          {
+            "label": { "en": "Title", "de": "Titel" },
+            "value": "My Dear Emma"
+          },
+          {
+            "label": "Genre",
+            "value": { "en": "Adventure, Indie, Narrative", "de": "Abenteuer, Indie, Narrative" }
+          },
+          {
+            "label": { "en": "Developer", "de": "Entwickler" },
+            "value": "Soulven Games"
+          },
+          {
+            "label": "Publisher",
+            "value": "Soulven Games"
+          },
+          {
+            "label": { "en": "Platform", "de": "Plattform" },
+            "value": "PC"
+          }
+        ],
+        "statusLabel": { "en": "Release", "de": "Veröffentlichung" },
+        "requirementsNote": {
+          "en": "You can find the current system requirements on the [Steam page](link:steam.myDearEmma).",
+          "de": "Die aktuellen Systemanforderungen findest du auf der [Steam-Seite](link:steam.myDearEmma)."
+        }
+      },
+      "closing": {
+        "title": { "en": "Play the prologue on Steam", "de": "Spiel den Prolog auf Steam" },
+        "text": {
+          "en": "Your wishlist entry helps a small studio more than you might think.",
+          "de": "Dein Wishlist-Eintrag hilft einem kleinen Studio mehr, als du denkst."
+        }
+      }
+    },
     "careers": {
       "meta": {
         "title": {
@@ -1885,6 +1941,10 @@
           "en": "Open roles and internships at Soulven GmbH in Frankfurt am Main. Quarterly application calls for full-time positions, mandatory internships and voluntary internships.",
           "de": "Offene Stellen und Praktika bei der Soulven GmbH in Frankfurt am Main. Quartalsweise Bewerbungsrunden für Festanstellungen, Pflichtpraktika und freiwillige Praktika."
         }
+      },
+      "hero": {
+        "eyebrow": { "en": "We're Hiring", "de": "Wir stellen ein" },
+        "title": { "en": "Join the Mission", "de": "Werde Teil der Mission" }
       },
       "overview": {
         "title": { "en": "Working at Soulven", "de": "Arbeiten bei Soulven" },
@@ -2488,9 +2548,26 @@
         "viewDetails": { "en": "View details", "de": "Details ansehen" },
         "close": { "en": "Close", "de": "Schließen" },
         "applyByEmail": { "en": "Apply by e-mail", "de": "Per E-Mail bewerben" },
-        "back": { "en": "Back to positions", "de": "Zurück zu den Stellen" },
+        "back": { "en": "Back to all positions", "de": "Zurück zu allen Stellen" },
         "location": "Frankfurt am Main"
       }
+    },
+    "press": {
+      "meta": {
+        "title": { "en": "Press & Media – Soulven", "de": "Presse & Medien – Soulven" },
+        "description": {
+          "en": "Media inquiries and press kit: direct contact with the Soulven team in Frankfurt am Main and press material for My Dear Emma.",
+          "de": "Medienanfragen und Pressekit: direkter Kontakt zum Soulven-Team in Frankfurt am Main und Pressematerial zu My Dear Emma."
+        }
+      },
+      "eyebrow": { "en": "Press & Media", "de": "Presse & Medien" },
+      "title": { "en": "Media Inquiries & Press Kit", "de": "Medienanfragen & Pressekit" },
+      "text": {
+        "en": "Let's tell your story together: press kit access and direct contact with the team.",
+        "de": "Erzählen wir die Geschichte gemeinsam: Zugang zum Pressekit und direkter Kontakt zum Team."
+      },
+      "inquiryButton": { "en": "Contact media team", "de": "Medienteam kontaktieren" },
+      "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" }
     },
     "blog": {
       "meta": {
@@ -4597,8 +4674,8 @@
         "de": "Fehler 404: Diese Seite wurde nicht gefunden."
       },
       "homeButton": { "en": "Take me home", "de": "Zur Startseite" },
-      "worldsButton": { "en": "Private customers", "de": "Privatkunden" },
-      "consultingButton": { "en": "Business customers", "de": "Geschäftskunden" }
+      "consumerButton": { "en": "Consumers", "de": "Privatkunden" },
+      "businessButton": { "en": "Business customers", "de": "Geschäftskunden" }
     }
   }
 }

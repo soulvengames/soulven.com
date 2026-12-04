@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <title>Soulven</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://www.soulven.com/worlds/">
+<link rel="canonical" href="https://www.soulven.com/consumer/">
 <script>
   (function () {
     var anchors = {"#games":"#showcases"};
+    var elsewhere = {"#press":"/press/"};
     var hash = window.location.hash;
-    window.location.replace("/worlds/" + (anchors[hash] || hash || ""));
+    window.location.replace(elsewhere[hash] || "/consumer/" + (anchors[hash] || hash || ""));
   })();
 </script>
-<meta http-equiv="refresh" content="0; url=/worlds/">
+<meta http-equiv="refresh" content="0; url=/consumer/">
 </head>
 <body>
-<p><a href="/worlds/">Soulven</a></p>
+<p><a href="/consumer/">Soulven</a></p>
 </body>
 </html>

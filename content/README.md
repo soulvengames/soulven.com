@@ -12,7 +12,7 @@ Die HTML-Seiten werden daraus erzeugt.
 `node build.mjs --check` prüft nur, ohne Dateien zu schreiben. Bei Fehlern (fehlende Übersetzung,
 unbekannter Link, unbekanntes Bild) nennt das Skript die Stelle und schreibt keine Seiten.
 
-Die erzeugten Seiten (`index.html`, `worlds/`, `consulting/`, `blog/`, `careers/`, `de/` usw.) bitte nicht von Hand
+Die erzeugten Seiten (`index.html`, `business/`, `consumer/`, `blog/`, `careers/`, `press/`, `de/` usw.) bitte nicht von Hand
 ändern: Beim nächsten Build werden sie überschrieben.
 
 ## Aufbau von `site.json`
@@ -31,15 +31,19 @@ Die erzeugten Seiten (`index.html`, `worlds/`, `consulting/`, `blog/`, `careers/
 | Seite | Adresse | Inhalt in `site.json` |
 |-------|---------|-----------------------|
 | Startseite | `/` | `pages.home` |
-| Privatkunden | `/worlds/` | `pages.worlds` |
-| Spielseite My Dear Emma | `/worlds/my-dear-emma/` | `pages.gameMyDearEmma` |
-| Geschäftskunden | `/consulting/` | `pages.consulting` |
-| Stellen (eine Seite je Stelle) | `/careers/<slug>/` | `pages.careers.openRoles` |
-| Insights (Übersicht und Artikel) | `/blog/`, `/blog/<slug>/` | `pages.blog` |
+| Geschäftskunden | `/business/` | `pages.business` |
+| Privatkunden | `/consumer/` | `pages.consumer` |
+| Spielseite My Dear Emma | `/consumer/my-dear-emma/` | `pages.gameMyDearEmma` |
+| Karriere (Übersicht und eine Seite je Stelle) | `/careers/`, `/careers/<slug>/` | `pages.careers` |
+| Presse | `/press/` | `pages.press` |
+| Blog (Übersicht und Artikel) | `/blog/`, `/blog/<slug>/` | `pages.blog` |
 | Creator-Programm, Join, Discord-Regeln, Rechtliches | wie bisher | `pages.creators` usw. |
 
-Die alten Adressen `/industrial/`, `/games/`, `/company/` und `/careers/` leiten auf die neuen Seiten weiter.
-Die Weiterleitungen stehen in `build.mjs` unter `REDIRECTS`.
+Die deutschen Seiten haben dieselben Adressen unter `/de/`, zum Beispiel `/de/business/`. Karriere, Presse und
+Blog gehören zu keinem der beiden Bereiche; sie stehen als eigene Links im Kopfbereich und im Footer.
+
+Die alten Adressen `/consulting/`, `/worlds/`, `/industrial/`, `/games/` und `/company/` leiten auf die neuen
+Seiten weiter. Die Weiterleitungen stehen in `build.mjs` unter `REDIRECTS`.
 
 **Neuer Artikel:** in `pages.blog.articles` einen Eintrag ergänzen (der neueste steht oben). `slug` wird zur
 Adresse, `isoDate` ist das Datum in der Form `2026-02-05`. Die Seite `/blog/<slug>/` entsteht beim Build.
@@ -51,22 +55,28 @@ anlegen und im Artikel `"image": "<Name des Eintrags>"` ergänzen. Die Karten sc
 Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die Karte das gezeichnete Cover.
 
 **Neue Stelle:** in `pages.careers.openRoles` einen Eintrag mit eigenem `slug` und `mail` ergänzen und in
-`mail.templates` die passende Bewerbungs-E-Mail anlegen. Die Karte auf der Geschäftskunden-Seite und die Seite
+`mail.templates` die passende Bewerbungs-E-Mail anlegen. Die Karte auf der Karriere-Seite und die Seite
 `/careers/<slug>/` entstehen beim Build.
 
 ## Kopfbereich und Navigation
 
-- Die beiden Bereiche heißen für Besucher **Geschäftskunden** und **Privatkunden**. Ihre Adressen und ihre Namen
-  in `site.json` sind unverändert `/consulting/` (`consulting`) und `/worlds/` (`worlds`).
-- `shared.header` – die obere Leiste: Logo, Umschalter Geschäftskunden/Privatkunden (`branches`) und Sprachwahl.
-  Den Button „Termin buchen“ (öffnet die E-Mail-Vorlage `mail.templates.bookMeeting`) zeigt nur der
-  Geschäftskundenbereich.
-- `shared.navigation.onThisPage.worlds` und `.consulting` – **Sprungziele innerhalb der Seite**
+- Die beiden Bereiche heißen **Geschäftskunden** (`business`, englisch „Business“) und **Privatkunden**
+  (`consumer`, englisch „Consumer“).
+- `shared.header` – die obere Leiste: Logo, Umschalter Geschäftskunden/Privatkunden (`branches`), die Links
+  Karriere, Blog und Presse (`links`) und die Sprachwahl. Auf der Startseite fehlt der Umschalter, weil dort die
+  beiden Hälften der Seite diese Aufgabe haben. Den Button „Termin buchen“ (öffnet die E-Mail-Vorlage
+  `mail.templates.bookMeeting`) zeigt nur der Geschäftskundenbereich.
+- `shared.navigation.onThisPage.business` und `.consumer` – **Sprungziele innerhalb der Seite**
   (`"to": "#services"`). Sie stehen in der Leiste direkt unter dem Kopfbereich und verlassen die Seite nie.
   `otherPages` (z. B. Creator-Programm) und `button` stehen rechts in dieser Leiste. `label` („Auf dieser Seite“)
   wird nicht angezeigt; Screenreader nutzen es als Namen der Leiste.
 - `shared.footer` – die Spalten des Footers. Die Social-Media-Links kommen aus `links.social`, ihre Namen aus
   `shared.social.networks`.
+- `shared.footer.membership` – die Zeile „Mitglied im game“ mit Logo unter den Social-Media-Links. `showOn` nennt,
+  wo sie erscheint: Seitennamen (`home`) und Bereiche (`business`, `consumer`). Ohne den Eintrag entfällt die Zeile.
+- `shared.network` – der Abschnitt „Netzwerk & Standort“ (game-Verband, Games Hub Frankfurt). Er steht auf der
+  Startseite und der Privatkunden-Seite nach dem Blog; eingebunden wird er in der Vorlage mit `{{include network}}`.
+  Die Logos stehen unter `images` (`partnerGame`, `partnerWifoe`, `partnerKompass`), die Dateien in `images/partners/`.
 
 ## Funktionen ein- und ausschalten
 
@@ -78,8 +88,8 @@ Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die
 `site.features.rememberBranch` ist **an** (`true`): Die Website merkt sich, ob ein Besucher Geschäftskunden
 oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven.com direkt in diesen Bereich.
 - Gespeichert wird nur beim Klick auf eine der beiden Hälften der Startseite oder auf den Umschalter im
-  Kopfbereich, und zwar im Browser des Besuchers (`localStorage`, Schlüssel `soulven_branch`, Wert `consulting`
-  oder `worlds`). An einen Server wird nichts gesendet.
+  Kopfbereich, und zwar im Browser des Besuchers (`localStorage`, Schlüssel `soulven_branch`, Wert `business`
+  oder `consumer`). An einen Server wird nichts gesendet.
 - Weitergeleitet wird nur, wer von außen auf die Startseite kommt (Adresse eingetippt, Lesezeichen, fremder
   Link). Links innerhalb der Website öffnen die Startseite weiterhin, ebenso `soulven.com/?choose`.
 - Dieser Eintrag gehört in die Datenschutzerklärung. Mit `false` ist die Funktion aus.
@@ -88,7 +98,7 @@ oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven
 
 Beides sendet nichts an einen Server und speichert nichts. Das Formular auf der Geschäftskunden-Seite schreibt die
 Eingaben in eine vorbereitete E-Mail und öffnet das E-Mail-Programm des Besuchers; abgeschickt wird erst dort.
-Die Auswahllisten (Projektart, Zusammenarbeit, Budgetrahmen) stehen in `pages.consulting.contact.form`.
+Die Auswahllisten (Projektart, Zusammenarbeit, Budgetrahmen) stehen in `pages.business.contact.form`.
 
 ## Texte und Sprachen
 
@@ -106,7 +116,7 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 |--------------|----------|
 | `**fett**` | fett |
 | `==hervorgehoben==` | rot hervorgehoben |
-| `[Linktext](page:privacy)` | Link auf eine eigene Seite, optional mit Sprungziel: `page:consulting#contact` |
+| `[Linktext](page:privacy)` | Link auf eine eigene Seite, optional mit Sprungziel: `page:business#contact` |
 | `[Linktext](link:steam.absinth)` | Link auf einen Eintrag aus `links` |
 | `[Linktext](mail:pressInquiry)` | E-Mail-Link mit einer Vorlage aus `mail` |
 | `{email}` | unsere E-Mail-Adresse |
@@ -116,9 +126,9 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 
 ## Struktur und Gestaltung
 
-- `templates/*.html` enthält das HTML-Gerüst jeder Seite. Platzhalter wie `{{t pages.worlds.hero.title}}`
+- `templates/*.html` enthält das HTML-Gerüst jeder Seite. Platzhalter wie `{{t pages.consumer.hero.title}}`
   verweisen auf Einträge in `site.json`. `job.html` und `article.html` sind die Vorlagen für alle Stellen- und
-  Artikelseiten. `templates/partials/` enthält Abschnitte, die auf mehreren Seiten stehen (Insights, Presse);
+  Artikelseiten. `templates/partials/` enthält Abschnitte, die auf mehreren Seiten stehen (die Artikelkarten);
   sie werden mit `{{include insights}}` eingebunden.
 - Kopfbereich, Navigation, Footer und technische Seiteneinstellungen stehen in `build.mjs`. Dort steht bei
   jeder Seite auch ihr Farbschema: `dark`, `light` oder `auto` (folgt der Systemeinstellung des Besuchers).
@@ -129,6 +139,9 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 - Schriften: Inter und JetBrains Mono, selbst gehostet in `assets/fonts/` (Lizenzen in `LICENSES.txt`).
 - Icons: Lucide, als SVG-Dateien in `assets/icons/` (Lizenz in `LICENSE.txt`). Im Template: `{{icon mail}}`.
   Ein weiteres Icon braucht nur seine SVG-Datei in diesem Ordner.
+- Im Geschäftskundenbereich spielen die Icons der Leistungskarten und die beiden Skizzen unter „Zwei Wege der
+  Zusammenarbeit“ eine kurze Animation, sobald ihre Karte ins Bild kommt und wenn der Mauszeiger auf die Karte
+  fährt. Die Bewegungen stehen in `assets/css/soulven.css` unter „Animated icons“.
 - Bewegung und 3D (ohne fremde Bibliotheken, alles wird im Browser gezeichnet):
   - `assets/js/wireframe.js` – die drehbaren Linienmodelle. Im Template genügt
     `<canvas data-wireframe="gears">`; es gibt `gears`, `layers`, `network`, `vault` und `path`.

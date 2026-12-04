@@ -1,0 +1,186 @@
+<section class="hero hero--business">
+<div class="wrap hero__split">
+<div class="hero__content hero__content--left">
+<p class="eyebrow">{{t pages.business.hero.eyebrow}}</p>
+<h1 class="display">{{t pages.business.hero.title}}</h1>
+<p class="hero__lead">{{t pages.business.hero.lead}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.business.hero.primaryButton}}</a>
+<a class="btn btn--outline" href="#services">{{t pages.business.hero.secondaryButton}}</a>
+</div>
+</div>
+<figure class="hero__model">
+<canvas aria-label="{{a pages.business.hero.modelDescription}}" data-color="#15a1a1" data-wireframe="gears" role="img" tabindex="0"></canvas>
+<figcaption>{{t pages.business.hero.modelCaption}}</figcaption>
+</figure>
+</div>
+</section>
+<section class="sec" id="services">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.services.eyebrow}}</p>
+<h2>{{t pages.business.services.title}}</h2>
+<p>{{t pages.business.services.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="layers" data-color="#15a1a1" role="img" aria-label="{{a pages.business.services.modelDescription}}"></canvas>
+</div>
+<div class="cards cards--services">
+{{#each pages.business.services.items}}<article class="card service">
+<span class="card__icon">{{iconOf .icon}}</span>
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+<p class="service__details">{{t .details}}</p>
+</article>
+{{/each}}</div>
+<h3 class="block-title">{{t pages.business.services.additional.title}}</h3>
+<div class="cards cards--3">
+{{#each pages.business.services.additional.items}}<article class="card card--quiet service">
+<span class="card__icon">{{iconOf .icon}}</span>
+<h4>{{t .title}}</h4>
+<p>{{t .text}}</p>
+</article>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--alt" id="engagement">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.engagement.eyebrow}}</p>
+<h2>{{t pages.business.engagement.title}}</h2>
+</div>
+<canvas class="sec__art" data-wireframe="network" data-color="#15a1a1" role="img" aria-label="{{a pages.business.engagement.modelDescription}}"></canvas>
+</div>
+<div class="cards cards--2">
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="62" height="38" rx="6" stroke-dasharray="3 4"/><g class="sk-team" fill="currentColor" stroke="none"><circle cx="17" cy="21" r="5"/><circle cx="32" cy="21" r="5"/><circle cx="47" cy="21" r="5"/><circle cx="24.5" cy="35" r="5"/><circle cx="39.5" cy="35" r="5"/></g><path class="sk-arrow" pathLength="1" d="M72 28h28m-7-6 7 6-7 6" stroke-linecap="round" stroke-linejoin="round"/><path class="sk-cube" pathLength="1" d="M112 14l16-7 16 7v20l-16 7-16-7zm0 0 16 7 16-7m-16 7v20" stroke-linejoin="round"/></svg>
+<h3>{{t pages.business.engagement.models.0.name}}</h3>
+<p>{{t pages.business.engagement.models.0.text}}</p>
+</article>
+<article class="card model">
+<svg class="model__sketch" viewBox="0 0 150 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="148" height="38" rx="6" stroke-dasharray="3 4"/><circle cx="21" cy="28" r="6"/><circle cx="43" cy="28" r="6"/><circle class="sk-join" cx="65" cy="28" r="6" fill="currentColor"/><circle cx="87" cy="28" r="6"/><circle class="sk-join" cx="109" cy="28" r="6" fill="currentColor"/><circle cx="131" cy="28" r="6"/></svg>
+<h3>{{t pages.business.engagement.models.1.name}}</h3>
+<p>{{t pages.business.engagement.models.1.text}}</p>
+</article>
+</div>
+<p class="fineprint">{{t pages.business.engagement.note}}</p>
+</div>
+</section>
+<section class="sec" id="references">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.references.eyebrow}}</p>
+<h2>{{t pages.business.references.title}}</h2>
+<p>{{t pages.business.references.intro}}</p>
+</div>
+<div class="sec__actions">
+<div class="carousel-nav" data-carousel-nav="references-track">
+<button type="button" data-dir="-1" aria-label="{{a shared.carousel.previous}}">{{icon chevron-left}}</button>
+<button type="button" data-dir="1" aria-label="{{a shared.carousel.next}}">{{icon chevron-right}}</button>
+</div>
+</div>
+</div>
+<div class="carousel carousel--wide" id="references-track" tabindex="0" role="group" aria-label="{{a pages.business.references.title}}">
+{{#each pages.business.references.items}}<a class="card project-card" href="{{hrefOf .to}}"{{ext .to}}>
+<span class="project-card__media">{{imageOf .image | loading="lazy"}}</span>
+<span class="project-card__body">
+<span class="tags">{{#each .tags}}<span>{{t .}}</span>{{/each}}</span>
+<strong class="project-card__title">{{t .name}}</strong>
+<span class="project-card__text">{{t .text}}</span>
+<span class="link-cta">{{t pages.business.references.viewCase}} {{icon arrow-right}}</span>
+</span>
+</a>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec sec--alt" id="process">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.process.eyebrow}}</p>
+<h2>{{t pages.business.process.title}}</h2>
+<p>{{t pages.business.process.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="path" data-color="#15a1a1" role="img" aria-label="{{a pages.business.process.modelDescription}}"></canvas>
+</div>
+<ol class="steps">
+{{#each pages.business.process.steps}}<li class="card"><h3>{{t .title}}</h3><p>{{t .text}}</p></li>
+{{/each}}</ol>
+<div class="note">
+<p>{{t pages.business.process.consultingNote}}</p>
+</div>
+<h3 class="block-title">{{t pages.business.process.principlesTitle}}</h3>
+<div class="twocol">
+{{#each pages.business.process.principles}}<div>
+<h4>{{t .title}}</h4>
+<p>{{t .text}}</p>
+</div>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec" data-theme="dark" id="trust">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.trust.eyebrow}}</p>
+<h2>{{t pages.business.trust.title}}</h2>
+<p>{{t pages.business.trust.intro}}</p>
+</div>
+<canvas class="sec__art" data-wireframe="vault" data-color="#33f2f2" role="img" aria-label="{{a pages.business.trust.modelDescription}}"></canvas>
+</div>
+<div class="rules">
+{{#each pages.business.trust.rules}}<div>
+{{icon shield-check}}
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+</div>
+{{/each}}</div>
+<div class="note">
+<p>{{t pages.business.trust.legalNote}}</p>
+</div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="wrap wrap--narrow">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.business.faq.eyebrow}}</p>
+<h2>{{t pages.business.faq.title}}</h2>
+</div>
+<div class="faq">
+{{#each pages.business.faq.questions}}<details>
+<summary>{{t .question}}</summary>
+<p>{{t .answer}}</p>
+</details>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec" id="contact">
+<div class="wrap contact">
+<div>
+<p class="eyebrow">{{t pages.business.contact.eyebrow}}</p>
+<h2>{{t pages.business.contact.title}}</h2>
+<p class="lead">{{t pages.business.contact.text}}</p>
+<p><a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.business.contact.meetingButton}}</a></p>
+<dl class="contact__facts">
+<div><dt>{{t pages.business.contact.emailLabel}}</dt><dd>{{email}}</dd></div>
+<div><dt>{{t pages.business.contact.officeLabel}}</dt><dd>{{t pages.business.contact.officeAddress}}</dd></div>
+</dl>
+</div>
+<form class="card quote-form" data-quote-form data-subject="{{a pages.business.contact.form.subject}}" {{mailAttrs}} novalidate>
+<h3>{{t pages.business.contact.form.title}}</h3>
+<label><span>{{t pages.business.contact.form.name}}</span><input name="name" type="text" autocomplete="name"></label>
+<label><span>{{t pages.business.contact.form.company}}</span><input name="company" type="text" autocomplete="organization"></label>
+<div class="form-row">
+<label><span>{{t pages.business.contact.form.projectType}}</span><select name="projectType"><option value="">{{t pages.business.contact.form.choose}}</option>{{#each pages.business.contact.form.projectTypes}}<option>{{t .}}</option>{{/each}}</select></label>
+<label><span>{{t pages.business.contact.form.collaboration}}</span><select name="collaboration"><option value="">{{t pages.business.contact.form.choose}}</option>{{#each pages.business.contact.form.collaborations}}<option>{{t .}}</option>{{/each}}</select></label>
+</div>
+<label><span>{{t pages.business.contact.form.budget}}</span><select name="budget"><option value="">{{t pages.business.contact.form.choose}}</option>{{#each pages.business.contact.form.budgets}}<option>{{t .}}</option>{{/each}}</select></label>
+<label><span>{{t pages.business.contact.form.message}}</span><textarea name="message" rows="4"></textarea></label>
+<button class="btn btn--primary" type="submit">{{icon mail}} {{t pages.business.contact.form.submit}}</button>
+<p class="fineprint">{{t pages.business.contact.form.hint}}</p>
+</form>
+</div>
+</section>
+{{include insights}}

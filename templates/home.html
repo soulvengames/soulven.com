@@ -1,21 +1,21 @@
 <section class="gateway" aria-label="{{a pages.home.entries.label}}">
-<a class="door door--consulting" data-theme="light" href="{{href page:consulting}}"{{setBranch consulting}}>
+<a class="door door--business" data-theme="light" href="{{href page:business}}"{{setBranch business}}>
 <span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
 <span class="door__content">
-<span class="eyebrow">{{icon users}} {{t pages.home.entries.consulting.eyebrow}}</span>
-<strong class="door__title">{{t pages.home.entries.consulting.title}}</strong>
-<span class="door__text">{{t pages.home.entries.consulting.text}}</span>
-<span class="link-cta">{{t pages.home.entries.consulting.button}} {{icon arrow-right}}</span>
+<span class="eyebrow">{{icon users}} {{t pages.home.entries.business.eyebrow}}</span>
+<strong class="door__title">{{t pages.home.entries.business.title}}</strong>
+<span class="door__text">{{t pages.home.entries.business.text}}</span>
+<span class="link-cta">{{t pages.home.entries.business.button}} {{icon arrow-right}}</span>
 </span>
 </a>
-<a class="door door--worlds door--right" data-theme="dark" href="{{href page:worlds}}"{{setBranch worlds}}>
+<a class="door door--consumer door--right" data-theme="dark" href="{{href page:consumer}}"{{setBranch consumer}}>
 <span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl myDearEmmaGameplay}}')"></span>
 <canvas class="fireflies" aria-hidden="true" data-count="16"></canvas>
 <span class="door__content">
-<span class="eyebrow">{{icon globe}} {{t pages.home.entries.worlds.eyebrow}}</span>
-<strong class="door__title">{{t pages.home.entries.worlds.title}}</strong>
-<span class="door__text">{{t pages.home.entries.worlds.text}}</span>
-<span class="link-cta">{{t pages.home.entries.worlds.button}} {{icon arrow-right}}</span>
+<span class="eyebrow">{{icon globe}} {{t pages.home.entries.consumer.eyebrow}}</span>
+<strong class="door__title">{{t pages.home.entries.consumer.title}}</strong>
+<span class="door__text">{{t pages.home.entries.consumer.text}}</span>
+<span class="link-cta">{{t pages.home.entries.consumer.button}} {{icon arrow-right}}</span>
 </span>
 </a>
 <canvas class="seam" aria-hidden="true"></canvas>
@@ -32,3 +32,4 @@
 </div>
 </section>
 {{include insights}}
+{{include network}}

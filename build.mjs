@@ -30,13 +30,15 @@ const problems = [];
    -------------------------------------------------------------------------- */
 const PAGES = {
   home:           { path: 'index.html', theme: 'auto', scripts: ['wireframe.js', 'ambient.js'] },
-  worlds:         { path: 'worlds/index.html', theme: 'dark', branch: 'worlds', subnav: 'worlds', scripts: ['ambient.js'] },
-  gameMyDearEmma: { path: 'worlds/my-dear-emma/index.html', theme: 'dark', branch: 'worlds', scripts: ['ambient.js'] },
-  consulting:     { path: 'consulting/index.html', theme: 'light', branch: 'consulting', subnav: 'consulting', scripts: ['wireframe.js'] },
+  business:       { path: 'business/index.html', theme: 'light', branch: 'business', subnav: 'business', scripts: ['wireframe.js'] },
+  consumer:       { path: 'consumer/index.html', theme: 'dark', branch: 'consumer', subnav: 'consumer', scripts: ['ambient.js'] },
+  gameMyDearEmma: { path: 'consumer/my-dear-emma/index.html', theme: 'dark', branch: 'consumer', scripts: ['ambient.js'] },
+  careers:        { path: 'careers/index.html', theme: 'dark' },
+  press:          { path: 'press/index.html', theme: 'dark' },
   blog:           { path: 'blog/index.html', theme: 'dark' },
-  creators:       { path: 'creators.html', theme: 'dark', branch: 'worlds' },
-  join:           { path: 'join/index.html', theme: 'dark', branch: 'worlds', robots: 'noindex' },
-  discord:        { path: 'discord.html', theme: 'dark', branch: 'worlds', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
+  creators:       { path: 'creators.html', theme: 'dark', branch: 'consumer' },
+  join:           { path: 'join/index.html', theme: 'dark', branch: 'consumer', robots: 'noindex' },
+  discord:        { path: 'discord.html', theme: 'dark', branch: 'consumer', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
   privacy:        { path: 'privacy.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
   terms:          { path: 'terms.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
   imprint:        { path: 'imprint.html', theme: 'dark', robots: 'noindex, nofollow', consentPrompt: false, quietQuest: true },
@@ -61,12 +63,15 @@ for (const article of pages.blog.articles) {
     .map((a) => ({ title: a.title, excerpt: a.excerpt, category: a.category, date: a.date, page: a.page }));
 }
 
-/* Old addresses that lead to the new pages. "anchors" translates old section names. */
+/* Old addresses that lead to the new pages. "anchors" translates old section names on the
+   same page; "elsewhere" sends an old section to a page of its own. */
 const REDIRECTS = [
-  { from: 'industrial/index.html', to: 'consulting', anchors: { '#approach': '#engagement' } },
-  { from: 'games/index.html', to: 'worlds', anchors: { '#games': '#showcases' } },
+  { from: 'consulting/index.html', to: 'business', elsewhere: { '#careers': 'careers' } },
+  { from: 'worlds/index.html', to: 'consumer', elsewhere: { '#press': 'press' } },
+  { from: 'worlds/my-dear-emma/index.html', to: 'gameMyDearEmma' },
+  { from: 'industrial/index.html', to: 'business', anchors: { '#approach': '#engagement' }, elsewhere: { '#careers': 'careers' } },
+  { from: 'games/index.html', to: 'consumer', anchors: { '#games': '#showcases' }, elsewhere: { '#press': 'press' } },
   { from: 'company/index.html', to: 'home', anchor: '#manifesto', anchors: { '#contact': '#manifesto' } },
-  { from: 'careers/index.html', to: 'consulting', anchor: '#careers', anchors: { '#calls': '#careers', '#open-roles': '#careers', '#overview': '#careers' } },
 ];
 
 /* Optional extras that can be switched off in content/site.json ("site.features"). */
@@ -91,9 +96,10 @@ function icon(name, where) {
          editor data or other metadata in an icon file never end up in the pages. */
       const shapes = readFileSync(file, 'utf8').match(/<(path|circle|rect|line|polyline|polygon|ellipse)\b[^>]*\/>/g) ?? [];
       if (!shapes.length) problems.push(`Icon "${name}" has no shapes (${where})`);
-      iconCache[name] = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+      /* "icon--name" and pathLength="1" let the stylesheet animate single icons (business area). */
+      iconCache[name] = `<svg class="icon icon--${name}" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" `
         + 'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-        + shapes.map((shape) => shape.replace(/\s+/g, ' ').replace(' />', '/>')).join('') + '</svg>';
+        + shapes.map((shape) => shape.replace(/\s+/g, ' ').replace(' />', ' pathLength="1"/>')).join('') + '</svg>';
     }
   }
   return iconCache[name];
@@ -450,7 +456,7 @@ ${structured}</head>
   /**
    * Two levels of navigation:
    *   top bar  = the whole site (logo, business/private customers, language; "Book meeting" only in the business area)
-   *   sub bar  = sections of the page you are on (only on the Worlds and Consulting pages)
+   *   sub bar  = sections of the page you are on (only on the two area pages)
    */
   header() {
     const h = shared.header;
@@ -460,21 +466,22 @@ ${structured}</head>
 <header class="site-header">
 <div class="wrap site-header__bar">
 <a class="site-logo" href="${this.href(this.logoTarget())}" aria-label="${this.logoLabel()}">${this.logo()}</a>
-<div class="branch-switch" role="group" aria-label="${this.plain(h.branchSwitchLabel)}">
-<a href="${this.href('page:consulting')}"${cur('consulting')}>${esc(this.text(h.branches.consulting))}</a><a href="${this.href('page:worlds')}"${cur('worlds')}>${esc(this.text(h.branches.worlds))}</a>
+${this.key === 'home' ? '' : `<div class="branch-switch" role="group" aria-label="${this.plain(h.branchSwitchLabel)}">
+<a href="${this.href('page:business')}"${cur('business')}>${esc(this.text(h.branches.business))}</a><a href="${this.href('page:consumer')}"${cur('consumer')}>${esc(this.text(h.branches.consumer))}</a>
 </div>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${this.plain(h.menuButton)}">${icon('menu', this.where)}</button>
+`}<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${this.plain(h.menuButton)}">${icon('menu', this.where)}</button>
 <nav class="site-nav" id="site-nav" aria-label="${this.plain(h.navigationLabel)}">
 <ul>
+${h.links.map((l) => `<li class="nav-link">${this.navLink(l)}</li>`).join('\n')}
 <li class="nav-lang">${this.languageSwitch()}</li>
-${this.cfg.branch === 'consulting' ? `<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>\n` : ''}</ul>
+${this.cfg.branch === 'business' ? `<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>\n` : ''}</ul>
 </nav>
 </div>
 </header>
 ${this.subnav()}`;
   }
 
-  /** Inside Worlds or Consulting the logo leads to that area's main page, elsewhere to the start page. */
+  /** Inside one of the two areas the logo leads to that area's main page, elsewhere to the start page. */
   logoTarget() {
     return this.cfg.branch ? `page:${this.cfg.branch}` : 'page:home';
   }
@@ -517,6 +524,14 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
     }).join('\n');
   }
 
+  /** The line "Member of game" with the association's logo. "showOn" in the content file names where it
+      appears: page keys (home) and areas (business, consumer). */
+  membership() {
+    const m = shared.footer.membership;
+    if (!m || !(m.showOn ?? []).some((where) => where === this.key || where === this.cfg.branch)) return '';
+    return `\n<a class="footer-member" href="${escAttr(this.href(m.to))}" target="_blank" rel="noopener">${this.image(m.image, ' loading="lazy"')}<span>${esc(this.text(m.text))}</span></a>`;
+  }
+
   footer() {
     const f = shared.footer;
     const column = (c) => `<div>\n<h2>${esc(this.text(c.title))}</h2>\n<ul>\n${c.links.map((i) => `<li>${this.navLink(i)}</li>`).join('\n')}\n</ul>\n</div>`;
@@ -527,7 +542,7 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
 <p>${this.inline(f.tagline)}</p>
 <ul class="site-footer__social" aria-label="${this.plain(f.socialLabel)}">
 ${this.socialLinks()}
-</ul>
+</ul>${this.membership()}
 </div>
 ${f.columns.map(column).join('\n')}
 <div>
@@ -635,7 +650,7 @@ function branchRedirect(page) {
       /* Only visitors who arrive from outside are forwarded. Links inside the website still open the start page. */
       if (document.referrer && document.referrer.indexOf(window.location.origin + '/') === 0) return;
       var branch = window.localStorage.getItem('soulven_branch');
-      var targets = { worlds: '${target('worlds')}', consulting: '${target('consulting')}' };
+      var targets = { business: '${target('business')}', consumer: '${target('consumer')}' };
       if (!targets.hasOwnProperty(branch)) return;
       ${english ? GERMAN_CHECK : ''}
       window.location.replace(${prefix}targets[branch]);
@@ -649,8 +664,8 @@ const LEGACY_ANCHORS = `<script>
   /* Old single-page anchors keep working: forward them to the new pages. */
   (function () {
     var map = {
-      '#showcases': 'worlds/#showcases', '#games': 'worlds/#showcases', '#community': 'worlds/#community',
-      '#careers': 'consulting/#careers', '#contact': 'consulting/#contact'
+      '#showcases': 'consumer/#showcases', '#games': 'consumer/#showcases', '#community': 'consumer/#community',
+      '#careers': 'careers/', '#press': 'press/', '#contact': 'business/#contact'
     };
     var target = map[window.location.hash];
     if (target) window.location.replace(target);
@@ -695,7 +710,9 @@ function partial(name) {
 /* A small page at an old address that sends visitors (and search engines) to the new one. */
 function redirectPage(r, lang) {
   const folder = site.languages[lang].folder;
-  const target = '/' + folder + pretty(PAGES[r.to].path);
+  const url = (key) => '/' + folder + pretty(PAGES[key].path);
+  const target = url(r.to);
+  const elsewhere = Object.fromEntries(Object.entries(r.elsewhere ?? {}).map(([hash, key]) => [hash, url(key)]));
   const canonical = site.baseUrl + folder + pretty(PAGES[r.to].path);
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -707,8 +724,9 @@ function redirectPage(r, lang) {
 <script>
   (function () {
     var anchors = ${JSON.stringify(r.anchors ?? {})};
+    var elsewhere = ${JSON.stringify(elsewhere)};
     var hash = window.location.hash;
-    window.location.replace(${JSON.stringify(target)} + (anchors[hash] || hash || ${JSON.stringify(r.anchor ?? '')}));
+    window.location.replace(elsewhere[hash] || ${JSON.stringify(target)} + (anchors[hash] || hash || ${JSON.stringify(r.anchor ?? '')}));
   })();
 </script>
 <meta http-equiv="refresh" content="0; url=${target}${r.anchor ?? ''}">

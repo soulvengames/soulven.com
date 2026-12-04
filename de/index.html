@@ -8,8 +8,8 @@
   /* Old single-page anchors keep working: forward them to the new pages. */
   (function () {
     var map = {
-      '#showcases': 'worlds/#showcases', '#games': 'worlds/#showcases', '#community': 'worlds/#community',
-      '#careers': 'consulting/#careers', '#contact': 'consulting/#contact'
+      '#showcases': 'consumer/#showcases', '#games': 'consumer/#showcases', '#community': 'consumer/#community',
+      '#careers': 'careers/', '#press': 'press/', '#contact': 'business/#contact'
     };
     var target = map[window.location.hash];
     if (target) window.location.replace(target);
@@ -22,7 +22,7 @@
       /* Only visitors who arrive from outside are forwarded. Links inside the website still open the start page. */
       if (document.referrer && document.referrer.indexOf(window.location.origin + '/') === 0) return;
       var branch = window.localStorage.getItem('soulven_branch');
-      var targets = { worlds: '../de/worlds/', consulting: '../de/consulting/' };
+      var targets = { business: '../de/business/', consumer: '../de/consumer/' };
       if (!targets.hasOwnProperty(branch)) return;
       
       window.location.replace(targets[branch]);
@@ -62,7 +62,7 @@
     'functionality_storage': 'granted'
   });
 </script>
-<script type="application/json" id="soulven-ui">{"quest":{"icon":"../images/soulven-icon.png","name":"Soulven Quest","invitation":"Diese Website ist gamifiziert. Acht kleine Missionen zeigen, was wir für Kunden bauen.","start":"Quest starten","dismiss":"Nicht jetzt","show":"Missionen anzeigen","hide":"Missionen ausblenden","progress":"{done} von {total} Missionen","levelLabel":"Level","levels":["Besucher","Entdecker","Insider","Geisterflüsterer"],"missionComplete":"Mission geschafft","restart":"Neu starten","end":"Quest beenden","missions":{"pickSide":{"title":"Eine Seite wählen","hint":"Den Bereich Privatkunden oder Geschäftskunden betreten."},"bothWorlds":{"title":"Beide Welten","hint":"Beide Bereiche besuchen: Privatkunden und Geschäftskunden."},"spinIt":{"title":"Dreh dran","hint":"An einem der 3D-Modelle ziehen."},"playbook":{"title":"Das Playbook lesen","hint":"Durch alle Abschnitte der Geschäftskunden-Seite scrollen."},"gamesTour":{"title":"Die Games kennenlernen","hint":"Durch alle Abschnitte der Privatkunden-Seite scrollen."},"curious":{"title":"Neugierig","hint":"Eine Antwort bei den Fragen auf der Geschäftskunden-Seite öffnen."},"bilingual":{"title":"Zweisprachig","hint":"Einmal die Sprache wechseln."},"ghost":{"title":"Geisterjagd","hint":"Den kleinen Geist finden, der sich am Ende einer Seite versteckt."}},"complete":{"title":"Quest geschafft","text":"Acht kleine Ziele, und die ganze Website ist erkundet. Das ist Gamification. Wir bauen sie für Onboarding, Training und Produkte.","button":"Über Gamification sprechen","href":"../de/consulting/#contact"},"ghostLabel":"Hier versteckt sich ein kleiner Geist"},"consentLabel":"Cookie-Einwilligung","consentTitle":"Cookie-Einstellungen","consentIcon":"\u003csvg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M11 17h.01\"/>\u003cpath d=\"M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2\"/>\u003cpath d=\"M12 12h.01\"/>\u003cpath d=\"M16 16h.01\"/>\u003cpath d=\"M16 3h.01\"/>\u003cpath d=\"M21 4h.01\"/>\u003cpath d=\"M21 8h.01\"/>\u003cpath d=\"M7 14h.01\"/>\u003cpath d=\"M9 8h.01\"/>\u003c/svg>","consentText":"Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details: ","privacy":"Datenschutzerklärung","decline":"Ablehnen","accept":"Alle akzeptieren","months":["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],"fullMonths":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"daySuffix":".","released":"Release 2027","inDev":"In Entwicklung","copied":"Link kopiert","formTitle":"Bewerbungsformular für das Soulven Creator-Programm","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Die Bewerbung ist jetzt geöffnet","title":"Bewirb dich für das Soulven Creator-Programm","lead":"Das Soulven Creator-Programm ist live. Wir suchen Creator, die atmosphärische Indie-Games, emotionales Storytelling, cozy Exploration und ehrliches Community-Feedback lieben.","copy":"Fülle das Bewerbungsformular unten aus, um Teil unseres Creator-Programms zu werden und mit uns rund um kommende Soulven-Projekte, Demos und Community-Aktionen zusammenzuarbeiten. \u003cspan class=\"accent-red\">Die Bewerbung ist jetzt geöffnet.\u003c/span>","label":"Jetzt live","cardTitle":"Creator-Bewerbungen sind \u003cspan class=\"accent-red\">geöffnet\u003c/span>","cardCopy":"Bewirb dich jetzt über das Anmeldeformular unten. Die ersten \u003cspan class=\"accent-red\">100\u003c/span> berechtigten Anmeldungen können einen exklusiven Sticker der Soulven 3rd Anniversary Edition erhalten.","link":"Jetzt bewerben"}}</script>
+<script type="application/json" id="soulven-ui">{"quest":{"icon":"../images/soulven-icon.png","name":"Soulven Quest","invitation":"Diese Website ist gamifiziert. Acht kleine Missionen zeigen, was wir für Kunden bauen.","start":"Quest starten","dismiss":"Nicht jetzt","show":"Missionen anzeigen","hide":"Missionen ausblenden","progress":"{done} von {total} Missionen","levelLabel":"Level","levels":["Besucher","Entdecker","Insider","Geisterflüsterer"],"missionComplete":"Mission geschafft","restart":"Neu starten","end":"Quest beenden","missions":{"pickSide":{"title":"Eine Seite wählen","hint":"Den Bereich Privatkunden oder Geschäftskunden betreten."},"bothWorlds":{"title":"Beide Welten","hint":"Beide Bereiche besuchen: Privatkunden und Geschäftskunden."},"spinIt":{"title":"Dreh dran","hint":"An einem der 3D-Modelle ziehen."},"playbook":{"title":"Das Playbook lesen","hint":"Durch alle Abschnitte der Geschäftskunden-Seite scrollen."},"gamesTour":{"title":"Die Games kennenlernen","hint":"Durch alle Abschnitte der Privatkunden-Seite scrollen."},"curious":{"title":"Neugierig","hint":"Eine Antwort bei den Fragen auf der Geschäftskunden-Seite öffnen."},"bilingual":{"title":"Zweisprachig","hint":"Einmal die Sprache wechseln."},"ghost":{"title":"Geisterjagd","hint":"Den kleinen Geist finden, der sich am Ende einer Seite versteckt."}},"complete":{"title":"Quest geschafft","text":"Acht kleine Ziele, und die ganze Website ist erkundet. Das ist Gamification. Wir bauen sie für Onboarding, Training und Produkte.","button":"Über Gamification sprechen","href":"../de/business/#contact"},"ghostLabel":"Hier versteckt sich ein kleiner Geist"},"consentLabel":"Cookie-Einwilligung","consentTitle":"Cookie-Einstellungen","consentIcon":"\u003csvg class=\"icon icon--cookie\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M11 17h.01\" pathLength=\"1\"/>\u003cpath d=\"M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2\" pathLength=\"1\"/>\u003cpath d=\"M12 12h.01\" pathLength=\"1\"/>\u003cpath d=\"M16 16h.01\" pathLength=\"1\"/>\u003cpath d=\"M16 3h.01\" pathLength=\"1\"/>\u003cpath d=\"M21 4h.01\" pathLength=\"1\"/>\u003cpath d=\"M21 8h.01\" pathLength=\"1\"/>\u003cpath d=\"M7 14h.01\" pathLength=\"1\"/>\u003cpath d=\"M9 8h.01\" pathLength=\"1\"/>\u003c/svg>","consentText":"Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details: ","privacy":"Datenschutzerklärung","decline":"Ablehnen","accept":"Alle akzeptieren","months":["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],"fullMonths":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"daySuffix":".","released":"Release 2027","inDev":"In Entwicklung","copied":"Link kopiert","formTitle":"Bewerbungsformular für das Soulven Creator-Programm","formUrl":"https://forms.cloud.microsoft/e/EW1ba9HzUA","creator":{"eyebrow":"Die Bewerbung ist jetzt geöffnet","title":"Bewirb dich für das Soulven Creator-Programm","lead":"Das Soulven Creator-Programm ist live. Wir suchen Creator, die atmosphärische Indie-Games, emotionales Storytelling, cozy Exploration und ehrliches Community-Feedback lieben.","copy":"Fülle das Bewerbungsformular unten aus, um Teil unseres Creator-Programms zu werden und mit uns rund um kommende Soulven-Projekte, Demos und Community-Aktionen zusammenzuarbeiten. \u003cspan class=\"accent-red\">Die Bewerbung ist jetzt geöffnet.\u003c/span>","label":"Jetzt live","cardTitle":"Creator-Bewerbungen sind \u003cspan class=\"accent-red\">geöffnet\u003c/span>","cardCopy":"Bewirb dich jetzt über das Anmeldeformular unten. Die ersten \u003cspan class=\"accent-red\">100\u003c/span> berechtigten Anmeldungen können einen exklusiven Sticker der Soulven 3rd Anniversary Edition erhalten.","link":"Jetzt bewerben"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.soulven.com/#organization","name":"Soulven","legalName":"Soulven GmbH","url":"https://www.soulven.com/","logo":"https://www.soulven.com/images/favicon/apple-touch-icon-180x180.png","email":"hello@soulven.com","address":{"@type":"PostalAddress","streetAddress":"Hanauer Landstr. 521","postalCode":"60386","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"sameAs":["https://www.youtube.com/@soulvengames","https://www.instagram.com/soulvengames/","https://www.tiktok.com/@soulvengames","https://bsky.app/profile/soulvengames.bsky.social","https://x.com/devsoul6","https://de.linkedin.com/company/soulven","https://discord.gg/ZmhCk9Wppu"]},{"@type":"WebSite","@id":"https://www.soulven.com/de/#website","url":"https://www.soulven.com/de/","name":"Soulven","description":"Soulven GmbH aus Frankfurt am Main. Für Privatkunden: Story-Games wie My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants.","inLanguage":"de","publisher":{"@id":"https://www.soulven.com/#organization"}}]}</script>
 </head>
 <body data-theme="auto" data-page="home" data-root="../" data-lang-root="../de/">
@@ -70,12 +70,12 @@
 <header class="site-header">
 <div class="wrap site-header__bar">
 <a class="site-logo" href="../de/index.html" aria-label="Soulven-Startseite"><span class="site-logo__mark" aria-hidden="true"></span></a>
-<div class="branch-switch" role="group" aria-label="Bereich wechseln">
-<a href="../de/consulting/" data-set-branch="consulting">Geschäftskunden</a><a href="../de/worlds/" data-set-branch="worlds">Privatkunden</a>
-</div>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü"><svg class="icon icon--menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" pathLength="1"/><path d="M4 12h16" pathLength="1"/><path d="M4 19h16" pathLength="1"/></svg></button>
 <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
 <ul>
+<li class="nav-link"><a href="../de/careers/">Karriere</a></li>
+<li class="nav-link"><a href="../de/blog/">Blog</a></li>
+<li class="nav-link"><a href="../de/press/">Presse</a></li>
 <li class="nav-lang"><div class="lang-switch" role="group" aria-label="Language / Sprache"><a href="../" lang="en" hreflang="en" data-set-lang="en" title="English">EN</a><a href="#" lang="de" hreflang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></div></li>
 </ul>
 </nav>
@@ -83,23 +83,23 @@
 </header>
 <main id="main">
 <section class="gateway" aria-label="Bereich wählen">
-<a class="door door--consulting" data-theme="light" href="../de/consulting/" data-set-branch="consulting">
+<a class="door door--business" data-theme="light" href="../de/business/" data-set-branch="business">
 <span class="door__figure" aria-hidden="true"><canvas data-color="#15a1a1" data-wireframe="gears" data-interactive="false"></canvas></span>
 <span class="door__content">
-<span class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg> Business &amp; Technologie</span>
+<span class="eyebrow"><svg class="icon icon--users" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" pathLength="1"/><path d="M16 3.128a4 4 0 0 1 0 7.744" pathLength="1"/><path d="M22 21v-2a4 4 0 0 0-3-3.87" pathLength="1"/><circle cx="9" cy="7" r="4" pathLength="1"/></svg> Business &amp; Technologie</span>
 <strong class="door__title">Geschäftskunden</strong>
 <span class="door__text">Software, KI, XR und 3D-Entwicklung: als komplettes Projekt oder mit Consultants, die Ihr Team verstärken.</span>
-<span class="link-cta">Zum Geschäftskundenbereich <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Zum Geschäftskundenbereich <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
-<a class="door door--worlds door--right" data-theme="dark" href="../de/worlds/" data-set-branch="worlds">
+<a class="door door--consumer door--right" data-theme="dark" href="../de/consumer/" data-set-branch="consumer">
 <span class="backdrop" aria-hidden="true" style="background-image: url('../images/MyDearEmma_Gameplay.jpg')"></span>
 <canvas class="fireflies" aria-hidden="true" data-count="16"></canvas>
 <span class="door__content">
-<span class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Games &amp; Entertainment</span>
+<span class="eyebrow"><svg class="icon icon--globe" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" pathLength="1"/><path d="M2 12h20" pathLength="1"/></svg> Games &amp; Entertainment</span>
 <strong class="door__title">Privatkunden</strong>
 <span class="door__text">Entdecke unsere Story-Games und die Welten dahinter.</span>
-<span class="link-cta">Zum Privatkundenbereich <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Zum Privatkundenbereich <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <canvas class="seam" aria-hidden="true"></canvas>
@@ -124,10 +124,10 @@
 <h2>Neueste Artikel</h2>
 </div>
 <div class="sec__actions">
-<a class="link-cta" href="../de/blog/">Weitere Artikel <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a class="link-cta" href="../de/blog/">Weitere Artikel <svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" pathLength="1"/><path d="M7 17 17 7" pathLength="1"/></svg></a>
 <div class="carousel-nav" data-carousel-nav="insights-track">
-<button type="button" data-dir="-1" aria-label="Vorherige Artikel"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-<button type="button" data-dir="1" aria-label="Nächste Artikel"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<button type="button" data-dir="-1" aria-label="Vorherige Artikel"><svg class="icon icon--chevron-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" pathLength="1"/></svg></button>
+<button type="button" data-dir="1" aria-label="Nächste Artikel"><svg class="icon icon--chevron-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" pathLength="1"/></svg></button>
 </div>
 </div>
 </div>
@@ -138,7 +138,7 @@
 <span class="meta">18. September 2026</span>
 <strong class="article-card__title">Markterkundungsreise nach Japan: Was wir aus Tokio mitnehmen</strong>
 <span class="article-card__text">Fünf Tage Tokio mit der deutschen Games-Delegation: Publisher-Termin, Networking, Pitches und die Tokyo Game Show.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/hessen-reception-gamescom-2026/">
@@ -147,7 +147,7 @@
 <span class="meta">27. August 2026</span>
 <strong class="article-card__title">Hessen-Empfang auf der gamescom 2026: Rückenwind und offene Fragen</strong>
 <span class="article-card__text">Wirtschaftsminister Kaweh Mansoori würdigt die Kreativwirtschaft und sagt einen Besuch im Games Hub Frankfurt zu. Bei der Förderung sehen wir Hessen weiter hinter den großen Games-Standorten.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/my-dear-emma-zestum-scentbar-gamescom-2026/">
@@ -156,7 +156,7 @@
 <span class="meta">26. August 2026</span>
 <strong class="article-card__title">My Dear Emma mit mehr Sinnen: die ZESTUM Scentbar auf der gamescom 2026</strong>
 <span class="article-card__text">Vom 26. bis 30. August 2026 ließ sich My Dear Emma auf der gamescom nicht nur sehen und hören, sondern auch riechen.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/games-composed-in-germany-steam-event/">
@@ -165,7 +165,7 @@
 <span class="meta">20. Juli 2026</span>
 <strong class="article-card__title">My Dear Emma bei „Games Composed in Germany“ auf Steam</strong>
 <span class="article-card__text">Vom 20. bis 27. Juli 2026 war My Dear Emma Teil des Steam-Events von Games Germany, zusammen mit mehr als 400 Spielen aus Deutschland.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/visit-computerspielemuseum-berlin/">
@@ -174,7 +174,7 @@
 <span class="meta">10. Juni 2026</span>
 <strong class="article-card__title">Zu Gast im Computerspielemuseum Berlin</strong>
 <span class="article-card__text">Kurz vor der Abreise aus Berlin waren wir ins Computerspielemuseum eingeladen. Ein Dank an Martin Görlich und sein Team.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/game-general-meeting-summer-party-2026/">
@@ -183,7 +183,7 @@
 <span class="meta">9. Juni 2026</span>
 <strong class="article-card__title">game-Mitgliederversammlung und Sommerfest 2026 in Berlin</strong>
 <span class="article-card__text">Neuer Vorstand, Sommerfest im Zollpackhof und eine Karten-Idee, die Menschen ins Gespräch bringt: unser Tag beim game-Verband.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/german-indie-showcase-2026/">
@@ -192,7 +192,7 @@
 <span class="meta">7. Juni 2026</span>
 <strong class="article-card__title">Soulven bei der Deutschen Indie Showcase 2026</strong>
 <span class="article-card__text">Am 7. Juni 2026 war Soulven Teil der Deutschen Indie Showcase, die erstmals offiziell zum Summer Game Fest gehörte.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/caggtus-2026-recap/">
@@ -201,7 +201,7 @@
 <span class="meta">20. April 2026</span>
 <strong class="article-card__title">CAGGTUS 2026: Danke, Leipzig!</strong>
 <span class="article-card__text">Cozy Game Lounge, leidenschaftliche Spielerinnen und Spieler und inspirierende Creator: unser Rückblick auf die Tage mit My Dear Emma auf der CAGGTUS 2026.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/sponsoring-global-game-jam-2026/">
@@ -210,7 +210,7 @@
 <span class="meta">5. Februar 2026</span>
 <strong class="article-card__title">Sponsoring Global Game Jam 2026</strong>
 <span class="article-card__text">Unterstützung der lokalen Game-Dev-Szene in Hessen durch Pizza-Sponsoring für den Global Game Jam an der Hochschule Darmstadt.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/games-industry-meets-politics/">
@@ -219,7 +219,7 @@
 <span class="meta">28. Januar 2026</span>
 <strong class="article-card__title">Games-Branche trifft Politik</strong>
 <span class="article-card__text">Als unabhängiges Game Studio und Agentur aus Frankfurt begrüße ich die gestärkte Verbindung zwischen dem game-Verband und den politischen Entscheidungsträgern in Hessen sehr.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/founding-brave-and-challenging/">
@@ -228,7 +228,7 @@
 <span class="meta">9. Januar 2026</span>
 <strong class="article-card__title">Gründen – Mutig &amp; Herausfordernd</strong>
 <span class="article-card__text">Ein persönliches Fazit über die Herausforderungen und Chancen von Solo- vs. Team-Gründungen in der Games-Branche.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/games-talk-hessen-game-funding/">
@@ -237,7 +237,7 @@
 <span class="meta">11. Dezember 2025</span>
 <strong class="article-card__title">Games Talk Hessen – Fokus: Games-Förderung!</strong>
 <span class="article-card__text">Panel-Diskussion zur Games-Förderung in Hessen im Games Hub Frankfurt mit Dr. Ursula Vossen.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
 <a class="card article-card" href="../de/blog/devlog-1-ue5-performance/">
@@ -246,9 +246,32 @@
 <span class="meta">10. Oktober 2025</span>
 <strong class="article-card__title">Devlog #1: UE5 Performance</strong>
 <span class="article-card__text">Optimierungsgeheimnisse hinter 'My Dear Emma': Flüssige Performance mit Lumen &amp; Nanite.</span>
-<span class="link-cta">Weiterlesen <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<span class="link-cta">Weiterlesen <svg class="icon icon--arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" pathLength="1"/><path d="m12 5 7 7-7 7" pathLength="1"/></svg></span>
 </span>
 </a>
+</div>
+</div>
+</section>
+
+<section class="sec sec--alt" id="network">
+<div class="wrap">
+<div class="sec__head">
+<p class="eyebrow">Netzwerk &amp; Standort</p>
+<h2>Wir gestalten den Games-Standort Frankfurt mit.</h2>
+</div>
+<div class="cards cards--2">
+<article class="card partner">
+<span class="partner__logos"><img src="../images/partners/game.png" width="379" height="144" alt="Logo des game, Verband der deutschen Games-Branche" loading="lazy"></span>
+<h3>Mitglied im game-Verband</h3>
+<p>Soulven ist Mitglied im game – Verband der deutschen Games-Branche. Gemeinsam mit den anderen Mitgliedern setzen wir uns für bessere Rahmenbedingungen für Games aus Deutschland ein.</p>
+<a class="link-cta" href="https://www.game.de/" target="_blank" rel="noopener">Zum Verband <svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" pathLength="1"/><path d="M7 17 17 7" pathLength="1"/></svg></a>
+</article>
+<article class="card partner">
+<span class="partner__logos"><img src="../images/partners/wirtschaftsfoerderung-frankfurt.png" width="217" height="120" alt="Logo der Wirtschaftsförderung Frankfurt" loading="lazy"><img src="../images/partners/kompass-frankfurt.png" width="609" height="120" alt="Logo von KompassFrankfurt" loading="lazy"></span>
+<h3>Unterstützer des Games Hub Frankfurt</h3>
+<p>Als aufstrebendes Unternehmen haben wir uns 2025 entschieden, den Games Hub Frankfurt als Ankermieter zu unterstützen. Wir bringen unser Wissen und unsere Erfahrung aus Games-Branche und Industrie ein, damit die Initiative ein Erfolg wird und in Frankfurt ein starkes Games-Ökosystem entsteht.</p>
+<a class="link-cta" href="https://www.frankfurt-business.net/standort-frankfurt/branchenfokus/kreativwirtschaft/games-hub/" target="_blank" rel="noopener">Zum Games Hub <svg class="icon icon--arrow-up-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" pathLength="1"/><path d="M7 17 17 7" pathLength="1"/></svg></a>
+</article>
 </div>
 </div>
 </section>
@@ -258,7 +281,7 @@
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
 <a class="site-logo" href="../de/index.html" aria-label="Soulven-Startseite"><span class="site-logo__mark" aria-hidden="true"></span></a>
-<p>Wir bauen immersive digitale Welten und verstärken Teams mit spezialisierten Consultants. Wo aus Ideen Welten werden, die wirklich zählen.</p>
+<p>Für Geschäftskunden entwickeln wir Software, KI- und 3D-Anwendungen. Für Privatkunden entstehen bei uns Story-Games. Wo aus Ideen Welten werden, die wirklich zählen.</p>
 <ul class="site-footer__social" aria-label="Soulven in sozialen Medien">
 <li><a target="_blank" rel="noopener" href="https://www.instagram.com/soulvengames/" aria-label="Soulven folgen auf Instagram">Instagram</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.tiktok.com/@soulvengames" aria-label="Soulven folgen auf TikTok">TikTok</a></li>
@@ -267,34 +290,36 @@
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/@soulvengames" aria-label="Soulven folgen auf YouTube">YouTube</a></li>
 <li><a target="_blank" rel="noopener" href="https://x.com/devsoul6" aria-label="Soulven folgen auf X">X</a></li>
 </ul>
+<a class="footer-member" href="https://www.game.de/" target="_blank" rel="noopener"><img src="../images/partners/game.png" width="379" height="144" alt="Logo des game, Verband der deutschen Games-Branche" loading="lazy"><span>Mitglied im game – Verband der deutschen Games-Branche</span></a>
 </div>
 <div>
 <h2>Unternehmen</h2>
 <ul>
-<li><a href="../de/index.html" aria-current="page">The Soulven Group</a></li>
+<li><a href="../de/index.html" aria-current="page">Startseite</a></li>
 <li><a href="../de/index.html#manifesto">Wer wir sind</a></li>
-<li><a href="../de/blog/">Insights</a></li>
-<li><a href="../de/worlds/#press">Presse</a></li>
-</ul>
-</div>
-<div>
-<h2>Privatkunden</h2>
-<ul>
-<li><a href="../de/worlds/#featured">Featured</a></li>
-<li><a href="../de/worlds/#showcases">Showcases</a></li>
-<li><a href="../de/worlds/#community">Community</a></li>
-<li><a href="../de/creators.html">Creator-Programm</a></li>
-<li><a href="../de/discord.html">Discord-Regeln</a></li>
+<li><a href="../de/careers/">Karriere</a></li>
+<li><a href="../de/blog/">Blog</a></li>
+<li><a href="../de/press/">Presse</a></li>
 </ul>
 </div>
 <div>
 <h2>Geschäftskunden</h2>
 <ul>
-<li><a href="../de/consulting/#services">Leistungen</a></li>
-<li><a href="../de/consulting/#references">Projekte</a></li>
-<li><a href="../de/consulting/#process">Ablauf</a></li>
-<li><a href="../de/consulting/#careers">Karriere</a></li>
-<li><a href="../de/consulting/#contact">Kontakt</a></li>
+<li><a href="../de/business/#services">Leistungen</a></li>
+<li><a href="../de/business/#references">Projekte</a></li>
+<li><a href="../de/business/#process">Ablauf</a></li>
+<li><a href="../de/business/#trust">KI und Datenschutz</a></li>
+<li><a href="../de/business/#contact">Kontakt</a></li>
+</ul>
+</div>
+<div>
+<h2>Privatkunden</h2>
+<ul>
+<li><a href="../de/consumer/#featured">Im Fokus</a></li>
+<li><a href="../de/consumer/#showcases">Spiele</a></li>
+<li><a href="../de/consumer/#community">Community</a></li>
+<li><a href="../de/creators.html">Creator-Programm</a></li>
+<li><a href="../de/discord.html">Discord-Regeln</a></li>
 </ul>
 </div>
 <div>

@@ -1,0 +1,16 @@
+<section class="sec sec--alt" id="network">
+<div class="wrap">
+<div class="sec__head">
+<p class="eyebrow">{{t shared.network.eyebrow}}</p>
+<h2>{{t shared.network.title}}</h2>
+</div>
+<div class="cards cards--2">
+{{#each shared.network.items}}<article class="card partner">
+<span class="partner__logos">{{#each .logos}}{{imageOf . | loading="lazy"}}{{/each}}</span>
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+<a class="link-cta" href="{{hrefOf .to}}"{{ext .to}}>{{t .button}} {{icon arrow-up-right}}</a>
+</article>
+{{/each}}</div>
+</div>
+</section>

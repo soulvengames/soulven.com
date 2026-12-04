@@ -1,0 +1,89 @@
+<section class="hero hero--image" data-theme="dark">
+<span class="backdrop" aria-hidden="true" style="background-image: url('{{imageUrl gamesBackdrop}}')"></span>
+<canvas class="fireflies" aria-hidden="true" data-count="28"></canvas>
+<div class="wrap hero__content">
+<p class="eyebrow">{{t pages.consumer.hero.eyebrow}}</p>
+<h1 class="display">{{t pages.consumer.hero.title}}</h1>
+<p class="hero__lead">{{t pages.consumer.hero.lead}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="#showcases">{{t pages.consumer.hero.primaryButton}}</a>
+<a class="btn btn--outline" href="#community">{{t pages.consumer.hero.secondaryButton}}</a>
+</div>
+</div>
+</section>
+<section class="sec" id="featured">
+<div class="wrap feature">
+<a class="feature__media" data-tilt="4" href="{{href page:gameMyDearEmma}}" aria-label="{{a pages.consumer.featured.detailsButton}}: My Dear Emma">{{image myDearEmmaWide | loading="lazy"}}</a>
+<div class="feature__body">
+<p class="eyebrow">{{t pages.consumer.featured.eyebrow}}</p>
+<h2>{{t pages.consumer.featured.title}}</h2>
+<p><span class="badge badge--status"><span id="mde-release-status">{{t shared.dynamicTexts.releaseStatus.released}}</span></span></p>
+<ul class="tags" aria-label="{{a pages.consumer.featured.tagsLabel}}">{{#each pages.consumer.featured.tags}}<li>{{t .}}</li>{{/each}}</ul>
+<p>{{t pages.consumer.featured.description}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{href page:gameMyDearEmma}}">{{t pages.consumer.featured.detailsButton}} {{icon arrow-right}}</a>
+<a class="btn btn--outline" href="{{href link:steam.myDearEmma}}" target="_blank" rel="noopener">{{t pages.consumer.featured.wishlistButton}}</a>
+<a class="btn btn--ghost" href="{{href link:videos.myDearEmmaTeaser}}" target="_blank" rel="noopener" title="{{a pages.consumer.featured.teaserLinkTitle}}">{{icon play}} {{t pages.consumer.featured.teaserButton}}</a>
+</div>
+</div>
+</div>
+</section>
+<section class="sec sec--alt" id="showcases">
+<div class="wrap">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consumer.showcases.eyebrow}}</p>
+<h2>{{t pages.consumer.showcases.title}}</h2>
+<p>{{t pages.consumer.showcases.intro}}</p>
+</div>
+<div class="cards cards--3">
+{{#each pages.consumer.showcases.items}}<article class="card game-card">
+<div class="game-card__media" data-tilt="3">{{imageOf .image | loading="lazy"}}<span class="badge badge--status">{{t .status}}</span></div>
+<div class="game-card__body">
+<h3>{{t .name}}</h3>
+<ul class="tags" aria-label="{{a pages.consumer.showcases.tagsLabel}}">{{#each .tags}}<li>{{t .}}</li>{{/each}}</ul>
+<p>{{t .description}}</p>
+<div class="btn-row">
+<a class="btn btn--primary btn--small" href="{{hrefOf .primary.to}}"{{ext .primary.to}}>{{t .primary.label}}</a>
+<a class="btn btn--ghost btn--small" href="{{hrefOf .secondary.to}}"{{ext .secondary.to}} title="{{a .secondary.title}}">{{icon play}} {{t .secondary.label}}</a>
+</div>
+</div>
+</article>
+{{/each}}</div>
+</div>
+</section>
+<section class="sec" id="custom-solution">
+<div class="wrap">
+<div class="cta-band" data-theme="light">
+<div>
+<p class="eyebrow">{{t pages.consumer.customSolution.eyebrow}}</p>
+<h2>{{t pages.consumer.customSolution.title}}</h2>
+<p>{{t pages.consumer.customSolution.text}}</p>
+</div>
+<a class="btn btn--primary" href="{{href page:business}}">{{t pages.consumer.customSolution.button}} {{icon arrow-right}}</a>
+</div>
+</div>
+</section>
+<section class="sec sec--alt" id="community">
+<div class="wrap community">
+<div>
+<p class="eyebrow">{{t pages.consumer.community.eyebrow}}</p>
+<h2>{{t pages.consumer.community.title}}</h2>
+<p class="lead">{{t pages.consumer.community.text}}</p>
+<ul class="channel-list" aria-label="{{a pages.consumer.community.channelsLabel}}">
+{{socialLinks}}
+</ul>
+</div>
+<div class="card join-card">
+<h3>{{t pages.consumer.community.joinTitle}}</h3>
+<p>{{t pages.consumer.community.joinText}}</p>
+<div class="cta-stack">
+<a class="btn btn--primary" href="{{href link:discordInvite}}" target="_blank" rel="noopener" title="{{a pages.consumer.community.discordButtonTitle}}">{{icon message-circle}} {{t pages.consumer.community.discordButton}}</a>
+<a class="btn btn--outline" href="{{href link:steam.myDearEmma}}" target="_blank" rel="noopener">{{icon heart}} {{t pages.consumer.community.wishlistButton}}</a>
+<a class="btn btn--ghost" href="{{href page:creators}}">{{t pages.consumer.community.creatorProgramButton}} {{icon arrow-right}}</a>
+</div>
+<p class="fineprint">{{t pages.consumer.community.externalServicesNote}}</p>
+</div>
+</div>
+</section>
+{{include insights}}
+{{include network}}

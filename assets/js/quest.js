@@ -146,20 +146,20 @@
 
   function checkVisit() {
     if (!active || !branch) return;
-    if (page === 'consulting' || page === 'worlds') {
+    if (page === 'business' || page === 'consumer') {
       state.visited[page] = 1;
       write(state);
       complete('pickSide');
-      if (state.visited.consulting && state.visited.worlds) window.setTimeout(function () { complete('bothWorlds'); }, 1500);
+      if (state.visited.business && state.visited.consumer) window.setTimeout(function () { complete('bothWorlds'); }, 1500);
     }
   }
   function sectionSeen(id) {
-    if (!active || (page !== 'consulting' && page !== 'worlds')) return;
+    if (!active || (page !== 'business' && page !== 'consumer')) return;
     var wanted = Array.prototype.map.call(doc.querySelectorAll('.subnav__links a[href^="#"]'), function (a) { return a.getAttribute('href').slice(1); });
     if (wanted.indexOf(id) === -1) return;
     var seen = state.seen[page] || (state.seen[page] = []);
     if (seen.indexOf(id) === -1) { seen.push(id); write(state); }
-    if (wanted.every(function (w) { return seen.indexOf(w) !== -1; })) complete(page === 'consulting' ? 'playbook' : 'gamesTour');
+    if (wanted.every(function (w) { return seen.indexOf(w) !== -1; })) complete(page === 'business' ? 'playbook' : 'gamesTour');
   }
 
   /* The little ghost only exists while the quest is running. */

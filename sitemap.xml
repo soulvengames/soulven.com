@@ -13,40 +13,64 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/worlds/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/worlds/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/worlds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/worlds/"/>
+    <loc>https://www.soulven.com/business/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/business/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/business/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/de/worlds/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/worlds/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/worlds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/worlds/"/>
+    <loc>https://www.soulven.com/de/business/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/business/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/business/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/business/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/worlds/my-dear-emma/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/worlds/my-dear-emma/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/worlds/my-dear-emma/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/worlds/my-dear-emma/"/>
+    <loc>https://www.soulven.com/consumer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/de/worlds/my-dear-emma/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/worlds/my-dear-emma/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/worlds/my-dear-emma/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/worlds/my-dear-emma/"/>
+    <loc>https://www.soulven.com/de/consumer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/consulting/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consulting/"/>
+    <loc>https://www.soulven.com/consumer/my-dear-emma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/my-dear-emma/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/my-dear-emma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/my-dear-emma/"/>
   </url>
   <url>
-    <loc>https://www.soulven.com/de/consulting/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consulting/"/>
+    <loc>https://www.soulven.com/de/consumer/my-dear-emma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/my-dear-emma/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/my-dear-emma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/my-dear-emma/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/careers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/careers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/careers/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/careers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/careers/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/careers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/careers/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/press/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/press/"/>
   </url>
   <url>
     <loc>https://www.soulven.com/blog/</loc>

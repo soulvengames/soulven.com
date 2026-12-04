@@ -9,6 +9,7 @@
      6. Creator program: countdown, click-to-load form, copy link
      7. Language switch (EN/DE)
      8. Carousels (Insights, Selected Work) and the project inquiry form
+     9. Business area: animated icons
    Texts created by this script are not written here: they come from
    content/site.json (see "var T" below).
    ========================================================================== */
@@ -587,6 +588,35 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. Business area: the icons of the service cards and the two collaboration sketches
+        play a short animation when their card comes into view and again when the pointer
+        enters the card. The motion itself is in the stylesheet (".is-live"). Skipped with
+        "prefers-reduced-motion".
+     ------------------------------------------------------------------------ */
+  function initIconMotion() {
+    var cards = $all('.service, .model');
+    if (!cards.length || reduceMotion) return;
+    function play(card) {
+      card.classList.remove('is-live');
+      void card.offsetWidth;                       /* restart the animation */
+      card.classList.add('is-live');
+    }
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          play(e.target);
+          seen.unobserve(e.target);
+        });
+      }, { threshold: 0.6 });
+      cards.forEach(function (card) { seen.observe(card); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(card); });
+    });
+  }
+
   function init() {
     initLangSwitch();
     initConsent();
@@ -603,6 +633,7 @@
     initCreators();
     initCarousels();
     initQuoteForm();
+    initIconMotion();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
