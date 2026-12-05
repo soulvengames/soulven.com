@@ -636,11 +636,11 @@
           "title": { "en": "Consumers", "de": "Privatkunden" },
           "items": [
             {
-              "label": { "en": "Featured", "de": "Featured" },
+              "label": { "en": "Featured", "de": "Im Fokus" },
               "to": "#featured"
             },
             {
-              "label": { "en": "Showcases", "de": "Showcases" },
+              "label": { "en": "Games", "de": "Spiele" },
               "to": "#showcases"
             },
             {
@@ -831,6 +831,10 @@
         },
         "start": { "en": "Start quest", "de": "Quest starten" },
         "dismiss": { "en": "Not now", "de": "Nicht jetzt" }
+      },
+      "greeting": {
+        "first": { "en": "Hi, my name is Yobi!", "de": "Hi, ich bin Yobi!" },
+        "second": { "en": "Are you ready for a few quests?", "de": "Bereit für ein paar Quests?" }
       },
       "panel": {
         "show": { "en": "Show missions", "de": "Missionen anzeigen" },
@@ -1094,6 +1098,9 @@
         }
       }
     },
+    "externalLink": {
+      "hint": { "en": "external link, opens in a new tab", "de": "externer Link, öffnet in neuem Tab" }
+    },
     "network": {
       "eyebrow": { "en": "Network & location", "de": "Netzwerk & Standort" },
       "title": {
@@ -1155,8 +1162,8 @@
           "eyebrow": "Games & Entertainment",
           "title": { "en": "Consumers", "de": "Privatkunden" },
           "text": {
-            "en": "Discover narrative and cooperative experiences and the worlds behind them.",
-            "de": "Entdecke narrative und kooperative Erfahrungen und die Welten dahinter."
+            "en": "Discover our games: narrative and cooperative experiences for PC and mobile.",
+            "de": "Entdecke unsere Games: narrative und kooperative Erfahrungen für PC und Smartphone."
           },
           "button": { "en": "To the consumer area", "de": "Zum Privatkundenbereich" }
         }
@@ -1702,23 +1709,24 @@
     "consumer": {
       "meta": {
         "title": {
-          "en": "Soulven Games – My Dear Emma, PERSEVERA and ABSINTH",
-          "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
+          "en": "Soulven Games – My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk",
+          "de": "Soulven Games – My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk"
         },
         "description": {
-          "en": "Soulven for consumers: narrative and cooperative experiences from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH and join the community on Discord.",
-          "de": "Soulven für Privatkunden: narrative und kooperative Erfahrungen aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH und komm in unsere Discord-Community."
+          "en": "Games and interactive media by Soulven from Frankfurt am Main: narrative and cooperative experiences for PC and Android. Discover My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk and join the community on Discord.",
+          "de": "Games und interaktive Medien von Soulven aus Frankfurt am Main: narrative und kooperative Erfahrungen für PC und Android. Entdecke My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk und komm in unsere Discord-Community."
         }
       },
       "hero": {
-        "eyebrow": { "en": "For consumers", "de": "Für Privatkunden" },
-        "title": { "en": "Building Immersive 3D Worlds", "de": "Wir bauen immersive 3D-Welten" },
+        "eyebrow": "Soulven Games",
+        "title": { "en": "Games & Interactive Media", "de": "Games & interaktive Medien" },
         "lead": {
-          "en": "Narrative and cooperative experiences that give you real value. Discover our games and become part of the community.",
-          "de": "Narrative und kooperative Erfahrungen mit echtem Mehrwert. Entdecke unsere Spiele und werde Teil der Community."
+          "en": "We develop and publish our own games: narrative and cooperative experiences that give you real value, on PC and mobile. Discover our games and become part of the community.",
+          "de": "Wir entwickeln und veröffentlichen eigene Games: narrative und kooperative Erfahrungen mit echtem Mehrwert, für PC und Smartphone. Entdecke unsere Spiele und werde Teil der Community."
         },
-        "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
-        "secondaryButton": "Community"
+        "primaryButton": { "en": "View our games", "de": "Unsere Games ansehen" },
+        "secondaryButton": "Community",
+        "gamesLabel": { "en": "Our games", "de": "Unsere Games" }
       },
       "featured": {
         "eyebrow": { "en": "Featured", "de": "Im Fokus" },
@@ -1743,7 +1751,7 @@
         "platforms": ["windows"]
       },
       "showcases": {
-        "eyebrow": "Portfolio",
+        "eyebrow": { "en": "Our games", "de": "Unsere Games" },
         "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
         "intro": {
           "en": "Every project is meant to give you real value and to keep its promise. We are soul-driven and invention-led.",
@@ -1753,6 +1761,7 @@
         "items": [
           {
             "name": "My Dear Emma",
+            "anchor": "game-my-dear-emma",
             "slides": ["heroSlideForest", "heroSlideNotebook"],
             "statusId": "mde-release-status",
             "status": { "en": "Release in 2027", "de": "Release 2027" },
@@ -1777,6 +1786,7 @@
           },
           {
             "name": "PERSEVERA PT",
+            "anchor": "game-persevera",
             "slides": ["perseveraScene"],
             "slidesFolder": "images/games/persevera",
             "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
@@ -1804,6 +1814,7 @@
           },
           {
             "name": "ABSINTH: Episode 1",
+            "anchor": "game-absinth",
             "slides": ["absinthScene", "absinthCorridor"],
             "slidesFolder": "images/games/absinth",
             "status": { "en": "Available", "de": "Verfügbar" },
@@ -1831,6 +1842,7 @@
           },
           {
             "name": "Trash Phonk",
+            "anchor": "game-trash-phonk",
             "slides": [],
             "slidesFolder": "images/games/trash-phonk",
             "status": { "en": "Available", "de": "Verfügbar" },
@@ -2614,7 +2626,39 @@
         "de": "Erzählen wir die Geschichte gemeinsam: Zugang zum Pressekit und direkter Kontakt zum Team."
       },
       "inquiryButton": { "en": "Contact media team", "de": "Medienteam kontaktieren" },
-      "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" }
+      "pressKitButton": { "en": "Download My Dear Emma press kit", "de": "Pressekit zu My Dear Emma herunterladen" },
+      "form": {
+        "title": { "en": "Press inquiry", "de": "Presseanfrage" },
+        "name": "Name",
+        "outlet": { "en": "Outlet or publication", "de": "Medium oder Redaktion" },
+        "requestType": { "en": "Type of request", "de": "Art der Anfrage" },
+        "requestTypes": [
+          { "en": "Interview", "de": "Interview" },
+          { "en": "Press kit or images", "de": "Pressekit oder Bildmaterial" },
+          { "en": "Review copy", "de": "Testmuster" },
+          { "en": "Background information", "de": "Hintergrundinformationen" },
+          { "en": "Event or trade-fair appointment", "de": "Event- oder Messetermin" },
+          { "en": "Other", "de": "Sonstiges" }
+        ],
+        "topic": { "en": "Regarding", "de": "Betrifft" },
+        "topics": [
+          "My Dear Emma",
+          "PERSEVERA PT",
+          "ABSINTH: Episode 1",
+          "Trash Phonk",
+          { "en": "Soulven as a company", "de": "Soulven als Unternehmen" },
+          { "en": "Other", "de": "Sonstiges" }
+        ],
+        "deadline": { "en": "Editorial deadline (optional)", "de": "Redaktionsschluss (optional)" },
+        "message": { "en": "Message", "de": "Nachricht" },
+        "choose": { "en": "Please select", "de": "Bitte wählen" },
+        "submit": { "en": "Compose e-mail", "de": "E-Mail erstellen" },
+        "hint": {
+          "en": "This opens your e-mail program with your inquiry filled in. Nothing is sent or stored by this page.",
+          "de": "Das öffnet Ihr E-Mail-Programm mit der ausgefüllten Anfrage. Diese Seite sendet und speichert nichts."
+        },
+        "subject": { "en": "Press inquiry for Soulven", "de": "Presseanfrage an Soulven" }
+      }
     },
     "blog": {
       "meta": {

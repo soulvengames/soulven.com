@@ -4,8 +4,27 @@
 <h1>{{t pages.press.title}}</h1>
 <p class="lead">{{t pages.press.text}}</p>
 <div class="btn-row">
-<a class="btn btn--primary" href="{{href mail:pressInquiry}}">{{icon mail}} {{t pages.press.inquiryButton}}</a>
+<a class="btn btn--primary" href="#press-contact">{{icon mail}} {{t pages.press.inquiryButton}}</a>
 <a class="btn btn--outline" href="{{href link:pressKitMyDearEmma}}" target="_blank" rel="noopener">{{icon download}} {{t pages.press.pressKitButton}}</a>
 </div>
+</div>
+</section>
+<section class="sec sec--alt" id="press-contact">
+<div class="wrap press-contact">
+<form class="card quote-form" data-quote-form data-subject="{{a pages.press.form.subject}}" {{mailAttrs}} novalidate>
+<h2>{{t pages.press.form.title}}</h2>
+<div class="form-row">
+<label><span>{{t pages.press.form.name}}</span><input name="name" type="text" autocomplete="name"></label>
+<label><span>{{t pages.press.form.outlet}}</span><input name="outlet" type="text" autocomplete="organization"></label>
+</div>
+<div class="form-row">
+<label><span>{{t pages.press.form.requestType}}</span><select name="requestType"><option value="">{{t pages.press.form.choose}}</option>{{#each pages.press.form.requestTypes}}<option>{{t .}}</option>{{/each}}</select></label>
+<label><span>{{t pages.press.form.topic}}</span><select name="topic"><option value="">{{t pages.press.form.choose}}</option>{{#each pages.press.form.topics}}<option>{{t .}}</option>{{/each}}</select></label>
+</div>
+<label><span>{{t pages.press.form.deadline}}</span><input name="deadline" type="text"></label>
+<label><span>{{t pages.press.form.message}}</span><textarea name="message" rows="5"></textarea></label>
+<button class="btn btn--primary" type="submit">{{icon mail}} {{t pages.press.form.submit}}</button>
+<p class="fineprint">{{t pages.press.form.hint}}</p>
+</form>
 </div>
 </section>

@@ -87,6 +87,13 @@ Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die
 `shared.quest`. Der Fortschritt wird erst nach Klick auf „Quest starten“ gespeichert, nur im Browser-Tab
 (`sessionStorage`, Schlüssel `soulven_quest`), und nicht an einen Server gesendet.
 
+**Begrüßung der Quest:** Wer den Quest-Button nicht anklickt, sieht nach 30 Sekunden eine Sprechblase
+(„Hi, ich bin Yobi!“) und 30 Sekunden später eine zweite („Bereit für ein paar Quests?“), danach keine mehr. Die
+Texte stehen in `shared.quest.greeting`. Dass die Sprechblasen gezeigt wurden, merkt sich der Browser dauerhaft
+(`localStorage`, Schlüssel `soulven_quest_hello`, Wert `1` oder `2`); gesendet wird nichts. Solange die
+Cookie-Frage offen ist, startet die Begrüßung nicht und es wird nichts gespeichert. Dieser Eintrag gehört in die
+Datenschutzerklärung.
+
 `site.features.rememberBranch` ist **an** (`true`): Die Website merkt sich, ob ein Besucher Geschäftskunden
 oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven.com direkt in diesen Bereich.
 - Gespeichert wird nur beim Klick auf eine der beiden Hälften der Startseite oder auf den Umschalter im
@@ -126,9 +133,23 @@ Das Modul „Ausgewählte Arbeiten“ der Geschäftskunden-Seite ist derzeit aus
 `pages.business.references`; angezeigt werden sie erst wieder, wenn der Abschnitt in `templates/business.html`
 zurückkommt.
 
+## Links, die die Website verlassen
+
+Das Build-Skript kennzeichnet jeden Link, der nicht auf soulven.com führt: Er öffnet in einem neuen Tab, bekommt
+ein kleines Symbol hinter dem Text und für Screenreader den Hinweis aus `shared.externalLink.hint`. Dafür ist in
+den Texten nichts zu tun. Ausgenommen sind Microsoft-Formulare (Creator-Bewerbung), sie bleiben, wie sie im
+Text oder in der Vorlage stehen. Die Liste der Ausnahmen steht in `build.mjs` (`FORM_HOSTS`).
+
+## Cookie-Banner
+
+Die Texte stehen in `shared.consentBanner`. „Alle akzeptieren“ ist türkis gefüllt, „Ablehnen“ umrandet; beide
+Buttons sind gleich groß und stehen nebeneinander. Das Cookie-Symbol wird beim Erscheinen einmal gezeichnet
+(Umriss, Schokostücke, Krümel) und bewegt sich danach nicht mehr.
+
 ## Formular „Angebot anfragen“ und „Termin buchen“
 
-Beides sendet nichts an einen Server und speichert nichts. Das Formular auf der Geschäftskunden-Seite schreibt die
+Beides sendet nichts an einen Server und speichert nichts. Dasselbe gilt für das Formular „Presseanfrage“ auf der
+Presseseite (`pages.press.form`): Es fragt nur Name, Medium, Art der Anfrage, Thema, Redaktionsschluss und Nachricht ab. Das Formular auf der Geschäftskunden-Seite schreibt die
 Eingaben in eine vorbereitete E-Mail und öffnet das E-Mail-Programm des Besuchers; abgeschickt wird erst dort.
 Die Auswahllisten (Projektart, Zusammenarbeit, Budgetrahmen) stehen in `pages.business.contact.form`.
 

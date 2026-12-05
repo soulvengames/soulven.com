@@ -76,7 +76,7 @@
     banner.className = 'consent';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', T.consentLabel);
-    /* A card in the lower left corner. Accept and Decline look the same on purpose. */
+    /* A card in the lower left corner. Both buttons have the same size; Accept is filled, Decline outlined. */
     banner.innerHTML =
       '<span class="consent__icon" aria-hidden="true">' + (T.consentIcon || '') + '</span>' +
       '<div class="consent__body">' +

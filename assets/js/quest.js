@@ -2,7 +2,13 @@
    Soulven Quest – a small gamification layer over the whole website
    (plain JavaScript, no libraries, no network requests)
 
-   - Nothing is tracked or stored until the visitor clicks "Start quest".
+   - Nothing is tracked. Quest progress is only stored after the visitor clicks
+     "Start quest".
+   - If nobody touches the quest button, the ghost says hello in two speech
+     bubbles (after 30 s and 60 s on a page, and only once the cookie question
+     has been answered). That they were shown is remembered
+     in localStorage ("soulven_quest_hello": "1" or "2") so they do not come back
+     on the next visit. The entry holds no name, no time and is sent nowhere.
    - Progress is kept in sessionStorage ("soulven_quest") so it survives a
      change of page, and it is gone when the browser tab is closed.
    - Texts come from content/site.json (shared.quest); the build embeds them
@@ -60,12 +66,14 @@
   root.innerHTML =
     '<div class="quest__toast" role="status" aria-live="polite"></div>' +
     '<div class="quest__panel" id="quest-panel" hidden></div>' +
+    '<div class="quest__say" role="status" aria-live="polite"><button type="button" class="quest__bubble" hidden></button></div>' +
     '<button type="button" class="quest__pill" aria-expanded="false" aria-controls="quest-panel">' +
       '<span class="quest__icon">' + ICON + '</span><span class="quest__label"><span class="quest__name"></span><span class="quest__count"></span></span>' +
     '</button>';
   var toast = root.querySelector('.quest__toast');
   var panel = root.querySelector('.quest__panel');
   var pill = root.querySelector('.quest__pill');
+  var bubble = root.querySelector('.quest__bubble');
   var label = root.querySelector('.quest__label');
   var nameEl = root.querySelector('.quest__name');
   var countEl = root.querySelector('.quest__count');
@@ -201,6 +209,53 @@
     window.requestAnimationFrame(frame);
   }
 
+  /* ---- greeting ---------------------------------------------------------------
+     Two speech bubbles for visitors who have not touched the quest button: the first after
+     30 seconds on the page, the second 30 seconds later, then never again. Only time with
+     the page in view counts. A click on the button or on a bubble ends the greeting. */
+  var HELLO_KEY = 'soulven_quest_hello';
+  var HELLO_AFTER = Number(window.soulvenQuestHelloDelay) || 30000;     /* ms until a bubble appears */
+  var HELLO_STAYS = 9000;                                               /* ms a bubble stays */
+  var helloClock = 0, helloHide = 0, helloWaited = 0;
+  function helloStage() { try { return parseInt(window.localStorage.getItem(HELLO_KEY), 10) || 0; } catch (e) { return 2; } }
+  function helloRemember(stage) { try { window.localStorage.setItem(HELLO_KEY, String(stage)); } catch (e) { /* storage unavailable */ } }
+  /* While the cookie question is still open nothing is stored, so the greeting waits for the answer. */
+  function cookieChoiceMade() { try { return !!window.localStorage.getItem('cookie_consent'); } catch (e) { return false; } }
+  function hideBubble() {
+    window.clearTimeout(helloHide);
+    bubble.classList.remove('is-visible');
+    window.setTimeout(function () { if (!bubble.classList.contains('is-visible')) bubble.hidden = true; }, 350);
+  }
+  function say(stage) {
+    bubble.textContent = UI.greetings[stage];
+    bubble.hidden = false;
+    void bubble.offsetWidth;                                            /* lets the fade-in start from hidden */
+    bubble.classList.add('is-visible');
+    helloRemember(stage + 1);
+    window.clearTimeout(helloHide);
+    helloHide = window.setTimeout(hideBubble, HELLO_STAYS);
+  }
+  function endGreeting(remember) {
+    window.clearInterval(helloClock); helloClock = 0;
+    hideBubble();
+    if (remember) helloRemember(2);
+  }
+  function startGreeting() {
+    if (active || !UI.greetings || helloStage() >= 2) return;
+    var step = Math.min(1000, HELLO_AFTER / 4);
+    helloClock = window.setInterval(function () {
+      if (doc.hidden || !panel.hidden || !cookieChoiceMade()) return;
+      helloWaited += step;
+      if (helloWaited < HELLO_AFTER) return;
+      helloWaited = 0;
+      var stage = helloStage();
+      if (stage >= 2 || active) { endGreeting(false); return; }
+      say(stage);
+      if (stage >= 1) { window.clearInterval(helloClock); helloClock = 0; }
+    }, step);
+  }
+  bubble.addEventListener('click', function () { endGreeting(true); openPanel(true); pill.focus(); });
+
   /* ---- wiring ---------------------------------------------------------------- */
   function startQuest() {
     state = fresh();
@@ -212,7 +267,7 @@
     checkVisit();
   }
 
-  pill.addEventListener('click', function () { openPanel(panel.hidden); });
+  pill.addEventListener('click', function () { endGreeting(true); openPanel(panel.hidden); });
   panel.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-quest]');
     if (!btn) return;
@@ -243,6 +298,7 @@
     openPanel(false);
     placeGhost();
     checkVisit();
+    startGreeting();
     /* sections that are already on screen when the page opens */
     if (active && window.SoulvenSeenSections) window.SoulvenSeenSections.forEach(sectionSeen);
   }

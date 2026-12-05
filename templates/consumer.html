@@ -9,6 +9,7 @@
 <a class="btn btn--primary" href="#showcases">{{t pages.consumer.hero.primaryButton}}</a>
 <a class="btn btn--outline" href="#community">{{t pages.consumer.hero.secondaryButton}}</a>
 </div>
+<p class="hero__games"><span>{{t pages.consumer.hero.gamesLabel}}</span>{{#each pages.consumer.showcases.items}}<a href="#{{a .anchor}}">{{t .name}}</a>{{/each}}</p>
 </div>
 </section>
 <section class="sec" id="featured">
@@ -39,7 +40,7 @@
 <p>{{t pages.consumer.showcases.intro}}</p>
 </div>
 <div class="cards cards--4">
-{{#each pages.consumer.showcases.items}}<article class="card game-card">
+{{#each pages.consumer.showcases.items}}<article class="card game-card" id="{{a .anchor}}">
 <div class="game-card__media slideshow" data-tilt="3" data-slideshow data-slideshow-group="showcases" data-slideshow-interval="4000">
 <div class="slideshow__slides">{{slides .}}</div>
 <span class="badge badge--status">{{t .status}}</span>

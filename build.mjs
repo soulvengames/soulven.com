@@ -74,6 +74,11 @@ const REDIRECTS = [
   { from: 'company/index.html', to: 'home', anchor: '#manifesto', anchors: { '#contact': '#manifesto' } },
 ];
 
+/* Links to these hosts stay inside the website: our own addresses and Microsoft Forms, which the
+   creator page embeds. Every other http(s) link counts as external (see Page.externalLinks). */
+const OWN_HOSTS = [new URL(site.baseUrl).hostname.replace(/^www\./, '')];
+const FORM_HOSTS = ['forms.cloud.microsoft', 'forms.office.com', 'forms.microsoft.com'];
+
 /* Optional extras that can be switched off in content/site.json ("site.features"). */
 const FEATURES = { quest: true, rememberBranch: false, ...(site.features ?? {}) };
 const GERMAN_TIME_ZONES = ['Europe/Berlin', 'Europe/Busingen', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz'];
@@ -241,8 +246,29 @@ class Page {
     s = s.replace(/\{email\}/g, () => this.emailLink());
     s = s.replace(/\{call:([\w-]+)\}/g, (_, key) => this.callSpan(key));
     s = s.replace(/\{today\}/g, '<span id="pp-last-updated" data-today></span>');
-    return s.replace(/\n/g, '<br>\n');
+    return this.externalLinks(s.replace(/\n/g, '<br>\n'));
   }
+
+  /** Every link that leaves soulven.com opens in a new tab and is marked: a small icon after its text
+      and a hint for screen readers. Microsoft Forms (the creator application) belong to our own pages
+      and stay as they are written. Links that are already marked are left alone. */
+  externalLinks(html) {
+    const hintText = this.text(shared.externalLink.hint);
+    const mark = icon('external-link', 'external links').replace('class="icon ', 'class="icon ext-mark ');
+    return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (whole, attrs, inner) => {
+      const href = attrs.match(/\bhref="(https?:\/\/[^"]+)"/);
+      if (!href || /\bdata-ext\b/.test(attrs)) return whole;
+      let host;
+      try { host = new URL(href[1].replace(/&amp;/g, '&')).hostname.toLowerCase(); } catch { return whole; }
+      const within = (list) => list.some((h) => host === h || host.endsWith('.' + h));
+      if (within(OWN_HOSTS) || within(FORM_HOSTS)) return whole;
+      let a = attrs.replace(/\s+target="[^"]*"/, '').replace(/\s+rel="[^"]*"/, '');
+      a = a.replace(/\baria-label="([^"]*)"/, (_, label) => `aria-label="${label} (${escAttr(hintText)})"`);
+      const visible = /icon--external-link/.test(inner) ? '' : mark;
+      return `<a${a} target="_blank" rel="noopener" data-ext>${inner}${visible}<span class="sr-only"> (${esc(hintText)})</span></a>`;
+    });
+  }
+
   plain(value) {
     const v = pick(value, this.lang);
     return escAttr(Array.isArray(v) ? v.join('|') : v ?? '');
@@ -416,6 +442,7 @@ class Page {
       missions: Object.fromEntries(Object.entries(q.missions).map(([id, m]) => [id, { title: t(m.title), hint: t(m.hint) }])),
       complete: { title: t(q.complete.title), text: t(q.complete.text), button: t(q.complete.button.label), href: this.href(q.complete.button.to) },
       ghostLabel: t(q.hiddenGhostLabel),
+      greetings: q.greeting ? [t(q.greeting.first), t(q.greeting.second)] : undefined,
     };
     return {
       quest,
@@ -671,9 +698,9 @@ ${this.legalLinks()}
     if (this.key === 'home') extra = LEGACY_ANCHORS + (FEATURES.rememberBranch ? branchRedirect(this) : '');
     return this.head(extra)
       + `<body${this.cfg.subnav ? ' class="has-subnav"' : ''}${this.bodyAttributes()}>\n`
-      + this.header()
+      + this.externalLinks(this.header()
       + `<main id="main">\n${body}</main>\n`
-      + this.footer()
+      + this.footer())
       + this.scripts()
       + '</body>\n</html>\n';
   }
