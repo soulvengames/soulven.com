@@ -91,10 +91,16 @@
     }
   }
 
+  /* Every state of the panel starts with its title and a button that minimises it again. */
+  function head(title) {
+    return '<div class="quest__head"><h2 class="quest__title">' + esc(title) + '</h2>' +
+      '<button type="button" class="quest__close" data-quest="close" aria-label="' + esc(UI.minimize || UI.hide) + '">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+  }
   function renderPanel() {
     if (!active) {
       panel.innerHTML =
-        '<h2 class="quest__title">' + esc(UI.name) + '</h2>' +
+        head(UI.name) +
         '<p>' + esc(UI.invitation) + '</p>' +
         '<div class="quest__actions">' +
           '<button type="button" class="quest__btn quest__btn--primary" data-quest="start">' + esc(UI.start) + '</button>' +
@@ -103,7 +109,7 @@
       return;
     }
     var n = doneCount(), total = ORDER.length, complete = n >= total;
-    var html = '<h2 class="quest__title">' + esc(complete ? UI.complete.title : UI.name) + '</h2>';
+    var html = head(complete ? UI.complete.title : UI.name);
     if (complete) {
       html += '<p>' + esc(UI.complete.text) + '</p>' +
         '<p><a class="quest__btn quest__btn--primary" href="' + esc(UI.complete.href) + '">' + esc(UI.complete.button) + '</a></p>';
@@ -122,9 +128,12 @@
     panel.innerHTML = html;
   }
 
+  var openedAt = 0;                                  /* page position when the panel was opened */
   function openPanel(open) {
     renderPanel();
     panel.hidden = !open;
+    panel.scrollTop = 0;
+    openedAt = window.pageYOffset;
     pill.setAttribute('aria-expanded', open ? 'true' : 'false');
     pill.setAttribute('aria-label', (open ? UI.hide : UI.show) + ': ' + label.textContent);
   }
@@ -272,7 +281,8 @@
     var btn = e.target.closest('[data-quest]');
     if (!btn) return;
     var action = btn.getAttribute('data-quest');
-    if (action === 'start' || action === 'restart') startQuest();
+    if (action === 'close') { openPanel(false); pill.focus(); }
+    else if (action === 'start' || action === 'restart') startQuest();
     else if (action === 'dismiss' || action === 'end') {
       active = false; state = { off: true }; write('off');
       var g = doc.querySelector('.hidden-ghost'); if (g) g.remove();
@@ -280,6 +290,16 @@
     }
   });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { openPanel(false); pill.focus(); } });
+  /* The panel never stands in the way: a click or tap beside it minimises it, and on a phone
+     it also steps aside as soon as the page is scrolled. The quest itself keeps running. */
+  doc.addEventListener('click', function (e) {
+    if (panel.hidden || !doc.body.contains(e.target) || root.contains(e.target)) return;
+    openPanel(false);
+  });
+  var phone = window.matchMedia('(max-width: 760px)');
+  window.addEventListener('scroll', function () {
+    if (!panel.hidden && phone.matches && Math.abs(window.pageYOffset - openedAt) > 60) openPanel(false);
+  }, { passive: true });
   doc.addEventListener('soulven:model-rotated', function () { complete('spinIt'); });
   doc.addEventListener('soulven:section-seen', function (e) { if (e.detail && e.detail.id) sectionSeen(e.detail.id); });
   doc.addEventListener('toggle', function (e) {

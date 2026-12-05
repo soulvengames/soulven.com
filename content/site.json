@@ -59,7 +59,7 @@
     "features": {
       "_note": "Set a feature to false and run the build to switch it off everywhere.",
       "quest": true,
-      "rememberBranch": true
+      "rememberBranch": false
     }
   },
   "links": {
@@ -570,10 +570,6 @@
     },
     "header": {
       "logoLabel": { "en": "Soulven start page", "de": "Soulven-Startseite" },
-      "logoLabelInBranch": {
-        "business": { "en": "Soulven for business customers: main page", "de": "Soulven für Geschäftskunden: Hauptseite" },
-        "consumer": { "en": "Soulven for consumers: main page", "de": "Soulven für Privatkunden: Hauptseite" }
-      },
       "branchSwitchLabel": { "en": "Switch area", "de": "Bereich wechseln" },
       "branches": {
         "business": { "en": "Business", "de": "Geschäftskunden" },
@@ -839,6 +835,7 @@
       "panel": {
         "show": { "en": "Show missions", "de": "Missionen anzeigen" },
         "hide": { "en": "Hide missions", "de": "Missionen ausblenden" },
+        "minimize": { "en": "Minimise", "de": "Minimieren" },
         "progress": { "en": "{done} of {total} missions", "de": "{done} von {total} Missionen" },
         "levelLabel": "Level",
         "levels": [

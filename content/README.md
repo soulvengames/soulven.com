@@ -87,6 +87,10 @@ Website ein (`true`) oder aus (`false`). Danach `node build.mjs` ausführen. Die
 `shared.quest`. Der Fortschritt wird erst nach Klick auf „Quest starten“ gespeichert, nur im Browser-Tab
 (`sessionStorage`, Schlüssel `soulven_quest`), und nicht an einen Server gesendet.
 
+Das Fenster der Quest lässt sich immer wegklappen, ohne die Quest zu beenden: mit dem ×-Knopf oben rechts
+(„Minimieren“, `shared.quest.panel.minimize`), mit einem Klick daneben oder mit Escape. Auf dem Handy nimmt es
+höchstens gut die Hälfte des Bildschirms ein und klappt beim Scrollen der Seite von selbst weg.
+
 **Begrüßung der Quest:** Wer den Quest-Button nicht anklickt, sieht nach 30 Sekunden eine Sprechblase
 („Hi, ich bin Yobi!“) und 30 Sekunden später eine zweite („Bereit für ein paar Quests?“), danach keine mehr. Die
 Texte stehen in `shared.quest.greeting`. Dass die Sprechblasen gezeigt wurden, merkt sich der Browser dauerhaft
@@ -94,14 +98,13 @@ Texte stehen in `shared.quest.greeting`. Dass die Sprechblasen gezeigt wurden, m
 Cookie-Frage offen ist, startet die Begrüßung nicht und es wird nichts gespeichert. Dieser Eintrag gehört in die
 Datenschutzerklärung.
 
-`site.features.rememberBranch` ist **an** (`true`): Die Website merkt sich, ob ein Besucher Geschäftskunden
-oder Privatkunden gewählt hat, und leitet ihn beim nächsten Besuch von soulven.com direkt in diesen Bereich.
-- Gespeichert wird nur beim Klick auf eine der beiden Hälften der Startseite oder auf den Umschalter im
-  Kopfbereich, und zwar im Browser des Besuchers (`localStorage`, Schlüssel `soulven_branch`, Wert `business`
-  oder `consumer`). An einen Server wird nichts gesendet.
-- Weitergeleitet wird nur, wer von außen auf die Startseite kommt (Adresse eingetippt, Lesezeichen, fremder
-  Link). Links innerhalb der Website öffnen die Startseite weiterhin, ebenso `soulven.com/?choose`.
-- Dieser Eintrag gehört in die Datenschutzerklärung. Mit `false` ist die Funktion aus.
+`site.features.rememberBranch` ist **aus** (`false`): Die Startseite erscheint bei jedem Besuch, und es wird
+nichts über die Wahl des Bereichs gespeichert. Ein Eintrag `soulven_branch` aus früheren Besuchen wird beim
+nächsten Seitenaufruf gelöscht. Mit `true` würde sich die Website wieder merken, ob ein Besucher Geschäftskunden
+oder Privatkunden gewählt hat (im `localStorage` des Browsers), und ihn beim nächsten Besuch direkt dorthin
+leiten; das gehörte dann in die Datenschutzerklärung.
+
+Das Logo oben links führt von jeder Seite zur Startseite.
 
 ## Bilderwechsel (Privatkunden-Seite)
 

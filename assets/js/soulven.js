@@ -214,6 +214,10 @@
   /* Only with site.features.rememberBranch: remembers the area the visitor chose (Worlds or
      Consulting), so that the start page can lead straight there next time. */
   function initBranchMemory() {
+    if (!T.rememberBranch) {                        /* switched off: an entry from earlier visits is removed */
+      try { window.localStorage.removeItem('soulven_branch'); } catch (e) {}
+      return;
+    }
     $all('[data-set-branch]').forEach(function (link) {
       link.addEventListener('click', function () {
         try { window.localStorage.setItem('soulven_branch', link.getAttribute('data-set-branch')); } catch (e) {}

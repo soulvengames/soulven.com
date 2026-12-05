@@ -437,7 +437,7 @@ class Page {
     const quest = !FEATURES.quest || !q ? undefined : {
       icon: images.questIcon ? this.root + images.questIcon.file : undefined,
       name: t(q.name), invitation: t(q.invitation.text), start: t(q.invitation.start), dismiss: t(q.invitation.dismiss),
-      show: t(q.panel.show), hide: t(q.panel.hide), progress: t(q.panel.progress), levelLabel: t(q.panel.levelLabel),
+      show: t(q.panel.show), hide: t(q.panel.hide), minimize: t(q.panel.minimize), progress: t(q.panel.progress), levelLabel: t(q.panel.levelLabel),
       levels: q.panel.levels.map(t), missionComplete: t(q.panel.missionComplete), restart: t(q.panel.restart), end: t(q.panel.end),
       missions: Object.fromEntries(Object.entries(q.missions).map(([id, m]) => [id, { title: t(m.title), hint: t(m.hint) }])),
       complete: { title: t(q.complete.title), text: t(q.complete.text), button: t(q.complete.button.label), href: this.href(q.complete.button.to) },
@@ -448,6 +448,7 @@ class Page {
       quest,
       slides: { nav: t(shared.slideshow.navLabel), slide: t(shared.slideshow.slide), pause: t(shared.slideshow.pause), play: t(shared.slideshow.play),
         pauseIcon: icon('pause', 'slideshow'), playIcon: icon('play', 'slideshow') },
+      rememberBranch: FEATURES.rememberBranch || undefined,
       consentLabel: t(c.label), consentTitle: t(c.title), consentIcon: icon('cookie', 'cookie banner'), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
       months: pick(d.monthsShort, this.lang), fullMonths: pick(d.months, this.lang), daySuffix: t(d.dayOfMonthSuffix),
       released: t(d.releaseStatus.released), inDev: t(d.releaseStatus.inDevelopment),
@@ -595,13 +596,13 @@ ${this.subnav()}`;
   }
 
   /** Inside one of the two areas the logo leads to that area's main page, elsewhere to the start page. */
+  /* The logo leads to the start page from everywhere, also from inside the two areas. */
   logoTarget() {
-    return this.cfg.branch ? `page:${this.cfg.branch}` : 'page:home';
+    return 'page:home';
   }
 
   logoLabel() {
-    const h = shared.header;
-    return this.plain(this.cfg.branch ? h.logoLabelInBranch[this.cfg.branch] : h.logoLabel);
+    return this.plain(shared.header.logoLabel);
   }
 
   subnav() {
