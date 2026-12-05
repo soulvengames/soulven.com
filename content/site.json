@@ -79,10 +79,14 @@
       "persevera": "https://store.steampowered.com/app/2567070/PERSEVERA/?utm_source=website&utm_medium=button&utm_campaign=persevera_homepage",
       "absinth": "https://store.steampowered.com/app/884990/Absinth/?utm_source=website&utm_medium=button&utm_campaign=absinth_homepage"
     },
+    "googlePlay": {
+      "trashPhonk": "https://play.google.com/store/apps/details?id=com.soulven.trashphonk"
+    },
     "videos": {
       "myDearEmmaTeaser": "https://www.youtube.com/watch?v=XF2VSHSdlLg",
       "perseveraTrailer": "https://www.youtube.com/watch?v=XJE9QAUwcos",
-      "absinthTrailer": "https://youtu.be/GZZ6ZJlxIYA"
+      "absinthTrailer": "https://youtu.be/GZZ6ZJlxIYA",
+      "trashPhonkVideo": "https://www.youtube.com/watch?v=2Zqn1z1h3kQ"
     },
     "pressKitMyDearEmma": "https://soulven-my.sharepoint.com/:u:/p/e_zengin/IQBgsyT3AAI0Sr7WU7GXsNZGAX0iXHoB9ybTkNDRzNCslAY?e=tOf8rx",
     "creatorProgram": {
@@ -104,13 +108,26 @@
       "alt": "Soulven"
     },
     "favicon": {
-      "file": "images/favicon/favicon.ico"
+      "file": "images/favicon/favicon.ico",
+      "note": "Browser tab icon (16, 32 and 48 px in one file): white ghost on a black rounded tile."
+    },
+    "faviconPng": {
+      "file": "images/favicon/favicon-32x32.png",
+      "note": "The same icon as PNG for browsers that prefer it."
+    },
+    "faviconLarge": {
+      "file": "images/favicon/favicon-96x96.png"
+    },
+    "webManifest": {
+      "file": "images/favicon/site.webmanifest",
+      "note": "Names the home-screen icons for Android."
     },
     "appleTouchIcon": {
-      "file": "images/favicon/apple-touch-icon-180x180.png"
+      "file": "images/favicon/apple-touch-icon.png",
+      "note": "Home-screen icon for iPhone and iPad: the official icon on a full black square."
     },
     "searchLogo": {
-      "file": "images/favicon/apple-touch-icon-180x180.png",
+      "file": "images/favicon/android-chrome-512x512.png",
       "note": "Square logo that search engines may show next to our name."
     },
     "questIcon": {
@@ -576,10 +593,6 @@
           "to": "page:press"
         }
       ],
-      "bookMeeting": {
-        "label": { "en": "Book meeting", "de": "Termin buchen" },
-        "to": "mail:bookMeeting"
-      },
       "menuButton": { "en": "Menu", "de": "Menü" },
       "navigationLabel": { "en": "Main", "de": "Hauptnavigation" }
     },
@@ -612,10 +625,6 @@
             {
               "label": { "en": "Contact", "de": "Kontakt" },
               "to": "#contact"
-            },
-            {
-              "label": "Blog",
-              "to": "#insights"
             }
           ],
           "button": {
@@ -637,10 +646,6 @@
             {
               "label": { "en": "Community", "de": "Community" },
               "to": "#community"
-            },
-            {
-              "label": "Blog",
-              "to": "#insights"
             }
           ],
           "otherPages": [
@@ -658,8 +663,8 @@
     },
     "footer": {
       "tagline": {
-        "en": "For business customers we build software, AI and 3D applications. For consumers we create story-driven games. Where ideas become worlds that truly matter.",
-        "de": "Für Geschäftskunden entwickeln wir Software, KI- und 3D-Anwendungen. Für Privatkunden entstehen bei uns Story-Games. Wo aus Ideen Welten werden, die wirklich zählen."
+        "en": "For business customers we build software, AI and 3D applications. For consumers we create narrative and cooperative experiences. Where ideas become worlds that truly matter.",
+        "de": "Für Geschäftskunden entwickeln wir Software, KI- und 3D-Anwendungen. Für Privatkunden schaffen wir narrative und kooperative Erfahrungen. Wo aus Ideen Welten werden, die wirklich zählen."
       },
       "socialLabel": { "en": "Soulven on social media", "de": "Soulven in sozialen Medien" },
       "membership": {
@@ -1076,6 +1081,19 @@
       "play": { "en": "Resume the automatic change of pictures", "de": "Automatischen Bildwechsel fortsetzen" },
       "screenshotAlt": { "en": "{name}: screenshot {n}", "de": "{name}: Screenshot {n}" }
     },
+    "platforms": {
+      "label": { "en": "Available for", "de": "Verfügbar für" },
+      "items": {
+        "windows": {
+          "icon": "monitor",
+          "label": "PC (Windows)"
+        },
+        "android": {
+          "icon": "smartphone",
+          "label": "Android"
+        }
+      }
+    },
     "network": {
       "eyebrow": { "en": "Network & location", "de": "Netzwerk & Standort" },
       "title": {
@@ -1118,8 +1136,8 @@
           "de": "Soulven – Creating Realities, Empowering People"
         },
         "description": {
-          "en": "Soulven GmbH from Frankfurt am Main. For consumers: story-driven games such as My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
-          "de": "Soulven GmbH aus Frankfurt am Main. Für Privatkunden: Story-Games wie My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
+          "en": "Soulven GmbH from Frankfurt am Main. For consumers: narrative and cooperative experiences, starting with My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
+          "de": "Soulven GmbH aus Frankfurt am Main. Für Privatkunden: narrative und kooperative Erfahrungen, allen voran My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
         }
       },
       "entries": {
@@ -1137,8 +1155,8 @@
           "eyebrow": "Games & Entertainment",
           "title": { "en": "Consumers", "de": "Privatkunden" },
           "text": {
-            "en": "Discover our narrative-driven games and the worlds behind them.",
-            "de": "Entdecke unsere Story-Games und die Welten dahinter."
+            "en": "Discover narrative and cooperative experiences and the worlds behind them.",
+            "de": "Entdecke narrative und kooperative Erfahrungen und die Welten dahinter."
           },
           "button": { "en": "To the consumer area", "de": "Zum Privatkundenbereich" }
         }
@@ -1688,16 +1706,16 @@
           "de": "Soulven Games – My Dear Emma, PERSEVERA und ABSINTH"
         },
         "description": {
-          "en": "Soulven for consumers: story-driven games from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH, join the community on Discord and find press material.",
-          "de": "Soulven für Privatkunden: Story-Games aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH, komm in unsere Discord-Community und hol dir das Press Kit."
+          "en": "Soulven for consumers: narrative and cooperative experiences from Frankfurt am Main. Discover My Dear Emma, PERSEVERA and ABSINTH and join the community on Discord.",
+          "de": "Soulven für Privatkunden: narrative und kooperative Erfahrungen aus Frankfurt am Main. Entdecke My Dear Emma, PERSEVERA und ABSINTH und komm in unsere Discord-Community."
         }
       },
       "hero": {
         "eyebrow": { "en": "For consumers", "de": "Für Privatkunden" },
         "title": { "en": "Building Immersive 3D Worlds", "de": "Wir bauen immersive 3D-Welten" },
         "lead": {
-          "en": "Story-driven games and worlds to lose yourself in. Discover our games and become part of the community.",
-          "de": "Story-Games und Welten zum Eintauchen. Entdecke unsere Spiele und werde Teil der Community."
+          "en": "Narrative and cooperative experiences that give you real value. Discover our games and become part of the community.",
+          "de": "Narrative und kooperative Erfahrungen mit echtem Mehrwert. Entdecke unsere Spiele und werde Teil der Community."
         },
         "primaryButton": { "en": "View showcases", "de": "Showcases ansehen" },
         "secondaryButton": "Community"
@@ -1707,7 +1725,7 @@
         "title": "My Dear Emma",
         "statusLabel": { "en": "Status", "de": "Status" },
         "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
-        "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+        "tags": ["Narrative Adventure", "Exploration", "Puzzle"],
         "description": {
           "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
           "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
@@ -1721,14 +1739,15 @@
           "de": "Teaser zu My Dear Emma auf YouTube ansehen (externer Link)"
         },
         "slides": ["myDearEmmaWide", "myDearEmmaGameplay", "heroSlideBeach"],
-        "slidesFolder": "images/games/my-dear-emma"
+        "slidesFolder": "images/games/my-dear-emma",
+        "platforms": ["windows"]
       },
       "showcases": {
         "eyebrow": "Portfolio",
         "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
         "intro": {
-          "en": "Where ideas become worlds that truly matter. We are soul-driven and invention-led.",
-          "de": "Wo aus Ideen Welten werden, die wirklich zählen. Wir arbeiten mit Seele und Erfindergeist."
+          "en": "Every project is meant to give you real value and to keep its promise. We are soul-driven and invention-led.",
+          "de": "Jedes Projekt soll dir einen echten Mehrwert bieten und halten, was es verspricht. Wir arbeiten mit Seele und Erfindergeist."
         },
         "tagsLabel": { "en": "Project tags", "de": "Projekt-Tags" },
         "items": [
@@ -1737,7 +1756,8 @@
             "slides": ["heroSlideForest", "heroSlideNotebook"],
             "statusId": "mde-release-status",
             "status": { "en": "Release in 2027", "de": "Release 2027" },
-            "tags": ["Narrative Adventure", "Exploration", "Puzzle", "PC"],
+            "tags": ["Narrative Adventure", "Exploration", "Puzzle"],
+            "platforms": ["windows"],
             "description": {
               "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
               "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
@@ -1762,9 +1782,9 @@
             "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
             "tags": [
               { "en": "Psychological Thriller", "de": "Psychothriller" },
-              { "en": "Prototype", "de": "Prototyp" },
-              "PC"
+              { "en": "Prototype", "de": "Prototyp" }
             ],
+            "platforms": ["windows"],
             "description": {
               "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
               "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
@@ -1789,9 +1809,9 @@
             "status": { "en": "Available", "de": "Verfügbar" },
             "tags": [
               { "en": "Horror Adventure", "de": "Horror-Adventure" },
-              { "en": "Released 2018", "de": "Release 2018" },
-              "PC"
+              { "en": "Released 2018", "de": "Release 2018" }
             ],
+            "platforms": ["windows"],
             "description": {
               "en": "A psychological first-person horror adventure set in California, blurring the line between game and reality. Players confront the events that changed Zane Zaminsky’s life and uncover a disturbing story through exploration, tension and atmosphere.",
               "de": "Ein psychologisches First-Person-Horror-Adventure in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Du stellst dich den Ereignissen, die Zane Zaminskys Leben verändert haben, und deckst durch Exploration, Spannung und Atmosphäre eine verstörende Story auf."
@@ -1806,6 +1826,30 @@
               "title": {
                 "en": "Watch the ABSINTH trailer on YouTube (external link)",
                 "de": "Trailer zu ABSINTH auf YouTube ansehen (externer Link)"
+              }
+            }
+          },
+          {
+            "name": "Trash Phonk",
+            "slides": [],
+            "slidesFolder": "images/games/trash-phonk",
+            "status": { "en": "Available", "de": "Verfügbar" },
+            "tags": ["Arcade", "Casual", "Phonk"],
+            "platforms": ["android"],
+            "description": {
+              "en": "A fast-paced arcade game that blends Brazilian phonk with raw street energy. You throw trash into the red bin, and timing, precision and style are what count. Hits build combos that push your score in time with the beat; a miss breaks the flow.",
+              "de": "Ein schnelles Arcade-Game, das brasilianischen Phonk mit rauer Street-Energie verbindet. Du wirfst Müll in die rote Tonne, und es zählen Timing, Präzision und Style. Treffer bauen Combos auf, die deinen Score im Takt der Musik nach oben treiben; ein Fehlwurf bricht den Flow."
+            },
+            "primary": {
+              "label": { "en": "Get it on Google Play", "de": "Bei Google Play laden" },
+              "to": "link:googlePlay.trashPhonk"
+            },
+            "secondary": {
+              "label": { "en": "Watch video", "de": "Video ansehen" },
+              "to": "link:videos.trashPhonkVideo",
+              "title": {
+                "en": "Watch the Trash Phonk video on YouTube (external link)",
+                "de": "Video zu Trash Phonk auf YouTube ansehen (externer Link)"
               }
             }
           }

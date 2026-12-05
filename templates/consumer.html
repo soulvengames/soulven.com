@@ -20,6 +20,7 @@
 <p class="eyebrow">{{t pages.consumer.featured.eyebrow}}</p>
 <h2>{{t pages.consumer.featured.title}}</h2>
 <p><span class="badge badge--status"><span id="mde-release-status">{{t shared.dynamicTexts.releaseStatus.released}}</span></span></p>
+{{platforms pages.consumer.featured.platforms}}
 <ul class="tags" aria-label="{{a pages.consumer.featured.tagsLabel}}">{{#each pages.consumer.featured.tags}}<li>{{t .}}</li>{{/each}}</ul>
 <p>{{t pages.consumer.featured.description}}</p>
 <div class="btn-row">
@@ -37,7 +38,7 @@
 <h2>{{t pages.consumer.showcases.title}}</h2>
 <p>{{t pages.consumer.showcases.intro}}</p>
 </div>
-<div class="cards cards--3">
+<div class="cards cards--4">
 {{#each pages.consumer.showcases.items}}<article class="card game-card">
 <div class="game-card__media slideshow" data-tilt="3" data-slideshow data-slideshow-group="showcases" data-slideshow-interval="4000">
 <div class="slideshow__slides">{{slides .}}</div>
@@ -45,6 +46,7 @@
 </div>
 <div class="game-card__body">
 <h3>{{t .name}}</h3>
+{{platforms .platforms}}
 <ul class="tags" aria-label="{{a pages.consumer.showcases.tagsLabel}}">{{#each .tags}}<li>{{t .}}</li>{{/each}}</ul>
 <p>{{t .description}}</p>
 <div class="btn-row">
@@ -78,5 +80,4 @@
 </div>
 </div>
 </section>
-{{include insights}}
 {{include network}}

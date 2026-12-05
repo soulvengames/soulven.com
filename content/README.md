@@ -64,8 +64,9 @@ Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die
   (`consumer`, englisch „Consumer“).
 - `shared.header` – die obere Leiste: Logo, Umschalter Geschäftskunden/Privatkunden (`branches`), die Links
   Karriere, Blog und Presse (`links`) und die Sprachwahl. Auf der Startseite fehlt der Umschalter, weil dort die
-  beiden Hälften der Seite diese Aufgabe haben. Den Button „Termin buchen“ (öffnet die E-Mail-Vorlage
-  `mail.templates.bookMeeting`) zeigt nur der Geschäftskundenbereich.
+  beiden Hälften der Seite diese Aufgabe haben. Der Button „Termin buchen“ in der oberen Leiste ist entfernt.
+  Er kommt im Geschäftskundenbereich zurück, wenn `shared.header.bookMeeting` wieder gesetzt wird:
+  `{ "label": { "en": "Book meeting", "de": "Termin buchen" }, "to": "mail:bookMeeting" }`.
 - `shared.navigation.onThisPage.business` und `.consumer` – **Sprungziele innerhalb der Seite**
   (`"to": "#services"`). Sie stehen in der Leiste direkt unter dem Kopfbereich und verlassen die Seite nie.
   `otherPages` (z. B. Creator-Programm) und `button` stehen rechts in dieser Leiste. `label` („Auf dieser Seite“)
@@ -75,7 +76,8 @@ Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die
 - `shared.footer.membership` – die Zeile „Mitglied im game“ mit Logo unter den Social-Media-Links. `showOn` nennt,
   wo sie erscheint: Seitennamen (`home`) und Bereiche (`business`, `consumer`). Ohne den Eintrag entfällt die Zeile.
 - `shared.network` – der Abschnitt „Netzwerk & Standort“ (game-Verband, Games Hub Frankfurt). Er steht auf der
-  Startseite und der Privatkunden-Seite nach dem Blog; eingebunden wird er in der Vorlage mit `{{include network}}`.
+  Startseite nach dem Blog und am Ende der Privatkunden-Seite; eingebunden wird er in der Vorlage mit
+  `{{include network}}`. Die Blog-Vorschau („Neueste Artikel“, `{{include insights}}`) steht nur noch auf der Startseite.
   Die Logos stehen unter `images` (`partnerGame`, `partnerWifoe`, `partnerKompass`), die Dateien in `images/partners/`.
 
 ## Funktionen ein- und ausschalten
@@ -107,6 +109,18 @@ und einer Pause-Taste auf dem Bild.
   (`data-slideshow-interval` in `templates/consumer.html`). Karten mit nur einem Bild bleiben stehen.
 - Der Wechsel pausiert, solange die Maus auf dem Bild liegt, und startet bei „Bewegung reduzieren“ gar nicht.
 - Die Beschriftungen der Punkte stehen in `shared.slideshow`.
+- Hat ein Spiel noch kein Bild (`slides` leer, Ordner leer), zeigt die Karte den Namen auf einer gezeichneten
+  Fläche. Für Trash Phonk ist das der Ordner `images/games/trash-phonk/`.
+
+**Plattformen:** `platforms` bei einem Spiel nennt, wofür es erhältlich ist (`windows`, `android`). Name und Symbol
+jeder Plattform stehen in `shared.platforms.items`; das Symbol ist ein Dateiname aus `assets/icons/`.
+
+## Browser-Symbol (Favicon)
+
+Die Dateien liegen in `images/favicon/`: `favicon.ico` und `favicon-*.png` (weißer Geist auf schwarzer, abgerundeter
+Kachel, ohne Rand) für Browser-Tabs, `apple-touch-icon.png` und `web-app-manifest-*.png` (offizielles Icon auf
+schwarzem Quadrat) für Startbildschirme. Welche Datei wofür dient, steht in `images` (`favicon`, `faviconPng`,
+`faviconLarge`, `appleTouchIcon`, `webManifest`). Browser merken sich das alte Symbol oft tagelang.
 
 Das Modul „Ausgewählte Arbeiten“ der Geschäftskunden-Seite ist derzeit ausgebaut. Seine Texte stehen weiter in
 `pages.business.references`; angezeigt werden sie erst wieder, wenn der Abschnitt in `templates/business.html`

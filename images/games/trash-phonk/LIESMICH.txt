@@ -1,0 +1,3 @@
+Bilder (JPG oder PNG) in diesem Ordner erscheinen automatisch im Bilderwechsel dieses Spiels
+auf der Privatkunden-Seite, sortiert nach Dateiname. Danach "node build.mjs" ausfuehren.
+Mehr dazu: content/README.md, Abschnitt "Bilderwechsel".

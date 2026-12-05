@@ -273,10 +273,22 @@ class Page {
         list.push({ src: this.root + p.file, w: p.width, h: p.height, alt: label.replace('{name}', name).replace('{n}', i + 1) });
       });
     }
-    if (!list.length) { problems.push(`Slideshow without pictures (${this.where})`); return ''; }
+    /* no picture yet: a drawn cover with the name, until pictures are put into the folder */
+    if (!list.length) return `<span class="game-cover" aria-hidden="true"><span>${esc(name)}</span></span>`;
     const [first, ...rest] = list;
     const more = rest.length ? ` data-slides="${escAttr(JSON.stringify(rest))}"` : '';
     return `<img class="is-active" src="${first.src}" width="${first.w}" height="${first.h}" alt="${escAttr(first.alt)}" loading="lazy"${more}>`;
+  }
+
+  /** The platforms a game is available for, as a short list with an icon each ("shared.platforms.items"). */
+  platforms(keys) {
+    const p = shared.platforms;
+    const items = (keys ?? []).map((key) => {
+      const item = p.items[key];
+      if (!item) { problems.push(`Unknown platform "${key}" (${this.where})`); return ''; }
+      return `<li>${icon(item.icon, this.where)}${esc(this.text(item.label))}</li>`;
+    }).join('');
+    return items ? `<ul class="platforms" aria-label="${this.plain(p.label)}">${items}</ul>` : '';
   }
 
   /** The cover of an article card: its photo ("image" in the article) or, without one, the drawn cover.
@@ -376,6 +388,7 @@ class Page {
         case 'ext': return this.isExternal(lookup(arg, scope, this.where) ?? '') ? ' target="_blank" rel="noopener"' : '';
         case 'setBranch': return FEATURES.rememberBranch ? ` data-set-branch="${arg}"` : '';
         case 'slides': return this.slides(lookup(arg, scope, this.where) ?? {});
+        case 'platforms': return this.platforms(lookup(arg, scope, this.where));
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);
         case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
@@ -454,8 +467,11 @@ class Page {
 <title>${title}</title>
 ${extra}${detect}<meta name="description" content="${desc}">
 <meta name="author" content="${site.company}">
-${seo}<link rel="icon" href="${this.root}${images.favicon.file}" type="image/x-icon">
+${seo}<link rel="icon" href="${this.root}${images.favicon.file}" sizes="48x48">
+<link rel="icon" href="${this.root}${images.faviconPng.file}" type="image/png" sizes="32x32">
+<link rel="icon" href="${this.root}${images.faviconLarge.file}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${this.root}${images.appleTouchIcon.file}">
+<link rel="manifest" href="${this.root}${images.webManifest.file}">
 <link rel="preload" href="${this.root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${this.root}assets/css/soulven.css">
 ${CONSENT_DEFAULT}
@@ -524,7 +540,8 @@ ${structured}</head>
 
   /**
    * Two levels of navigation:
-   *   top bar  = the whole site (logo, business/private customers, language; "Book meeting" only in the business area)
+   *   top bar  = the whole site (logo, business/private customers, language). A button from "shared.header.bookMeeting"
+   *              ({label, to}) appears in the business area if that entry exists; it is currently not set.
    *   sub bar  = sections of the page you are on (only on the two area pages)
    */
   header() {
@@ -543,7 +560,7 @@ ${this.key === 'home' ? '' : `<div class="branch-switch" role="group" aria-label
 <ul>
 ${h.links.map((l) => `<li class="nav-link">${this.navLink(l)}</li>`).join('\n')}
 <li class="nav-lang">${this.languageSwitch()}</li>
-${this.cfg.branch === 'business' ? `<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>\n` : ''}</ul>
+${meeting && this.cfg.branch === 'business' ? `<li><a class="btn btn--primary btn--small" href="${escAttr(this.href(meeting.to))}">${esc(this.text(meeting.label))}</a></li>\n` : ''}</ul>
 </nav>
 </div>
 </header>
