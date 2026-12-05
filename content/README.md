@@ -75,7 +75,7 @@ Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die
   `shared.social.networks`.
 - `shared.footer.membership` – die Zeile „Mitglied im game“ mit Logo unter den Social-Media-Links. `showOn` nennt,
   wo sie erscheint: Seitennamen (`home`) und Bereiche (`business`, `consumer`). Ohne den Eintrag entfällt die Zeile.
-- `shared.network` – der Abschnitt „Netzwerk & Standort“ (game-Verband, Games Hub Frankfurt). Er steht auf der
+- `shared.network` – der Abschnitt „Wofür wir stehen“ (Werte, game-Verband, Games Hub Frankfurt). Er steht auf der
   Startseite nach dem Blog und am Ende der Privatkunden-Seite; eingebunden wird er in der Vorlage mit
   `{{include network}}`. Die Blog-Vorschau („Bleib auf dem Laufenden“, `{{include insights}}`) steht nur noch auf der Startseite.
   Die Logos stehen unter `images` (`partnerGame`, `partnerWifoe`, `partnerKompass`), die Dateien in `images/partners/`.
@@ -132,6 +132,17 @@ schwarzem Quadrat) für Startbildschirme. Welche Datei wofür dient, steht in `i
 Das Modul „Ausgewählte Arbeiten“ der Geschäftskunden-Seite ist derzeit ausgebaut. Seine Texte stehen weiter in
 `pages.business.references`; angezeigt werden sie erst wieder, wenn der Abschnitt in `templates/business.html`
 zurückkommt.
+
+## Geschäftskunden-Seite: Angebotswechsel und Symbole
+
+Im ersten Modul wechseln zwei Texte: „Consulting“ und „Komplette Projekte“ (`pages.business.hero.offers`, je `name`
+und `text`). Jeder Text bleibt 8 Sekunden (`data-offer-interval` in `templates/business.html`), der Balken unter dem
+Reiter zeigt die Zeit. Der Wechsel wartet, solange Maus oder Tastaturfokus auf dem Block liegen; per Klick oder
+Pfeiltasten wechselt man von Hand. Bei „Bewegung reduzieren“ wechselt nur der Klick.
+
+Die Symbole unter „Was wir umsetzen“ bewegen sich in einer ruhigen Schleife, solange ihre Karte im Bild ist
+(Gehirn: Signale, Server: Statuslichter, Smartphone: Antippen usw.). Die Regeln stehen in
+`assets/css/soulven.css` unter „Animated icons“. Bei „Bewegung reduzieren“ stehen sie still.
 
 ## Links, die die Website verlassen
 
@@ -192,9 +203,9 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 - Schriften: Inter und JetBrains Mono, selbst gehostet in `assets/fonts/` (Lizenzen in `LICENSES.txt`).
 - Icons: Lucide, als SVG-Dateien in `assets/icons/` (Lizenz in `LICENSE.txt`). Im Template: `{{icon mail}}`.
   Ein weiteres Icon braucht nur seine SVG-Datei in diesem Ordner.
-- Im Geschäftskundenbereich spielen die Icons der Leistungskarten und die beiden Skizzen unter „Zwei Wege der
-  Zusammenarbeit“ eine kurze Animation, sobald ihre Karte ins Bild kommt und wenn der Mauszeiger auf die Karte
-  fährt. Die Bewegungen stehen in `assets/css/soulven.css` unter „Animated icons“.
+- Im Geschäftskundenbereich laufen die Icons der Leistungskarten in einer ruhigen Schleife, solange ihre Karte im
+  Bild ist; die beiden Skizzen unter „Zwei Wege der Zusammenarbeit“ spielen einmal beim Erscheinen und beim
+  Überfahren mit der Maus. Bei „Bewegung reduzieren“ steht alles still.
 - Bewegung und 3D (ohne fremde Bibliotheken, alles wird im Browser gezeichnet):
   - `assets/js/wireframe.js` – die drehbaren Linienmodelle. Im Template genügt
     `<canvas data-wireframe="gears">`; es gibt `gears`, `layers`, `network`, `vault` und `path`.

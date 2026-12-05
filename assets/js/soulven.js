@@ -719,8 +719,18 @@
         "prefers-reduced-motion".
      ------------------------------------------------------------------------ */
   function initIconMotion() {
-    var cards = $all('.service, .model');
-    if (!cards.length || reduceMotion) return;
+    if (reduceMotion) return;
+    /* service icons move for as long as their card is in view (and rest while it is not) */
+    var services = $all('.service');
+    if (services.length && 'IntersectionObserver' in window) {
+      var inView = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+      }, { threshold: 0.25 });
+      services.forEach(function (card) { inView.observe(card); });
+    } else services.forEach(function (card) { card.classList.add('is-live'); });
+
+    /* the two collaboration sketches play once when they come into view and again on hover */
+    var models = $all('.model');
     function play(card) {
       card.classList.remove('is-live');
       void card.offsetWidth;                       /* restart the animation */
@@ -734,10 +744,64 @@
           seen.unobserve(e.target);
         });
       }, { threshold: 0.6 });
-      cards.forEach(function (card) { seen.observe(card); });
+      models.forEach(function (card) { seen.observe(card); });
     }
-    cards.forEach(function (card) {
+    models.forEach(function (card) {
       card.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(card); });
+    });
+  }
+
+  /* Offer switch in the business hero: two texts (consulting, complete projects) take turns.
+       <div class="offer" data-offer data-offer-interval="8000">
+         <div class="offer__tabs" role="tablist" hidden><button class="offer__tab" role="tab" aria-controls="…">…</button>…</div>
+         <div class="offer__panels"><p class="offer__panel" id="…">…</p>…</div>
+       </div>
+     Without this script both texts simply stand below each other. The bar under the active tab
+     shows how long its text stays; when it has run out, the next text comes. The change waits
+     while the pointer or the keyboard focus is on the block, and with "reduce motion" the texts
+     only change on a click. */
+  function initOffers() {
+    $all('[data-offer]').forEach(function (root) {
+      var tabs = $all('.offer__tab', root), list = $('.offer__tabs', root);
+      var panels = tabs.map(function (tab) { return doc.getElementById(tab.getAttribute('aria-controls')); });
+      if (tabs.length < 2 || panels.indexOf(null) !== -1) return;
+      var current = -1;
+      root.style.setProperty('--offer-ms', (Math.max(4000, parseInt(root.getAttribute('data-offer-interval'), 10) || 8000)) + 'ms');
+      function show(i, focus) {
+        i = (i % tabs.length + tabs.length) % tabs.length;
+        tabs.forEach(function (tab, k) {
+          var on = k === i;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+          panels[k].classList.toggle('is-active', on);
+          panels[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+          if (on && k === current) {                      /* restart the bar of the same tab */
+            tab.classList.remove('is-running'); void tab.offsetWidth;
+          }
+          tab.classList.toggle('is-running', on);
+        });
+        current = i;
+        if (focus) tabs[i].focus();
+      }
+      panels.forEach(function (panel, k) { panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tabs[k].id); });
+      tabs.forEach(function (tab, k) {
+        tab.addEventListener('click', function () { show(k); });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(k + 1, true); }
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(k - 1, true); }
+        });
+        /* the bar under the tab is a CSS animation; when it ends, the next text is due */
+        tab.addEventListener('animationend', function (e) { if (e.animationName === 'offer-progress' && k === current) show(k + 1); });
+      });
+      function pause(on) { root.classList.toggle('is-paused', on); }
+      root.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') pause(true); });
+      root.addEventListener('pointerleave', function () { if (!root.contains(doc.activeElement)) pause(false); });
+      root.addEventListener('focusin', function () { pause(true); });
+      root.addEventListener('focusout', function () { pause(false); });
+      if (reduceMotion) root.classList.add('is-static');
+      list.hidden = false;
+      root.classList.add('is-ready');
+      show(0);
     });
   }
 
@@ -757,6 +821,7 @@
     initCreators();
     initCarousels();
     initSlideshows();
+    initOffers();
     initQuoteForm();
     initIconMotion();
   }

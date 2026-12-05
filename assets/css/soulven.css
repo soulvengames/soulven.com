@@ -604,6 +604,24 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 /* ---------- 10. Consulting ---------- */
 .hero--business { padding-block: clamp(48px, 8vw, 104px); background: radial-gradient(80% 120% at 100% 0%, var(--tint), transparent 60%); }
 .hero--business .hero__content { padding-block: 0; }
+/* Offer switch in the business hero: two texts take turns (assets/js/soulven.js, initOffers). Without
+   the script both texts stand below each other and the tabs stay hidden. */
+.offer { margin: 20px 0 4px; }
+.offer__tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--border-2); border-radius: 26px; background: var(--bg); }
+.offer__tabs[hidden] { display: none; }
+.offer__tab { position: relative; overflow: hidden; min-height: 40px; padding: 0 18px; border: 0; border-radius: var(--r-full); background: transparent; color: var(--muted); font: 600 0.875rem/1 var(--font-text); letter-spacing: 0.02em; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.offer__tab:hover { color: var(--fg); }
+.offer__tab[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.offer__tab::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; }
+.offer__tab.is-running::after { animation: offer-progress var(--offer-ms, 8000ms) linear forwards; }
+.offer.is-paused .offer__tab.is-running::after { animation-play-state: paused; }
+.offer.is-static .offer__tab::after { animation: none; }
+@keyframes offer-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.offer__panel + .offer__panel { margin-top: 12px; }
+.offer.is-ready .offer__panels { display: grid; }
+.offer.is-ready .offer__panel { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
+.offer.is-ready .offer__panel.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
 .hero--business .display { text-transform: none; font-size: clamp(2.1rem, 5vw, 3.75rem); line-height: 1.06; }
 .hero__split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
 .hero__model { margin: 0; }
@@ -695,59 +713,64 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .quote-form .btn { justify-self: start; }
 .quote-form .fineprint { margin: 0; }
 
-/* Animated icons. A card gets ".is-live" when it comes into view and when the pointer enters it
-   (assets/js/soulven.js); each icon then plays once what its service is about. Without the class,
-   and with reduced motion, the icons simply stand still. */
+/* Animated icons. A service card carries ".is-live" for as long as it is in view (assets/js/soulven.js);
+   its icon then keeps showing, in a calm loop, what the service is about. The two collaboration
+   sketches play once when they come into view and again on hover. Without the class, and with
+   reduced motion, everything simply stands still. */
 .service .icon *, .model__sketch * { transform-box: fill-box; transform-origin: center; }
 @keyframes ic-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-@keyframes ic-draw-back { from { stroke-dasharray: 1; stroke-dashoffset: -1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-@keyframes ic-pop { 0% { transform: scale(0.2); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes ic-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.1; } }
-@keyframes ic-tap { 0% { transform: scale(1); } 35% { transform: scale(0.88); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@keyframes ic-wear { 0% { transform: translateY(-6px) rotate(-16deg); opacity: 0.3; } 100% { transform: none; opacity: 1; } }
-@keyframes ic-toss { 0%, 100% { transform: none; } 40% { transform: translateY(-4px) rotate(-8deg); } }
-@keyframes ic-swing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(24deg); } 60% { transform: rotate(-12deg); } }
-@keyframes ic-win { 0% { transform: scale(0.6); } 45% { transform: scale(1.2) rotate(-8deg); } 70% { transform: scale(1) rotate(6deg); } 100% { transform: none; } }
+/* a line is drawn, stands for a while and runs off again: something flows through it */
+@keyframes ic-flow { 0% { stroke-dasharray: 1; stroke-dashoffset: 1; } 22% { stroke-dasharray: 1; stroke-dashoffset: 0; } 78% { stroke-dasharray: 1; stroke-dashoffset: 0; } 100% { stroke-dasharray: 1; stroke-dashoffset: -1; } }
+/* written from the left, then wiped away */
+@keyframes ic-write { 0% { stroke-dasharray: 1; stroke-dashoffset: -1; } 22% { stroke-dasharray: 1; stroke-dashoffset: 0; } 82% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ic-fire { 0%, 46%, 100% { opacity: 0.38; stroke-width: 1.5; } 14% { opacity: 1; stroke-width: 2.1; } }
+@keyframes ic-led { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0.15; } 100% { opacity: 1; } }
+@keyframes ic-tap { 0%, 62%, 100% { transform: scale(1); } 72% { transform: scale(0.9); } 84% { transform: scale(1.05); } }
+@keyframes ic-ring { 0%, 66%, 100% { opacity: 1; transform: scale(1); } 76% { opacity: 0.2; transform: scale(2.4); } 88% { opacity: 1; transform: scale(1); } }
+@keyframes ic-look { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg) translateX(-1px); } 75% { transform: rotate(5deg) translateX(1px); } }
+@keyframes ic-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes ic-swing { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(13deg); } }
+@keyframes ic-win { 0%, 58%, 100% { transform: none; } 68% { transform: scale(1.14) rotate(-7deg); } 80% { transform: scale(1.04) rotate(5deg); } 90% { transform: scale(1.08); } }
+@keyframes ic-beacon { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.35); } 26% { transform: scale(1); } }
 @keyframes sk-work { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
 @keyframes sk-drop { 0% { transform: translateY(-22px); opacity: 0; } 70% { transform: translateY(2px); opacity: 1; } 100% { transform: none; } }
-/* AI: the brain wires itself up, from the middle outwards */
-.is-live .icon--brain > * { animation: ic-draw 0.6s var(--ease) backwards; }
-.is-live .icon--brain > :nth-child(2) { animation-delay: 0.1s; }
-.is-live .icon--brain > :nth-child(3) { animation-delay: 0.2s; }
-.is-live .icon--brain > :nth-child(4), .is-live .icon--brain > :nth-child(8) { animation-delay: 0.35s; }
-.is-live .icon--brain > :nth-child(5), .is-live .icon--brain > :nth-child(7) { animation-delay: 0.5s; }
-.is-live .icon--brain > :nth-child(6) { animation-delay: 0.65s; }
-/* Backend: request and response, the two status lights answer each other */
-.is-live .icon--server > :nth-child(3) { animation: ic-blink 0.4s linear 3; }
-.is-live .icon--server > :nth-child(4) { animation: ic-blink 0.4s linear 0.2s 3; }
-/* Frontend: the screen is drawn, then it stands */
-.is-live .icon--monitor > :nth-child(1) { animation: ic-draw 0.8s var(--ease) backwards; }
-.is-live .icon--monitor > :nth-child(3) { animation: ic-draw 0.3s var(--ease) 0.7s backwards; }
-.is-live .icon--monitor > :nth-child(2) { animation: ic-draw 0.3s var(--ease) 0.9s backwards; }
+/* AI: activity in the brain. Signals fire from the stem outwards, fold after fold, again and again */
+.is-live .icon--brain > * { animation: ic-fire 2.6s ease-in-out infinite; }
+.is-live .icon--brain > :nth-child(1) { animation-delay: 0s; }
+.is-live .icon--brain > :nth-child(2) { animation-delay: 0.22s; }
+.is-live .icon--brain > :nth-child(3) { animation-delay: 0.44s; }
+.is-live .icon--brain > :nth-child(4), .is-live .icon--brain > :nth-child(8) { animation-delay: 0.66s; }
+.is-live .icon--brain > :nth-child(5), .is-live .icon--brain > :nth-child(7) { animation-delay: 0.88s; }
+.is-live .icon--brain > :nth-child(6) { animation-delay: 1.1s; }
+/* Backend: request and response, the two status lights keep answering each other */
+.is-live .icon--server > :nth-child(3) { animation: ic-led 1.5s linear infinite; }
+.is-live .icon--server > :nth-child(4) { animation: ic-led 1.5s linear -0.75s infinite; }
+/* Frontend: the screen is drawn again and again, like a page that is being rendered */
+.is-live .icon--monitor > :nth-child(1) { animation: ic-flow 4.8s var(--ease) infinite; }
 /* App: a tap on the phone, the home button answers */
-.is-live .icon--smartphone > :nth-child(1) { animation: ic-tap 0.6s var(--ease); }
-.is-live .icon--smartphone > :nth-child(2) { animation: ic-blink 0.35s linear 0.35s 2; }
-/* VR/AR: the glasses are put on, the lenses focus one after the other */
-.is-live .icon--glasses { animation: ic-wear 0.7s var(--ease); }
-.is-live .icon--glasses > :nth-child(1) { animation: ic-draw 0.5s var(--ease) 0.4s backwards; }
-.is-live .icon--glasses > :nth-child(2) { animation: ic-draw 0.5s var(--ease) 0.6s backwards; }
-/* Training: the cap is tossed, the tassel swings */
-.is-live .icon--graduation-cap > :nth-child(1), .is-live .icon--graduation-cap > :nth-child(3) { animation: ic-toss 0.8s var(--ease); transform-origin: 50% 100%; }
-.is-live .icon--graduation-cap > :nth-child(2) { animation: ic-swing 1s var(--ease) 0.15s; transform-origin: 50% 0%; }
-/* Gamification: the reward moment */
-.is-live .icon--trophy { animation: ic-win 0.9s var(--ease); }
-/* 3D renderings: the wireframe of the cube is drawn, outline first */
-.is-live .icon--box > :nth-child(1) { animation: ic-draw 0.9s var(--ease) backwards; }
-.is-live .icon--box > :nth-child(2) { animation: ic-draw 0.4s var(--ease) 0.7s backwards; }
-.is-live .icon--box > :nth-child(3) { animation: ic-draw 0.3s var(--ease) 1s backwards; }
-/* IT project management: from the start to the goal */
-.is-live .icon--route > :nth-child(3) { animation: ic-pop 0.4s var(--ease) backwards; }
-.is-live .icon--route > :nth-child(1) { animation: ic-draw 0.8s var(--ease) 0.3s backwards; }
-.is-live .icon--route > :nth-child(2) { animation: ic-pop 0.4s var(--ease) 1s backwards; }
-/* Business analysis: the requirements are written down, line by line */
-.is-live .icon--file-text > :nth-child(3) { animation: ic-draw-back 0.25s linear 0.1s backwards; }
-.is-live .icon--file-text > :nth-child(4) { animation: ic-draw-back 0.4s linear 0.4s backwards; }
-.is-live .icon--file-text > :nth-child(5) { animation: ic-draw-back 0.4s linear 0.85s backwards; }
+.is-live .icon--smartphone > :nth-child(1) { animation: ic-tap 2.8s var(--ease) infinite; }
+.is-live .icon--smartphone > :nth-child(2) { animation: ic-ring 2.8s var(--ease) infinite; }
+/* VR/AR: looking around; the lenses refocus one after the other */
+.is-live .icon--glasses { animation: ic-look 5s ease-in-out infinite; }
+.is-live .icon--glasses > :nth-child(1) { animation: ic-flow 5s var(--ease) infinite; }
+.is-live .icon--glasses > :nth-child(2) { animation: ic-flow 5s var(--ease) -2.5s infinite; }
+/* Training: the cap bobs, the tassel swings like a pendulum */
+.is-live .icon--graduation-cap > :nth-child(1), .is-live .icon--graduation-cap > :nth-child(3) { animation: ic-bob 2.4s ease-in-out infinite; }
+.is-live .icon--graduation-cap > :nth-child(2) { animation: ic-swing 2.4s ease-in-out infinite; transform-origin: 50% 0%; }
+/* Gamification: the reward moment, every few seconds */
+.is-live .icon--trophy { animation: ic-win 3.4s var(--ease) infinite; }
+/* 3D renderings: the wireframe of the cube is drawn, outline first, and built again */
+.is-live .icon--box > :nth-child(1) { animation: ic-flow 5.4s var(--ease) infinite; }
+.is-live .icon--box > :nth-child(2) { animation: ic-flow 5.4s var(--ease) 0.5s infinite; }
+.is-live .icon--box > :nth-child(3) { animation: ic-flow 5.4s var(--ease) 0.9s infinite; }
+/* IT project management: the way from the start to the goal is walked again and again */
+.is-live .icon--route > :nth-child(1) { animation: ic-flow 4s var(--ease) infinite; }
+.is-live .icon--route > :nth-child(3) { animation: ic-beacon 4s var(--ease) infinite; }
+.is-live .icon--route > :nth-child(2) { animation: ic-beacon 4s var(--ease) 0.9s infinite; }
+/* Business analysis: the requirements are written down, line by line, on a fresh page each time */
+.is-live .icon--file-text > :nth-child(3) { animation: ic-write 4.4s linear infinite; }
+.is-live .icon--file-text > :nth-child(4) { animation: ic-write 4.4s linear 0.35s infinite; }
+.is-live .icon--file-text > :nth-child(5) { animation: ic-write 4.4s linear 0.7s infinite; }
 /* Complete projects: the team works, hands over, the product stands */
 .is-live .sk-team circle { animation: sk-work 0.45s var(--ease); }
 .is-live .sk-team circle:nth-child(2) { animation-delay: 0.08s; }

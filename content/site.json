@@ -685,7 +685,7 @@
               "to": "page:home"
             },
             {
-              "label": { "en": "Who we are", "de": "Wer wir sind" },
+              "label": { "en": "Our mission", "de": "Unsere Mission" },
               "to": "page:home#manifesto"
             },
             {
@@ -1072,7 +1072,7 @@
     },
     "insights": {
       "eyebrow": "Insights",
-      "title": { "en": "Stay up to date", "de": "Bleib auf dem Laufenden" },
+      "title": { "en": "Stay up to date", "de": "Bleiben Sie auf dem Laufenden" },
       "readMore": { "en": "Read more", "de": "Weiterlesen" },
       "previous": { "en": "Previous articles", "de": "Vorherige Artikel" },
       "next": { "en": "Next articles", "de": "Nächste Artikel" }
@@ -1101,10 +1101,14 @@
       "hint": { "en": "external link, opens in a new tab", "de": "externer Link, öffnet in neuem Tab" }
     },
     "network": {
-      "eyebrow": { "en": "Network & location", "de": "Netzwerk & Standort" },
+      "eyebrow": { "en": "What we stand for", "de": "Wofür wir stehen" },
       "title": {
-        "en": "We help shape Frankfurt as a games location.",
-        "de": "Wir gestalten den Games-Standort Frankfurt mit."
+        "en": "Rooted in Germany, committed to Europe.",
+        "de": "Verwurzelt in Deutschland, überzeugt von Europa."
+      },
+      "intro": {
+        "en": "We believe in the European community and want our work to strengthen Germany as a home for technology and games. That is why we get involved where our industry comes together and grows.",
+        "de": "Wir glauben an die europäische Gemeinschaft und wollen mit unserer Arbeit den Technologie- und Games-Standort Deutschland stärken. Deshalb engagieren wir uns dort, wo unsere Branche zusammenkommt und wächst."
       },
       "items": [
         {
@@ -1142,8 +1146,8 @@
           "de": "Soulven – Games und Software aus Frankfurt am Main"
         },
         "description": {
-          "en": "Soulven GmbH from Frankfurt am Main. For consumers: narrative and cooperative experiences, starting with My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",
-          "de": "Soulven GmbH aus Frankfurt am Main. Für Privatkunden: narrative und kooperative Erfahrungen, allen voran My Dear Emma. Für Geschäftskunden: KI-Entwicklung, Software, VR/AR, Serious Games und Gamification, als komplettes Projekt oder mit Consultants."
+          "en": "Soulven from Frankfurt am Main develops software, AI applications, VR/AR solutions, serious games and gamification for companies, and publishes its own games: narrative and cooperative experiences.",
+          "de": "Soulven aus Frankfurt am Main entwickelt Software, KI-Anwendungen, VR/AR-Lösungen, Serious Games und Gamification für Unternehmen und veröffentlicht eigene Games: narrative und kooperative Erfahrungen."
         }
       },
       "entries": {
@@ -1152,8 +1156,8 @@
           "eyebrow": { "en": "Business & Technology", "de": "Business & Technologie" },
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "text": {
-            "en": "Software, AI, XR and 3D development: as a complete project or with consultants who strengthen your team.",
-            "de": "Software, KI, XR und 3D-Entwicklung: als komplettes Projekt oder mit Consultants, die Ihr Team verstärken."
+            "en": "We build software, AI and XR applications for companies and strengthen your team with consultants.",
+            "de": "Wir entwickeln Software, KI- und XR-Anwendungen für Unternehmen und verstärken Ihr Team mit Consultants."
           },
           "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
         },
@@ -1161,26 +1165,30 @@
           "eyebrow": "Games & Entertainment",
           "title": { "en": "Consumers", "de": "Privatkunden" },
           "text": {
-            "en": "Discover our games: narrative and cooperative experiences for PC and mobile.",
-            "de": "Entdecke unsere Games: narrative und kooperative Erfahrungen für PC und Smartphone."
+            "en": "Discover our games: narrative and cooperative experiences.",
+            "de": "Entdecke unsere Games: narrative und kooperative Erfahrungen."
           },
           "button": { "en": "To the consumer area", "de": "Zum Privatkundenbereich" }
         }
       },
       "manifesto": {
-        "eyebrow": { "en": "Who We Are", "de": "Wer wir sind" },
+        "eyebrow": { "en": "Our mission", "de": "Unsere Mission" },
         "title": {
           "en": "Engineering rigor meets artistic vision.",
           "de": "Ingenieurdenken trifft künstlerische Vision."
         },
         "paragraphs": [
           {
-            "en": "We are a specialized team of developers and artists from Frankfurt, bridging the gap between classic development and real-time 3D. Whether building simulations, training environments, or games, we approach every project with the same mindset: sustainability, scalability, and uncompromising quality. By combining engineering rigor with artistic vision, we create digital products that are as robust as they are immersive.",
-            "de": "Wir sind ein spezialisiertes Team aus Entwicklern und Artists aus Frankfurt und verbinden klassische Softwareentwicklung mit Echtzeit-3D. Ob Simulation, Trainingsumgebung oder Spiel: Wir gehen jedes Projekt mit derselben Haltung an, nämlich Nachhaltigkeit, Skalierbarkeit und kompromisslose Qualität. Weil wir Ingenieurdenken mit künstlerischer Vision verbinden, entstehen digitale Produkte, die ebenso robust wie immersiv sind."
+            "en": "Soulven is a software and games company from Frankfurt am Main, Germany. Since 2023, our team of developers and artists has combined classic software development with real-time 3D. For companies we build AI applications, VR and AR solutions, simulations, serious games and gamification. For players we develop and publish our own games.",
+            "de": "Soulven ist ein Software- und Games-Unternehmen aus Frankfurt am Main. Seit 2023 verbindet unser Team aus Entwicklerinnen, Entwicklern und Artists klassische Softwareentwicklung mit Echtzeit-3D. Für Unternehmen entstehen so KI-Anwendungen, VR- und AR-Lösungen, Simulationen, Serious Games und Gamification. Für Spielerinnen und Spieler entwickeln und veröffentlichen wir eigene Games."
           },
           {
-            "en": "\"Soulven\" is where human connection meets invention. We prioritize craft over volume, working in small, senior teams that favor deliberate decisions and long-term impact. We don't just execute tasks; we build responsibly for the future, fostering partnerships grounded in trust and shared ambition.",
-            "de": "„Soulven“ steht für den Ort, an dem menschliche Verbindung auf Erfindergeist trifft. Handwerk geht bei uns vor Masse: Wir arbeiten in kleinen, erfahrenen Teams, die bewusste Entscheidungen und langfristige Wirkung bevorzugen. Wir arbeiten nicht nur Aufgaben ab, sondern bauen verantwortungsvoll für die Zukunft und pflegen Partnerschaften, die auf Vertrauen und gemeinsamen Zielen beruhen."
+            "en": "Our mission is to build digital products that are technically dependable and that truly reach people. That is why we approach every project with the same attitude: carefully planned, built to be maintained, and designed so that people enjoy working or playing with it.",
+            "de": "Unsere Mission: digitale Produkte, die technisch verlässlich sind und Menschen wirklich erreichen. Deshalb gehen wir jedes Projekt mit derselben Haltung an. Wir planen sorgfältig, bauen wartbar und gestalten so, dass man gern damit arbeitet oder spielt."
+          },
+          {
+            "en": "The name Soulven stands for the place where human connection meets inventive spirit. We work in well-rehearsed teams, say openly what is feasible, and keep what we promise. This is how partnerships grow that rest on trust and shared goals.",
+            "de": "Der Name Soulven steht für den Ort, an dem menschliche Verbindung auf Erfindergeist trifft. Wir arbeiten in eingespielten Teams, sagen offen, was machbar ist, und halten, was wir zusagen. So entstehen Partnerschaften, die auf Vertrauen und gemeinsamen Zielen beruhen."
           }
         ]
       }
@@ -1197,12 +1205,26 @@
         }
       },
       "hero": {
-        "eyebrow": { "en": "For business customers", "de": "Für Geschäftskunden" },
         "title": { "en": "Experts for Digital Transformation", "de": "Experten für die digitale Transformation" },
-        "lead": {
-          "en": "We strengthen your team with specialised consultants for 3D development, web technology and digital project management, or deliver your project as a whole.",
-          "de": "Wir verstärken Ihr Team mit spezialisierten Consultants für 3D-Entwicklung, Web-Technologie und digitales Projektmanagement oder setzen Ihr Projekt komplett um."
-        },
+        "offersLabel": { "en": "Our offer", "de": "Unser Angebot" },
+        "offers": [
+          {
+            "id": "consulting",
+            "name": "Consulting",
+            "text": {
+              "en": "We strengthen your team with specialised consultants for 3D development, web technology and digital project management. You book exactly the expertise your project is missing, for as long as you need it.",
+              "de": "Wir verstärken Ihr Team mit spezialisierten Consultants für 3D-Entwicklung, Web-Technologie und digitales Projektmanagement. Sie buchen genau die Kompetenz, die Ihrem Vorhaben fehlt, und so lange, wie Sie sie brauchen."
+            }
+          },
+          {
+            "id": "projects",
+            "name": { "en": "Complete projects", "de": "Komplette Projekte" },
+            "text": {
+              "en": "You hand your project over to us. We initiate, plan and deliver it in full: from requirements through architecture and development to handover, with one team and one contact person.",
+              "de": "Sie übergeben uns Ihr Vorhaben. Wir initiieren, planen und realisieren es vollständig: von den Anforderungen über Architektur und Entwicklung bis zur Übergabe, mit einem Team und einer Ansprechperson."
+            }
+          }
+        ],
         "primaryButton": { "en": "Book a meeting", "de": "Termin buchen" },
         "secondaryButton": { "en": "See services", "de": "Leistungen ansehen" },
         "modelDescription": {
@@ -1712,16 +1734,15 @@
           "de": "Soulven Games – My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk"
         },
         "description": {
-          "en": "Games and interactive media by Soulven from Frankfurt am Main: narrative and cooperative experiences for PC and Android. Discover My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk and join the community on Discord.",
-          "de": "Games und interaktive Medien von Soulven aus Frankfurt am Main: narrative und kooperative Erfahrungen für PC und Android. Entdecke My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk und komm in unsere Discord-Community."
+          "en": "Games and interactive media by Soulven from Frankfurt am Main: narrative and cooperative experiences. Discover My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk and join the community on Discord.",
+          "de": "Games und interaktive Medien von Soulven aus Frankfurt am Main: narrative und kooperative Erfahrungen. Entdecke My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk und komm in unsere Discord-Community."
         }
       },
       "hero": {
-        "eyebrow": "Soulven Games",
         "title": { "en": "Games & Interactive Media", "de": "Games & interaktive Medien" },
         "lead": {
-          "en": "We develop and publish our own games: narrative and cooperative experiences that give you real value, on PC and mobile. Discover our games and become part of the community.",
-          "de": "Wir entwickeln und veröffentlichen eigene Games: narrative und kooperative Erfahrungen mit echtem Mehrwert, für PC und Smartphone. Entdecke unsere Spiele und werde Teil der Community."
+          "en": "We develop and publish our own games: narrative and cooperative experiences that give you real value. Discover our games and become part of the community.",
+          "de": "Wir entwickeln und veröffentlichen eigene Games: narrative und kooperative Erfahrungen mit echtem Mehrwert. Entdecke unsere Spiele und werde Teil der Community."
         },
         "primaryButton": { "en": "View our games", "de": "Unsere Games ansehen" },
         "secondaryButton": "Community",

@@ -1,9 +1,15 @@
 <section class="hero hero--business">
 <div class="wrap hero__split">
 <div class="hero__content hero__content--left">
-<p class="eyebrow">{{t pages.business.hero.eyebrow}}</p>
 <h1 class="display">{{t pages.business.hero.title}}</h1>
-<p class="hero__lead">{{t pages.business.hero.lead}}</p>
+<div class="offer" data-offer data-offer-interval="8000">
+<div class="offer__tabs" role="tablist" aria-label="{{a pages.business.hero.offersLabel}}" hidden>
+{{#each pages.business.hero.offers}}<button type="button" class="offer__tab" role="tab" id="offer-tab-{{a .id}}" aria-controls="offer-panel-{{a .id}}">{{t .name}}</button>
+{{/each}}</div>
+<div class="offer__panels">
+{{#each pages.business.hero.offers}}<p class="hero__lead offer__panel" id="offer-panel-{{a .id}}">{{t .text}}</p>
+{{/each}}</div>
+</div>
 <div class="btn-row">
 <a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.business.hero.primaryButton}}</a>
 <a class="btn btn--outline" href="#services">{{t pages.business.hero.secondaryButton}}</a>
