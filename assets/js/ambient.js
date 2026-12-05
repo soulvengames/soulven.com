@@ -24,7 +24,10 @@
     if (!gateway || !door || !canvas) return;
     var ctx = canvas.getContext('2d');
     var stacked = window.matchMedia('(max-width: 860px)');
-    var OVERLAP = 72;                 /* must match --seam in the stylesheet */
+    /* The wave may swing 29 px on its own and 20 px more towards the pointer. The overlap of the two
+       doors must be wider than twice that, or the dark page background shows through in the gap. */
+    var OVERLAP = 112;                /* must match --seam in the stylesheet */
+    var EDGE = 5;                     /* the wave never comes closer than this to either edge of the overlap */
     var STRIP = 220;                  /* canvas thickness across the seam */
     var t = 0, last = 0, raf = 0, dpr = 1;
     var pointer = null;               /* {along, side} while the pointer is over the gateway */
@@ -38,7 +41,7 @@
       var edge = Math.min(1, s / 90, (length - s) / 90);          /* calm at both ends */
       w *= 0.35 + 0.65 * Math.max(0, edge);
       if (pointer) w += bulge * 20 * Math.exp(-Math.pow((s - pointer.along) / 150, 2));
-      return OVERLAP / 2 + w;
+      return Math.max(EDGE, Math.min(OVERLAP - EDGE, OVERLAP / 2 + w));
     }
 
     function layout() {

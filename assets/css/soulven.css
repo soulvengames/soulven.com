@@ -468,7 +468,7 @@ canvas.fireflies { position: absolute; inset: 0; z-index: -1; width: 100%; heigh
 
 /* The two doors: Consulting on the left, Worlds on the right. The right door overlaps the left one by --seam; its edge is cut into a
    slowly moving wave and a glowing line follows it (assets/js/ambient.js). */
-.gateway { position: relative; display: flex; --seam: 72px; --door-pad: clamp(24px, 5vw, 72px); background: #171717; }
+.gateway { position: relative; display: flex; --seam: 112px; --door-pad: clamp(24px, 5vw, 72px); background: #171717; }
 .door {
   position: relative; isolation: isolate; overflow: hidden;
   flex: 1 1 50%; min-width: 0; min-height: clamp(440px, 64vh, 620px);

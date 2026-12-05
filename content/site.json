@@ -1072,8 +1072,7 @@
     },
     "insights": {
       "eyebrow": "Insights",
-      "title": { "en": "Latest Articles", "de": "Neueste Artikel" },
-      "moreButton": { "en": "More articles", "de": "Weitere Artikel" },
+      "title": { "en": "Stay up to date", "de": "Bleib auf dem Laufenden" },
       "readMore": { "en": "Read more", "de": "Weiterlesen" },
       "previous": { "en": "Previous articles", "de": "Vorherige Artikel" },
       "next": { "en": "Next articles", "de": "Nächste Artikel" }
@@ -1140,7 +1139,7 @@
       "meta": {
         "title": {
           "en": "Soulven – Creating Realities, Empowering People",
-          "de": "Soulven – Creating Realities, Empowering People"
+          "de": "Soulven – Games und Software aus Frankfurt am Main"
         },
         "description": {
           "en": "Soulven GmbH from Frankfurt am Main. For consumers: narrative and cooperative experiences, starting with My Dear Emma. For business customers: AI development, software, VR/AR, serious games and gamification, as complete projects or with consultants.",

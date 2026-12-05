@@ -77,7 +77,7 @@ Artikelseite steht das Foto unbeschnitten über dem Text. Ohne `image` zeigt die
   wo sie erscheint: Seitennamen (`home`) und Bereiche (`business`, `consumer`). Ohne den Eintrag entfällt die Zeile.
 - `shared.network` – der Abschnitt „Netzwerk & Standort“ (game-Verband, Games Hub Frankfurt). Er steht auf der
   Startseite nach dem Blog und am Ende der Privatkunden-Seite; eingebunden wird er in der Vorlage mit
-  `{{include network}}`. Die Blog-Vorschau („Neueste Artikel“, `{{include insights}}`) steht nur noch auf der Startseite.
+  `{{include network}}`. Die Blog-Vorschau („Bleib auf dem Laufenden“, `{{include insights}}`) steht nur noch auf der Startseite.
   Die Logos stehen unter `images` (`partnerGame`, `partnerWifoe`, `partnerKompass`), die Dateien in `images/partners/`.
 
 ## Funktionen ein- und ausschalten
