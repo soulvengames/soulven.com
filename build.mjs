@@ -201,8 +201,9 @@ class Page {
     if (kind === 'page') {
       const [name, anchor] = rest.split('#');
       if (!PAGES[name]) { problems.push(`Unknown page "${name}" (${this.where})`); return '#'; }
-      const path = pretty(PAGES[name].path) || 'index.html';
-      return this.langRoot + path + (anchor ? '#' + anchor : '');
+      /* folders are linked without "index.html"; the start page of the folder we are in is "./" */
+      const path = (this.langRoot + pretty(PAGES[name].path)) || './';
+      return path + (anchor ? '#' + anchor : '');
     }
     if (kind === 'link') {
       const url = rest.split('.').reduce((n, p) => (n ? n[p] : undefined), links);
