@@ -1,0 +1,255 @@
+﻿069 CITY – CHANGELOG
+====================
+Alle Änderungen aller bisherigen Versionen, neueste zuerst.
+Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterstützung von KI
+Datei: index.html im selben Verzeichnis
+
+
+VERSION 28 – Koop zu zweit (06.12.2026)
+---------------------------------------
+Neu
+- Koop-Modus: Im Hauptmenü unter „Koop · zu zweit“ startet der Host eine Sitzung und bekommt einen Code mit sechs Zeichen. Der zweite Spieler gibt Namen und Code ein und tritt bei.
+- Der Gast läuft als zweite Figur mit Namensschild durch die Welt des Hosts und ist auf der Minikarte markiert.
+- Der Gast kann kämpfen, Autos und Räder knacken und fahren, Autos kapern und sich im Kofferraum verstecken. Gegner schlagen auch gegen den Gast zurück.
+- Geht der Gast k. o., zieht ihn der Host wieder auf die Beine (er erscheint neben dem Host).
+- Gemeinsame Kasse: Geld, das einer verdient oder ausgibt, gilt für beide.
+- Der Gast sieht den aktuellen Auftrag des Hosts. Aufträge nimmt nur der Host an.
+- Die Stadt läuft für den Gast weiter, auch wenn der Host im Menü, im Gespräch oder im Knast ist.
+- Koop-Anzeige oben im Spiel mit „Code kopieren“ und „Koop beenden / verlassen“.
+- Bricht die Verbindung ab, spielt der Host allein weiter, der Code bleibt gültig. Der Gast kann jederzeit neu beitreten.
+- Verständliche Fehlermeldungen (falscher Code, Host nicht erreichbar, Vermittlungsdienst gesperrt, Sitzung voll).
+Technik
+- Vermittlung über einen freien Open-Source-Dienst (MIT-Lizenz), danach direkte Verbindung zwischen beiden Geräten. Die Bibliothek ist in der Datei eingebettet und in den Credits genannt.
+Bekannte Grenzen
+- Gespräche, Läden, Aufträge annehmen und Speichern bleiben beim Host. Der Spielstand des Gasts wird nicht verändert.
+- Die Polizei verfolgt nur den Host, auch für Taten des Gasts.
+- Ohne Relay-Server kommt in manchen Netzen (Mobilfunk, Handy-Hotspot, Firmen-WLAN) keine Verbindung zustande.
+- Liegt der Tab des Hosts im Hintergrund, steht die Stadt.
+- Koop funktioniert nur von einem eigenen Webserver aus, nicht in einer eingebetteten Vorschau.
+Nachtrag (06.12.2026)
+- Texte bereinigt: Der Schauplatz wird nirgends mehr als echte deutsche Stadt benannt. Figuren sprechen von „069 City“ und „069ern“.
+- Zwei Fragen im Knast-Quiz ersetzt.
+
+
+VERSION 27 – Fahndung, Verstecke, Aktionsrad
+--------------------------------------------
+- Missionsgebiete: Bei Schlägerei-Missionen (Henni, Hafen, Mia, Mission 4, Inkasso) zieht die geschmierte Streife ab. Ein Hinweis erklärt, wer bezahlt hat. Im Gebiet sehen Polizisten nur etwa halb so weit, und einer weniger verfolgt dich.
+- Bei Kurierfahrten und Autoklau bleibt die Polizei normal im Einsatz.
+- Sichtweite der Polizei um 30 % verringert.
+- Höchstzahl der Verfolger je nach Sternen: 2 / 3 / 4 / 6 Polizisten. Streifenwagen erst ab zwei Sternen.
+- Ein Stern verfällt nach 8 statt 11 Sekunden ohne Sichtkontakt.
+- Kofferraum-Versteck: An jedem geparkten Auto gibt es neben dem Knacken jetzt „Kofferraum“ (Taste E oder Kontextknopf). Das Aufhebeln braucht nur einen Griff, auch bei Fahndung, solange dich niemand sieht.
+- Im Kofferraum verfallen Sterne 2,5-mal schneller. Sieht dich ein Polizist beim Einsteigen, zieht er dich wieder heraus.
+- Sprechblasen bleiben 20 % länger stehen, Gespräche dauern länger.
+- Es erscheinen nur noch Sprechblasen im Umkreis des Spielers (rund 150 Pixel, wer dich anspricht bis 260 Pixel).
+- Aktionsrad (Touch) überarbeitet: Das Rad erscheint neben dem Daumen statt darunter. Ein Zeiger und ein leuchtendes Feld zeigen die Auswahl, das gewählte Feld wird größer. Ruhiges Hin- und Herschalten ohne Flackern an den Grenzen. Öffnen per kurzem Halten oder sofort per Wischen, zurück in die Mitte bricht ab.
+- „Nach oben wischen = letzte Waffe“ entfällt.
+- Fehler behoben: abgeschleppte Autos wurden intern falsch markiert.
+
+
+VERSION 26 – Touch-Steuerung „Daumenfluss“
+------------------------------------------
+- Neue Smartphone-Steuerung: schwebender Stick mit Sprint-Ring, großer Aktionsknopf, Kontextknöpfe je nach Situation (Ansprechen, Einsteigen, Kofferraum …).
+- Aktionsrad mit acht Einträgen: Wegstecken, Fäuste, Schläger, Pistole, Verband, Radio, Handy, Pinkeln.
+- Leute, Fahrzeuge und Türen direkt antippen; Tippen auf den Boden lässt die Figur dorthin laufen.
+- Zwei-Finger-Gesten (Menü, HUD-Stufe wechseln).
+- Drei HUD-Stufen: Voll (Standard), Minimal, Ohne. Umschalten per Knopf oder Taste V. Zielpfeil und Randhinweise im Modus ohne HUD.
+- Einstellungen beginnen jetzt mit „Das Wichtigste“: HUD-Ansicht, Ton, Musik, Effekte, Grafik, Textgröße, Linkshänder-Modus, Spieltempo.
+- Kompaktes HUD für Handys im Querformat. Minikarte und Auftragsfeld öffnen auf dem Handy das Menü.
+
+
+VERSION 25 – Controller-Unterstützung
+-------------------------------------
+- Vollständige Steuerung mit allen gängigen Gamepads, automatische Erkennung.
+- Alle Tastenhinweise wechseln automatisch zwischen Tastatur- und Controller-Belegung, je nachdem, was zuletzt benutzt wurde.
+- Am Handy blenden sich die virtuellen Knöpfe aus, sobald ein Controller benutzt wird, und erscheinen bei Berührung wieder.
+- Menüs, Dialoge und Minispiele lassen sich komplett mit dem Controller bedienen. Controller-Belegung in der Hilfe.
+
+
+VERSION 24 – Großes Inhalts-Update
+----------------------------------
+Polizei und Fahrzeuge
+- Polizisten sehen an nicht öffentlichen Orten schlechter – Autos und Räder lassen sich dort leichter klauen.
+- Korrupte Polizisten, schon von Weitem erkennbar, nehmen Schmiergeld.
+- Abschleppdienst für falsch geparkte und kaputte Autos.
+- Überfahren NPC-Fahrer Passanten, kommt die Polizei: Der Fahrer wartet, gerät in Panik und wird festgenommen, sein Auto wird abgeschleppt.
+- In fahrende Autos einsteigen und den Fahrer rauswerfen. Der Fahrer flieht oder wehrt sich und kann dich herausziehen.
+- Sitzt du bei einer Verfolgung im Auto, kann die Polizei dich nur festnehmen, nachdem sie dich herausgeholt hat.
+- Fehler behoben: Polizisten blieben bei Kalle hängen.
+Stadtleben
+- Regelmäßige Demos zu typischen Großstadt-Themen (erfundene Gruppen, ohne echte Namen, mit Gegenpositionen). Etwa jede zweite kann eskalieren.
+- Obdachlose gegen 100 € Vorkasse klauen schicken: Am nächsten Tag gibt es 200–500 € oder nichts.
+- Steht der Spieler lange still, gibt die Hauptfigur Spieltipps in Sprechblasen.
+Regeln
+- K.-o.-Zeit von NPCs von 1 Minute auf 5 Sekunden verkürzt.
+- Öffentliches Urinieren kostet nur noch 15 € Bußgeld, ein gescheiterter Rad- oder Autodiebstahl 100 € – kein Knast mehr dafür.
+- Räuber wollen 5 % deines Geldes, nach einem K.o. sogar 10 %, mit passenden ehrlosen Sprüchen.
+- Hinweis „zu müde“ bleibt 2 Sekunden länger stehen.
+- Knast-Quiz zeigt richtige und falsche Antworten deutlicher und länger an.
+Grafik und Ton
+- Schriftzüge an Gebäuden in hoher Auflösung.
+- Baum vor Alex' Comedy entfernt, der ihn verdeckt hat.
+- Alle Radiosongs neu und vielschichtiger komponiert.
+- Radio in der Charakteranzeige, Sender per Klick oder Taste wechseln.
+- NPCs im Hauptmenü mit Sprechblasen: normale Sprüche, Straßenslang und eigene Sprüche im Ton von Actionfilm- und Anime-Helden.
+
+
+VERSION 23 – Hauptmenü, Titelsong, Barrierefreiheit
+---------------------------------------------------
+- Interaktives Hauptmenü mit belebter Bühne: Spiel starten, Weiterspielen, Einstellungen, Barrierefreiheit, Steuerung und Hilfe, Extras, Credits.
+- Eigener Titelsong (Techno/Hip-Hop mit regionaltypischen Instrumenten), im Browser erzeugt, ohne Samples.
+- Barrierefreiheit im Hauptmenü und im Spielmenü: Linkshänder-Modus, Textgröße, hoher Kontrast, weniger Bewegung, kein Bildschirmblitzen, langsameres Spieltempo, größere Bedienelemente u. a.
+- Neue Oberfläche in hoher Auflösung, neue, frei lizenzierte Schriften, neue Symbole.
+- Weniger Klicks: Karte und Aufträge auf dem Handy mit einem Tipp.
+- Credits-Seite und Trademark: Eyüp Zengin als Lead in allen Bereichen, Hinweis auf den Einsatz von KI.
+
+
+VERSION 22 – Grafik in hoher Auflösung
+--------------------------------------
+- Detailliertere Grafik in „32-Bit“-Qualität mit vierfacher Auflösung (abschaltbar, automatischer Rückfall bei schwachen Geräten).
+- Komplett neue, mehrschichtige Figuren-Animationen: Gang, Laufen, Arme und Beine, Leerlauf-Gesten, Gesichter.
+- Weichere Schatten, glänzende Autos, detailliertere Böden und Gebäude.
+
+
+VERSION 21 – Lexikon, Festnahmen, Radfahrer
+-------------------------------------------
+- Kalles Lexikon mit Kapiteln, Geheimnissen und „Gerücht des Tages“; wer alles liest, bekommt eine Belohnung.
+- Polizei nimmt nur noch fest, wenn du am Boden liegst oder dich ergibst. Freiwillige Festnahme möglich.
+- Polizisten legen Handschellen an und schießen bei Bedarf.
+- Radfahrer im Verkehr, Fahrradunfälle, Rammen von Objekten.
+- Stadt umgebaut; wer dadurch einen Laden verliert, bekommt den Kaufpreis zurück.
+
+
+VERSION 20 – Verkehr, Bus, eigene Läden
+---------------------------------------
+- Echter Straßenverkehr mit Ampeln, Fußgängerampeln und Spuren.
+- Buslinie 69 mit Haltestellen, Ein- und Aussteigen, Haltewunsch.
+- Rettungswagen mit Sirene.
+- Eigene Läden kaufen, Tagesgewinn jeden Morgen um 8 Uhr.
+- Waffenschein-Prüfung (Schießstand); danach registrierte Pistole bei Willi.
+
+
+VERSION 19 – Stadtfest und Bevölkerung
+--------------------------------------
+- Stadtfest im Parkring mit Bühne, Musik und Essensständen.
+- Übersicht „Bevölkerung von 069 City“.
+- Neue Läden-Dialoge, Spenden an Obdachlose, Begrüßung beim Laden des Spielstands, Radio überarbeitet.
+
+
+VERSION 18 – Gedränge
+---------------------
+- Figuren halten Abstand und gehen umeinander herum; der Spieler kann andere langsam wegschieben. Weggeschobene Ladenbesitzer kehren an ihren Platz zurück.
+- Bewohner stehen nicht mehr übereinander.
+
+
+VERSION 17 – Lebendige Stadt
+----------------------------
+- Passanten mit eigenen Zielen, Menschenmengen an beliebten Orten.
+- Streifenwagen mit zwei Polizisten, Banden klauen selbst Autos.
+- Taschendiebe, Comedy bei Alex (Lachen gibt Leben).
+- Kaution direkt am Schalter.
+
+
+VERSION 16 – Jobs, Wohnung, Spielstand
+--------------------------------------
+- Stellenbörse auf dem Handy: bewerben, Zusage oder Absage, arbeiten, Abmahnung, kündigen.
+- Möblierte Wohnungen mieten (MeinWohnen), Miete und Rückstand.
+- Ruf-System mit besser bezahlten Aufträgen; neue Aufträge per Nachricht (Inkasso, Kurier, Wagen besorgen).
+- Bewohner, die man kennenlernt; Rettungsdienst und Klinikrechnung.
+- Taxi, Zoo, Haustier.
+- Speichern und Laden (automatisch und als Text sichern), „Weiterspielen“ und „Neues Spiel“.
+
+
+VERSION 15 – Sozialstunden und Mia
+----------------------------------
+- Sozialstunden: Müll in der Stadt sammeln.
+- Autos kurzschließen (Tür knacken, Zündung kurzschließen), Alarmanlagen.
+- Unternehmungen mit Mia, Beziehungspunkte.
+- Revier der Banden: Herumlungern senkt den Ruf.
+- Starke Müdigkeit lässt die Sicht schwanken, Zusammenbruch mit Klinikrechnung.
+
+
+VERSION 14 – Charaktererstellung und Handy
+------------------------------------------
+- Eigene Figur erstellen (Aussehen, Name, Zufall).
+- Handy mit Nachrichten von Mia und Radio.
+- Neue Geschichte um den Bruder, Entscheidung für oder gegen die Heimatwacht.
+- Jobs mit Arbeitszeiten und Monatsübersicht.
+
+
+VERSION 13 – Pinkeln und Müdigkeit
+----------------------------------
+- Blase: Toilette (50 Cent), in der Öffentlichkeit pinkeln oder in die Hose machen.
+- Müdigkeit: auf einer Bank schlafen oder Kaffee im 069 Shop.
+- Essen in Läden.
+
+
+VERSION 12 – Job-Center
+-----------------------
+- Sozialhilfe mit Tagessatz und Bescheid vom Job-Center 069 City.
+- Arbeitsübersicht, neue Figuren und Orte.
+
+
+VERSION 11 – Obdachlose und Gondel
+----------------------------------
+- Obdachlose an den Tonnen, die sich merken, wie man sie behandelt.
+- Waffenstufen mit mehr Schaden.
+- Gondel über den Mein.
+- Laternen und Gegenstände zerstören und reparieren; Start mit leeren Händen (Fäuste, Schläger, Wegstecken).
+
+
+VERSION 10 – Knast-Minispiele und Kaution
+-----------------------------------------
+- Im Knast: Liegestütze, Klimmzüge, Schattenboxen und Quiz.
+- Kaution mit Auflagen, Entlassung wegen guter Führung.
+
+
+VERSION 9 – Fußball, Bandenkrieg, Einstellungen
+-----------------------------------------------
+- Public Viewing mit Fan-Ausschreitungen.
+- Bandenkriege um Viertel, Karte „Wem gehört welches Viertel“.
+- Brennende Autos explodieren; Wein und Betrunkensein.
+- Pistole im Müll finden, Waffenwahl.
+- Einstellungen (Anzeige, Steuerung, Ton) und Tastenbelegung.
+
+
+VERSION 8 – Hunger, Tag und Nacht, Knast
+----------------------------------------
+- Hunger und Fitness, Tag- und Nachtwechsel, Wetter.
+- Nachts Räuber unterwegs.
+- Knast mit Haftstrafe.
+
+
+VERSION 7 – Fahrräder, Waffen, Polizei
+--------------------------------------
+- Fahrräder klauen (Schloss-Minispiel) und fahren, Autos benutzen.
+- Pistole von bewaffneten Bandenmitgliedern, Schüsse.
+- Ausweiskontrollen, Zeugen und Sachbeschädigung.
+- Größere Karte, Musik, verschiebbare HUD-Fenster.
+
+
+VERSION 6 – Einzigartige Passanten
+----------------------------------
+- Jeder NPC sieht anders aus.
+
+
+VERSION 5 – Passanten sprechen
+------------------------------
+- Passanten unterhalten sich in Sprechblasen.
+
+
+VERSION 4 – Weihnachtsstand
+---------------------------
+- Mannis Weihnachtsstand am Hauptbahnhof mit Naschkram.
+- Job-Minispiel „Mandeln brennen“ am Kessel: ständig rühren, 1 € pro Portion.
+
+
+VERSION 1 bis 3 – Grundlage
+---------------------------
+- Action-Spiel aus der Vogelperspektive in einer offenen Stadt, im Retro-Stil klassischer 2D-Gangsterspiele der 90er. Schauplatz ist „069 City“, eine fiktive Großstadt in Deutschland.
+- Kampf mit Baseballschläger, NPCs werden nur ohnmächtig.
+- Fahndungssystem mit Polizei.
+- Drei Aufträge: Lieferung am Wursthafen, Offene Rechnungen, Mia in Not.
+- Banden, Mia als Freundin, Minikarte, Currywurst bei Henni.
+- Alle Orte, Personen, Banden, Läden und Marken im Spiel sind frei erfunden (z. B. „069 City Hauptbahnhof“).
+Hinweis: Von Version 1 und 2 liegen keine Einzelstände mehr vor; die Einträge bis Version 21 sind aus den gesicherten Ständen rekonstruiert.
