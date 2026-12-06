@@ -1649,8 +1649,8 @@
           }
         ],
         "legalNote": {
-          "en": "We align our work with the GDPR, the German Federal Data Protection Act (BDSG) and the EU AI Act. Where we process personal data on your behalf, this is done on the basis of a data processing agreement under Art. 28 GDPR. If your project requires specific standards, certifications or hosting locations, ask us and we will tell you plainly what we can and cannot provide.",
-          "de": "Wir richten unsere Arbeit an der DSGVO, dem Bundesdatenschutzgesetz (BDSG) und der EU-KI-Verordnung aus. Wenn wir personenbezogene Daten in Ihrem Auftrag verarbeiten, geschieht das auf Grundlage eines Auftragsverarbeitungsvertrags nach Art. 28 DSGVO. Wenn Ihr Projekt bestimmte Standards, Zertifizierungen oder Hosting-Standorte erfordert, sprechen Sie uns an. Wir sagen Ihnen offen, was wir leisten können und was nicht."
+          "en": "We align our work with the GDPR, the German Federal Data Protection Act (BDSG) and the EU AI Act. Where we process personal data on your behalf, this is done on the basis of a data processing agreement under Art. 28 GDPR. If your project requires specific standards, certifications or hosting locations, please raise it with us. Together we will find the best solution for your use case.",
+          "de": "Wir richten unsere Arbeit an der DSGVO, dem Bundesdatenschutzgesetz (BDSG) und der EU-KI-Verordnung aus. Wenn wir personenbezogene Daten in Ihrem Auftrag verarbeiten, geschieht das auf Grundlage eines Auftragsverarbeitungsvertrags nach Art. 28 DSGVO. Wenn Ihr Projekt bestimmte Standards, Zertifizierungen oder Hosting-Standorte erfordert, sprechen Sie uns darauf an. Wir finden gemeinsam die beste Lösung für Ihren Anwendungsfall."
         },
         "modelDescription": {
           "en": "Animated 3D illustration: a data core protected inside a frame.",
