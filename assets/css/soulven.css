@@ -395,6 +395,8 @@ canvas.sec__art:active { cursor: grabbing; }
 @media (max-width: 680px) { .cards--2, .cards--3, .cards--4 { grid-template-columns: 1fr; } }
 .card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: clamp(20px, 2.6vw, 32px); color: var(--fg); }
 .card > :last-child { margin-bottom: 0; }
+.situation h3 { font-size: 1.25rem; }
+.situation p { color: var(--muted); margin: 0; }
 .card--quiet { background: transparent; border-color: var(--border-2); }
 a.card { text-decoration: none; transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), transform var(--t-base) var(--ease); }
 a.card:hover { color: var(--fg); border-color: var(--brand); transform: translateY(-3px); }
@@ -617,6 +619,14 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .offer.is-paused .offer__tab.is-running::after { animation-play-state: paused; }
 .offer.is-static .offer__tab::after { animation: none; }
 @keyframes offer-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* the headline changes with the tab: all headlines share one grid cell, so the tallest sets the height */
+.hero--business .offer { margin-top: 0; }
+.hero--business .display .offer__title { color: inherit; }
+.offer__titles + .offer__tabs { margin-top: 20px; }
+.offer:not(.is-ready) .offer__title + .offer__title { display: none; }
+.offer.is-ready .offer__titles { display: grid; }
+.offer.is-ready .offer__title { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
+.offer.is-ready .offer__title.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .offer__panel + .offer__panel { margin-top: 12px; }
 .offer.is-ready .offer__panels { display: grid; }
 .offer.is-ready .offer__panel { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
@@ -633,6 +643,8 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .cards--services { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .cards--services > * { grid-column: span 3; }
 .cards--services > :nth-child(-n+3) { grid-column: span 4; }
+/* five cards: the two in the second row share it evenly */
+@media (min-width: 1101px) { .cards--services > :nth-child(4):nth-last-child(2), .cards--services > :nth-child(5):last-child { grid-column: span 6; } }
 @media (max-width: 1100px) { .cards--services > *, .cards--services > :nth-child(-n+3) { grid-column: span 6; } .cards--services > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 680px) { .cards--services > *, .cards--services > :nth-child(-n+3) { grid-column: 1 / -1; } }
 .service h3 { font-size: 1.25rem; margin-bottom: 10px; }
@@ -764,6 +776,11 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .is-live .icon--box > :nth-child(2) { animation: ic-flow 5.4s var(--ease) 0.5s infinite; }
 .is-live .icon--box > :nth-child(3) { animation: ic-flow 5.4s var(--ease) 0.9s infinite; }
 /* IT project management: the way from the start to the goal is walked again and again */
+.is-live .icon--network > :nth-child(5) { animation: ic-flow 4s var(--ease) infinite; }
+.is-live .icon--network > :nth-child(4) { animation: ic-flow 4s var(--ease) 0.35s infinite; }
+.is-live .icon--network > :nth-child(2) { animation: ic-led 3s linear infinite; }
+.is-live .icon--network > :nth-child(1) { animation: ic-led 3s linear -1.5s infinite; }
+
 .is-live .icon--route > :nth-child(1) { animation: ic-flow 4s var(--ease) infinite; }
 .is-live .icon--route > :nth-child(3) { animation: ic-beacon 4s var(--ease) infinite; }
 .is-live .icon--route > :nth-child(2) { animation: ic-beacon 4s var(--ease) 0.9s infinite; }

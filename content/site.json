@@ -603,8 +603,12 @@
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "items": [
             {
-              "label": { "en": "Services", "de": "Leistungen" },
+              "label": { "en": "Use cases", "de": "Anwendungsfälle" },
               "to": "#services"
+            },
+            {
+              "label": { "en": "Working together", "de": "Zusammenarbeit" },
+              "to": "#engagement"
             },
             {
               "label": { "en": "Process", "de": "Ablauf" },
@@ -702,7 +706,7 @@
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "links": [
             {
-              "label": { "en": "Services", "de": "Leistungen" },
+              "label": { "en": "Use cases", "de": "Anwendungsfälle" },
               "to": "page:business#services"
             },
             {
@@ -1153,8 +1157,8 @@
           "eyebrow": { "en": "Business & Technology", "de": "Business & Technologie" },
           "title": { "en": "Business customers", "de": "Geschäftskunden" },
           "text": {
-            "en": "We build software, AI and XR applications for companies and strengthen your team with consultants.",
-            "de": "Wir entwickeln Software, KI- und XR-Anwendungen für Unternehmen und verstärken Ihr Team mit Consultants."
+            "en": "We connect your systems, build custom applications and automate workflows.",
+            "de": "Wir verbinden Ihre Systeme, entwickeln Fachanwendungen und automatisieren Abläufe."
           },
           "button": { "en": "To the business area", "de": "Zum Geschäftskundenbereich" }
         },
@@ -1193,37 +1197,60 @@
     "business": {
       "meta": {
         "title": {
-          "en": "Soulven for business customers – Software, AI Integrations, VR/AR, Serious Games and Gamification",
-          "de": "Soulven für Geschäftskunden – Software, KI-Integration, VR/AR, Serious Games und Gamification"
+          "en": "Soulven for business customers – Integrations, Custom Applications and Process Automation",
+          "de": "Soulven für Geschäftskunden – Schnittstellen, Fachanwendungen und Prozessautomatisierung"
         },
         "description": {
-          "en": "Soulven for business customers: AI development and integrations, backend, frontend and app development, VR/AR, serious games and gamification. Book complete projects or individual consultants. Frankfurt am Main, development geared to GDPR compliance.",
-          "de": "Soulven für Geschäftskunden: KI-Entwicklung und -Integration, Backend-, Frontend- und App-Entwicklung, VR/AR, Serious Games und Gamification. Als komplettes Projekt oder mit einzelnen Consultants buchbar. Frankfurt am Main, auf DSGVO-Konformität ausgelegt."
+          "en": "Soulven builds interfaces, custom business applications and process automation for companies. A dedicated team from Frankfurt am Main, development geared to GDPR compliance. Also AI, VR/AR, serious games and gamification.",
+          "de": "Soulven entwickelt Schnittstellen, individuelle Fachanwendungen und Prozessautomatisierung für Unternehmen. Ein festes Team aus Frankfurt am Main, auf DSGVO-Konformität ausgelegt. Auch KI, VR/AR, Serious Games und Gamification."
         }
       },
       "hero": {
-        "title": { "en": "Experts for Digital Transformation", "de": "Experten für die digitale Transformation" },
-        "offersLabel": { "en": "Our offer", "de": "Unser Angebot" },
+        "title": {
+          "en": "We build the software that is missing between your systems.",
+          "de": "Wir bauen die Software, die zwischen Ihren Systemen fehlt."
+        },
+        "offersLabel": { "en": "What we help with", "de": "Wobei wir helfen" },
         "offers": [
           {
-            "id": "consulting",
-            "name": "Consulting",
+            "id": "connect",
+            "name": { "en": "Connect systems", "de": "Systeme verbinden" },
+            "title": {
+              "en": "We build the software that is missing between your systems.",
+              "de": "Wir bauen die Software, die zwischen Ihren Systemen fehlt."
+            },
             "text": {
-              "en": "We strengthen your team with specialised consultants for 3D development, web technology and digital project management. You book exactly the expertise your project is missing, for as long as you need it.",
-              "de": "Wir verstärken Ihr Team mit spezialisierten Consultants für 3D-Entwicklung, Web-Technologie und digitales Projektmanagement. Sie buchen genau die Kompetenz, die Ihrem Vorhaben fehlt, und so lange, wie Sie sie brauchen."
+              "en": "Machines, devices and business systems produce data that is missing elsewhere. We build the interfaces that let your systems work together reliably.",
+              "de": "Maschinen, Geräte und Fachsysteme liefern Daten, die an anderer Stelle fehlen. Wir bauen die Schnittstellen, über die Ihre Systeme zuverlässig zusammenarbeiten."
             }
           },
           {
-            "id": "projects",
-            "name": { "en": "Complete projects", "de": "Komplette Projekte" },
+            "id": "apps",
+            "name": { "en": "Build custom applications", "de": "Fachanwendungen bauen" },
+            "title": {
+              "en": "We develop what your standard software cannot do.",
+              "de": "Wir entwickeln, was Ihre Standardsoftware nicht kann."
+            },
             "text": {
-              "en": "You hand your project over to us. We initiate, plan and deliver it in full: from requirements through architecture and development to handover, with one team and one contact person.",
-              "de": "Sie übergeben uns Ihr Vorhaben. Wir initiieren, planen und realisieren es vollständig: von den Anforderungen über Architektur und Entwicklung bis zur Übergabe, mit einem Team und einer Ansprechperson."
+              "en": "Your standard software covers the standard case. For the workflows only your company has, we develop tailored applications and connect them to your systems.",
+              "de": "Ihre Standardsoftware deckt den Normalfall ab. Für die Abläufe, die nur Ihr Unternehmen hat, entwickeln wir passgenaue Anwendungen und binden sie an Ihre Systeme an."
+            }
+          },
+          {
+            "id": "automate",
+            "name": { "en": "Automate workflows", "de": "Abläufe automatisieren" },
+            "title": {
+              "en": "We automate the manual work that holds your company back.",
+              "de": "Wir automatisieren die Handarbeit, die Ihr Unternehmen aufhält."
+            },
+            "text": {
+              "en": "Transferring data, compiling reports, checking documents: we analyse your workflows and automate what pays off, with AI where it makes sense.",
+              "de": "Daten übertragen, Berichte zusammenstellen, Dokumente prüfen: Wir analysieren Ihre Abläufe und automatisieren, was sich lohnt, wo sinnvoll mit KI."
             }
           }
         ],
-        "primaryButton": { "en": "Book a meeting", "de": "Termin buchen" },
-        "secondaryButton": { "en": "See services", "de": "Leistungen ansehen" },
+        "primaryButton": { "en": "Request a project", "de": "Projekt anfragen" },
+        "secondaryButton": { "en": "View use cases", "de": "Anwendungsfälle ansehen" },
         "modelDescription": {
           "en": "Rotating wireframe model of two meshing gears. Drag or use the arrow keys to turn it.",
           "de": "Rotierendes Drahtgittermodell zweier ineinandergreifender Zahnräder. Zum Drehen ziehen oder die Pfeiltasten verwenden."
@@ -1233,102 +1260,170 @@
           "de": "Live in Ihrem Browser gerendert. Zum Drehen ziehen."
         }
       },
+      "situations": {
+        "title": { "en": "Situations from your everyday work", "de": "Situationen aus Ihrem Alltag" },
+        "items": [
+          {
+            "title": { "en": "The software does almost everything.", "de": "Die Software kann fast alles." },
+            "text": {
+              "en": "Just not the one workflow that makes your business different. So your teams make do with spreadsheets and word of mouth.",
+              "de": "Nur den einen Ablauf nicht, der Ihr Geschäft besonders macht. Also behelfen sich Ihre Teams mit Tabellen und Zurufen."
+            }
+          },
+          {
+            "title": { "en": "The data is not there.", "de": "Die Daten sind nicht da." },
+            "text": {
+              "en": "At least not where it is needed. Machines, devices and applications run side by side instead of together.",
+              "de": "Jedenfalls nicht dort, wo sie gebraucht werden. Maschinen, Geräte und Anwendungen arbeiten nebeneinander statt miteinander."
+            }
+          },
+          {
+            "title": { "en": "IT is at capacity.", "de": "Die IT ist ausgelastet." },
+            "text": {
+              "en": "Servers, network and licences run reliably. There is no time left to develop new software.",
+              "de": "Server, Netzwerk und Lizenzen laufen zuverlässig. Für die Entwicklung neuer Software bleibt keine Zeit."
+            }
+          },
+          {
+            "title": { "en": "The same manual work every week.", "de": "Jede Woche dieselbe Handarbeit." },
+            "text": {
+              "en": "Transferring figures, compiling reports, checking documents: time your specialists are missing elsewhere.",
+              "de": "Zahlen übertragen, Berichte zusammenstellen, Dokumente prüfen: Zeit, die Ihren Fachkräften an anderer Stelle fehlt."
+            }
+          }
+        ]
+      },
       "services": {
-        "eyebrow": { "en": "Our Services", "de": "Unsere Leistungen" },
-        "title": { "en": "What We Create", "de": "Was wir umsetzen" },
+        "eyebrow": { "en": "Use cases", "de": "Anwendungsfälle" },
+        "title": { "en": "Five tasks we take on", "de": "Fünf Aufgaben, die wir übernehmen" },
         "intro": {
-          "en": "Seven fields in which you can book us, for a complete project or as consultants.",
-          "de": "Sieben Fachgebiete, in denen Sie uns buchen können: für ein komplettes Projekt oder als Consultants."
+          "en": "For companies that want to hand over a clearly defined project or strengthen their team in a targeted way.",
+          "de": "Für Unternehmen, die ein klar umrissenes Vorhaben abgeben oder ihr Team gezielt verstärken wollen."
         },
         "items": [
           {
-            "title": { "en": "AI development and integrations", "de": "KI-Entwicklung und -Integration" },
+            "title": { "en": "Connect systems and devices", "de": "Systeme und Geräte verbinden" },
             "text": {
-              "en": "We build AI features into products and processes: assistants that answer from your own documents, automation of recurring tasks and AI functions inside existing applications. Always with human oversight and within your data-protection rules.",
-              "de": "Wir bauen KI-Funktionen in Produkte und Abläufe ein: Assistenten, die aus Ihren eigenen Dokumenten antworten, Automatisierung wiederkehrender Aufgaben und KI-Funktionen in bestehenden Anwendungen. Immer mit menschlicher Kontrolle und innerhalb Ihrer Datenschutzvorgaben."
+              "en": "Data from machines, devices and business systems arrives where it is needed: in the ERP, the customer portal or reporting. We develop interfaces and data services, documented and monitored, so that your IT can operate them.",
+              "de": "Daten aus Maschinen, Geräten und Fachsystemen kommen dort an, wo sie gebraucht werden: in der Warenwirtschaft, im Kundenportal oder in der Auswertung. Wir entwickeln Schnittstellen und Datendienste, dokumentiert und überwacht, sodass Ihre IT sie betreiben kann."
             },
             "details": {
-              "en": "**Typical work:** AI assistants and agents, search over company knowledge, workflow automation, integration through APIs",
-              "de": "**Typische Aufgaben:** KI-Assistenten und Agenten, Suche im Unternehmenswissen, Workflow-Automatisierung, Anbindung über APIs"
+              "en": "**Typical tasks:** interfaces (APIs) between business systems, providing device and machine data, replacing file exports and manual transfers",
+              "de": "**Typische Aufgaben:** Schnittstellen (APIs) zwischen Fachsystemen, Bereitstellung von Geräte- und Maschinendaten, Ablösung von Dateiexporten und Handübertragung"
             },
-            "icon": "brain"
+            "icon": "network"
           },
           {
-            "title": { "en": "Backend development", "de": "Backend-Entwicklung" },
+            "title": { "en": "Custom business applications", "de": "Fachanwendungen nach Maß" },
             "text": {
-              "en": "APIs, services and data models that carry your product: readable, testable and documented so that your own team can maintain them.",
-              "de": "APIs, Dienste und Datenmodelle, die Ihr Produkt tragen: lesbar, testbar und so dokumentiert, dass Ihr eigenes Team sie weiterpflegen kann."
+              "en": "For workflows your standard software does not cover, we develop web and mobile applications connected to your existing systems. We bundle several smaller tasks into one project. We can also review, document and extend existing in-house solutions.",
+              "de": "Für Abläufe, die Ihre Standardsoftware nicht abdeckt, entwickeln wir Web- und Mobilanwendungen, angebunden an Ihre vorhandenen Systeme. Mehrere kleinere Aufgaben bündeln wir zu einem Vorhaben. Auch bestehende Eigenlösungen können wir prüfen, dokumentieren und weiterentwickeln."
             },
             "details": {
-              "en": "**Typical technologies:** C# / .NET, REST APIs, databases, Git-based workflows",
-              "de": "**Typische Technologien:** C# / .NET, REST-APIs, Datenbanken, Git-basierte Workflows"
-            },
-            "icon": "server"
-          },
-          {
-            "title": { "en": "Frontend development", "de": "Frontend-Entwicklung" },
-            "text": {
-              "en": "Web interfaces for internal tools and customer-facing products that stay fast and understandable even when the subject matter is complex.",
-              "de": "Web-Oberflächen für interne Werkzeuge und kundennahe Produkte, die auch bei komplexer Fachlichkeit schnell und verständlich bleiben."
-            },
-            "details": {
-              "en": "**Typical technologies:** React or Angular, TypeScript",
-              "de": "**Typische Technologien:** React oder Angular, TypeScript"
+              "en": "**Typical tasks:** planning and scheduling tools, reports and dashboards, mobile data capture in the field, customer and supplier portals",
+              "de": "**Typische Aufgaben:** Planungs- und Dispositionswerkzeuge, Auswertungen und Dashboards, mobile Erfassung im Außendienst, Kunden- und Lieferantenportale"
             },
             "icon": "monitor"
           },
           {
-            "title": { "en": "App development", "de": "App-Entwicklung" },
+            "title": { "en": "Automate workflows", "de": "Abläufe automatisieren" },
             "text": {
-              "en": "Applications for the devices your people actually use, from the first prototype to the maintained product, connected to your existing systems.",
-              "de": "Anwendungen für die Geräte, die Ihre Mitarbeitenden und Kunden tatsächlich nutzen, vom ersten Prototyp bis zum gepflegten Produkt, angebunden an Ihre bestehenden Systeme."
+              "en": "We look at your time-consuming workflows, show where automation pays off and implement it: from data transfer between systems to AI assistants that answer from your own documents. Always with human oversight and clear rules for your data.",
+              "de": "Wir nehmen uns Ihre zeitintensiven Abläufe vor, zeigen, wo Automatisierung sich lohnt, und setzen sie um: von der Datenübertragung zwischen Systemen bis zu KI-Assistenten, die aus Ihren eigenen Dokumenten antworten. Immer mit menschlicher Kontrolle und klaren Regeln für Ihre Daten."
             },
             "details": {
-              "en": "**Typical work:** concept and prototype, development, connection to backend systems, maintenance",
-              "de": "**Typische Aufgaben:** Konzept und Prototyp, Entwicklung, Anbindung an Backend-Systeme, Wartung"
+              "en": "**Typical tasks:** workflow analysis and assessment, workflow automation, document processing, search across company knowledge, AI assistants and agents",
+              "de": "**Typische Aufgaben:** Analyse und Bewertung von Abläufen, Workflow-Automatisierung, Dokumentenverarbeitung, Suche im Unternehmenswissen, KI-Assistenten und Agenten"
             },
-            "icon": "smartphone"
+            "icon": "brain"
           },
           {
-            "title": { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
+            "title": { "en": "Lead and clarify digital projects", "de": "Digitalprojekte leiten und klären" },
             "text": {
-              "en": "Virtual and augmented reality applications and interactive 3D environments that make complex products, sites and processes tangible. Built on Unity and Unreal Engine.",
-              "de": "Virtual- und Augmented-Reality-Anwendungen sowie interaktive 3D-Umgebungen, die komplexe Produkte, Standorte und Abläufe greifbar machen. Gebaut mit Unity und Unreal Engine."
+              "en": "You develop in-house or with several suppliers and need someone to hold the project together. We clarify requirements with your departments, turn them into specifications developers can build from, and take on planning, coordination and reporting: as the responsible lead or alongside your own project management.",
+              "de": "Sie entwickeln selbst oder mit mehreren Lieferanten und brauchen jemanden, der das Vorhaben zusammenhält. Wir klären Anforderungen mit Ihren Fachbereichen, übersetzen sie in Spezifikationen, nach denen Entwickler bauen können, und übernehmen Planung, Koordination und Reporting: als verantwortliche Leitung oder an der Seite Ihrer eigenen Projektleitung."
             },
             "details": {
-              "en": "**Typical technologies:** Unity, Unreal Engine, C#, C++",
-              "de": "**Typische Technologien:** Unity, Unreal Engine, C#, C++"
+              "en": "**Typical tasks:** requirements analysis, process descriptions, specifications, project planning, supplier coordination, reporting",
+              "de": "**Typische Aufgaben:** Anforderungsanalyse, Prozessbeschreibung, Spezifikation, Projektplanung, Lieferantensteuerung, Reporting"
             },
-            "icon": "glasses"
+            "icon": "route"
           },
           {
-            "title": { "en": "Serious games, simulation and training", "de": "Serious Games, Simulation und Training" },
+            "title": {
+              "en": "Training with simulation and serious games",
+              "de": "Schulung mit Simulation und Serious Games"
+            },
             "text": {
-              "en": "Serious games and simulations in which people can explore, practise and make mistakes safely before they work on the real system. We combine technical accuracy with interaction design that people actually enjoy using.",
-              "de": "Serious Games und Simulationen, in denen Menschen erkunden, üben und gefahrlos Fehler machen können, bevor sie am echten System arbeiten. Wir verbinden technische Genauigkeit mit einer Interaktionsgestaltung, die man gern benutzt."
+              "en": "New employees get to know machines, vehicles and procedures before they work on the real system. We develop simulations, serious games and gamified learning applications in which people can practise and make mistakes safely.",
+              "de": "Neue Mitarbeitende lernen Maschinen, Fahrzeuge und Abläufe kennen, bevor sie am echten System arbeiten. Wir entwickeln Simulationen, Serious Games und gamifizierte Lernanwendungen, in denen Menschen üben und gefahrlos Fehler machen können."
             },
             "details": {
-              "en": "**Typical technologies:** Unity, Unreal Engine, connected backend services where needed",
-              "de": "**Typische Technologien:** Unity, Unreal Engine, bei Bedarf angebundene Backend-Dienste"
+              "en": "**Typical technologies:** Unity, Unreal Engine, VR/AR, connected backend services where needed",
+              "de": "**Typische Technologien:** Unity, Unreal Engine, VR/AR, bei Bedarf angebundene Backend-Dienste"
             },
             "icon": "graduation-cap"
-          },
-          {
-            "title": "Gamification",
-            "text": {
-              "en": "Game mechanics such as goals, progress, feedback and rewards, built into training, onboarding and business applications so that people stay motivated and finish what they start. We use them where they support the task, not as decoration.",
-              "de": "Spielmechaniken wie Ziele, Fortschritt, Feedback und Belohnungen, eingebaut in Trainings, Onboarding und Geschäftsanwendungen, damit Menschen motiviert bleiben und zu Ende bringen, was sie anfangen. Wir setzen sie dort ein, wo sie die Aufgabe unterstützen, nicht als Dekoration."
-            },
-            "details": {
-              "en": "**Typical use cases:** onboarding, e-learning, safety training, internal tools",
-              "de": "**Typische Einsatzfelder:** Onboarding, E-Learning, Sicherheitsunterweisungen, interne Werkzeuge"
-            },
-            "icon": "trophy"
           }
         ],
         "additional": {
-          "title": { "en": "Skills you can book in addition", "de": "Zubuchbare Kompetenzen" },
+          "title": { "en": "What we build with", "de": "Womit wir umsetzen" },
           "items": [
+            {
+              "title": { "en": "AI development and integration", "de": "KI-Entwicklung und -Integration" },
+              "text": {
+                "en": "Assistants, agents and AI features in existing applications, connected via APIs.",
+                "de": "Assistenten, Agenten und KI-Funktionen in bestehenden Anwendungen, angebunden über APIs."
+              },
+              "icon": "brain"
+            },
+            {
+              "title": { "en": "Backend development", "de": "Backend-Entwicklung" },
+              "text": {
+                "en": "APIs, services and data models with C# / .NET, REST and databases.",
+                "de": "APIs, Dienste und Datenmodelle mit C# / .NET, REST und Datenbanken."
+              },
+              "icon": "server"
+            },
+            {
+              "title": { "en": "Frontend development", "de": "Frontend-Entwicklung" },
+              "text": {
+                "en": "Web interfaces with React or Angular and TypeScript.",
+                "de": "Web-Oberflächen mit React oder Angular und TypeScript."
+              },
+              "icon": "monitor"
+            },
+            {
+              "title": { "en": "App development", "de": "App-Entwicklung" },
+              "text": {
+                "en": "Applications for the devices your employees and customers actually use.",
+                "de": "Anwendungen für die Geräte, die Ihre Mitarbeitenden und Kunden tatsächlich nutzen."
+              },
+              "icon": "smartphone"
+            },
+            {
+              "title": { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
+              "text": {
+                "en": "Interactive 3D environments with Unity and Unreal Engine.",
+                "de": "Interaktive 3D-Umgebungen mit Unity und Unreal Engine."
+              },
+              "icon": "glasses"
+            },
+            {
+              "title": { "en": "Serious games and simulation", "de": "Serious Games und Simulation" },
+              "text": {
+                "en": "Training applications in which people practise before working on the real system.",
+                "de": "Trainingsanwendungen, in denen Menschen üben, bevor sie am echten System arbeiten."
+              },
+              "icon": "graduation-cap"
+            },
+            {
+              "title": { "en": "Gamification", "de": "Gamification" },
+              "text": {
+                "en": "Game mechanics such as goals, progress and feedback in training and business applications.",
+                "de": "Spielmechaniken wie Ziele, Fortschritt und Feedback in Trainings und Geschäftsanwendungen."
+              },
+              "icon": "trophy"
+            },
             {
               "title": { "en": "3D renderings", "de": "3D-Renderings" },
               "text": {
@@ -1336,22 +1431,6 @@
                 "de": "Standbilder und Animationen von Produkten, Standorten und Konzepten für Präsentationen, Marketing und Dokumentation."
               },
               "icon": "box"
-            },
-            {
-              "title": { "en": "IT project management", "de": "IT-Projektmanagement" },
-              "text": {
-                "en": "Planning, coordination and reporting for software projects, as the responsible lead or alongside your own project manager.",
-                "de": "Planung, Koordination und Reporting für Softwareprojekte, als verantwortliche Leitung oder an der Seite Ihrer eigenen Projektleitung."
-              },
-              "icon": "route"
-            },
-            {
-              "title": { "en": "Business analysis", "de": "Business-Analyse" },
-              "text": {
-                "en": "We clarify requirements with your departments, describe processes and turn them into specifications developers can build from.",
-                "de": "Wir klären Anforderungen mit Ihren Fachbereichen, beschreiben Prozesse und übersetzen sie in Spezifikationen, nach denen Entwickler bauen können."
-              },
-              "icon": "file-text"
             }
           ]
         },
@@ -1365,24 +1444,20 @@
         "title": { "en": "Two ways to work with us", "de": "Zwei Wege der Zusammenarbeit" },
         "models": [
           {
-            "name": { "en": "Complete projects", "de": "Komplette Projekte" },
+            "name": { "en": "Projects with a defined result", "de": "Vorhaben mit festem Ergebnis" },
             "text": {
-              "en": "You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture to delivery and handover, with one team and one contact person.",
-              "de": "Sie übergeben uns ein Projekt oder ein klar umrissenes Arbeitspaket. Wir übernehmen die Verantwortung von den Anforderungen über die Architektur bis zur Auslieferung und Übergabe, mit einem Team und einer Ansprechperson."
+              "en": "You hand over a project or a clearly defined work package. We take responsibility from requirements and architecture through to handover, with a dedicated team and a single point of contact.",
+              "de": "Sie übergeben uns ein Vorhaben oder ein klar umrissenes Arbeitspaket. Wir übernehmen die Verantwortung von den Anforderungen über die Architektur bis zur Übergabe, mit einem festen Team und einer Ansprechperson."
             }
           },
           {
-            "name": { "en": "Consulting and team extension", "de": "Consulting und Teamverstärkung" },
+            "name": { "en": "Reinforcement for your team", "de": "Verstärkung für Ihr Team" },
             "text": {
-              "en": "You book individual consultants or a whole team. We integrate into your existing team and contribute the skills you are missing, on agreed tasks and for as long as you need them.",
-              "de": "Sie buchen einzelne Consultants oder ein ganzes Team. Wir integrieren uns in Ihr bestehendes Team und bringen die Kompetenzen ein, die Ihnen fehlen, für vereinbarte Aufgaben und so lange, wie Sie sie brauchen."
+              "en": "You book individual consultants. In your team, we contribute the skills you are missing, for agreed tasks and a fixed period.",
+              "de": "Sie buchen einzelne Consultants. In Ihrem Team bringen wir die Kompetenzen ein, die Ihnen fehlen, für vereinbarte Aufgaben und einen festen Zeitraum."
             }
           }
         ],
-        "note": {
-          "en": "Both can be combined: for example a consultant for business analysis first, then a project team for the build.",
-          "de": "Beides lässt sich kombinieren: zum Beispiel zuerst ein Consultant für die Business-Analyse, danach ein Projektteam für die Umsetzung."
-        },
         "modelDescription": {
           "en": "Animated 3D illustration: a network of connected team members.",
           "de": "Animierte 3D-Illustration: ein Netzwerk verbundener Teammitglieder."
@@ -1468,29 +1543,25 @@
           {
             "title": { "en": "Handover and support", "de": "Übergabe und Support" },
             "text": {
-              "en": "Source code, documentation and knowledge transfer as agreed in the contract, so the result can be operated and developed further.",
-              "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit das Ergebnis betrieben und weiterentwickelt werden kann."
+              "en": "Source code, documentation and knowledge transfer as agreed in the contract, so that your IT or your IT service provider can operate and develop the result further.",
+              "de": "Quellcode, Dokumentation und Wissenstransfer wie im Vertrag vereinbart, damit Ihre IT oder Ihr IT-Dienstleister das Ergebnis betreiben und weiterentwickeln kann."
             }
           }
         ],
-        "consultingNote": {
-          "en": "**Booking consultants?** The path is shorter: we agree on role, scope and duration, you meet the consultant, and the work starts in your team.",
-          "de": "**Sie buchen Consultants?** Dann ist der Weg kürzer: Wir stimmen Rolle, Umfang und Dauer ab, Sie lernen den Consultant kennen, und die Arbeit in Ihrem Team beginnt."
-        },
         "principlesTitle": { "en": "What you can expect from us", "de": "Was Sie von uns erwarten können" },
         "principles": [
-          {
-            "title": { "en": "AI-assisted, engineer-owned", "de": "KI-gestützt, von Menschen verantwortet" },
-            "text": {
-              "en": "We use AI tools to draft code, tests, documentation and analyses. An engineer reviews every result and remains responsible for what goes into your codebase.",
-              "de": "Wir nutzen KI-Werkzeuge, um Code, Tests, Dokumentation und Analysen zu entwerfen. Ein Mitglied unseres Entwicklungsteams prüft jedes Ergebnis und bleibt verantwortlich für das, was in Ihre Codebasis gelangt."
-            }
-          },
           {
             "title": { "en": "A small senior team", "de": "Ein kleines, erfahrenes Team" },
             "text": {
               "en": "You work directly with the people who design and build your product. Short paths, clear ownership of agreed deliverables and honest communication about status and risks.",
               "de": "Sie arbeiten direkt mit den Menschen, die Ihr Produkt entwerfen und bauen. Kurze Wege, klare Verantwortung für vereinbarte Ergebnisse und offene Kommunikation über Stand und Risiken."
+            }
+          },
+          {
+            "title": { "en": "AI-assisted, engineer-owned", "de": "KI-gestützt, von Menschen verantwortet" },
+            "text": {
+              "en": "We use AI tools to draft code, tests, documentation and analyses. An engineer reviews every result and remains responsible for what goes into your codebase.",
+              "de": "Wir nutzen KI-Werkzeuge, um Code, Tests, Dokumentation und Analysen zu entwerfen. Ein Mitglied unseres Entwicklungsteams prüft jedes Ergebnis und bleibt verantwortlich für das, was in Ihre Codebasis gelangt."
             }
           },
           {
@@ -1591,13 +1662,30 @@
         "title": { "en": "Questions clients ask first", "de": "Was Kunden zuerst fragen" },
         "questions": [
           {
+            "question": { "en": "What does a project cost?", "de": "Was kostet ein Vorhaben?" },
+            "answer": {
+              "en": "That depends on scope, team size and duration. After the first conversation and once the scope is clear, you receive a written offer with team, timeline and commercial terms.",
+              "de": "Das hängt von Umfang, Teamgröße und Laufzeit ab. Nach dem ersten Gespräch und der Klärung des Umfangs erhalten Sie ein schriftliches Angebot mit Team, Zeitplan und kaufmännischen Konditionen."
+            }
+          },
+          {
             "question": {
-              "en": "Do you build serious games and gamification for companies?",
-              "de": "Entwickeln Sie Serious Games und Gamification für Unternehmen?"
+              "en": "Do you work with our IT department or IT service provider?",
+              "de": "Arbeiten Sie mit unserer IT oder unserem IT-Dienstleister zusammen?"
             },
             "answer": {
-              "en": "Yes. We develop serious games, simulations and gamified training and business applications, from the concept to the finished product. They run on the same real-time technology as our 3D applications.",
-              "de": "Ja. Wir entwickeln Serious Games, Simulationen sowie gamifizierte Trainings- und Geschäftsanwendungen, vom Konzept bis zum fertigen Produkt. Sie basieren auf derselben Echtzeit-Technologie wie unsere 3D-Anwendungen."
+              "en": "Yes. We coordinate interfaces, operation and security requirements with your IT and hand over source code and documentation so that they can operate the solution. Infrastructure and helpdesk stay where they are today.",
+              "de": "Ja. Wir stimmen Schnittstellen, Betrieb und Sicherheitsanforderungen mit Ihrer IT ab und übergeben Quellcode und Dokumentation so, dass sie die Lösung betreiben kann. Infrastruktur und Helpdesk bleiben dort, wo sie heute sind."
+            }
+          },
+          {
+            "question": {
+              "en": "Who looks after the solution after handover?",
+              "de": "Wer betreut die Lösung nach der Übergabe?"
+            },
+            "answer": {
+              "en": "We agree on that together before the project starts. Two paths are common: your IT or IT service provider takes over operation based on our documentation, or we continue developing the solution in a follow-up engagement.",
+              "de": "Das legen wir vor Projektbeginn gemeinsam fest. Üblich sind zwei Wege: Ihre IT oder Ihr IT-Dienstleister übernimmt den Betrieb auf Grundlage unserer Dokumentation, oder wir entwickeln die Lösung in einem Folgeauftrag weiter."
             }
           },
           {
@@ -1606,8 +1694,8 @@
               "de": "Können wir einzelne Consultants statt eines ganzen Projekts buchen?"
             },
             "answer": {
-              "en": "Yes. You can book individual consultants or a whole team who work inside your existing team, as well as complete projects that we deliver on our own responsibility.",
-              "de": "Ja. Sie können einzelne Consultants oder ein ganzes Team buchen, die in Ihrem bestehenden Team mitarbeiten, ebenso wie komplette Projekte, die wir eigenverantwortlich umsetzen."
+              "en": "Yes. You can book individual consultants who work within your existing team, as well as projects that we deliver on our own responsibility.",
+              "de": "Ja. Sie können einzelne Consultants buchen, die in Ihrem bestehenden Team mitarbeiten, ebenso wie Vorhaben, die wir eigenverantwortlich umsetzen."
             }
           },
           {
@@ -1625,6 +1713,16 @@
             "answer": {
               "en": "No. We use AI-assisted tools where they are useful and where you have agreed to it. If your policies do not allow certain tools or data in AI systems, we work without them.",
               "de": "Nein. Wir nutzen KI-gestützte Werkzeuge dort, wo sie sinnvoll sind und Sie zugestimmt haben. Wenn Ihre Richtlinien bestimmte Tools oder Daten in KI-Systemen nicht erlauben, arbeiten wir ohne sie."
+            }
+          },
+          {
+            "question": {
+              "en": "Do you keep track of upcoming German and European regulation?",
+              "de": "Haben Sie kommende deutsche und europäische Regelungen im Blick?"
+            },
+            "answer": {
+              "en": "Yes. As a member of game – the German Games Industry Association, we follow through working groups and events which digital regulations are being prepared in Germany and Europe. These include the obligations of the EU AI Act, which take effect in stages, and the EU KIDS Act proposed by the European Commission to protect minors in online services. This allows us to take foreseeable requirements into account early in concept and architecture. It does not replace legal advice: the legal assessment of your project remains with you and your legal counsel.",
+              "de": "Ja. Als Mitglied im game – Verband der deutschen Games-Branche verfolgen wir über Arbeitsgruppen und Veranstaltungen, welche digitalen Regelungen in Deutschland und Europa in Vorbereitung sind. Dazu gehören die Pflichten der EU-KI-Verordnung (AI Act), die stufenweise wirksam werden, und der von der EU-Kommission vorgeschlagene EU KIDS Act zum Schutz Minderjähriger in Online-Diensten. So können wir absehbare Anforderungen schon in Konzeption und Architektur berücksichtigen. Eine Rechtsberatung ersetzt das nicht: Die rechtliche Bewertung Ihres Vorhabens bleibt bei Ihnen und Ihrer Rechtsberatung."
             }
           },
           {
@@ -1663,6 +1761,26 @@
               "en": "Yes. The business area and our own games belong to the same company, Soulven GmbH. Client projects are nevertheless kept strictly separate from our own game development and from other customers.",
               "de": "Ja. Der Geschäftskundenbereich und unsere eigenen Spiele gehören zum selben Unternehmen, der Soulven GmbH. Kundenprojekte werden dennoch strikt von unserer eigenen Spieleentwicklung und von anderen Kunden getrennt."
             }
+          },
+          {
+            "question": {
+              "en": "Do you build serious games and gamification for companies?",
+              "de": "Entwickeln Sie Serious Games und Gamification für Unternehmen?"
+            },
+            "answer": {
+              "en": "Yes. We develop serious games, simulations and gamified training and business applications, from the concept to the finished product. They run on the same real-time technology as our 3D applications.",
+              "de": "Ja. Wir entwickeln Serious Games, Simulationen sowie gamifizierte Trainings- und Geschäftsanwendungen, vom Konzept bis zum fertigen Produkt. Sie basieren auf derselben Echtzeit-Technologie wie unsere 3D-Anwendungen."
+            }
+          },
+          {
+            "question": {
+              "en": "Why are serious games and gamification worthwhile for industry, especially in turbulent times?",
+              "de": "Warum lohnen sich Serious Games und Gamification für die Industrie, gerade in unruhigen Zeiten?"
+            },
+            "answer": {
+              "en": "Because knowledge is leaving companies faster than it is replaced, and because the benefit of game-based learning can be measured. According to the [Federal Statistical Office](https://www.destatis.de/DE/Im-Fokus/Fachkraefte/_inhalt.html), around 13.3 million people in Germany's labour force will pass retirement age by 2040, which is 30 percent of the labour force. Their experience has to be passed on in less time to fewer successors. A [meta-analysis of 65 studies with 6,476 trainees](https://doi.org/10.1111/j.1744-6570.2011.01190.x) (Sitzmann, Personnel Psychology, 2011) found that people trained with simulation games had 14 percent higher procedural knowledge and 9 percent higher retention than comparison groups. In a [PwC study](https://www.pwc.co.uk/issues/intelligent-digital/virtual-reality-vr-augmented-reality-ar/study-into-vr-training-effectiveness.html), managers completed a VR training course up to four times faster than in the classroom; from 375 learners it cost no more than classroom training. For gamification, a [meta-analysis by Sailer and Homner](https://doi.org/10.1007/s10648-019-09498-w) (2020) shows positive effects on learning outcomes and motivation. The research also shows, however, that the advantage only appears when learners act themselves and the training complements other instruction. That is exactly what matters in implementation.",
+              "de": "Weil Wissen schneller aus den Betrieben geht, als es nachwächst, und weil sich der Nutzen spielbasierten Lernens messen lässt. Laut [Statistischem Bundesamt](https://www.destatis.de/DE/Im-Fokus/Fachkraefte/_inhalt.html) überschreiten bis 2040 rund 13,3 Millionen Erwerbspersonen das Renteneintrittsalter, das sind 30 Prozent aller Erwerbspersonen. Ihr Erfahrungswissen muss in kürzerer Zeit an weniger Nachfolger übergehen. Eine [Metaanalyse von 65 Studien mit 6.476 Teilnehmenden](https://doi.org/10.1111/j.1744-6570.2011.01190.x) (Sitzmann, Personnel Psychology, 2011) zeigt: Wer mit Simulationsspielen trainiert, erreicht ein um 14 Prozent höheres Handlungswissen und behält das Gelernte um 9 Prozent besser als Vergleichsgruppen. In einer [Studie von PwC](https://www.pwc.co.uk/issues/intelligent-digital/virtual-reality-vr-augmented-reality-ar/study-into-vr-training-effectiveness.html) schlossen Führungskräfte ein VR-Training bis zu viermal schneller ab als im Seminarraum; ab 375 Lernenden war es nicht teurer als die Präsenzschulung. Für Gamification belegt eine [Metaanalyse von Sailer und Homner](https://doi.org/10.1007/s10648-019-09498-w) (2020) positive Effekte auf Lernerfolg und Motivation. Die Forschung zeigt aber auch: Der Vorteil entsteht nur, wenn Lernende selbst handeln und das Training andere Schulungsformen ergänzt. Genau darauf kommt es bei der Umsetzung an."
+            }
           }
         ],
         "eyebrow": { "en": "Questions", "de": "Fragen" }
@@ -1691,28 +1809,23 @@
           "message": { "en": "Message", "de": "Nachricht" },
           "choose": { "en": "Please select", "de": "Bitte wählen" },
           "projectTypes": [
-            { "en": "AI development and integrations", "de": "KI-Entwicklung und -Integration" },
-            { "en": "Backend development", "de": "Backend-Entwicklung" },
-            { "en": "Frontend development", "de": "Frontend-Entwicklung" },
-            { "en": "App development", "de": "App-Entwicklung" },
-            { "en": "VR/AR and real-time 3D", "de": "VR/AR und Echtzeit-3D" },
-            { "en": "Serious game, simulation or training", "de": "Serious Game, Simulation oder Training" },
-            { "en": "Gamification", "de": "Gamification" },
-            { "en": "3D renderings", "de": "3D-Renderings" },
-            { "en": "IT project management", "de": "IT-Projektmanagement" },
-            { "en": "Business analysis", "de": "Business-Analyse" },
+            { "en": "Connect systems and devices", "de": "Systeme und Geräte verbinden" },
+            { "en": "Custom business application", "de": "Fachanwendung" },
+            { "en": "Automate workflows", "de": "Abläufe automatisieren" },
+            { "en": "Project management or business analysis", "de": "Projektleitung oder Business-Analyse" },
+            { "en": "Training, simulation or serious game", "de": "Schulung, Simulation oder Serious Game" },
             { "en": "Other", "de": "Sonstiges" }
           ],
           "collaborations": [
-            { "en": "Complete project", "de": "Komplettes Projekt" },
-            { "en": "Consultants or team extension", "de": "Consultants oder Teamverstärkung" },
+            { "en": "Project with a defined result", "de": "Vorhaben mit festem Ergebnis" },
+            { "en": "Reinforcement for our team", "de": "Verstärkung für unser Team" },
             { "en": "Not sure yet", "de": "Noch offen" }
           ],
           "budgets": [
-            { "en": "Under €10,000", "de": "Unter 10.000 €" },
-            { "en": "€10,000 to €50,000", "de": "10.000 bis 50.000 €" },
-            { "en": "€50,000 to €100,000", "de": "50.000 bis 100.000 €" },
-            { "en": "Over €100,000", "de": "Über 100.000 €" },
+            { "en": "Under €30,000", "de": "Unter 30.000 €" },
+            { "en": "€30,000 to €60,000", "de": "30.000 bis 60.000 €" },
+            { "en": "€60,000 to €120,000", "de": "60.000 bis 120.000 €" },
+            { "en": "Over €120,000", "de": "Über 120.000 €" },
             { "en": "Not sure yet", "de": "Noch offen" }
           ],
           "submit": { "en": "Compose e-mail", "de": "E-Mail erstellen" },

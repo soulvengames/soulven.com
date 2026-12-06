@@ -138,12 +138,17 @@ zurückkommt.
 
 ## Geschäftskunden-Seite: Angebotswechsel und Symbole
 
-Im ersten Modul wechseln zwei Texte: „Consulting“ und „Komplette Projekte“ (`pages.business.hero.offers`, je `name`
-und `text`). Jeder Text bleibt 8 Sekunden (`data-offer-interval` in `templates/business.html`), der Balken unter dem
+Im ersten Modul wechseln drei Einträge: „Systeme verbinden“, „Fachanwendungen bauen“ und „Abläufe automatisieren“
+(`pages.business.hero.offers`, je `name` für den Reiter, `title` für die große Überschrift und `text` für den
+Fließtext). Überschrift und Text wechseln gemeinsam; die Zahl der Einträge ist frei. Jeder Eintrag bleibt 8 Sekunden (`data-offer-interval` in `templates/business.html`), der Balken unter dem
 Reiter zeigt die Zeit. Der Wechsel wartet, solange Maus oder Tastaturfokus auf dem Block liegen; per Klick oder
 Pfeiltasten wechselt man von Hand. Bei „Bewegung reduzieren“ wechselt nur der Klick.
 
-Die Symbole unter „Was wir umsetzen“ bewegen sich in einer ruhigen Schleife, solange ihre Karte im Bild ist
+Darunter folgen „Situationen aus Ihrem Alltag“ (`pages.business.situations`: `title` und `items` mit je `title` und
+`text`), die fünf Anwendungsfälle (`pages.business.services.items`) und die Fachgebiete unter „Womit wir umsetzen“
+(`pages.business.services.additional`).
+
+Die Symbole der Anwendungsfälle bewegen sich in einer ruhigen Schleife, solange ihre Karte im Bild ist
 (Gehirn: Signale, Server: Statuslichter, Smartphone: Antippen usw.). Die Regeln stehen in
 `assets/css/soulven.css` unter „Animated icons“. Bei „Bewegung reduzieren“ stehen sie still.
 

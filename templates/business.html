@@ -1,8 +1,10 @@
 <section class="hero hero--business">
 <div class="wrap hero__split">
 <div class="hero__content hero__content--left">
-<h1 class="display">{{t pages.business.hero.title}}</h1>
 <div class="offer" data-offer data-offer-interval="8000">
+<h1 class="display offer__titles">
+{{#each pages.business.hero.offers}}<span class="offer__title">{{t .title}}</span>
+{{/each}}</h1>
 <div class="offer__tabs" role="tablist" aria-label="{{a pages.business.hero.offersLabel}}" hidden>
 {{#each pages.business.hero.offers}}<button type="button" class="offer__tab" role="tab" id="offer-tab-{{a .id}}" aria-controls="offer-panel-{{a .id}}">{{t .name}}</button>
 {{/each}}</div>
@@ -11,7 +13,7 @@
 {{/each}}</div>
 </div>
 <div class="btn-row">
-<a class="btn btn--primary" href="{{href mail:bookMeeting}}">{{icon calendar}} {{t pages.business.hero.primaryButton}}</a>
+<a class="btn btn--primary" href="#contact">{{t pages.business.hero.primaryButton}}</a>
 <a class="btn btn--outline" href="#services">{{t pages.business.hero.secondaryButton}}</a>
 </div>
 </div>
@@ -19,6 +21,19 @@
 <canvas aria-label="{{a pages.business.hero.modelDescription}}" data-color="#15a1a1" data-wireframe="gears" role="img" tabindex="0"></canvas>
 <figcaption>{{t pages.business.hero.modelCaption}}</figcaption>
 </figure>
+</div>
+</section>
+<section class="sec sec--alt" id="situations">
+<div class="wrap">
+<div class="sec__head">
+<h2>{{t pages.business.situations.title}}</h2>
+</div>
+<div class="cards cards--4">
+{{#each pages.business.situations.items}}<article class="card situation">
+<h3>{{t .title}}</h3>
+<p>{{t .text}}</p>
+</article>
+{{/each}}</div>
 </div>
 </section>
 <section class="sec" id="services">
@@ -40,7 +55,7 @@
 </article>
 {{/each}}</div>
 <h3 class="block-title">{{t pages.business.services.additional.title}}</h3>
-<div class="cards cards--3">
+<div class="cards cards--4">
 {{#each pages.business.services.additional.items}}<article class="card card--quiet service">
 <span class="card__icon">{{iconOf .icon}}</span>
 <h4>{{t .title}}</h4>
@@ -70,7 +85,6 @@
 <p>{{t pages.business.engagement.models.1.text}}</p>
 </article>
 </div>
-<p class="fineprint">{{t pages.business.engagement.note}}</p>
 </div>
 </section>
 <section class="sec" id="process">
@@ -86,9 +100,6 @@
 <ol class="steps">
 {{#each pages.business.process.steps}}<li class="card"><h3>{{t .title}}</h3><p>{{t .text}}</p></li>
 {{/each}}</ol>
-<div class="note">
-<p>{{t pages.business.process.consultingNote}}</p>
-</div>
 <h3 class="block-title">{{t pages.business.process.principlesTitle}}</h3>
 <div class="twocol">
 {{#each pages.business.process.principles}}<div>

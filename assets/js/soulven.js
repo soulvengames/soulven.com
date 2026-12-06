@@ -769,6 +769,9 @@
       var tabs = $all('.offer__tab', root), list = $('.offer__tabs', root);
       var panels = tabs.map(function (tab) { return doc.getElementById(tab.getAttribute('aria-controls')); });
       if (tabs.length < 2 || panels.indexOf(null) !== -1) return;
+      /* optional: one headline per tab (business hero) */
+      var titles = $all('.offer__title', root);
+      if (titles.length !== tabs.length) titles = [];
       var current = -1;
       root.style.setProperty('--offer-ms', (Math.max(4000, parseInt(root.getAttribute('data-offer-interval'), 10) || 8000)) + 'ms');
       function show(i, focus) {
@@ -779,6 +782,7 @@
           tab.tabIndex = on ? 0 : -1;
           panels[k].classList.toggle('is-active', on);
           panels[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+          if (titles.length) { titles[k].classList.toggle('is-active', on); titles[k].setAttribute('aria-hidden', on ? 'false' : 'true'); }
           if (on && k === current) {                      /* restart the bar of the same tab */
             tab.classList.remove('is-running'); void tab.offsetWidth;
           }
