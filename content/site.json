@@ -1381,8 +1381,8 @@
     "home": {
       "meta": {
         "title": {
-          "en": "Soulven – Creating Realities, Empowering People",
-          "de": "Soulven – Games und Software aus Frankfurt am Main"
+          "en": "Soulven – Where Ideas Become Worlds That Truly Matter",
+          "de": "Soulven – Wo Ideen zu Welten werden, die wirklich zählen"
         },
         "description": {
           "en": "Soulven from Frankfurt am Main develops software, AI applications, VR/AR solutions, serious games and gamification for companies, and publishes its own games: narrative and cooperative experiences.",
@@ -2072,8 +2072,8 @@
     "consumer": {
       "meta": {
         "title": {
-          "en": "Soulven Games – My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk",
-          "de": "Soulven Games – My Dear Emma, PERSEVERA, ABSINTH und Trash Phonk"
+          "en": "Soulven Games – Narrative and Cooperative Experiences That Give You Real Value",
+          "de": "Soulven Games – Narrative und kooperative Erfahrungen mit echtem Mehrwert"
         },
         "description": {
           "en": "Games and interactive media by Soulven from Frankfurt am Main: narrative and cooperative experiences. Discover My Dear Emma, PERSEVERA, ABSINTH and Trash Phonk and join the community on Discord.",
@@ -2358,8 +2358,8 @@
     "careers": {
       "meta": {
         "title": {
-          "en": "Careers and Internships at Soulven – Frankfurt am Main",
-          "de": "Karriere und Praktika bei Soulven – Frankfurt am Main"
+          "en": "Soulven for Careers – Jobs & Internships",
+          "de": "Soulven für deine Karriere – Jobs & Praktika"
         },
         "description": {
           "en": "Open roles and internships at Soulven GmbH in Frankfurt am Main. Quarterly application calls for full-time positions, mandatory internships and voluntary internships.",
@@ -2978,7 +2978,10 @@
     },
     "press": {
       "meta": {
-        "title": { "en": "Press & Media – Soulven", "de": "Presse & Medien – Soulven" },
+        "title": {
+          "en": "Soulven for Press – Inquiries & Press Kits",
+          "de": "Soulven für die Presse – Anfragen & Pressekits"
+        },
         "description": {
           "en": "Media inquiries and press kit: direct contact with the Soulven team in Frankfurt am Main and press material for My Dear Emma.",
           "de": "Medienanfragen und Pressekit: direkter Kontakt zum Soulven-Team in Frankfurt am Main und Pressematerial zu My Dear Emma."
@@ -3027,7 +3030,7 @@
     },
     "blog": {
       "meta": {
-        "title": { "en": "Soulven Insights – Blog & Updates", "de": "Soulven Insights – Blog & Neuigkeiten" },
+        "title": { "en": "Soulven for You – Blog & Updates", "de": "Soulven für dich – Blog & Neuigkeiten" },
         "description": {
           "en": "Behind the scenes, devlogs and announcements from the Soulven team in Frankfurt am Main.",
           "de": "Blicke hinter die Kulissen, Devlogs und Ankündigungen vom Soulven-Team aus Frankfurt am Main."
@@ -4268,7 +4271,7 @@
     },
     "join": {
       "meta": {
-        "title": { "en": "Soulven - Join Us", "de": "Soulven – Mach mit" },
+        "title": { "en": "Soulven – Join Us", "de": "Soulven – Mach mit" },
         "description": {
           "en": "Join the Soulven community on Discord and wishlist My Dear Emma on Steam.",
           "de": "Komm in die Soulven-Community auf Discord und wishliste My Dear Emma auf Steam."
@@ -4347,7 +4350,7 @@
     "discord": {
       "meta": {
         "title": {
-          "en": "Soulven - Discord Privacy Policy and Community Rules",
+          "en": "Soulven – Discord Privacy Policy and Community Rules",
           "de": "Soulven – Discord-Regeln und Datenschutzhinweise"
         },
         "description": {
@@ -4615,7 +4618,7 @@
     },
     "privacy": {
       "meta": {
-        "title": { "en": "Soulven - Privacy Policy", "de": "Soulven – Datenschutzerklärung" },
+        "title": { "en": "Soulven – Privacy Policy", "de": "Soulven – Datenschutzerklärung" },
         "description": { "en": "Privacy Policy of Soulven GmbH.", "de": "Datenschutzerklärung der Soulven GmbH." }
       },
       "title": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
@@ -5115,7 +5118,7 @@
     },
     "terms": {
       "meta": {
-        "title": { "en": "Soulven - Terms & Conditions", "de": "Soulven – Nutzungsbedingungen" },
+        "title": { "en": "Soulven – Terms & Conditions", "de": "Soulven – Nutzungsbedingungen" },
         "description": { "en": "Terms and Conditions of Soulven GmbH.", "de": "Nutzungsbedingungen der Soulven GmbH." }
       },
       "title": { "en": "Terms & Conditions", "de": "Nutzungsbedingungen" },
@@ -5328,7 +5331,7 @@
     },
     "imprint": {
       "meta": {
-        "title": { "en": "Soulven - Imprint", "de": "Soulven – Impressum" },
+        "title": { "en": "Soulven – Imprint", "de": "Soulven – Impressum" },
         "description": { "en": "Imprint of Soulven GmbH.", "de": "Impressum der Soulven GmbH." }
       },
       "title": { "en": "Imprint", "de": "Impressum" },
