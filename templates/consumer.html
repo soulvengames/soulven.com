@@ -49,6 +49,7 @@
 {{platforms .platforms}}
 <ul class="tags" aria-label="{{a pages.consumer.showcases.tagsLabel}}">{{#each .tags}}<li>{{t .}}</li>{{/each}}</ul>
 <p>{{t .description}}</p>
+{{funding .}}
 <div class="btn-row">
 <a class="btn btn--primary btn--small" href="{{hrefOf .primary.to}}"{{ext .primary.to}}>{{t .primary.label}}</a>
 <a class="btn btn--outline btn--small" href="{{hrefOf .secondary.to}}"{{ext .secondary.to}} title="{{a .secondary.title}}">{{icon play}} {{t .secondary.label}}</a>

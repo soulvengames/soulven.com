@@ -125,6 +125,12 @@ und einer Pause-Taste auf dem Bild.
 **Plattformen:** `platforms` bei einem Spiel nennt, wofür es erhältlich ist (`windows`, `android`). Name und Symbol
 jeder Plattform stehen in `shared.platforms.items`; das Symbol ist ein Dateiname aus `assets/icons/`.
 
+**Förderhinweis:** Die Hinweise stehen in `shared.funding` (zum Beispiel `bmftr`, `wibankPrototype`): `image` ist
+ein Bild aus `images`, `text` eine optionale Zeile über dem Logo, `padded` gibt Logos ohne eigenen Rand einen weißen
+Rand. Ein Spiel nennt seinen Hinweis im Feld `funding`; er erscheint dann unter der Beschreibung der Spielkarte.
+Bei My Dear Emma steht er zusätzlich im Infokasten der Spielseite (`pages.gameMyDearEmma.info.funding`). Die Logos
+liegen in `images/partners/` und dürfen nicht beschnitten oder umgefärbt werden.
+
 ## Browser-Symbol (Favicon)
 
 Die Dateien liegen in `images/favicon/`: `favicon.ico` und `favicon-*.png` (weißer Geist auf schwarzer, abgerundeter
@@ -195,6 +201,14 @@ oder, wenn er in beiden Sprachen gleich ist (Namen, Zahlen), ein einfacher Text:
 | `{email:reveal}` | Schaltfläche „E-Mail anzeigen“ |
 | `{call:deadline}` | Datum der aktuellen Bewerbungsrunde (wird automatisch berechnet) |
 | `["Zeile 1", "Zeile 2"]` | Text mit Zeilenumbrüchen |
+
+### Schutz der E-Mail-Adresse
+
+Die Adresse steht in `site.json` als `hello [at] soulven.com` (`site.email` und `mail.address`); der Build setzt sie
+zusammen. In den fertigen Seiten steht die vollständige Adresse nirgends: Links und Schaltflächen tragen nur die
+Teile (`data-u`, `data-d`) und führen ohne JavaScript ins Impressum; `assets/js/soulven.js` baut daraus im Browser
+den E-Mail-Link. Eine andere Adresse als die eigene meldet der Build als Fehler. Die Adresse bitte nie direkt in
+einen Text schreiben, sondern `{email}` oder `[Linktext](mail:…)` verwenden.
 
 ## Struktur und Gestaltung
 

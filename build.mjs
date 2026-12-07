@@ -22,6 +22,12 @@ const OUT = process.env.SOULVEN_OUT || ROOT;
 const CHECK_ONLY = process.argv.includes('--check');
 const content = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
 const { site, links, images, mail, shared, pages } = content;
+
+/* Addresses are written as "name [at] domain" in site.json so that no file of the site holds a harvestable
+   address. The build puts them together here; the pages never contain the full address either (see protectMail). */
+const plainMail = (value) => String(value || '').replace(/\s*\[at\]\s*/i, '@').trim();
+site.email = plainMail(site.email);
+mail.address = plainMail(mail.address);
 const LANGS = Object.keys(site.languages);
 const problems = [];
 
@@ -222,6 +228,16 @@ class Page {
   }
   isExternal(ref) { return ref.startsWith('link:') || /^https?:/.test(ref); }
 
+  /* mailto links leave the build without the address: the link points to the imprint and carries the parts,
+     assets/js/soulven.js (initMail) builds the real mailto link in the browser. */
+  protectMail(html) {
+    const [user, domain] = site.email.split('@');
+    return html.replace(/<a\b([^>]*?)\shref="mailto:([^"?]*)(?:\?([^"]*))?"([^>]*)>/g, (all, before, address, query, after) => {
+      if (address !== site.email) { problems.push(`Unprotected e-mail address "${address}" (${this.where})`); return all; }
+      return `<a${before} href="${this.href('page:imprint')}" data-mail data-u="${user}" data-d="${domain}"${query ? ` data-q="${query}"` : ''}${after}>`;
+    });
+  }
+
   emailLink() {
     const [user, domain] = site.email.split('@');
     return `<a class="js-mail" data-u="${user}" data-d="${domain}" data-show href="${this.href('page:imprint')}">${esc(shared.emailButton.withoutJavaScript)}</a>`;
@@ -416,6 +432,7 @@ class Page {
         case 'setBranch': return FEATURES.rememberBranch ? ` data-set-branch="${arg}"` : '';
         case 'slides': return this.slides(lookup(arg, scope, this.where) ?? {});
         case 'platforms': return this.platforms(lookup(arg, scope, this.where));
+        case 'funding': return this.funding((lookup(arg, scope, this.where) ?? {}).funding);
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);
         case 'imageOf': { const [key, extra] = arg.split('|'); return this.image(lookup(key.trim(), scope, this.where), extra ? ' ' + extra.trim() : ''); }
@@ -523,7 +540,6 @@ ${structured}</head>
           legalName: site.company,
           url: site.baseUrl,
           logo: site.baseUrl + images.searchLogo.file,
-          email: site.email,
           address: {
             '@type': 'PostalAddress',
             streetAddress: site.address.street,
@@ -641,6 +657,16 @@ ${side ? `<div class="subnav__side">\n${side}\n</div>\n` : ''}</div>
 
   /** The line "Member of game" with the association's logo. "showOn" in the content file names where it
       appears: page keys (home) and areas (business, consumer). */
+  /* Funding notice for a game: the funder's logo, unchanged, on a white plate, with an optional line above it.
+     The notices are listed in shared.funding; a game names one in its optional field "funding".
+     Template: {{funding .}} inside a list of games, {{funding pages.x.info}} elsewhere. */
+  funding(key) {
+    if (!key) return '';
+    const f = (shared.funding ?? {})[key];
+    if (!f) { problems.push(`Unknown funding notice "${key}" (${this.where})`); return ''; }
+    const text = f.text ? `<p class="funding__text">${esc(this.text(f.text))}</p>` : '';
+    return `<div class="funding${f.padded ? ' funding--padded' : ''}">${text}${this.image(f.image, ' loading="lazy"')}</div>`;
+  }
   membership() {
     const m = shared.footer.membership;
     if (!m || !(m.showOn ?? []).some((where) => where === this.key || where === this.cfg.branch)) return '';
@@ -700,9 +726,9 @@ ${this.legalLinks()}
     if (this.key === 'home') extra = LEGACY_ANCHORS + (FEATURES.rememberBranch ? branchRedirect(this) : '');
     return this.head(extra)
       + `<body${this.cfg.subnav ? ' class="has-subnav"' : ''}${this.bodyAttributes()}>\n`
-      + this.externalLinks(this.header()
+      + this.protectMail(this.externalLinks(this.header()
       + `<main id="main">\n${body}</main>\n`
-      + this.footer())
+      + this.footer()))
       + this.scripts()
       + '</body>\n</html>\n';
   }

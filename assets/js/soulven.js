@@ -231,14 +231,18 @@
   }
 
   /* E-mail addresses are assembled in the browser to reduce address harvesting.
-     <a class="js-mail" data-u="hello" data-d="soulven.com" data-subject="..." data-body="..."> */
+     <a class="js-mail" data-u="hello" data-d="soulven.com" data-subject="..." data-body="...">
+     Buttons with a prepared e-mail come from the build as <a data-mail data-u data-d data-q="subject=...">;
+     until this runs they lead to the imprint. */
   function initMail() {
-    $all('a.js-mail').forEach(function (a) {
+    $all('a.js-mail, a[data-mail]').forEach(function (a) {
       var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
       var q = [];
       if (a.getAttribute('data-subject')) q.push('subject=' + encodeURIComponent(a.getAttribute('data-subject')));
       if (a.getAttribute('data-body')) q.push('body=' + encodeURIComponent(a.getAttribute('data-body')));
-      a.href = 'mailto:' + addr + (q.length ? '?' + q.join('&') : '');
+      /* data-q: subject and body as the build prepared them (already encoded) */
+      var ready = a.getAttribute('data-q');
+      a.href = 'mailto:' + addr + (ready ? '?' + ready : (q.length ? '?' + q.join('&') : ''));
       if (a.hasAttribute('data-show')) a.textContent = addr;
     });
     $all('[data-reveal-mail]').forEach(function (btn) {

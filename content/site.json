@@ -36,7 +36,7 @@
     "name": "Soulven",
     "company": "Soulven GmbH",
     "baseUrl": "https://www.soulven.com/",
-    "email": "hello@soulven.com",
+    "email": "hello [at] soulven.com",
     "address": {
       "street": "Hanauer Landstr. 521",
       "postalCode": "60386",
@@ -308,6 +308,15 @@
         "de": "Ein Redner mit Mikrofon beim Hessen-Empfang am hessischen Gemeinschaftsstand auf der gamescom; auf dem Bildschirm hinter ihm steht „Let's connect!“."
       }
     },
+    "articleOfficeMove": {
+      "file": "images/blog/office-move-bertramshof-games-hub.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": {
+        "en": "Bright office with height-adjustable desks, monitors and office chairs; autumn trees can be seen through the windows.",
+        "de": "Heller Büroraum mit höhenverstellbaren Schreibtischen, Bildschirmen und Bürostühlen; durch die Fenster sind herbstliche Bäume zu sehen."
+      }
+    },
     "articleMuseum": {
       "file": "images/blog/computerspielmuseum-berlin.jpeg",
       "width": 2000,
@@ -400,10 +409,28 @@
       "width": 609,
       "height": 120,
       "alt": { "en": "Logo of KompassFrankfurt", "de": "Logo von KompassFrankfurt" }
+    },
+    "fundingBmftr": {
+      "file": "images/partners/bmftr-gefoerdert-durch.png",
+      "width": 850,
+      "height": 567,
+      "alt": {
+        "en": "Funded by: Federal Ministry of Research, Technology and Space (Germany)",
+        "de": "Gefördert durch: Bundesministerium für Forschung, Technologie und Raumfahrt"
+      }
+    },
+    "fundingWibank": {
+      "file": "images/partners/wibank.png",
+      "width": 1200,
+      "height": 216,
+      "alt": {
+        "en": "WIBank – Wirtschafts- und Infrastrukturbank Hessen",
+        "de": "WIBank – Wirtschafts- und Infrastrukturbank Hessen"
+      }
     }
   },
   "mail": {
-    "address": "hello@soulven.com",
+    "address": "hello [at] soulven.com",
     "templates": {
       "projectInquiry": {
         "subject": { "en": "Project inquiry for Soulven", "de": "Projektanfrage an Soulven" },
@@ -628,7 +655,7 @@
             }
           ],
           "button": {
-            "label": { "en": "Project inquiry", "de": "Projektanfrage" },
+            "label": { "en": "Inquiry", "de": "Anfrage" },
             "to": "#contact"
           }
         },
@@ -1098,6 +1125,16 @@
         }
       }
     },
+    "funding": {
+      "bmftr": {
+        "image": "fundingBmftr"
+      },
+      "wibankPrototype": {
+        "image": "fundingWibank",
+        "padded": true,
+        "text": { "en": "The prototype was co-financed by:", "de": "Der Prototyp wurde mitfinanziert durch:" }
+      }
+    },
     "externalLink": {
       "hint": { "en": "external link, opens in a new tab", "de": "externer Link, öffnet in neuem Tab" }
     },
@@ -1206,30 +1243,24 @@
         }
       },
       "hero": {
-        "title": {
-          "en": "We build the software that is missing between your systems.",
-          "de": "Wir bauen die Software, die zwischen Ihren Systemen fehlt."
-        },
+        "title": { "en": "Let your systems work together.", "de": "Lassen Sie Ihre Systeme zusammenarbeiten." },
         "offersLabel": { "en": "What we help with", "de": "Wobei wir helfen" },
         "offers": [
           {
             "id": "connect",
             "name": { "en": "Connect systems", "de": "Systeme verbinden" },
-            "title": {
-              "en": "We build the software that is missing between your systems.",
-              "de": "Wir bauen die Software, die zwischen Ihren Systemen fehlt."
-            },
+            "title": { "en": "Let your systems work together.", "de": "Lassen Sie Ihre Systeme zusammenarbeiten." },
             "text": {
-              "en": "Machines, devices and business systems produce data that is missing elsewhere. We build the interfaces that let your systems work together reliably.",
-              "de": "Maschinen, Geräte und Fachsysteme liefern Daten, die an anderer Stelle fehlen. Wir bauen die Schnittstellen, über die Ihre Systeme zuverlässig zusammenarbeiten."
+              "en": "Machines, devices and business systems produce data that is missing elsewhere. We build the interfaces that connect your systems reliably.",
+              "de": "Maschinen, Geräte und Fachsysteme liefern Daten, die an anderer Stelle fehlen. Wir bauen die Schnittstellen, die Ihre Systeme zuverlässig verbinden."
             }
           },
           {
             "id": "apps",
             "name": { "en": "Build custom applications", "de": "Fachanwendungen bauen" },
             "title": {
-              "en": "We develop what your standard software cannot do.",
-              "de": "Wir entwickeln, was Ihre Standardsoftware nicht kann."
+              "en": "Get the application that fits your workflow exactly.",
+              "de": "Erhalten Sie die Anwendung, die genau zu Ihrem Ablauf passt."
             },
             "text": {
               "en": "Your standard software covers the standard case. For the workflows only your company has, we develop tailored applications and connect them to your systems.",
@@ -1240,8 +1271,8 @@
             "id": "automate",
             "name": { "en": "Automate workflows", "de": "Abläufe automatisieren" },
             "title": {
-              "en": "We automate the manual work that holds your company back.",
-              "de": "Wir automatisieren die Handarbeit, die Ihr Unternehmen aufhält."
+              "en": "Hand over the manual work that holds your company back.",
+              "de": "Geben Sie die Handarbeit ab, die Ihr Unternehmen aufhält."
             },
             "text": {
               "en": "Transferring data, compiling reports, checking documents: we analyse your workflows and automate what pays off, with AI where it makes sense.",
@@ -1249,7 +1280,7 @@
             }
           }
         ],
-        "primaryButton": { "en": "Request a project", "de": "Projekt anfragen" },
+        "primaryButton": { "en": "Get in touch", "de": "Unverbindlich anfragen" },
         "secondaryButton": { "en": "View use cases", "de": "Anwendungsfälle ansehen" },
         "modelDescription": {
           "en": "Rotating wireframe model of two meshing gears. Drag or use the arrow keys to turn it.",
@@ -1787,7 +1818,7 @@
       },
       "contact": {
         "eyebrow": { "en": "Contact", "de": "Kontakt" },
-        "title": { "en": "Start Your Project Today", "de": "Starten Sie Ihr Projekt" },
+        "title": { "en": "Let's Talk About Your Plans", "de": "Sprechen wir über Ihr Vorhaben" },
         "text": {
           "en": "Tell us what you want to build, or book a meeting with our experts.",
           "de": "Beschreiben Sie uns Ihr Vorhaben oder buchen Sie einen Termin mit unseren Experten."
@@ -1800,7 +1831,7 @@
           "de": "Hanauer Landstr. 521\n60386 Frankfurt am Main, Deutschland"
         },
         "form": {
-          "title": { "en": "Get a Quote", "de": "Angebot anfragen" },
+          "title": { "en": "Get in touch", "de": "Unverbindlich anfragen" },
           "name": { "en": "Name", "de": "Name" },
           "company": { "en": "Company", "de": "Unternehmen" },
           "projectType": { "en": "Project type", "de": "Projektart" },
@@ -1833,7 +1864,7 @@
             "en": "This opens your e-mail program with your inquiry filled in. Nothing is sent or stored by this page. Please do not include confidential information or personal data of third parties.",
             "de": "Das öffnet Ihr E-Mail-Programm mit der ausgefüllten Anfrage. Diese Seite sendet und speichert nichts. Bitte senden Sie keine vertraulichen Informationen und keine personenbezogenen Daten Dritter."
           },
-          "subject": { "en": "Project inquiry for Soulven", "de": "Projektanfrage an Soulven" }
+          "subject": { "en": "Inquiry for Soulven", "de": "Anfrage an Soulven" }
         }
       }
     },
@@ -1897,6 +1928,7 @@
             "status": { "en": "Release in 2027", "de": "Release 2027" },
             "tags": ["Narrative Adventure", "Exploration", "Puzzle"],
             "platforms": ["windows"],
+            "funding": "wibankPrototype",
             "description": {
               "en": "My Dear Emma is a relaxed first-person narrative adventure about Emma, a biologist and nature photographer, who returns to her grandparents’ estate after her grandfather has passed away. Guided by a notebook, a map and a final scavenger hunt, players uncover childhood memories, family secrets and the question of what Emma truly wants her life to become.",
               "de": "My Dear Emma ist ein cozy First-Person-Adventure mit Story-Fokus. Du spielst Emma, eine Biologin und Naturfotografin, die nach dem Tod ihres Großvaters auf das Anwesen ihrer Großeltern zurückkehrt. Geleitet von einem Notizbuch, einer Karte und einer letzten Schnitzeljagd entdeckst du Kindheitserinnerungen, Familiengeheimnisse und die Frage, was Emma wirklich aus ihrem Leben machen will."
@@ -1925,6 +1957,7 @@
               { "en": "Prototype", "de": "Prototyp" }
             ],
             "platforms": ["windows"],
+            "funding": "bmftr",
             "description": {
               "en": "PERSEVERA is a psychological thriller prototype set around a disturbing relationship between obsession, control and a life purpose forced onto someone else. The showcase invites players into the remnants of a former research facility, where atmosphere and environmental storytelling reveal the consequences of a mother’s fanatical vision.",
               "de": "PERSEVERA ist ein Psychothriller-Prototyp über eine verstörende Beziehung zwischen Obsession, Kontrolle und einem Lebenszweck, der einem anderen Menschen aufgezwungen wird. Der Showcase führt dich in die Überreste einer ehemaligen Forschungseinrichtung, in der Atmosphäre und Environmental Storytelling die Folgen der fanatischen Vision einer Mutter offenlegen."
@@ -2110,7 +2143,8 @@
         "requirementsNote": {
           "en": "You can find the current system requirements on the [Steam page](link:steam.myDearEmma).",
           "de": "Die aktuellen Systemanforderungen findest du auf der [Steam-Seite](link:steam.myDearEmma)."
-        }
+        },
+        "funding": "wibankPrototype"
       },
       "closing": {
         "title": { "en": "Play the prologue on Steam", "de": "Spiel den Prolog auf Steam" },
@@ -2806,6 +2840,151 @@
       "back": { "en": "Back to overview", "de": "Zurück zur Übersicht" },
       "moreTitle": { "en": "More articles", "de": "Weitere Artikel" },
       "articles": [
+        {
+          "slug": "office-move-bertramshof-games-hub",
+          "image": "articleOfficeMove",
+          "category": "Business",
+          "date": { "en": "Dec 7, 2026", "de": "7. Dezember 2026" },
+          "isoDate": "2026-12-07",
+          "title": {
+            "en": "We are moving too: Soulven relocates its office to Bertramshof",
+            "de": "Wir ziehen mit: Soulven verlegt sein Büro an den Bertramshof"
+          },
+          "excerpt": {
+            "en": "The Games Hub Frankfurt is moving to the Futury Startup Space at Bertramshof, and Soulven is going with it. Why we see the best conditions there to help develop the hub.",
+            "de": "Der Games Hub Frankfurt zieht in den Futury Startup Space am Bertramshof, und Soulven geht mit. Warum wir an diesem Standort die besten Bedingungen sehen, den Hub mitzuentwickeln."
+          },
+          "content": {
+            "intro": [
+              {
+                "paragraph": {
+                  "en": "The Games Hub Frankfurt is getting a new home, and we are going with it. Soulven has decided to relocate its office to the hub's new location: the Futury Startup Space at Bertramshof.",
+                  "de": "Der Games Hub Frankfurt bekommt ein neues Zuhause, und wir gehen mit. Soulven hat entschieden, seine Büroräume an den neuen Standort des Hubs zu verlegen: in den Futury Startup Space am Bertramshof."
+                }
+              },
+              {
+                "paragraph": {
+                  "en": "We have supported the Games Hub as an anchor tenant since 2025. For us, the move is therefore more than a change of address: at the new location we see many opportunities to help develop the model of the Frankfurt Games Hub faster.",
+                  "de": "Seit 2025 unterstützen wir den Games Hub als Ankermieter. Der Umzug ist für uns deshalb mehr als ein Ortswechsel: Am neuen Standort sehen wir viele Möglichkeiten, das Modell des Frankfurter Games Hub schneller mitzuentwickeln."
+                }
+              }
+            ],
+            "sections": [
+              {
+                "heading": { "en": "What is taking shape at Bertramshof", "de": "Was am Bertramshof entsteht" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Bertramshof is located on the premises of Hessischer Rundfunk, the public broadcaster of Hesse, in Frankfurt's Dornbusch district. As of 1 September 2024, Frankfurt School of Finance & Management [leased the site from Hessischer Rundfunk](https://idw-online.de/de/news838909). In September 2025, Futury [opened its Startup Space](https://www.frankfurt-school.de/de/home/news/2025/09/futury-opens-startup-space) there: around 2,000 square metres with [more than 150 workplaces](https://www.starthub-hessen.de/de/aktuelles/futury-er%C3%B6ffnet-b%C3%BCrofl%C3%A4chen-f%C3%BCr-start-ups-in-frankfurt/) for founding teams.",
+                      "de": "Der Bertramshof liegt auf dem Gelände des Hessischen Rundfunks am Dornbusch. Zum 1. September 2024 hat die Frankfurt School of Finance & Management [das Areal vom Hessischen Rundfunk angemietet](https://idw-online.de/de/news838909). Im September 2025 hat Futury dort [seinen Startup Space eröffnet](https://www.frankfurt-school.de/de/home/news/2025/09/futury-opens-startup-space): Auf rund 2.000 Quadratmetern stehen Gründungsteams [mehr als 150 Arbeitsplätze](https://www.starthub-hessen.de/de/aktuelles/futury-er%C3%B6ffnet-b%C3%BCrofl%C3%A4chen-f%C3%BCr-start-ups-in-frankfurt/) zur Verfügung."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Futury sees itself as the startup factory for the Rhine-Main region. It is backed by Frankfurt School and the three Rhine-Main universities: Goethe University Frankfurt, the Technical University of Darmstadt and Johannes Gutenberg University Mainz [each hold 15 percent](https://www.frankfurt-school.de/de/home/news/2025/03/boost-for-the-startup-scene--four-universities-and-futury-launch-the-future-factory). The universities' stated goal: [1,000 new start-ups by 2030](https://www.hessenschau.de/wirtschaft/hochschulen-starten-start-up-offensive-im-rhein-main-gebiet-v1,hochschulen-buendnis-tausend-startups-100.html).",
+                      "de": "Futury versteht sich als Startup Factory für das Rhein-Main-Gebiet. Getragen wird sie von der Frankfurt School und den drei Rhein-Main-Universitäten: Die Goethe-Universität Frankfurt, die Technische Universität Darmstadt und die Johannes Gutenberg-Universität Mainz [halten jeweils 15 Prozent](https://www.frankfurt-school.de/de/home/news/2025/03/boost-for-the-startup-scene--four-universities-and-futury-launch-the-future-factory). Das erklärte Ziel der Hochschulen: [1.000 neue Start-ups bis 2030](https://www.hessenschau.de/wirtschaft/hochschulen-starten-start-up-offensive-im-rhein-main-gebiet-v1,hochschulen-buendnis-tausend-startups-100.html)."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "This is the environment into which the City of Frankfurt is moving the Games Hub. The new rooms are to be [available from January 2027](https://www.frankfurt-business.net/aktuelles/details/stadt-frankfurt-entwickelt-gruendungsfoerderung-weiter/).",
+                      "de": "In dieses Umfeld verlegt die Stadt Frankfurt den Games Hub. Die neuen Räume sollen [ab Januar 2027 zur Verfügung stehen](https://www.frankfurt-business.net/aktuelles/details/stadt-frankfurt-entwickelt-gruendungsfoerderung-weiter/)."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": {
+                  "en": "Tailwind from the federal and state governments",
+                  "de": "Rückenwind von Bund und Land"
+                },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "Futury has visible public support. In the federal EXIST lighthouse competition, Futury is one of the [ten winning startup factories](https://hessen.de/presse/futury-gewinnt-bundeswettbewerb-startup-factories). The 10 million euros of private capital it raised are being topped up with federal funds to as much as 20 million euros. The patron of the application was Boris Rhein, Minister-President of Hesse.",
+                      "de": "Futury wird von öffentlicher Seite sichtbar unterstützt. Im EXIST-Leuchtturmwettbewerb des Bundes gehört Futury zu den [zehn ausgezeichneten Startup Factories](https://hessen.de/presse/futury-gewinnt-bundeswettbewerb-startup-factories). Die eingeworbenen 10 Millionen Euro privaten Kapitals werden durch Bundesmittel auf bis zu 20 Millionen Euro aufgestockt. Schirmherr der Bewerbung war der hessische Ministerpräsident Boris Rhein."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "The State of Hesse is also an investor in funds of Futury Capital, most recently the [Futury Fonds III](https://www.starthub-hessen.de/de/aktuelles/futury-capital-legt-neuen-venture-capital-fonds-f%C3%BCr-start-ups-auf/), which Hesse backs together with Rhineland-Palatinate, Saarland, KfW Capital and private investors. At Bertramshof itself, the Hessian Ministry for Digitalisation and Innovation is funding the set-up of an [application centre for artificial intelligence and quantum computing](https://www.frankfurt-school.de/de/home/news/2025/09/futury-opens-startup-space).",
+                      "de": "Das Land Hessen ist außerdem an Fonds von Futury Capital beteiligt, zuletzt am [Futury Fonds III](https://www.starthub-hessen.de/de/aktuelles/futury-capital-legt-neuen-venture-capital-fonds-f%C3%BCr-start-ups-auf/), den Hessen gemeinsam mit Rheinland-Pfalz, dem Saarland, KfW Capital und privaten Investoren trägt. Am Bertramshof selbst fördert das Hessische Ministerium für Digitalisierung und Innovation den Aufbau eines [Anwendungszentrums für Künstliche Intelligenz und Quantencomputing](https://www.frankfurt-school.de/de/home/news/2025/09/futury-opens-startup-space)."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "For us, this is a clear signal: this is not just about renting out space. It is meant to become a place where young companies settle and grow.",
+                      "de": "Für uns ist das ein klares Signal: Hier wird nicht nur Fläche vermietet. Hier soll ein Ort entstehen, an dem sich junge Unternehmen ansiedeln und wachsen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Universities right next door", "de": "Hochschulen in direkter Nachbarschaft" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "In October 2025 the [Goethe Unibator](https://aktuelles.uni-frankfurt.de/unireport/aufbruch-mit-futury-gruendungszentrum-goethe-unibator-zieht-in-den-bertramshof/), the founders' centre of Goethe University, moved to Bertramshof. We consider that a good sign. When a university relocates its founders' centre to a place, students and researchers bring their ideas there early and regularly. Teaching, advice and coaching turn into a reliable path towards founding a company.",
+                      "de": "Im Oktober 2025 ist der [Goethe-Unibator](https://aktuelles.uni-frankfurt.de/unireport/aufbruch-mit-futury-gruendungszentrum-goethe-unibator-zieht-in-den-bertramshof/), das Gründungszentrum der Goethe-Universität, an den Bertramshof gezogen. Wir halten das für ein gutes Zeichen. Wenn eine Universität ihr Gründungszentrum an einen Ort verlegt, kommen Studierende und Forschende mit ihren Ideen früh und regelmäßig dorthin. Aus Lehre, Beratung und Coaching wird ein fester Weg in die Gründung."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Frankfurt School has its campus on Adickesallee in the immediate vicinity and uses Bertramshof itself as an extension. Those who study there learn how to finance and run a company. In our experience, this is exactly the knowledge that teams from engineering and design often lack at the beginning.",
+                      "de": "Die Frankfurt School hat ihren Campus an der Adickesallee in unmittelbarer Nähe und nutzt den Bertramshof selbst als Erweiterung. Wer dort studiert, lernt, wie man ein Unternehmen finanziert und führt. Aus unserer Erfahrung ist das genau das Wissen, das Teams aus Technik und Gestaltung am Anfang oft fehlt."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "The Frankfurt University of Applied Sciences, with its [campus at Nibelungenplatz](https://www.frankfurt-university.de/willkommen-an-der-frankfurt-university-of-applied-sciences/hochschule/lageplan-und-anfahrt), is also located in the north of Frankfurt. It offers practice-oriented degrees and supports start-ups with its own programmes. With Prof. Dr. Lutz Anderie, a professor of the university is part of the [Games Hub's team of experts](https://www.frankfurt-university.de/de/news/n-frankfurt-uas-aktuelles/games-hub-fuer-gruenderszene-aus-der-gamesbranche-eroffnet-in-frankfurt/).",
+                      "de": "Die Frankfurt University of Applied Sciences liegt mit ihrem [Campus am Nibelungenplatz](https://www.frankfurt-university.de/willkommen-an-der-frankfurt-university-of-applied-sciences/hochschule/lageplan-und-anfahrt) ebenfalls im Frankfurter Norden. Sie bildet praxisnah aus und unterstützt Gründungen mit eigenen Angeboten. Mit Prof. Dr. Lutz Anderie gehört ein Professor der Hochschule zum [Expertenteam des Games Hub](https://www.frankfurt-university.de/de/news/n-frankfurt-uas-aktuelles/games-hub-fuer-gruenderszene-aus-der-gamesbranche-eroffnet-in-frankfurt/)."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "Taken together, these are good conditions for bringing tomorrow's generation to this location: people who choose start-up life and show entrepreneurial spirit.",
+                      "de": "Zusammen ergibt das gute Bedingungen, um die Generation von morgen an diesen Standort zu holen: Menschen, die sich für das Start-up-Leben entscheiden und Gründergeist zeigen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": { "en": "Why we belong there", "de": "Warum wir dorthin gehören" },
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "We want to work where experience can be passed on. Soulven has been developing software and games since 2023 and knows both sides: working on our own games and delivering projects for companies. We bring this knowledge to the Games Hub, in exchange with founding teams and students.",
+                      "de": "Wir wollen dort arbeiten, wo sich Erfahrung weitergeben lässt. Soulven entwickelt seit 2023 Software und Games und kennt beide Seiten: die Arbeit an eigenen Spielen und Projekte für Unternehmen. Dieses Wissen bringen wir in den Games Hub ein, im Austausch mit Gründungsteams und Studierenden."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "At the same time, the environment suits us. We are a young team and want to show it: curious, open and close to those who are just starting out.",
+                      "de": "Gleichzeitig passt die Umgebung zu uns. Wir sind ein junges Team und wollen uns auch so zeigen: neugierig, offen und nah an denen, die gerade anfangen."
+                    }
+                  }
+                ]
+              },
+              {
+                "heading": "Think global, act local",
+                "content": [
+                  {
+                    "paragraph": {
+                      "en": "For us, young does not mean inexperienced. Our founder brings more than ten years of professional experience, and our ambition remains the same: think global, act local. We work in Frankfurt, in the middle of a community of founders. And as a small company, we also work for the big ones. A small local team and big tasks are not a contradiction.",
+                      "de": "Jung heißt für uns nicht unerfahren. Unser Gründer bringt mehr als zehn Jahre Berufserfahrung mit, und unser Anspruch bleibt derselbe: think global, act local. Wir arbeiten in Frankfurt, mitten in einer Gemeinschaft von Gründerinnen und Gründern. Und wir arbeiten als kleines Unternehmen auch für die Großen. Ein kleines lokales Team und große Aufgaben schließen sich nicht aus."
+                    }
+                  },
+                  {
+                    "paragraph": {
+                      "en": "We are looking forward to the new location, to new neighbours and to everything that will take shape there.",
+                      "de": "Wir freuen uns auf den neuen Standort, auf neue Nachbarn und auf alles, was dort entsteht."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
         {
           "slug": "market-exploration-trip-japan-2026",
           "image": "articleJapan",
