@@ -68,6 +68,19 @@
     doc.head.appendChild(s);
   }
 
+  /* Entries of the Soulven Quest that may outlast the browser tab only with consent (see quest.js).
+     Accepting copies what the tab already holds; declining removes the lasting copies at once. */
+  var LASTING = ['soulven_yobi', 'soulven_quest_hello'];
+  function keepLasting(keep) {
+    LASTING.forEach(function (key) {
+      try {
+        if (!keep) { window.localStorage.removeItem(key); return; }
+        var value = window.sessionStorage.getItem(key);
+        if (value !== null) window.localStorage.setItem(key, value);
+      } catch (e) { /* storage unavailable */ }
+    });
+  }
+
   var banner = null;
   function buildBanner() {
     if (banner) return banner;
@@ -91,6 +104,7 @@
 
     $('.consent__accept', banner).addEventListener('click', function () {
       writeConsent('granted');
+      keepLasting(true);
       updateConsentMode('granted');
       loadGTM();
       hideBanner();
@@ -98,6 +112,7 @@
     $('.consent__decline', banner).addEventListener('click', function () {
       var hadConsent = readConsent() === 'granted';
       writeConsent('denied');
+      keepLasting(false);
       updateConsentMode('denied');
       hideBanner();
       if (hadConsent || gtmLoaded) window.location.reload();

@@ -93,10 +93,35 @@ höchstens gut die Hälfte des Bildschirms ein und klappt beim Scrollen der Seit
 
 **Begrüßung der Quest:** Wer den Quest-Button nicht anklickt, sieht nach 30 Sekunden eine Sprechblase
 („Hi, ich bin Yobi!“) und 30 Sekunden später eine zweite („Bereit für ein paar Quests?“), danach keine mehr. Die
-Texte stehen in `shared.quest.greeting`. Dass die Sprechblasen gezeigt wurden, merkt sich der Browser dauerhaft
-(`localStorage`, Schlüssel `soulven_quest_hello`, Wert `1` oder `2`); gesendet wird nichts. Solange die
-Cookie-Frage offen ist, startet die Begrüßung nicht und es wird nichts gespeichert. Dieser Eintrag gehört in die
-Datenschutzerklärung.
+Texte stehen in `shared.quest.greeting`. Dass die Sprechblasen gezeigt wurden, merkt sich der Browser-Tab
+(`sessionStorage`, Schlüssel `soulven_quest_hello`, Wert `1` oder `2`) und nur nach Zustimmung im Cookie-Hinweis
+zusätzlich dauerhaft (`localStorage`, gleicher Schlüssel); gesendet wird nichts. Ohne Zustimmung erscheint die
+Begrüßung deshalb bei einem späteren Besuch erneut. Solange die Cookie-Frage offen ist, startet die Begrüßung nicht
+und es wird nichts gespeichert.
+
+**Yobi (Belohnung nach der letzten Mission):** Sind alle Missionen erfüllt, wird aus dem Quest-Knopf der frei
+schwebende Geist Yobi. Er erzählt im Geschäftskunden- und im Privatkundenbereich je zehn Fakten in Sprechblasen
+und verschwindet dort nach dem zehnten. Antippen schaltet ihn stumm, gedrückt halten (oder Escape, oder
+„Ausblenden“ in der Blase) blendet ihn bis zur nächsten Seite aus. Alle Texte stehen in `shared.quest.yobi`:
+
+- `facts.business` und `facts.consumer`: je Fakt `id`, `text`, optional `source` (Link „Quelle“) und optional
+  `at` (id eines Seitenabschnitts, zu dem der Fakt passt; er kommt dann zuerst, wenn dieser Abschnitt im Bild ist).
+  Die `id` eines Fakts nach der Veröffentlichung nicht mehr ändern: An ihr erkennt der Browser, was schon gesagt
+  wurde. Ein neuer Fakt bekommt eine neue `id`.
+- Die Zahlen stammen überwiegend aus 2026. Bitte einmal im Jahr durchsehen und veraltete Fakten ersetzen.
+- Fakten nennen keine anderen Unternehmen und Produkte.
+
+Was Yobi gesagt hat und ob er stumm ist, steht im Browser-Tab (`sessionStorage`, Schlüssel `soulven_yobi`) und
+nur nach Zustimmung im Cookie-Hinweis zusätzlich dauerhaft (`localStorage`, gleicher Schlüssel). Gespeichert werden
+die Kennungen der Fakten, nichts über die Person; gesendet wird nichts. Wird die Zustimmung widerrufen („Ablehnen“
+in den Cookie-Einstellungen), löscht die Website die dauerhaften Einträge zu Yobi und zur Begrüßung sofort. Der
+Cookie-Hinweis (`shared.consentBanner.text`) nennt dieses Merken ausdrücklich; der Satz muss dort stehen bleiben. Yobis Farbe richtet sich nach dem Hintergrund, über dem
+er schwebt.
+
+**Datenschutzerklärung:** Alle Einträge, die die Website selbst im Browser ablegt (`cookie_consent`, `soulven_lang`,
+`soulven_quest`, `soulven_quest_hello`, `soulven_yobi`), stehen in der Tabelle in Abschnitt 4.1 und sind in
+Abschnitt 4.2 erklärt (`pages.privacy.sections`). Kommt ein Eintrag hinzu, fällt einer weg oder ändert sich, was
+gespeichert wird, müssen Tabelle und Abschnitt 4.2 mit angepasst werden.
 
 `site.features.rememberBranch` ist **aus** (`false`): Die Startseite erscheint bei jedem Besuch, und es wird
 nichts über die Wahl des Bereichs gespeichert. Ein Eintrag `soulven_branch` aus früheren Besuchen wird beim

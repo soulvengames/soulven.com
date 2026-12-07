@@ -881,9 +881,10 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 /* ---------- 13. Cookie banner, Soulven Quest ---------- */
 .consent {
   position: fixed; left: 24px; bottom: 24px; z-index: 300;
-  width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+  --consent-pad: 24px;
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto;
   display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px 18px;
-  padding: 24px; border-radius: var(--r-xl);
+  padding: var(--consent-pad); border-radius: var(--r-xl);
   background: #1a1a1a; color: #fff; border: 1px solid #ffffff26; box-shadow: 0 24px 60px #00000080;
 }
 .consent__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #2a2a2a; color: #fff; }
@@ -893,6 +894,9 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .consent a { color: var(--accent-light); font-weight: 600; text-decoration: none; }
 .consent a:hover { text-decoration: underline; }
 .consent__actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+/* On small screens the text can be longer than the window: then only the text scrolls, and both buttons
+   stay in view at the lower edge of the card. */
+.consent__actions { position: sticky; bottom: 0; background: #1a1a1a; box-shadow: 0 -12px 0 #1a1a1a, 0 var(--consent-pad) 0 #1a1a1a; }
 /* Both buttons have the same size and stand side by side. Accept is filled, Decline is outlined. */
 .consent__actions button {
   min-height: 48px; padding: 0 12px; border-radius: var(--r-md); border: 1.5px solid var(--brand);
@@ -903,6 +907,9 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .consent__actions button:hover { background: var(--accent-light); border-color: var(--accent-light); }
 .consent__actions .consent__decline { background: transparent; border-color: #ffffff73; color: #fff; }
 .consent__actions .consent__decline:hover { background: #ffffff14; border-color: #fff; }
+/* Narrow phones: the labels get a little more room so that "Alle akzeptieren" stays inside its button. */
+@media (max-width: 400px) { .consent__actions button { padding: 0 6px; font-size: 0.8125rem; letter-spacing: 0.4px; } }
+@media (max-width: 340px) { .consent__actions button { padding: 0 4px; letter-spacing: 0; } }
 /* The cookie is "baked" when the card appears: the outline is drawn, the chocolate chips pop in, and
    the crumbs fly off from the bite. It plays once and never loops. */
 @media (prefers-reduced-motion: no-preference) {
@@ -925,7 +932,7 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 @keyframes ck-chip { from { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.6); } to { opacity: 1; transform: scale(1); } }
 @keyframes ck-crumb { from { opacity: 0; transform: translate(var(--ck-x), var(--ck-y)); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes ck-bite { 0% { transform: rotate(0); } 35% { transform: rotate(-14deg) scale(0.94); } 70% { transform: rotate(6deg); } 100% { transform: rotate(0); } }
-@media (max-width: 760px) { .consent { left: 16px; bottom: 16px; padding: 20px; } }
+@media (max-width: 760px) { .consent { left: 16px; bottom: 16px; --consent-pad: 20px; } }
 @media (max-width: 400px) { .consent { grid-template-columns: minmax(0, 1fr); } .consent__icon { display: none; } }
 
 /* Soulven Quest (assets/js/quest.js) – the small exploration game. Always dark. */
@@ -975,6 +982,45 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .quest__toast.is-visible { opacity: 1; transform: none; }
 .quest__xp { color: var(--amber); font-weight: 700; }
 .quest__confetti { position: fixed; inset: 0; z-index: 400; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+/* Yobi: once all missions are done the ghost leaves the quest button and floats freely.
+   He takes the opposite colour of what is behind him (quest.js sets data-on="light" or "dark"
+   while the page scrolls) and carries an outline in the other colour, so he stays clear on
+   every background, pictures included. */
+.quest--yobi { gap: 4px; }
+.yobi { position: relative; width: 72px; height: 72px; margin: 0 4px 2px 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.yobi:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.yobi__figure { --yobi-edge: #000000b3; display: block; width: 100%; height: 100%; filter: drop-shadow(1px 0 0 var(--yobi-edge)) drop-shadow(-1px 0 0 var(--yobi-edge)) drop-shadow(0 1px 0 var(--yobi-edge)) drop-shadow(0 -1px 0 var(--yobi-edge)) drop-shadow(0 8px 14px #00000052); transition: opacity .3s var(--ease); }
+.yobi__ghost { display: block; width: 100%; height: 100%; background: #fff; transition: background-color .25s var(--ease); -webkit-mask: url("../../images/soulven-ghost.png") center / contain no-repeat; mask: url("../../images/soulven-ghost.png") center / contain no-repeat; }
+.quest--yobi[data-on="light"] .yobi__ghost { background: #171717; }
+.quest--yobi[data-on="light"] .yobi__figure { --yobi-edge: #ffffffe6; }
+/* muted: pale, still, with a crossed-out speech bubble */
+.yobi[aria-pressed="true"] .yobi__figure { opacity: 0.4; }
+.yobi__muted { position: absolute; right: -4px; bottom: -2px; display: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ffffff4d; background: var(--ink); color: #fff; }
+.yobi[aria-pressed="true"] .yobi__muted { display: grid; }
+.yobi__say { display: flex; justify-content: flex-end; }
+.yobi__bubble { position: relative; max-width: min(300px, calc(100vw - 32px)); margin: 0 12px 8px 0; padding: 14px 16px 8px; border: 1px solid #0000001f; border-radius: 16px 16px 4px 16px; background: #fff; color: #171717; box-shadow: 0 10px 30px #00000047; opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 100% 100%; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.yobi__bubble::after { content: ""; position: absolute; right: 22px; bottom: -7px; width: 14px; height: 14px; background: #fff; border-right: 1px solid #0000001f; border-bottom: 1px solid #0000001f; transform: rotate(45deg); border-radius: 0 0 3px 0; }
+.yobi__bubble.is-visible { opacity: 1; transform: none; }
+.yobi__bubble p { max-width: none; }
+.yobi__text { margin: 0; font: 600 0.95rem/1.4 var(--font-text); color: #171717; }
+.yobi__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 0; }
+.yobi__source, .yobi__hide { padding: 6px 0; border: 0; background: none; font: 600 0.8rem/1.2 var(--font-text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.yobi__source { color: #0a6b6b; }
+.yobi__source::after { content: " \2197"; }
+.yobi__hide { margin-left: auto; color: #555; }
+.yobi__source:focus-visible, .yobi__hide:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+.quest--yobi.is-leaving { opacity: 0; transition: opacity .25s var(--ease); }
+@keyframes yobi-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-3deg); } }
+@keyframes yobi-arrive { 0% { opacity: 0; transform: translateY(26px) scale(.3) rotate(-20deg); } 60% { opacity: 1; transform: translateY(-10px) scale(1.12) rotate(6deg); } 100% { opacity: 1; transform: none; } }
+/* the goodbye: he stretches, spins into a point and is gone */
+@keyframes yobi-vanish { 0% { opacity: 1; transform: none; filter: blur(0); } 25% { opacity: 1; transform: translateY(-8px) scale(.9, 1.2); } 100% { opacity: 0; transform: translateY(-90px) scale(.05) rotate(720deg); filter: blur(2px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .yobi[aria-pressed="false"] .yobi__figure { animation: yobi-float 5s ease-in-out infinite; }
+  .quest--yobi.is-arriving .yobi { animation: yobi-arrive .8s var(--ease) both; }
+  .quest--yobi.is-vanishing .yobi { animation: yobi-vanish .95s cubic-bezier(.5, 0, .9, .4) forwards; }
+}
+@media (prefers-reduced-motion: reduce) { .quest--yobi.is-vanishing { opacity: 0; transition: opacity .2s linear; } }
+@media (max-width: 520px) { .yobi { width: 60px; height: 60px; } .yobi__bubble { margin-right: 8px; } }
 /* The hidden ghost of the last mission sits between the two lines at the very end of a page. */
 .hidden-ghost { order: 1; width: 36px; height: 36px; margin: -8px 0; padding: 6px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform .5s ease, opacity .5s ease; }
 .hidden-ghost img { display: block; width: 24px; height: 24px; border-radius: 6px; opacity: 0.32; transition: opacity .2s ease; }

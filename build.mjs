@@ -461,6 +461,14 @@ class Page {
       complete: { title: t(q.complete.title), text: t(q.complete.text), button: t(q.complete.button.label), href: this.href(q.complete.button.to) },
       ghostLabel: t(q.hiddenGhostLabel),
       greetings: q.greeting ? [t(q.greeting.first), t(q.greeting.second)] : undefined,
+      /* Yobi (reward after the last mission): only the facts of the area this page belongs to are embedded */
+      yobi: !q.yobi ? undefined : {
+        unlocked: t(q.yobi.unlocked),
+        intro: t(q.yobi.intro[this.cfg.branch] ?? q.yobi.intro.other),
+        farewell: q.yobi.farewell[this.cfg.branch] ? t(q.yobi.farewell[this.cfg.branch]) : undefined,
+        mute: t(q.yobi.mute), unmute: t(q.yobi.unmute), hint: t(q.yobi.hint), hide: t(q.yobi.hide), source: t(q.yobi.source),
+        facts: (q.yobi.facts[this.cfg.branch] ?? []).map((f) => ({ id: f.id, text: t(f.text), source: f.source, at: f.at })),
+      },
     };
     return {
       quest,

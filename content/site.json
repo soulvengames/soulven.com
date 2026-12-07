@@ -841,8 +841,8 @@
       "label": { "en": "Cookie consent", "de": "Cookie-Einwilligung" },
       "title": { "en": "Cookie settings", "de": "Cookie-Einstellungen" },
       "text": {
-        "en": "We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. You can change your choice at any time under “Cookie settings” in the footer. Details:",
-        "de": "Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details:"
+        "en": "We would like to use optional cookies and similar technologies (Google Tag Manager, analytics and marketing measurement) to understand how visitors find our pages and our games on Steam. They are only activated if you accept. With your consent, the website also remembers your progress in the Soulven Quest, the small game on this website, beyond your visit. You can change your choice at any time under “Cookie settings” in the footer. Details:",
+        "de": "Wir möchten optionale Cookies und ähnliche Technologien (Google Tag Manager, Analyse und Marketing-Messung) einsetzen, um zu verstehen, wie Besucherinnen und Besucher unsere Seiten und unsere Spiele auf Steam finden. Sie werden nur aktiviert, wenn Sie zustimmen. Mit Ihrer Zustimmung merkt sich die Website außerdem über Ihren Besuch hinaus Ihren Stand bei der Soulven Quest, dem kleinen Spiel auf dieser Website. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Details:"
       },
       "privacyLink": { "en": "Privacy Policy", "de": "Datenschutzerklärung" },
       "accept": { "en": "Accept all", "de": "Alle akzeptieren" },
@@ -942,7 +942,208 @@
           "to": "page:business#contact"
         }
       },
-      "hiddenGhostLabel": { "en": "A little ghost is hiding here", "de": "Hier versteckt sich ein kleiner Geist" }
+      "hiddenGhostLabel": { "en": "A little ghost is hiding here", "de": "Hier versteckt sich ein kleiner Geist" },
+      "yobi": {
+        "_note": "Yobi appears once all missions are done and tells ten facts per area (business / consumer). Each fact: id (never change it afterwards, it is what the browser remembers), text, optional source (link) and optional \"at\" (id of a page section the fact fits to). Review the figures once a year.",
+        "unlocked": {
+          "en": "Yobi is free now. As soon as this window is closed, he will tell what he knows.",
+          "de": "Yobi ist jetzt frei. Sobald dieses Fenster zu ist, erzählt er, was er weiß."
+        },
+        "intro": {
+          "business": {
+            "en": "Thank you for freeing me! I am Yobi, and I have ten facts for you. Tap me to mute me, press and hold to hide me.",
+            "de": "Danke fürs Befreien! Ich bin Yobi und habe zehn Fakten für Sie. Antippen schaltet mich stumm, gedrückt halten blendet mich aus."
+          },
+          "consumer": {
+            "en": "Thank you for freeing me! I am Yobi, and I have ten facts for you. Tap me to mute me, press and hold to hide me.",
+            "de": "Danke fürs Befreien! Ich bin Yobi und habe zehn Fakten für dich. Antippen schaltet mich stumm, gedrückt halten blendet mich aus."
+          },
+          "other": {
+            "en": "Thank you for freeing me! I am Yobi. In the business area and in the consumer area I tell ten facts each. Tap me to mute me, press and hold to hide me.",
+            "de": "Danke fürs Befreien! Ich bin Yobi. Bei den Geschäftskunden und bei den Privatkunden erzähle ich je zehn Fakten. Antippen schaltet mich stumm, gedrückt halten blendet mich aus."
+          }
+        },
+        "farewell": {
+          "business": { "en": "Those were my ten facts. Goodbye!", "de": "Das waren meine zehn Fakten. Auf Wiedersehen!" },
+          "consumer": { "en": "Those were my ten facts. Take care!", "de": "Das waren meine zehn Fakten. Mach’s gut!" }
+        },
+        "mute": { "en": "Mute Yobi", "de": "Yobi stummschalten" },
+        "unmute": { "en": "Let Yobi speak again", "de": "Yobi wieder sprechen lassen" },
+        "hint": { "en": "Tap: mute. Press and hold: hide.", "de": "Antippen: stumm. Gedrückt halten: ausblenden." },
+        "hide": { "en": "Hide", "de": "Ausblenden" },
+        "source": { "en": "Source", "de": "Quelle" },
+        "facts": {
+          "business": [
+            {
+              "id": "bug",
+              "text": {
+                "en": "The first “bug” was a real insect: in 1947 a moth got stuck in a mainframe computer. It is still taped into the logbook today.",
+                "de": "Der erste „Bug“ war ein echtes Insekt: 1947 klemmte eine Motte in einem Großrechner. Sie klebt bis heute im Logbuch."
+              },
+              "source": "https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+            },
+            {
+              "id": "ai-use",
+              "text": {
+                "en": "More than one in three companies in Germany uses AI in 2026. A year ago it was only one in four.",
+                "de": "Mehr als jedes dritte Unternehmen in Deutschland nutzt 2026 KI. Vor einem Jahr war es erst jedes vierte."
+              },
+              "source": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html",
+              "at": "trust"
+            },
+            {
+              "id": "fax",
+              "text": {
+                "en": "22 percent of companies in Germany still fax frequently. In 2022 it was 40 percent.",
+                "de": "22 Prozent der Unternehmen in Deutschland faxen noch häufig. 2022 waren es 40 Prozent."
+              },
+              "source": "https://www.bitkom.org/Presse/Presseinformation/KI-uebernimmt-Bueroaufgaben-Papier-Briefe-und-Fax-bleiben",
+              "at": "situations"
+            },
+            {
+              "id": "paper",
+              "text": {
+                "en": "Only 9 percent of companies work entirely without paper in the office.",
+                "de": "Nur 9 Prozent der Unternehmen arbeiten im Büro ganz ohne Papier."
+              },
+              "source": "https://www.bitkom.org/Presse/Presseinformation/KI-uebernimmt-Bueroaufgaben-Papier-Briefe-und-Fax-bleiben"
+            },
+            {
+              "id": "authorities",
+              "text": {
+                "en": "Only 2 percent of companies can communicate with public authorities digitally from start to finish.",
+                "de": "Nur 2 Prozent der Unternehmen können mit Behörden durchgängig digital kommunizieren."
+              },
+              "source": "https://www.bitkom.org/Presse/Presseinformation/Analoge-Aemter-bremsen-Wirtschaft-aus"
+            },
+            {
+              "id": "it-staff",
+              "text": {
+                "en": "Germany is short of 79,000 IT specialists. Almost one in three companies with open IT positions receives practically no applications.",
+                "de": "In Deutschland fehlen 79.000 IT-Fachkräfte. Fast jedes dritte Unternehmen mit offenen IT-Stellen bekommt praktisch keine Bewerbungen."
+              },
+              "source": "https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-hat-sich-in-den-letzten-drei-Jahren-halbiert",
+              "at": "engagement"
+            },
+            {
+              "id": "solutions",
+              "text": {
+                "en": "43 percent of companies cannot find suitable solutions on the market.",
+                "de": "43 Prozent der Unternehmen vermissen passende Lösungen am Markt."
+              },
+              "source": "https://www.bitkom.org/Presse/Presseinformation/Digitalisierung-der-Wirtschaft-Unternehmen-beschaeftigen-sich-mit-KI",
+              "at": "services"
+            },
+            {
+              "id": "retirement",
+              "text": {
+                "en": "By 2040, 13.3 million people in Germany’s labour force will reach retirement age. That is 30 percent.",
+                "de": "Bis 2040 erreichen 13,3 Millionen Erwerbspersonen in Deutschland das Rentenalter. Das sind 30 Prozent."
+              },
+              "source": "https://www.destatis.de/DE/Im-Fokus/Fachkraefte/_inhalt.html"
+            },
+            {
+              "id": "simulation",
+              "text": {
+                "en": "People who train with simulation games retain what they learned 9 percent better. That is the result of an analysis of 65 studies.",
+                "de": "Wer mit Simulationsspielen trainiert, behält das Gelernte um 9 Prozent besser. Das zeigt eine Auswertung von 65 Studien."
+              },
+              "source": "https://doi.org/10.1111/j.1744-6570.2011.01190.x",
+              "at": "faq"
+            },
+            {
+              "id": "data-act",
+              "text": {
+                "en": "Since September 2026, new connected products in the EU have to make their data accessible to users.",
+                "de": "Seit September 2026 müssen neue vernetzte Produkte in der EU ihre Daten für Nutzer zugänglich machen."
+              },
+              "source": "https://www.ihk.de/karlsruhe/fachthemen/recht/internetrecht/fallback1433495812828/vernetzte-produkte-7128236"
+            }
+          ],
+          "consumer": [
+            {
+              "id": "players",
+              "text": {
+                "en": "41.2 million people in Germany play games. You are in good company.",
+                "de": "In Deutschland spielen 41,2 Millionen Menschen. Du bist in guter Gesellschaft."
+              },
+              "source": "https://www.game.de/mehr-als-41-millionen-menschen-in-deutschland-spielen-games/"
+            },
+            {
+              "id": "age",
+              "text": {
+                "en": "The average age of players in Germany is 38.3 years.",
+                "de": "Das Durchschnittsalter der Spielenden in Deutschland liegt bei 38,3 Jahren."
+              },
+              "source": "https://www.game.de/mehr-als-41-millionen-menschen-in-deutschland-spielen-games/"
+            },
+            {
+              "id": "sixty",
+              "text": {
+                "en": "The largest age group among players in Germany? People aged 60 and over.",
+                "de": "Die größte Altersgruppe unter den Spielenden in Deutschland? Menschen ab 60."
+              },
+              "source": "https://www.game.de/publikationen/jahresreport-2026/"
+            },
+            {
+              "id": "women",
+              "text": {
+                "en": "46 percent of players in Germany are women.",
+                "de": "46 Prozent der Spielenden in Deutschland sind Frauen."
+              },
+              "source": "https://www.game.de/publikationen/jahresreport-2026/"
+            },
+            {
+              "id": "smartphone",
+              "text": {
+                "en": "The most popular gaming platform in Germany is the smartphone, just ahead of the console.",
+                "de": "Die beliebteste Spieleplattform in Deutschland ist das Smartphone, knapp vor der Konsole."
+              },
+              "source": "https://www.game.de/mehr-als-41-millionen-menschen-in-deutschland-spielen-games/"
+            },
+            {
+              "id": "culture",
+              "text": {
+                "en": "Since 2008, computer games have officially been regarded as a cultural asset in Germany.",
+                "de": "Seit 2008 gelten Computerspiele in Deutschland offiziell als Kulturgut."
+              },
+              "source": "https://www.ipg-journal.de/schwerpunkt-des-monats/politik-und-popkultur/artikel/erfolgreich-scheitern-1737/"
+            },
+            {
+              "id": "ratings",
+              "text": {
+                "en": "Since 1994, more than 51,000 games have been examined for their age rating in Germany.",
+                "de": "Seit 1994 wurden in Deutschland mehr als 51.000 Spiele auf ihre Altersfreigabe geprüft."
+              },
+              "source": "https://www.game.de/en/guides/annual-report-of-the-german-games-industry-2024/06-entertainment-software-self-regulation-body/"
+            },
+            {
+              "id": "studios",
+              "text": {
+                "en": "There are 956 games companies in Germany. We are one of them.",
+                "de": "In Deutschland gibt es 956 Games-Unternehmen. Wir sind eines davon."
+              },
+              "source": "https://www.game.de/publikationen/jahresreport-2026/",
+              "at": "showcases"
+            },
+            {
+              "id": "share",
+              "text": {
+                "en": "Of every 100 euros spent on games in Germany, only about 5.50 euros stay with German providers.",
+                "de": "Von 100 Euro, die in Deutschland für Games ausgegeben werden, bleiben nur etwa 5,50 Euro bei deutschen Anbietern."
+              },
+              "source": "https://www.game.de/publikationen/jahresreport-2026/"
+            },
+            {
+              "id": "frame",
+              "text": {
+                "en": "At 60 frames per second, a game has 16.7 milliseconds for every single frame.",
+                "de": "Bei 60 Bildern pro Sekunde hat ein Spiel 16,7 Millisekunden Zeit für jedes einzelne Bild."
+              }
+            }
+          ]
+        }
+      }
     },
     "emailButton": {
       "show": { "en": "Show email", "de": "E-Mail anzeigen" },
@@ -4609,8 +4810,132 @@
                     { "en": "HTTP Cookie", "de": "HTTP-Cookie" },
                     { "en": "24 hours", "de": "24 Stunden" },
                     { "en": "Analytics", "de": "Analyse" }
+                  ],
+                  [
+                    "cookie_consent",
+                    {
+                      "en": "Soulven GmbH (stays in your browser)",
+                      "de": "Soulven GmbH (bleibt in Ihrem Browser)"
+                    },
+                    {
+                      "en": "Remembers your choice in the cookie settings (accepted or declined), so that you are not asked again on every page.",
+                      "de": "Merkt sich Ihre Auswahl in den Cookie-Einstellungen (zugestimmt oder abgelehnt), damit Sie nicht auf jeder Seite erneut gefragt werden."
+                    },
+                    "Local Storage",
+                    {
+                      "en": "Until you change your choice or delete the website data in your browser",
+                      "de": "Bis Sie Ihre Auswahl ändern oder die Website-Daten in Ihrem Browser löschen"
+                    },
+                    { "en": "Essential", "de": "Essenziell" }
+                  ],
+                  [
+                    "soulven_lang",
+                    {
+                      "en": "Soulven GmbH (stays in your browser)",
+                      "de": "Soulven GmbH (bleibt in Ihrem Browser)"
+                    },
+                    {
+                      "en": "Remembers the language once you have clicked EN or DE.",
+                      "de": "Merkt sich die Sprache, sobald Sie EN oder DE angeklickt haben."
+                    },
+                    "Local Storage",
+                    {
+                      "en": "Until you delete the website data in your browser",
+                      "de": "Bis Sie die Website-Daten in Ihrem Browser löschen"
+                    },
+                    { "en": "Function", "de": "Funktion" }
+                  ],
+                  [
+                    "soulven_quest",
+                    {
+                      "en": "Soulven GmbH (stays in your browser)",
+                      "de": "Soulven GmbH (bleibt in Ihrem Browser)"
+                    },
+                    {
+                      "en": "State of the Soulven Quest: which missions are complete and which areas of the website you have already seen in this tab, or that you declined or ended the quest. Only stored once you have started or declined the quest.",
+                      "de": "Stand der Soulven Quest: welche Missionen erfüllt sind und welche Bereiche der Website Sie in diesem Tab bereits gesehen haben, oder dass Sie die Quest abgelehnt oder beendet haben. Wird erst gespeichert, nachdem Sie die Quest gestartet oder abgelehnt haben."
+                    },
+                    "Session Storage",
+                    { "en": "Until you close the browser tab", "de": "Bis Sie den Browser-Tab schließen" },
+                    { "en": "Function", "de": "Funktion" }
+                  ],
+                  [
+                    "soulven_quest_hello",
+                    {
+                      "en": "Soulven GmbH (stays in your browser)",
+                      "de": "Soulven GmbH (bleibt in Ihrem Browser)"
+                    },
+                    {
+                      "en": "Remembers that the greeting of the Soulven Quest has already been shown, so that it does not appear again.",
+                      "de": "Merkt sich, dass die Begrüßung der Soulven Quest bereits gezeigt wurde, damit sie nicht erneut erscheint."
+                    },
+                    {
+                      "en": "Session Storage; additionally Local Storage only after consent",
+                      "de": "Session Storage; zusätzlich Local Storage nur nach Einwilligung"
+                    },
+                    {
+                      "en": "Until you close the browser tab; with consent until you withdraw it or delete the website data in your browser",
+                      "de": "Bis Sie den Browser-Tab schließen; mit Einwilligung bis zu deren Widerruf oder bis Sie die Website-Daten in Ihrem Browser löschen"
+                    },
+                    {
+                      "en": "Function; lasting storage only after consent",
+                      "de": "Funktion; dauerhaft nur nach Einwilligung"
+                    }
+                  ],
+                  [
+                    "soulven_yobi",
+                    {
+                      "en": "Soulven GmbH (stays in your browser)",
+                      "de": "Soulven GmbH (bleibt in Ihrem Browser)"
+                    },
+                    {
+                      "en": "After the completed quest: which facts the character Yobi has already told, whether you have muted him and in which areas he has already said goodbye.",
+                      "de": "Nach abgeschlossener Quest: welche Fakten die Figur Yobi bereits erzählt hat, ob Sie ihn stummgeschaltet haben und in welchen Bereichen er sich schon verabschiedet hat."
+                    },
+                    {
+                      "en": "Session Storage; additionally Local Storage only after consent",
+                      "de": "Session Storage; zusätzlich Local Storage nur nach Einwilligung"
+                    },
+                    {
+                      "en": "Until you close the browser tab; with consent until you withdraw it or delete the website data in your browser",
+                      "de": "Bis Sie den Browser-Tab schließen; mit Einwilligung bis zu deren Widerruf oder bis Sie die Website-Daten in Ihrem Browser löschen"
+                    },
+                    {
+                      "en": "Function; lasting storage only after consent",
+                      "de": "Funktion; dauerhaft nur nach Einwilligung"
+                    }
                   ]
                 ]
+              }
+            },
+            {
+              "subheading": {
+                "en": "4.2 Entries the Website Itself Stores in Your Browser",
+                "de": "4.2 Einträge, die die Website selbst in Ihrem Browser ablegt"
+              }
+            },
+            {
+              "paragraph": {
+                "en": "Some functions of this website store small entries in your browser (Local Storage and Session Storage). The table in Section 4.1 lists them with the provider “Soulven GmbH”. These entries stay on your device: the website does not transmit them, neither to us nor to third parties. They contain neither your name nor an identifier by which you could be recognised.",
+                "de": "Einige Funktionen dieser Website legen kleine Einträge in Ihrem Browser ab (Local Storage und Session Storage). Die Tabelle in Abschnitt 4.1 führt sie mit dem Anbieter „Soulven GmbH“ auf. Diese Einträge bleiben auf Ihrem Gerät: Die Website überträgt sie nicht, weder an uns noch an Dritte. Sie enthalten weder Ihren Namen noch eine Kennung, über die Sie wiedererkannt werden könnten."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "The Soulven Quest is a small, voluntary game on this website. A character named Yobi greets you; once all missions are complete, he tells facts in speech bubbles. So that nothing is repeated, the website remembers that the greeting has been shown and which facts Yobi has already told. At first these entries only apply to the open browser tab. They are stored beyond closing the tab only if you have accepted in the cookie settings.",
+                "de": "Die Soulven Quest ist ein kleines, freiwilliges Spiel auf dieser Website. Die Figur Yobi begrüßt Sie; sind alle Missionen erfüllt, erzählt Yobi Fakten in Sprechblasen. Damit sich nichts wiederholt, merkt sich die Website, dass die Begrüßung gezeigt wurde und welche Fakten Yobi bereits erzählt hat. Diese Einträge gelten zunächst nur für den geöffneten Browser-Tab. Über das Schließen des Tabs hinaus werden sie nur gespeichert, wenn Sie in den Cookie-Einstellungen zugestimmt haben."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "You can remove these entries at any time. If you decline under “Cookie settings” in the footer, the lasting entries for the greeting and for Yobi are deleted immediately. The entries in the Session Storage disappear when you close the browser tab. All entries are removed when you delete the website data for soulven.com in your browser.",
+                "de": "Sie können diese Einträge jederzeit entfernen. Lehnen Sie unter „Cookie-Einstellungen“ im Footer ab, werden die dauerhaften Einträge zur Begrüßung und zu Yobi sofort gelöscht. Die Einträge im Session Storage verschwinden, wenn Sie den Browser-Tab schließen. Alle Einträge werden entfernt, wenn Sie in Ihrem Browser die Website-Daten für soulven.com löschen."
+              }
+            },
+            {
+              "paragraph": {
+                "en": "We store the entries for your cookie choice, the selected language and the Soulven Quest because they are required for the functions you use (Section 25(2) no. 2 of the German TDDDG; insofar as personal data is processed, Art. 6(1)(f) GDPR). Storing the entries for the greeting and for Yobi beyond the browser tab is based on your consent (Section 25(1) TDDDG, Art. 6(1)(a) GDPR). You can withdraw it at any time with effect for the future under “Cookie settings”.",
+                "de": "Die Einträge zu Ihrer Cookie-Auswahl, zur gewählten Sprache und zur Soulven Quest speichern wir, weil sie für die von Ihnen genutzten Funktionen erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG; soweit dabei personenbezogene Daten verarbeitet werden, Art. 6 Abs. 1 lit. f DSGVO). Dass die Einträge zur Begrüßung und zu Yobi über den Browser-Tab hinaus gespeichert werden, beruht auf Ihrer Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit Wirkung für die Zukunft unter „Cookie-Einstellungen“ widerrufen."
               }
             }
           ]
