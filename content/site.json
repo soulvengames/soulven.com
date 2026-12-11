@@ -2451,8 +2451,8 @@
             "de": "Full-Stack Software & Game Developer (m/w/d)"
           },
           "mustHave": {
-            "en": "Must have: fluent German and English (C1 or equivalent), at least 3 years of verifiable industrial work experience, and on-site work at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
-            "de": "Voraussetzung: fließend Deutsch und Englisch (C1 oder vergleichbar), mindestens 3 Jahre nachweisbare industrielle Berufserfahrung und Arbeit vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+            "en": "Must have: fluent German and English (C1 or equivalent), at least 3 years of verifiable industrial work experience, a solid command of OOP, SOLID and dependency injection (Unity / VContainer), and on-site work at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Voraussetzung: fließend Deutsch und Englisch (C1 oder vergleichbar), mindestens 3 Jahre nachweisbare industrielle Berufserfahrung, sichere Kenntnisse in OOP, SOLID und Dependency Injection (Unity / VContainer) und Arbeit vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
           },
           "summary": {
             "en": "Build reliable software products and 3D applications for our industrial clients. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed.",
@@ -2462,6 +2462,7 @@
           "requirements": [
             { "en": "Fluent German & English, C1+", "de": "Fließend Deutsch & Englisch, C1+" },
             { "en": "3+ years industrial, documented", "de": "3+ Jahre Industrie, nachgewiesen" },
+            { "en": "OOP, SOLID & DI (VContainer)", "de": "OOP, SOLID & DI (VContainer)" },
             {
               "en": "On-site Frankfurt, up to 2 remote days",
               "de": "Vor Ort in Frankfurt, bis zu 2 Remote-Tage"
@@ -2472,7 +2473,7 @@
             "React / Angular",
             "TypeScript",
             "C# / .NET",
-            { "en": "Unity / Unreal: plus", "de": "Unity / Unreal: von Vorteil" }
+            "Unity / C#"
           ],
           "applicationInfo": {
             "en": "**Application call:** {call:current-label}, apply by {call:deadline}\n**Review and response:** {call:review-month}\n**Next call:** {call:next-label}",
@@ -2500,6 +2501,14 @@
                         {
                           "en": "**At least 3 years of verifiable industrial work experience in software development are mandatory.** Relevant employment or paid freelance work in industry or client projects counts; university coursework, personal projects and internships alone do not meet this requirement. Candidates with 1–2 years of industrial experience are welcome to apply for our voluntary internship instead.",
                           "de": "**Mindestens 3 Jahre nachweisbare industrielle Berufserfahrung in der Softwareentwicklung sind zwingend erforderlich.** Es zählen einschlägige Anstellungen oder bezahlte freiberufliche Tätigkeiten in Industrie- oder Kundenprojekten; Studienleistungen, private Projekte und Praktika allein erfüllen diese Anforderung nicht. Mit 1–2 Jahren industrieller Erfahrung kannst du dich stattdessen gern auf unser freiwilliges Praktikum bewerben."
+                        },
+                        {
+                          "en": "**A solid command of object-oriented programming in C#, the SOLID principles and dependency injection is mandatory, including Unity-specific dependency injection with VContainer** (e.g. lifetime scopes, registration, injection into MonoBehaviours and entry points). These skills must already be in place when you apply; this includes solid hands-on experience with Unity and C#.",
+                          "de": "**Sichere Beherrschung der objektorientierten Programmierung in C#, der SOLID-Prinzipien und von Dependency Injection ist zwingend erforderlich, auch Unity-spezifisch mit VContainer** (z. B. LifetimeScopes, Registrierung, Injection in MonoBehaviours und EntryPoints). Diese Kenntnisse müssen bereits zum Zeitpunkt der Bewerbung vorhanden sein; dazu gehört fundierte praktische Erfahrung mit Unity und C#."
+                        },
+                        {
+                          "en": "**Live coding interview:** you demonstrate these skills in a live coding interview based on a task provided by Soulven. The task is only revealed during the interview. Successfully completing the live coding interview is a prerequisite for being hired.",
+                          "de": "**Live-Coding-Interview:** Du führst diese Fähigkeiten in einem Live-Coding-Interview anhand einer von Soulven bereitgestellten Aufgabe vor. Die Aufgabe wird erst im Interview offengelegt. Das erfolgreich absolvierte Live-Coding-Interview ist Voraussetzung für eine Einstellung."
                         },
                         {
                           "en": "**Evidence of your professional experience must be included with your application.** Examples: employment references, employer or client confirmations, or appropriately redacted contracts and project records. Confidential client information may be anonymized.",
@@ -2562,6 +2571,10 @@
                           "de": "Fundierte praktische Erfahrung mit **React oder Angular, TypeScript und C# / .NET**, einschließlich objektorientierter Programmierung und API-Entwicklung."
                         },
                         {
+                          "en": "Solid hands-on experience with **Unity and C#**, including clean architecture following the **SOLID principles** and **dependency injection with VContainer**.",
+                          "de": "Fundierte praktische Erfahrung mit **Unity und C#**, einschließlich sauberer Architektur nach den **SOLID-Prinzipien** und **Dependency Injection mit VContainer**."
+                        },
+                        {
                           "en": "Practical knowledge of Git, software architecture, debugging and collaborative development workflows.",
                           "de": "Praktische Kenntnisse in Git, Softwarearchitektur, Debugging und kollaborativen Entwicklungsabläufen."
                         },
@@ -2570,8 +2583,8 @@
                           "de": "Gute analytische Problemlösungsfähigkeit, klare Kommunikation und eine agile, verantwortungsbewusste Arbeitsweise."
                         },
                         {
-                          "en": "**Nice to have:** Unity or Unreal Engine, especially Unity / C# gameplay programming; multiplayer/co-op systems, automated testing, CI/CD or secure enterprise software delivery.",
-                          "de": "**Von Vorteil:** Unity oder Unreal Engine, insbesondere Gameplay-Programmierung mit Unity / C#; Multiplayer-/Koop-Systeme, automatisierte Tests, CI/CD oder sichere Auslieferung von Unternehmenssoftware."
+                          "en": "**Nice to have:** Unreal Engine, Unity / C# gameplay programming, multiplayer/co-op systems, automated testing, CI/CD or secure enterprise software delivery.",
+                          "de": "**Von Vorteil:** Unreal Engine, Gameplay-Programmierung mit Unity / C#, Multiplayer-/Koop-Systeme, automatisierte Tests, CI/CD oder sichere Auslieferung von Unternehmenssoftware."
                         },
                         {
                           "en": "Experience with AI-assisted development tools is welcome when paired with thoughtful code review and appropriate data-protection practices.",
@@ -2602,8 +2615,8 @@
                           "de": "Füge ein Portfolio, einen GitHub-Link, Projekt-Fallstudien oder geschwärzte Arbeitsproben bei, die deinen Beitrag zeigen. Beachte bestehende Vertraulichkeitsvereinbarungen."
                         },
                         {
-                          "en": "In a short introduction, tell us which technologies you have used professionally, why working on industrial projects and 3D applications appeals to you, and confirm that you can work on-site at our Frankfurt am Main office (5 days per week, with the option of up to 2 remote days).",
-                          "de": "Beschreibe in einer kurzen Einleitung, welche Technologien du beruflich eingesetzt hast und warum dich die Arbeit an Industrieprojekten und 3D-Anwendungen reizt, und bestätige, dass du vor Ort in unserem Büro in Frankfurt am Main arbeiten kannst (5 Tage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+                          "en": "In a short introduction, tell us which technologies you have used professionally, where you have applied SOLID, OOP and dependency injection (ideally with VContainer) in projects, why working on industrial projects and 3D applications appeals to you, and confirm that you can work on-site at our Frankfurt am Main office (5 days per week, with the option of up to 2 remote days).",
+                          "de": "Beschreibe in einer kurzen Einleitung, welche Technologien du beruflich eingesetzt hast, wo du SOLID, OOP und Dependency Injection (idealerweise mit VContainer) in Projekten angewendet hast und warum dich die Arbeit an Industrieprojekten und 3D-Anwendungen reizt, und bestätige, dass du vor Ort in unserem Büro in Frankfurt am Main arbeiten kannst (5 Tage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
                         },
                         {
                           "en": "We accept applications in four quarterly calls (January–March, April–June, July–September and October–December). **All applications received during a call are reviewed and answered in the month following the end of that quarter.**",
@@ -2641,8 +2654,8 @@
             "de": "Pflichtpraktikum in Software, 3D & Industrieprojekten (m/w/d)"
           },
           "mustHave": {
-            "en": "For students and school pupils only. Minimum duration: 6 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
-            "de": "Nur für Studierende und Schüler. Mindestdauer: 6 Monate. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+            "en": "For students and school pupils only. Minimum duration: 6 months. Development areas: OOP, SOLID and dependency injection (Unity / VContainer) required by the start of the internship. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Nur für Studierende und Schüler. Mindestdauer: 6 Monate. Entwicklungsbereiche: OOP, SOLID und Dependency Injection (Unity / VContainer) bis zum Praktikumsbeginn. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
           },
           "summary": {
             "en": "We support students and school pupils with mandatory internships required by their study or school curriculum. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed.",
@@ -2662,7 +2675,7 @@
             "Software",
             { "en": "3D Applications", "de": "3D-Anwendungen" },
             "Frontend",
-            "C# / C++"
+            "C# / Unity"
           ],
           "applicationInfo": {
             "en": "**Application call:** {call:current-label}, apply by {call:deadline}\n**Review and response:** {call:review-month}\n**Next call:** {call:next-label}\n**Planning horizon:** We recruit quarterly for the following quarter only.",
@@ -2698,6 +2711,14 @@
                         {
                           "en": "No prior professional experience or fluent German is required for this internship.",
                           "de": "Für dieses Praktikum sind weder Berufserfahrung noch fließendes Deutsch erforderlich."
+                        },
+                        {
+                          "en": "**For Software Development and Real-Time 3D:** not required when you apply, but **by the start of your internship** you must have a solid command of object-oriented programming in C#, the **SOLID principles** and **dependency injection, including Unity-specific dependency injection with VContainer**. This requirement does not apply to 3D Art & Design.",
+                          "de": "**Für die Bereiche Softwareentwicklung und Echtzeit-3D:** Bei der Bewerbung noch nicht erforderlich, aber **bis zum Praktikumsbeginn** musst du die objektorientierte Programmierung in C#, die **SOLID-Prinzipien** und **Dependency Injection, auch Unity-spezifisch mit VContainer**, sicher beherrschen. Für den Bereich 3D-Art und Design gilt diese Anforderung nicht."
+                        },
+                        {
+                          "en": "**Live coding interview before your internship starts:** in Software Development and Real-Time 3D, you demonstrate these skills before your start in a live coding interview based on a task provided by Soulven, which is only revealed during the interview. Successfully completing this interview is a prerequisite for starting the internship.",
+                          "de": "**Live-Coding-Interview vor Praktikumsbeginn:** In den Bereichen Softwareentwicklung und Echtzeit-3D führst du diese Fähigkeiten vor Beginn in einem Live-Coding-Interview anhand einer von Soulven bereitgestellten Aufgabe vor, die erst im Interview offengelegt wird. Das erfolgreich absolvierte Interview ist Voraussetzung für den Praktikumsbeginn."
                         }
                       ]
                     }
@@ -2719,8 +2740,8 @@
                           "de": "**Softwareentwicklung:** Grundkenntnisse in React oder Angular, TypeScript, C# / .NET, Webanwendungen oder APIs."
                         },
                         {
-                          "en": "**3D Applications & Real-Time 3D:** Unity or Unreal Engine, C# or C++, simulations, visualization or related tooling.",
-                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity oder Unreal Engine, C# oder C++, Simulationen, Visualisierung oder zugehörige Tools."
+                          "en": "**3D Applications & Real-Time 3D:** Unity and C#, simulations, visualization or related tooling.",
+                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity und C#, Simulationen, Visualisierung oder zugehörige Tools."
                         },
                         {
                           "en": "**3D Art & Design:** practical work in Blender, Maya or 3ds Max, modeling, texturing, animation or UI assets.",
@@ -2752,8 +2773,8 @@
                           "de": "Private, akademische oder schulische Projekte, die Neugier und praktisches Können zeigen. Berufserfahrung ist nicht notwendig."
                         },
                         {
-                          "en": "A small skills-based exercise or portfolio discussion may be part of the selection process.",
-                          "de": "Eine kleine praktische Aufgabe oder ein Gespräch über dein Portfolio kann Teil des Auswahlverfahrens sein."
+                          "en": "In 3D Art & Design, a small skills-based exercise or portfolio discussion may be part of the selection process.",
+                          "de": "Im Bereich 3D-Art und Design kann eine kleine praktische Aufgabe oder ein Gespräch über dein Portfolio Teil des Auswahlverfahrens sein."
                         }
                       ]
                     }
@@ -2814,16 +2835,17 @@
             "de": "Freiwilliges Praktikum für Berufseinsteiger (m/w/d)"
           },
           "mustHave": {
-            "en": "Only for candidates with 1–2 years of verifiable industrial work experience. Minimum duration: 3 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
-            "de": "Nur mit 1–2 Jahren nachweisbarer industrieller Berufserfahrung. Mindestdauer: 3 Monate. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
+            "en": "Only for candidates with 1–2 years of verifiable industrial work experience and a solid command of OOP, SOLID and dependency injection (Unity / VContainer). Minimum duration: 3 months. On-site at our Frankfurt am Main office (5 office days per week, with the option of up to 2 remote days).",
+            "de": "Nur mit 1–2 Jahren nachweisbarer industrieller Berufserfahrung und sicheren Kenntnissen in OOP, SOLID und Dependency Injection (Unity / VContainer). Mindestdauer: 3 Monate. Vor Ort in unserem Büro in Frankfurt am Main (5 Bürotage pro Woche, mit der Option auf bis zu 2 Remote-Tage)."
           },
           "summary": {
-            "en": "Deepen your industrial experience in real client projects. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed. Students and school pupils please see our mandatory internship.",
-            "de": "Vertiefe deine industrielle Erfahrung in echten Kundenprojekten. Unsere Haupteinsatzfelder sind **Industrieprojekte und 3D-Anwendungen**; eine Mitarbeit an unseren eigenen Games-Projekten kann grundsätzlich nicht garantiert werden. Studierende und Schüler: Bitte seht euch unser Pflichtpraktikum an."
+            "en": "Deepen your industrial experience in real client projects. For early-career professionals with 1–2 years of experience, the voluntary internship is our path towards a full-time position; being hired afterwards is possible but not guaranteed. Our main fields of work are **industrial projects and 3D applications**; involvement in our own game projects generally cannot be guaranteed. Students and school pupils please see our mandatory internship.",
+            "de": "Vertiefe deine industrielle Erfahrung in echten Kundenprojekten. Für Berufseinsteiger mit 1–2 Jahren Erfahrung ist das freiwillige Praktikum unser Einstieg in Richtung Festanstellung; eine Übernahme ist möglich, aber nicht garantiert. Unsere Haupteinsatzfelder sind **Industrieprojekte und 3D-Anwendungen**; eine Mitarbeit an unseren eigenen Games-Projekten kann grundsätzlich nicht garantiert werden. Studierende und Schüler: Bitte seht euch unser Pflichtpraktikum an."
           },
           "requirementsLabel": { "en": "Internship requirements", "de": "Anforderungen an das Praktikum" },
           "requirements": [
             { "en": "1–2 years industrial, documented", "de": "1–2 Jahre Industrie, nachgewiesen" },
+            { "en": "OOP, SOLID & DI (VContainer)", "de": "OOP, SOLID & DI (VContainer)" },
             { "en": "Min. 3 months", "de": "Mind. 3 Monate" },
             {
               "en": "On-site Frankfurt, up to 2 remote days",
@@ -2859,6 +2881,14 @@
                         {
                           "en": "**1–2 years of verifiable industrial work experience are mandatory.** Relevant employment or paid freelance work in industry or client projects counts; university coursework, personal projects and previous internships alone do not meet this requirement.",
                           "de": "**1–2 Jahre nachweisbare industrielle Berufserfahrung sind zwingend erforderlich.** Es zählen einschlägige Anstellungen oder bezahlte freiberufliche Tätigkeiten in Industrie- oder Kundenprojekten; Studienleistungen, private Projekte und frühere Praktika allein erfüllen diese Anforderung nicht."
+                        },
+                        {
+                          "en": "**A solid command of object-oriented programming in C#, the SOLID principles and dependency injection is mandatory, including Unity-specific dependency injection with VContainer** (e.g. lifetime scopes, registration, injection into MonoBehaviours and entry points). These skills must already be in place when you apply; this includes solid hands-on experience with Unity and C#.",
+                          "de": "**Sichere Beherrschung der objektorientierten Programmierung in C#, der SOLID-Prinzipien und von Dependency Injection ist zwingend erforderlich, auch Unity-spezifisch mit VContainer** (z. B. LifetimeScopes, Registrierung, Injection in MonoBehaviours und EntryPoints). Diese Kenntnisse müssen bereits zum Zeitpunkt der Bewerbung vorhanden sein; dazu gehört fundierte praktische Erfahrung mit Unity und C#."
+                        },
+                        {
+                          "en": "**Live coding interview:** you demonstrate these skills in a live coding interview based on a task provided by Soulven. The task is only revealed during the interview. Successfully completing the live coding interview is a prerequisite for an internship offer.",
+                          "de": "**Live-Coding-Interview:** Du führst diese Fähigkeiten in einem Live-Coding-Interview anhand einer von Soulven bereitgestellten Aufgabe vor. Die Aufgabe wird erst im Interview offengelegt. Das erfolgreich absolvierte Live-Coding-Interview ist Voraussetzung für eine Zusage zum Praktikum."
                         },
                         {
                           "en": "**Not for students or school pupils:** we offer students and school pupils mandatory internships only. Please apply for our mandatory internship instead.",
@@ -2897,8 +2927,8 @@
                           "de": "**Softwareentwicklung:** React oder Angular, TypeScript, C# / .NET, Webanwendungen, APIs und Backend-Dienste."
                         },
                         {
-                          "en": "**3D Applications & Real-Time 3D:** Unity or Unreal Engine, C# or C++, simulations, visualization or related tooling.",
-                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity oder Unreal Engine, C# oder C++, Simulationen, Visualisierung oder zugehörige Tools."
+                          "en": "**3D Applications & Real-Time 3D:** Unity and C#, simulations, visualization or related tooling.",
+                          "de": "**3D-Anwendungen und Echtzeit-3D:** Unity und C#, Simulationen, Visualisierung oder zugehörige Tools."
                         },
                         {
                           "en": "Write readable, maintainable code and handle customer requirements and confidential information responsibly.",
