@@ -38,7 +38,7 @@ const PAGES = {
   home:           { path: 'index.html', theme: 'auto', scripts: ['wireframe.js', 'ambient.js'] },
   business:       { path: 'business/index.html', theme: 'light', branch: 'business', subnav: 'business', scripts: ['wireframe.js'] },
   consumer:       { path: 'consumer/index.html', theme: 'dark', branch: 'consumer', subnav: 'consumer', scripts: ['ambient.js'] },
-  gameMyDearEmma: { path: 'consumer/my-dear-emma/index.html', theme: 'dark', branch: 'consumer', scripts: ['ambient.js'] },
+  gameMyDearEmma: { path: 'consumer/my-dear-emma/index.html', theme: 'dark', branch: 'consumer', scripts: ['ambient.js'], preview: 'myDearEmmaWide' },
   careers:        { path: 'careers/index.html', theme: 'dark' },
   press:          { path: 'press/index.html', theme: 'dark' },
   blog:           { path: 'blog/index.html', theme: 'dark' },
@@ -65,11 +65,13 @@ for (const game of pages.consumer.showcases.items) {
   if (!game.slug || !game.details) continue;
   game.page = `page:game-${game.slug}`;
   PAGES[`game-${game.slug}`] = { path: `consumer/${game.slug}/index.html`, theme: 'dark', branch: 'consumer', template: 'game', scope: game,
-    scripts: ['ambient.js'], meta: game.details.meta };
+    scripts: ['ambient.js'], meta: game.details.meta,
+    preview: game.details.backdrop ?? game.details.media?.images?.[0] ?? game.slides?.[0] };
 }
 for (const article of pages.blog.articles) {
   article.page = `page:article-${article.slug}`;
   PAGES[`article-${article.slug}`] = { path: `blog/${article.slug}/index.html`, theme: 'dark', template: 'article', scope: article,
+    preview: article.image, ogType: 'article', published: article.isoDate,
     meta: { title: both(article.title, ' – Soulven Insights'), description: article.excerpt } };
 }
 for (const article of pages.blog.articles) {
@@ -545,16 +547,26 @@ class Page {
       for (const l of LANGS) seo += `<link rel="alternate" hreflang="${l}" href="${urlOf(l)}">\n`;
       seo += `<link rel="alternate" hreflang="x-default" href="${urlOf(site.defaultLanguage)}">\n`;
     }
-    /* Link previews (Teams, LinkedIn, WhatsApp, Slack ...) on every page except the error page. */
+    /* Link previews (Teams, LinkedIn, WhatsApp, Slack ...) on every page except the error page.
+       Pages with a picture of their own (blog articles, game pages: "preview" in PAGES) show that picture;
+       all others show "images.socialPreview". */
     if (this.key !== 'notFound') {
-      const preview = images.socialPreview;
-      seo += `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${site.name}">\n`;
+      let preview = images.socialPreview;
+      const own = this.cfg.preview;
+      if (own && !images[own]) problems.push(`Unknown preview image "${own}" (${this.where})`);
+      else if (own) {
+        const img = images[own];
+        const size = img.width && img.height ? img : imageSize(join(ROOT, img.file));
+        preview = { ...img, width: size?.width, height: size?.height };
+      }
+      seo += `<meta property="og:type" content="${this.cfg.ogType ?? 'website'}">\n<meta property="og:site_name" content="${site.name}">\n`;
+      if (this.cfg.published) seo += `<meta property="article:published_time" content="${escAttr(this.cfg.published)}">\n`;
       seo += `<meta property="og:locale" content="${this.lang === 'de' ? 'de_DE' : 'en_US'}">\n`;
       seo += `<meta property="og:title" content="${escAttr(this.text(meta.title))}">\n<meta property="og:description" content="${desc}">\n`;
-      seo += `<meta property="og:url" content="${urlOf(this.lang)}">\n<meta property="og:image" content="${site.baseUrl}${preview.file}">\n`;
+      seo += `<meta property="og:url" content="${urlOf(this.lang)}">\n<meta property="og:image" content="${site.baseUrl}${encodeURI(preview.file)}">\n`;
       if (preview.width && preview.height) seo += `<meta property="og:image:width" content="${preview.width}">\n<meta property="og:image:height" content="${preview.height}">\n`;
       if (preview.alt) seo += `<meta property="og:image:alt" content="${escAttr(this.text(preview.alt))}">\n`;
-      seo += `<meta name="twitter:card" content="summary_large_image">\n`;
+      seo += `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="${site.baseUrl}${encodeURI(preview.file)}">\n`;
     }
     const detect = this.lang === site.defaultLanguage && this.key !== 'notFound' ? languageDetection(this.otherLangUrl) : '';
     const ui = JSON.stringify(this.uiTexts()).replace(/</g, '\\u003c');
