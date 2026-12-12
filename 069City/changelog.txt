@@ -5,6 +5,43 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 29 – Bank, Geldautomaten, Ausrüstung (12.12.2026)
+--------------------------------------------------------
+Aus dem Feedback der Spieler, erster von drei Teilen.
+Banken
+- Drei Banken in der Stadt: Sparstrumpf (Filiale, Bösleut), Meinbank (Hauptstelle, Dribbdebach), Tresor & Taler (Privatbank, Osterend). Jede hat einen eigenen Schalterraum, der nicht in der offenen Welt liegt.
+- Am Schalter Geld anlegen und abheben: 0,3 % Zinsen pro Tag, das Guthaben ist sicher vor Räubern.
+- Kredit über 7, 10 oder 14 Spieltage (8, 12 oder 16 % Zinsen). Die Bank prüft Guthaben, regelmäßige Einnahmen (Lohn, eigene Läden) und feste Kosten und nennt den Höchstbetrag. Die Rate wird jeden Morgen abgebucht.
+- Verpasste Rate: Mahngebühr. Nach drei verpassten Raten zeigt die Bank an – Knast und 14 Tage Kreditsperre. Wer pünktlich zurückzahlt, bekommt beim nächsten Mal mehr.
+Bankraub
+- Wer in der Bank Schläger oder Pistole zieht, wird vom Wachmann aufgefordert, die Waffe wegzustecken (rund 4 Sekunden, beim zweiten Mal kürzer). Fäuste zählen nicht als Waffe.
+- Danach oder bei einem Angriff beginnt der Bankraub: Alarmton, Wachleute schießen, Kundschaft geht in Deckung und redet ängstlich in Sprechblasen.
+- Je nach Bank 1, 3 oder 5 Wachleute. Sind alle ausgeschaltet, rückt die Angestellte am Schalter das Geld heraus; es fällt vor den Schalter und wird beim Drüberlaufen eingesammelt.
+- Beute je nach Bank rund 2.500–4.200 €, 9.000–14.000 € oder 28.000–42.000 €.
+- Beim Verlassen startet die Fahndung mit 1 bis 5 Sternen, je nach Beute. Wer nach dem Alarm länger als 75 Sekunden bleibt, bekommt einen Stern mehr.
+- Mit laufender Fahndung kommt man in keine Bank. Nach einem Überfall bleibt die Bank drei Tage geschlossen.
+- Wer in der Bank überwältigt wird, kommt in den Knast ohne vorzeitige Entlassung: Das Quiz verkürzt nichts, eine Kaution halbiert nur die restliche Zeit. Beute und Geldstrafe sind weg.
+Geldautomaten
+- Zehn Geldautomaten in der Stadt, mit dem Schläger oder der Pistole aufzubrechen (fünf Treffer).
+- Beim vierten Treffer löst der Automat stillen Alarm aus: zwei Sterne, auch wenn keine Polizei in der Nähe ist.
+- Beim fünften Treffer fallen 300–900 € heraus. Nach zwei Tagen ist der Automat repariert.
+Ausrüstung
+- Schutzweste (leicht 60 / schwer 100) und Helm (30 / 50) bei Waffen Willi. Neues blaues Rüstungsfeld über der Lebensleiste, Höchstwert 150.
+- Schaden trifft erst die Rüstung, dann das Leben.
+- Nach vier ruhigen Sekunden (kein Treffer, kein Gegner, Polizei sieht dich nicht) lädt sich die Rüstung auf. Jedes Teil hat zehn Aufladungen; danach ist es verschlissen und verschwindet.
+- Beim Kauf wird ein vorhandenes Teil in Zahlung genommen.
+- Schnellere Schuhe in den Modeläden: +4 %, +7 % oder +10 % Lauftempo.
+Fahndung
+- Fünfter Fahndungsstern. Bei fünf Sternen rückt die Spezialeinheit aus: mehr Leben, schnellere und stärkere Schüsse, bis zu acht Verfolger und drei Streifenwagen.
+Sonstiges
+- Banken und Automaten auf der Karte (Ebene „Läden“), neuer Hilfe-Abschnitt.
+- Koop: Beide Spieler brauchen Version 29. Bank und Geldautomaten nutzt vorerst nur der Host.
+Bekannte Grenzen
+- Weste, Helm und Schuhe sind an der Figur noch nicht zu sehen (Schuhe nur als Farbe).
+- Straßensperren bei fünf Sternen fehlen noch.
+- Flughafen, Militärbasis und Boote folgen in den nächsten beiden Updates.
+
+
 VERSION 28 – Koop zu zweit (06.12.2026)
 ---------------------------------------
 Neu

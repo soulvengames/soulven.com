@@ -1311,7 +1311,9 @@
       "slide": { "en": "Picture {n} of {total}", "de": "Bild {n} von {total}" },
       "pause": { "en": "Pause the automatic change of pictures", "de": "Automatischen Bildwechsel anhalten" },
       "play": { "en": "Resume the automatic change of pictures", "de": "Automatischen Bildwechsel fortsetzen" },
-      "screenshotAlt": { "en": "{name}: screenshot {n}", "de": "{name}: Screenshot {n}" }
+      "screenshotAlt": { "en": "{name}: screenshot {n}", "de": "{name}: Screenshot {n}" },
+      "soundOn": { "en": "Turn the video sound on", "de": "Ton des Videos einschalten" },
+      "soundOff": { "en": "Turn the video sound off", "de": "Ton des Videos ausschalten" }
     },
     "platforms": {
       "label": { "en": "Available for", "de": "Verfügbar für" },
@@ -2110,6 +2112,10 @@
         },
         "slides": ["myDearEmmaWide", "myDearEmmaGameplay", "heroSlideBeach"],
         "slidesFolder": "images/games/my-dear-emma",
+        "video": {
+          "youtubeId": "mZZuvvs_QO8",
+          "title": { "en": "My Dear Emma: video", "de": "My Dear Emma: Video" }
+        },
         "platforms": ["windows"]
       },
       "showcases": {

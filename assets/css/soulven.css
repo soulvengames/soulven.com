@@ -541,6 +541,12 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .slideshow__toggle { margin-left: 4px; opacity: 0.8; }
 .slideshow__toggle:hover { opacity: 1; }
 .slideshow__toggle .icon { width: 12px; height: 12px; stroke-width: 2.5; }
+.slideshow__sound[hidden] { display: none; }
+.slideshow__sound .icon { width: 14px; height: 14px; stroke-width: 2.25; }
+/* Video over the first picture (see initSlideshows): clicks pass through to the link below */
+.slideshow__video { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
+.slideshow__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.slideshow.is-video-playing .slideshow__video { opacity: 1; }
 .slideshow__dot:focus-visible, .slideshow__toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 .feature__body p:not(.eyebrow) { color: var(--muted); }
@@ -1051,6 +1057,6 @@ body:has(.quest) .site-footer__bottom { padding-bottom: 80px; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 @media print {
-  .site-header, .subnav, .site-footer, .consent, .quest, canvas.seam, canvas.fireflies, .carousel-nav, .slideshow__nav { display: none !important; }
+  .site-header, .subnav, .site-footer, .consent, .quest, canvas.seam, canvas.fireflies, .carousel-nav, .slideshow__nav, .slideshow__video { display: none !important; }
   body, [data-theme] { background: #fff !important; color: #000 !important; }
 }

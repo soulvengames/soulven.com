@@ -591,7 +591,13 @@
      The page only contains the first picture; the others are fetched one step ahead. Slideshows
      with the same group take turns (first, second, third, first …) instead of changing all at once.
      A slideshow waits while the pointer rests on it, while it has keyboard focus, while it is out
-     of view and after "pause". With "reduce motion" it starts paused. */
+     of view and after "pause". With "reduce motion" it starts paused.
+     Optional video on the first picture: data-video="<YouTube id>" (and data-video-title) on the
+     slideshow. Shortly before the slideshow scrolls into view, the first picture fades into the
+     video, which plays without sound; when the slideshow leaves the view, or another picture is
+     chosen, the video pauses and the picture is shown again. While the video plays, the pictures
+     do not change by themselves. The video is loaded from youtube-nocookie.com only after the
+     visitor has accepted cookies, and never with "reduce motion"; otherwise the picture stays. */
   function initSlideshows() {
     var S = T.slides || {};
     var groups = [];
@@ -635,6 +641,7 @@
           current = i;
           dots.forEach(function (dot, k) { if (k === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
           picture((i + 1) % total);                               /* fetch the next one ahead */
+          if (show.onChange) show.onChange();
         }
         if (img.complete && img.naturalWidth) apply();
         else img.addEventListener('load', apply, { once: true });
@@ -688,14 +695,86 @@
       }
       show.group = group;
       group.members.push(show);
+
+      var videoId = root.getAttribute('data-video');
+      if (videoId && !reduceMotion && 'IntersectionObserver' in window) initVideo(root, show, nav, videoId, function () { return current; });
     });
+
+    function initVideo(root, show, nav, videoId, currentIndex) {
+      var ORIGIN = 'https://www.youtube-nocookie.com';
+      var layer = null, frame = null, ready = false, near = false, muted = true;
+
+      function send(func, args) {
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), ORIGIN);
+      }
+      function wanted() { return near && currentIndex() === 0 && !doc.hidden && readConsent() === 'granted'; }
+
+      var sound = doc.createElement('button');
+      sound.type = 'button'; sound.className = 'slideshow__toggle slideshow__sound'; sound.hidden = true;
+      function paintSound() {
+        sound.innerHTML = muted ? (S.soundOffIcon || '') : (S.soundOnIcon || '');
+        sound.setAttribute('aria-label', muted ? (S.soundOn || '') : (S.soundOff || ''));
+        sound.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      }
+      sound.addEventListener('click', function () { muted = !muted; send(muted ? 'mute' : 'unMute'); paintSound(); });
+      paintSound();
+      nav.appendChild(sound);
+
+      function build() {
+        layer = doc.createElement('div');
+        layer.className = 'slideshow__video';
+        frame = doc.createElement('iframe');
+        frame.src = ORIGIN + '/embed/' + encodeURIComponent(videoId) +
+          '?enablejsapi=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0' +
+          '&loop=1&playlist=' + encodeURIComponent(videoId) + '&origin=' + encodeURIComponent(window.location.origin);
+        frame.title = root.getAttribute('data-video-title') || '';
+        frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        frame.setAttribute('tabindex', '-1');
+        frame.addEventListener('load', function () {
+          frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: videoId }), ORIGIN);
+        });
+        layer.appendChild(frame);
+        root.insertBefore(layer, nav);
+      }
+      window.addEventListener('message', function (e) {
+        if (!frame || e.source !== frame.contentWindow || e.origin !== ORIGIN) return;
+        var data; try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+        if (!data) return;
+        if (!ready) { ready = true; update(); }
+        var state = data.info && typeof data.info.playerState === 'number' ? data.info.playerState : null;
+        if (state !== null) root.classList.toggle('is-video-playing', state === 1 && wanted());
+      });
+
+      function update() {
+        var want = wanted();
+        show.video = want;                                        /* the pictures wait while the video plays */
+        sound.hidden = !want;
+        if (!want) root.classList.remove('is-video-playing');
+        if (want && !layer) build();
+        if (!ready) return;
+        if (want) { send(muted ? 'mute' : 'unMute'); send('playVideo'); } else send('pauseVideo');
+      }
+      show.onChange = update;
+
+      /* "shortly before": the area counts as reached a little before it enters the window */
+      new IntersectionObserver(function (entries) {
+        near = entries[0].isIntersecting;
+        update();
+      }, { rootMargin: '15% 0px 15% 0px', threshold: 0 }).observe(root);
+      doc.addEventListener('visibilitychange', update);
+      /* cookies accepted on this page: the banner does not reload it */
+      doc.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.consent__accept')) window.setTimeout(update, 0);
+      });
+    }
 
     function tick(group) {
       if (doc.hidden) return;
       var n = group.members.length;
       for (var k = 0; k < n; k++) {
         var at = (group.turn + k) % n, m = group.members[at];
-        if (m.paused || m.hover || m.focus || !m.visible) continue;
+        if (m.paused || m.hover || m.focus || !m.visible || m.video) continue;
         m.next();
         group.turn = (at + 1) % n;
         return;

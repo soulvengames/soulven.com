@@ -473,7 +473,9 @@ class Page {
     return {
       quest,
       slides: { nav: t(shared.slideshow.navLabel), slide: t(shared.slideshow.slide), pause: t(shared.slideshow.pause), play: t(shared.slideshow.play),
-        pauseIcon: icon('pause', 'slideshow'), playIcon: icon('play', 'slideshow') },
+        pauseIcon: icon('pause', 'slideshow'), playIcon: icon('play', 'slideshow'),
+        soundOn: t(shared.slideshow.soundOn), soundOff: t(shared.slideshow.soundOff),
+        soundOnIcon: icon('volume-2', 'slideshow'), soundOffIcon: icon('volume-x', 'slideshow') },
       rememberBranch: FEATURES.rememberBranch || undefined,
       consentLabel: t(c.label), consentTitle: t(c.title), consentIcon: icon('cookie', 'cookie banner'), consentText: t(c.text) + ' ', privacy: t(c.privacyLink), decline: t(c.decline), accept: t(c.accept),
       months: pick(d.monthsShort, this.lang), fullMonths: pick(d.months, this.lang), daySuffix: t(d.dayOfMonthSuffix),
