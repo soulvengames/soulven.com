@@ -323,6 +323,16 @@ class Page {
     return `<img class="is-active" src="${first.src}" width="${first.w}" height="${first.h}" alt="${escAttr(first.alt)}" loading="lazy"${more}>`;
   }
 
+  /** Attributes for a video over the first picture of a slideshow ("video": { "youtubeId", "title" });
+      nothing when the entry has no video. The script (initSlideshows) plays it only after consent. */
+  videoAttrs(spec) {
+    const v = spec.video;
+    if (!v) return '';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId ?? '')) { problems.push(`Video needs a valid "youtubeId" (${this.where})`); return ''; }
+    const title = this.text(v.title ?? spec.name ?? spec.title ?? '');
+    return ` data-video="${v.youtubeId}" data-video-title="${escAttr(title)}"`;
+  }
+
   /** The platforms a game is available for, as a short list with an icon each ("shared.platforms.items"). */
   platforms(keys) {
     const p = shared.platforms;
@@ -432,6 +442,7 @@ class Page {
         case 'setBranch': return FEATURES.rememberBranch ? ` data-set-branch="${arg}"` : '';
         case 'slides': return this.slides(lookup(arg, scope, this.where) ?? {});
         case 'platforms': return this.platforms(lookup(arg, scope, this.where));
+        case 'video': return this.videoAttrs(lookup(arg, scope, this.where) ?? {});
         case 'funding': return this.funding((lookup(arg, scope, this.where) ?? {}).funding);
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);

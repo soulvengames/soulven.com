@@ -5,6 +5,35 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 30 – Flughafen, Kaserne, fünfter Stern (12.12.2026)
+----------------------------------------------------------
+Aus dem Feedback der Spieler, zweiter von drei Teilen.
+Größere Welt
+- Die Karte ist links und rechts gewachsen. Die Stadt selbst ist unverändert; an den Rändern liegt Stadtwald.
+- Große Karte und Minikarte zeigen die neuen Gebiete. Zwei neue Taxistände: Flughafen und Falkenhorst-Kaserne.
+Flughafen (im Westen, über die Straße durch das Wild-Westend)
+- Parkplatz, Vorplatz, Terminal mit Hallen A bis C, Check-in-Inseln, fünf Läden, Sicherheitskontrolle, Flugsteigen mit Fluggastbrücken, Vorfeld, Start- und Landebahn, Tower, Hangar und Frachthof.
+- Flugzeuge rollen, starten und landen. Wer auf der Bahn im Weg steht, wird erfasst.
+- Flugreise: Tickets am gelben Schalter zu drei Zielen (2, 3 oder 5 Tage; 180, 320 oder 650 €). Die Tage vergehen, Fahndung und offene Akten verfallen, Miete und Raten laufen weiter. Mit 1 bis 2 Sternen kostet das Ticket das Doppelte, ab 3 Sternen gibt es keins.
+- Hinter der Sicherheitskontrolle geht es nur mit Bordkarte weiter.
+- Das Rollfeld ist Sperrbereich: 4 Sekunden Warnung, dann 2 Sterne.
+- Job am Gepäckband: 60 Sekunden Koffer nach Farbe auf die Wagen verteilen, 5 € pro richtigem und 3 € Abzug pro falschem Koffer, höchstens drei Schichten am Tag.
+- Schmuggel-Auftrag: Paket aus dem Frachtraum einer Maschine holen und am Kai übergeben, 1.500 €, einmal am Tag.
+- Reisende im Terminal reden über ihre Flüge und laufen weg, wenn jemand eine Waffe zeigt.
+Falkenhorst-Kaserne (im Nordosten, über die Straße durch den Nordpol)
+- Vorderer Bereich für alle offen: Wache am Tor, Stabsgebäude, Sporthalle, Kantine, Unterkunft, Antreteplatz.
+- Hinter dem zweiten Zaun liegt das Sperrgebiet: Kfz-Halle mit Technischem Bereich, Munitionslager, Waffenkammer, Hubschrauberlandeplatz und Schießbahn. 4 Sekunden Warnung, dann 3 Sterne, und die Wache schießt.
+- Legaler Zugang: Stelle als Küchenhilfe (zivil) in der Stellenbörse. Angestellte bewegen sich überall frei. Sonntags ist Tag der offenen Tür.
+- Beute: Sturmgewehr mit 24 Schuss aus dem Munitionslager (schießt schneller und trifft härter als die Pistole) sowie Gefechtsweste und Gefechtshelm aus der Waffenkammer (beste Schutzausrüstung, nicht käuflich). Beides löst 3 Sterne und Alarm aus, auch bei Angestellten.
+- Radpanzer: Wer ihn stiehlt, hat sofort 4 Sterne. Kugeln und Rammstöße schaden ihm nicht, er walzt Autos und Sperren nieder. Alle 45 Sekunden auf der Flucht kommt ein Stern dazu, bis zur Spezialeinheit.
+Fünf Sterne
+- Die Spezialeinheit bringt Panzerfäuste mit. Nur sie beschädigen den Radpanzer; zu Fuß und im Auto sind sie ebenfalls gefährlich.
+- Straßensperren: Bei fünf Sternen sperrt die Polizei die Straße vor einem fahrenden Fluchtwagen.
+Sonstiges
+- Handy: Ein Tipp, der ein Gespräch öffnet, wählt nicht mehr versehentlich gleich die erste Antwort darunter aus.
+- Koop: Beide Spieler brauchen Version 30.
+
+
 VERSION 29 – Bank, Geldautomaten, Ausrüstung (12.12.2026)
 --------------------------------------------------------
 Aus dem Feedback der Spieler, erster von drei Teilen.

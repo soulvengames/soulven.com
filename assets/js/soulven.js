@@ -596,7 +596,8 @@
      slideshow. Shortly before the slideshow scrolls into view, the first picture fades into the
      video, which plays without sound; when the slideshow leaves the view, or another picture is
      chosen, the video pauses and the picture is shown again. While the video plays, the pictures
-     do not change by themselves. The video is loaded from youtube-nocookie.com only after the
+     do not change by themselves. data-video-sound="off" keeps a video silent, with no sound button.
+     The video is loaded from youtube-nocookie.com only after the
      visitor has accepted cookies, and never with "reduce motion"; otherwise the picture stays. */
   function initSlideshows() {
     var S = T.slides || {};
@@ -695,14 +696,23 @@
       }
       show.group = group;
       group.members.push(show);
-
-      var videoId = root.getAttribute('data-video');
-      if (videoId && !reduceMotion && 'IntersectionObserver' in window) initVideo(root, show, nav, videoId, function () { return current; });
+      root.slideshow = { show: show, nav: nav, current: function () { return current; } };
     });
+
+    /* Videos: also on a slideshow with a single picture or a drawn cover (no dots there) */
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      $all('[data-slideshow][data-video]').forEach(function (root) {
+        var id = root.getAttribute('data-video');
+        if (!id) return;
+        var s = root.slideshow || { show: {}, nav: null, current: function () { return 0; } };
+        initVideo(root, s.show, s.nav, id, s.current);
+      });
+    }
 
     function initVideo(root, show, nav, videoId, currentIndex) {
       var ORIGIN = 'https://www.youtube-nocookie.com';
       var layer = null, frame = null, ready = false, near = false, muted = true;
+      var soundAllowed = root.getAttribute('data-video-sound') !== 'off' && !!nav;   /* "off": always silent */
 
       function send(func, args) {
         if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), ORIGIN);
@@ -712,13 +722,17 @@
       var sound = doc.createElement('button');
       sound.type = 'button'; sound.className = 'slideshow__toggle slideshow__sound'; sound.hidden = true;
       function paintSound() {
+        if (!soundAllowed) return;
         sound.innerHTML = muted ? (S.soundOffIcon || '') : (S.soundOnIcon || '');
         sound.setAttribute('aria-label', muted ? (S.soundOn || '') : (S.soundOff || ''));
         sound.setAttribute('aria-pressed', muted ? 'false' : 'true');
       }
-      sound.addEventListener('click', function () { muted = !muted; send(muted ? 'mute' : 'unMute'); paintSound(); });
+      sound.addEventListener('click', function () {
+        if (!soundAllowed) return;
+        muted = !muted; send(muted ? 'mute' : 'unMute'); paintSound();
+      });
       paintSound();
-      nav.appendChild(sound);
+      if (soundAllowed) nav.appendChild(sound);
 
       function build() {
         layer = doc.createElement('div');
@@ -735,7 +749,8 @@
           frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: videoId }), ORIGIN);
         });
         layer.appendChild(frame);
-        root.insertBefore(layer, nav);
+        var holder = $('.slideshow__slides', root);
+        root.insertBefore(layer, nav || (holder ? holder.nextSibling : null));
       }
       window.addEventListener('message', function (e) {
         if (!frame || e.source !== frame.contentWindow || e.origin !== ORIGIN) return;
@@ -749,11 +764,11 @@
       function update() {
         var want = wanted();
         show.video = want;                                        /* the pictures wait while the video plays */
-        sound.hidden = !want;
+        sound.hidden = !want || !soundAllowed;
         if (!want) root.classList.remove('is-video-playing');
         if (want && !layer) build();
         if (!ready) return;
-        if (want) { send(muted ? 'mute' : 'unMute'); send('playVideo'); } else send('pauseVideo');
+        if (want) { send(muted || !soundAllowed ? 'mute' : 'unMute'); send('playVideo'); } else send('pauseVideo');
       }
       show.onChange = update;
 

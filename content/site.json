@@ -2130,6 +2130,10 @@
           {
             "name": "My Dear Emma",
             "anchor": "game-my-dear-emma",
+            "video": {
+              "youtubeId": "mZZuvvs_QO8",
+              "title": { "en": "My Dear Emma: trailer", "de": "My Dear Emma: Trailer" }
+            },
             "slides": ["heroSlideForest", "heroSlideNotebook"],
             "statusId": "mde-release-status",
             "status": { "en": "Release in 2027", "de": "Release 2027" },
@@ -2185,6 +2189,10 @@
           {
             "name": "ABSINTH: Episode 1",
             "anchor": "game-absinth",
+            "video": {
+              "youtubeId": "GZZ6ZJlxIYA",
+              "title": { "en": "ABSINTH: Episode 1: trailer", "de": "ABSINTH: Episode 1: Trailer" }
+            },
             "slides": ["absinthScene", "absinthCorridor"],
             "slidesFolder": "images/games/absinth",
             "status": { "en": "Available", "de": "Verfügbar" },
@@ -2213,6 +2221,10 @@
           {
             "name": "Trash Phonk",
             "anchor": "game-trash-phonk",
+            "video": {
+              "youtubeId": "2Zqn1z1h3kQ",
+              "title": { "en": "Trash Phonk: video", "de": "Trash Phonk: Video" }
+            },
             "slides": [],
             "slidesFolder": "images/games/trash-phonk",
             "status": { "en": "Available", "de": "Verfügbar" },
