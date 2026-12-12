@@ -5,6 +5,34 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 31 – Boote, Meinsee, Küstenwache (12.12.2026)
+-----------------------------------------------------
+Aus dem Feedback der Spieler, dritter von drei Teilen.
+Boote
+- Auf dem Mein fahren jetzt Boote: Ruderboot (gemächlich), Motorboot (flott) und Sportboot (sehr schnell).
+- Einsteigen und Anlegen mit der Fahrzeugtaste, am Handy über die Knöpfe „Einsteigen“ und „Anlegen“. Anlegen geht an jedem Steg und Ufer, aber erst bei langsamer Fahrt.
+- Durchfahrt unter allen Brücken; das Boot verschwindet dabei unter der Fahrbahn.
+- Im Boot kann man schießen, aber nicht zuschlagen. Wer hart gegen das Ufer fährt, beschädigt den Rumpf.
+- Mieten: Bootsverleih am Meinufer, gleich hinter dem Ausflugsschiff. Ruderboot 20 €, Motorboot 90 € am Tag, dazu 80 € bzw. 350 € Kaution. Die Kaution gibt es zurück, wenn das Boot wieder am Steg des Verleihs liegt. Jeder weitere Tag geht von der Kaution ab; ist sie aufgebraucht, meldet der Verleih das Boot als gestohlen.
+- Kaufen: Marina im Osterend. Ruderboot 900 €, Motorboot 7.500 €, Sportboot 28.000 €, mit eigenem Liegeplatz. Ein eigenes Boot bleibt liegen, wo man es festmacht. Die Marina nimmt das alte Boot zum halben Preis in Zahlung, repariert den Rumpf, bringt das Boot für 40 € an den Liegeplatz und birgt ein gesunkenes Boot für 30 % des Neupreises.
+- Klauen: Festgemachte Boote an den Stegen, am Südufer und in der Marina lassen sich einfach nehmen. Das ist Bootsdiebstahl; wer dabei gesehen wird, bekommt Fahndung.
+- Sinkt ein Boot, schwimmt man ans nächste Ufer und verliert etwas Gesundheit. Bei einem Mietboot ist die Kaution weg.
+Meinsee
+- Hinter dem Osterend öffnet sich der Fluss zum Meinsee, der nur per Boot erreichbar ist: Sandstrand ringsum, eine Insel mit kleinem Steg und einem Versteck, am Nordufer die Station der Küstenwache.
+- Wer am See ohne Boot dasteht, findet ein altes Ruderboot am Ufer.
+- Große Karte und Minikarte zeigen den See, den Verleih und die Marina.
+Küstenwache
+- Streifenpolizisten kommen nicht aufs Wasser. Erst ab vier Sternen läuft die Küstenwache aus: zwei Patrouillenboote, bei fünf Sternen drei.
+- Die Patrouillenboote sind schneller als ein Motorboot, aber langsamer als das Sportboot. Sie schießen auf den Spieler und treffen dabei auch den Rumpf. Wer schnell fährt, wird seltener getroffen.
+- Wer stehen bleibt, während ein Patrouillenboot längsseits liegt, wird von Bord geholt und festgenommen. Sinkt das eigene Boot bei laufender Jagd, wird man aus dem Wasser gefischt und festgenommen.
+- Patrouillenboote lassen sich beschießen und versenken; das bringt einen weiteren Stern.
+- An der Station liegen zwei Patrouillenboote. Wer eins klaut, hat sofort vier Sterne.
+- Lässt die Fahndung unter vier Sterne nach, dreht die Küstenwache ab.
+Sonstiges
+- Spielstände merken sich das eigene Boot, das Mietboot und ob man gerade an Bord ist.
+- Koop: Der Gast sieht die Boote des Hosts, kann aber selbst noch keins fahren. Beide Spieler brauchen Version 31.
+
+
 VERSION 30 – Flughafen, Kaserne, fünfter Stern (12.12.2026)
 ----------------------------------------------------------
 Aus dem Feedback der Spieler, zweiter von drei Teilen.

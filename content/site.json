@@ -2120,6 +2120,37 @@
       },
       "showcases": {
         "eyebrow": { "en": "Our games", "de": "Unsere Games" },
+        "gamePage": {
+          "back": {
+            "en": "Back to games",
+            "de": "Zurück zu den Games"
+          },
+          "openGame": {
+            "en": "View game",
+            "de": "Zum Spiel"
+          },
+          "storyTitle": {
+            "en": "About the game",
+            "de": "Über das Spiel"
+          },
+          "featuresTitle": {
+            "en": "Key features",
+            "de": "Hauptmerkmale"
+          },
+          "infoTitle": {
+            "en": "Game Info",
+            "de": "Infos zum Spiel"
+          },
+          "statusLabel": "Status",
+          "mediaEyebrow": {
+            "en": "Visual Experience",
+            "de": "Visuelle Eindrücke"
+          },
+          "mediaTitle": {
+            "en": "Media & Gameplay",
+            "de": "Medien & Gameplay"
+          }
+        },
         "title": { "en": "Showcases & Games", "de": "Showcases & Spiele" },
         "intro": {
           "en": "Every project is meant to give you real value and to keep its promise. We are soul-driven and invention-led.",
@@ -2130,6 +2161,7 @@
           {
             "name": "My Dear Emma",
             "anchor": "game-my-dear-emma",
+            "page": "page:gameMyDearEmma",
             "video": {
               "youtubeId": "mZZuvvs_QO8",
               "title": { "en": "My Dear Emma: trailer", "de": "My Dear Emma: Trailer" }
@@ -2160,6 +2192,156 @@
           {
             "name": "PERSEVERA PT",
             "anchor": "game-persevera",
+            "slug": "persevera",
+            "video": {
+              "youtubeId": "XJE9QAUwcos",
+              "title": {
+                "en": "PERSEVERA: teaser",
+                "de": "PERSEVERA: Teaser"
+              }
+            },
+            "details": {
+              "meta": {
+                "title": {
+                  "en": "PERSEVERA – Psychological Thriller by Soulven",
+                  "de": "PERSEVERA – Psychothriller von Soulven"
+                },
+                "description": {
+                  "en": "PERSEVERA is a psychological thriller: wake up without memories, a briefcase chained to your arm, in a former research laboratory in Finland. Play the showcase on Steam.",
+                  "de": "PERSEVERA ist ein Psychothriller: Du wachst ohne Erinnerung auf, einen Koffer an den Arm gekettet, in einem ehemaligen Forschungslabor in Finnland. Spiel den Showcase auf Steam."
+                }
+              },
+              "backdrop": "perseveraScene",
+              "tagline": {
+                "en": "A psychological thriller about obsession, lost memories and a purpose in life you never chose.",
+                "de": "Ein Psychothriller über Obsession, verlorene Erinnerungen und einen Lebenszweck, den du dir nie ausgesucht hast."
+              },
+              "story": {
+                "paragraphs": [
+                  {
+                    "en": "What happens when the primal fears of classic suspense cinema meet a mind-bending narrative? PERSEVERA is a modern psychological thriller about the terrifying bond between a fanatical scientist and her unhinged idea of motherly love for her son.",
+                    "de": "Was passiert, wenn die Urängste des klassischen Suspense-Kinos auf eine verschachtelte, rätselhafte Erzählung treffen? PERSEVERA ist ein moderner Psychothriller über die erschreckende Verbindung zwischen einer fanatischen Wissenschaftlerin und ihrer verstörenden Vorstellung von Mutterliebe zu ihrem Sohn."
+                  },
+                  {
+                    "en": "You wake up malnourished in a torn medical scrub, with a briefcase handcuffed to your left arm and a thousand open questions. In the remnants of a former research laboratory, the A.K.H. LUT (Artificial Kryogenic Hydroculture, LUT University, Finland), you have to come to terms with a purpose in life that was forced upon you.",
+                    "de": "Du wachst unterernährt in einem zerrissenen OP-Kittel auf, einen Koffer mit Handschellen an deinen linken Arm gekettet, und mit tausend offenen Fragen. In den Überresten eines ehemaligen Forschungslabors, des A.K.H. LUT (Artificial Kryogenic Hydroculture, LUT University, Finnland), musst du dich mit einem Lebenszweck auseinandersetzen, der dir aufgezwungen wurde."
+                  },
+                  {
+                    "en": "**The world has changed.** To stop the earth from heating up, an international operation spread freezing agents across the oceans. It worked, at least for the first decade. Then the first mutations in sea life were recorded, followed shortly by the first human infections. Hospitals collapsed under the strain, and the world saw the highest mass mortality ever recorded.",
+                    "de": "**Die Welt hat sich verändert.** Um die Erderwärmung zu stoppen, wurden in einer internationalen Operation Gefriermittel in den Ozeanen verteilt. Das funktionierte, zumindest im ersten Jahrzehnt. Dann wurden die ersten Mutationen bei Meeresbewohnern festgestellt und kurz darauf die ersten Infektionen bei Menschen. Die Krankenhäuser brachen unter der Last zusammen, und die Welt erlebte die höchste Massensterblichkeit, die je verzeichnet wurde."
+                  },
+                  {
+                    "en": "You play Edward, who has lost his memory and is searching for answers. Two goals drive the story: open the briefcase, and find out why you woke up chained to it in the first place. On the way, you uncover puzzling circumstances and face daring tasks, technical riddles and dangerous chases.",
+                    "de": "Du spielst Edward, der sein Gedächtnis verloren hat und nach Antworten sucht. Zwei Ziele treiben die Geschichte an: den Koffer öffnen und herausfinden, warum du überhaupt an ihn gekettet aufgewacht bist. Unterwegs deckst du rätselhafte Umstände auf und stellst dich gewagten Aufgaben, technischen Rätseln und gefährlichen Verfolgungen."
+                  }
+                ],
+                "features": [
+                  {
+                    "en": "Explore the abandoned research laboratory",
+                    "de": "Erkunde das verlassene Forschungslabor"
+                  },
+                  {
+                    "en": "A unique story written by a real author",
+                    "de": "Eine einzigartige Story, geschrieben von einem echten Autor"
+                  },
+                  {
+                    "en": "Find out who you are and why you are here",
+                    "de": "Finde heraus, wer du bist und warum du hier bist"
+                  },
+                  {
+                    "en": "Find a way to open the briefcase",
+                    "de": "Finde einen Weg, den Koffer zu öffnen"
+                  },
+                  {
+                    "en": "Solve riddles to make progress",
+                    "de": "Löse Rätsel, um weiterzukommen"
+                  },
+                  {
+                    "en": "Confront Edward's state of mind",
+                    "de": "Stell dich Edwards seelischem Zustand"
+                  }
+                ]
+              },
+              "info": {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "Title",
+                      "de": "Titel"
+                    },
+                    "value": "PERSEVERA"
+                  },
+                  {
+                    "label": "Genre",
+                    "value": {
+                      "en": "Psychological thriller, Adventure",
+                      "de": "Psychothriller, Adventure"
+                    }
+                  },
+                  {
+                    "label": {
+                      "en": "Developer",
+                      "de": "Entwickler"
+                    },
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": "Publisher",
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": {
+                      "en": "Platform",
+                      "de": "Plattform"
+                    },
+                    "value": "PC (Windows)"
+                  },
+                  {
+                    "label": {
+                      "en": "Languages",
+                      "de": "Sprachen"
+                    },
+                    "value": {
+                      "en": "English (interface, audio, subtitles)",
+                      "de": "Englisch (Oberfläche, Sprachausgabe, Untertitel)"
+                    }
+                  },
+                  {
+                    "label": {
+                      "en": "Release",
+                      "de": "Veröffentlichung"
+                    },
+                    "value": {
+                      "en": "Showcase available on Steam; release date to be announced",
+                      "de": "Showcase auf Steam verfügbar; Release-Termin folgt"
+                    }
+                  }
+                ],
+                "contentNote": {
+                  "en": "**Content note:** PERSEVERA contains scary content that is not suitable for children.",
+                  "de": "**Hinweis zum Inhalt:** PERSEVERA enthält beängstigende Inhalte, die für Kinder nicht geeignet sind."
+                },
+                "requirementsNote": {
+                  "en": "You can find the current system requirements on the [Steam page](link:steam.persevera).",
+                  "de": "Die aktuellen Systemanforderungen findest du auf der [Steam-Seite](link:steam.persevera)."
+                }
+              },
+              "media": {
+                "images": [
+                  "perseveraScene"
+                ]
+              },
+              "closing": {
+                "title": {
+                  "en": "Play the PERSEVERA showcase on Steam",
+                  "de": "Spiel den PERSEVERA-Showcase auf Steam"
+                },
+                "text": {
+                  "en": "Put PERSEVERA on your wishlist and be the first to hear when there is news.",
+                  "de": "Setz PERSEVERA auf deine Wishlist und erfahre als Erstes, wenn es Neuigkeiten gibt."
+                }
+              }
+            },
             "slides": ["perseveraScene"],
             "slidesFolder": "images/games/persevera",
             "status": { "en": "Showcase Available", "de": "Showcase verfügbar" },
@@ -2189,6 +2371,146 @@
           {
             "name": "ABSINTH: Episode 1",
             "anchor": "game-absinth",
+            "slug": "absinth",
+            "details": {
+              "meta": {
+                "title": {
+                  "en": "ABSINTH: Episode 1 – Psychological Horror by Soulven",
+                  "de": "ABSINTH: Episode 1 – Psycho-Horror von Soulven"
+                },
+                "description": {
+                  "en": "ABSINTH is a psychological first-person horror experience set in California that blurs the line between game and reality. Available on Steam.",
+                  "de": "ABSINTH ist ein psychologisches First-Person-Horror-Erlebnis in Kalifornien, das die Grenze zwischen Game und Realität verwischt. Jetzt auf Steam."
+                }
+              },
+              "backdrop": "absinthScene",
+              "tagline": {
+                "en": "A psychological first-person horror experience in California that blurs the line between game and reality.",
+                "de": "Ein psychologisches First-Person-Horror-Erlebnis in Kalifornien, das die Grenze zwischen Game und Realität verwischt."
+              },
+              "story": {
+                "paragraphs": [
+                  {
+                    "en": "ABSINTH is a psychological horror thriller. Explore the unsettling world of Zane Zaminsky and find out what happened to him.",
+                    "de": "ABSINTH ist ein psychologischer Horror-Thriller. Entdecke die beklemmende Welt von Zane Zaminsky und finde heraus, was mit ihm geschehen ist."
+                  },
+                  {
+                    "en": "On a weekend in late July 2018, Zane visits the Redwoods in California and disappears without a trace shortly after arriving. Two days later, following an anonymous tip, the local police find him on the main road near the forest. Chief Inspector Carter takes on the investigation and discovers that Zane not only remembers nothing of the past two days: he has also completely forgotten that he has a daughter. As the investigation unfolds, more and more clues suggest that Zane's past hides far more than the answer to his amnesia.",
+                    "de": "An einem Wochenende Ende Juli 2018 fährt Zane in die Redwoods in Kalifornien und verschwindet kurz nach seiner Ankunft spurlos. Zwei Tage später findet ihn die örtliche Polizei nach einem anonymen Hinweis auf der Hauptstraße nahe dem Wald. Chief Inspector Carter übernimmt die Ermittlungen und stellt fest, dass Zane sich nicht nur an die letzten beiden Tage nicht erinnert: Er hat auch vollständig vergessen, dass er eine Tochter hat. Je weiter die Ermittlungen gehen, desto mehr Hinweise deuten darauf hin, dass Zanes Vergangenheit weit mehr verbirgt als die Ursache seiner Amnesie."
+                  },
+                  {
+                    "en": "Hide from the unknown and try to tell reality from illusion. Solve riddles that break through dimensions, decipher secret documents to expose the truth, and win against your own mind to survive. Use the AR glasses to analyse your surroundings and keep finding new ways to avoid the devious AI.",
+                    "de": "Versteck dich vor dem Unbekannten und versuche, Realität und Einbildung auseinanderzuhalten. Löse dimensionsbrechende Rätsel, entschlüssele geheime Dokumente, um die Wahrheit aufzudecken, und besiege deine eigene Psyche, um zu überleben. Analysiere deine Umgebung mit der AR-Brille und finde immer neue Wege, der hinterhältigen KI zu entgehen."
+                  },
+                  {
+                    "en": "ABSINTH takes you into a world of fear, darkness and loss, but also hope. Its double-edged scenes and classic dark atmosphere keep your adrenaline high from start to finish.",
+                    "de": "ABSINTH führt dich in eine Welt voller Angst, Dunkelheit und Verlust, aber auch Hoffnung. Doppelbödige Szenen und eine klassisch düstere Atmosphäre halten dein Adrenalin vom Anfang bis zum Ende hoch."
+                  }
+                ],
+                "features": [
+                  {
+                    "en": "Psychological first-person horror set in California",
+                    "de": "Psychologischer First-Person-Horror in Kalifornien"
+                  },
+                  {
+                    "en": "Hide, sneak and survive against a devious AI",
+                    "de": "Verstecken, schleichen und überleben gegen eine hinterhältige KI"
+                  },
+                  {
+                    "en": "Dimension-bending riddles and secret documents",
+                    "de": "Dimensionsbrechende Rätsel und geheime Dokumente"
+                  },
+                  {
+                    "en": "Analyse your surroundings with AR glasses",
+                    "de": "Analysiere deine Umgebung mit der AR-Brille"
+                  },
+                  {
+                    "en": "A story that blurs the line between reality and illusion",
+                    "de": "Eine Story, die Realität und Einbildung verschwimmen lässt"
+                  }
+                ]
+              },
+              "info": {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "Title",
+                      "de": "Titel"
+                    },
+                    "value": "ABSINTH: Episode 1"
+                  },
+                  {
+                    "label": "Genre",
+                    "value": {
+                      "en": "Horror, Adventure, Indie",
+                      "de": "Horror, Adventure, Indie"
+                    }
+                  },
+                  {
+                    "label": {
+                      "en": "Developer",
+                      "de": "Entwickler"
+                    },
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": "Publisher",
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": {
+                      "en": "Platform",
+                      "de": "Plattform"
+                    },
+                    "value": "PC (Windows)"
+                  },
+                  {
+                    "label": {
+                      "en": "Languages",
+                      "de": "Sprachen"
+                    },
+                    "value": {
+                      "en": "English (interface, audio, subtitles), German and Simplified Chinese (interface, subtitles)",
+                      "de": "Englisch (Oberfläche, Sprachausgabe, Untertitel), Deutsch und vereinfachtes Chinesisch (Oberfläche, Untertitel)"
+                    }
+                  },
+                  {
+                    "label": {
+                      "en": "Release",
+                      "de": "Veröffentlichung"
+                    },
+                    "value": {
+                      "en": "23 October 2020 (Early Access from 22 November 2018)",
+                      "de": "23. Oktober 2020 (Early Access ab 22. November 2018)"
+                    }
+                  }
+                ],
+                "contentNote": {
+                  "en": "**Content note:** ABSINTH contains sudden attacks by people or creatures, possible character death, blood and dead bodies.",
+                  "de": "**Hinweis zum Inhalt:** ABSINTH enthält plötzliche Angriffe durch Menschen oder Kreaturen, möglichen Tod der Spielfigur, Blut und Leichen."
+                },
+                "requirementsNote": {
+                  "en": "You can find the current system requirements and price on the [Steam page](link:steam.absinth).",
+                  "de": "Die aktuellen Systemanforderungen und den Preis findest du auf der [Steam-Seite](link:steam.absinth)."
+                }
+              },
+              "media": {
+                "images": [
+                  "absinthScene",
+                  "absinthCorridor"
+                ]
+              },
+              "closing": {
+                "title": {
+                  "en": "Experience ABSINTH on Steam",
+                  "de": "Erlebe ABSINTH auf Steam"
+                },
+                "text": {
+                  "en": "Find out what really happened to Zane Zaminsky.",
+                  "de": "Finde heraus, was wirklich mit Zane Zaminsky passiert ist."
+                }
+              }
+            },
             "video": {
               "youtubeId": "GZZ6ZJlxIYA",
               "title": { "en": "ABSINTH: Episode 1: trailer", "de": "ABSINTH: Episode 1: Trailer" }
@@ -2221,6 +2543,124 @@
           {
             "name": "Trash Phonk",
             "anchor": "game-trash-phonk",
+            "slug": "trash-phonk",
+            "details": {
+              "meta": {
+                "title": {
+                  "en": "Trash Phonk – Arcade Game for Android by Soulven",
+                  "de": "Trash Phonk – Arcade-Game für Android von Soulven"
+                },
+                "description": {
+                  "en": "Trash Phonk is a fast arcade game for Android: throw trash into the red bin to hard-hitting Brazilian phonk beats. Get it on Google Play.",
+                  "de": "Trash Phonk ist ein schnelles Arcade-Game für Android: Wirf Müll in die rote Tonne, im Takt harter brasilianischer Phonk-Beats. Jetzt bei Google Play."
+                }
+              },
+              "tagline": {
+                "en": "Aim, throw, score: a fast arcade game to hard-hitting Brazilian phonk beats.",
+                "de": "Zielen, werfen, punkten: ein schnelles Arcade-Game zu harten brasilianischen Phonk-Beats."
+              },
+              "story": {
+                "paragraphs": [
+                  {
+                    "en": "Trash Phonk is a fast-paced arcade game that blends Brazilian phonk with the raw energy of the street. In gritty backyards and urban streets, your goal is simple but addictive: throw trash into the red bin with perfect timing, precision and style.",
+                    "de": "Trash Phonk ist ein rasantes Arcade-Game, das brasilianischen Phonk mit der rohen Energie der Straße verbindet. In rauen Hinterhöfen und Straßen ist dein Ziel einfach, aber fesselnd: Wirf den Müll mit perfektem Timing, Präzision und Style in die rote Tonne."
+                  },
+                  {
+                    "en": "It is not just about throwing trash, it is about style, rhythm and street attitude. Every hit builds your combo, pushes your score and locks in with the heavy phonk beats: a rhythm-driven loop that feels fast, stylish and satisfying. Miss the bin, and you break your flow.",
+                    "de": "Es geht nicht nur ums Müllwerfen, es geht um Style, Rhythmus und Street-Attitüde. Jeder Treffer baut deine Combo auf, treibt deinen Score nach oben und greift in die harten Phonk-Beats: ein rhythmusgetriebener Loop, der sich schnell, stylish und befriedigend anfühlt. Verfehlst du die Tonne, ist der Flow gebrochen."
+                  }
+                ],
+                "features": [
+                  {
+                    "en": "Quick, reflex-based arcade action: easy to learn, hard to master",
+                    "de": "Schnelle, reflexbasierte Arcade-Action: leicht zu lernen, schwer zu meistern"
+                  },
+                  {
+                    "en": "Perfect for short, intense sessions",
+                    "de": "Perfekt für kurze, intensive Sessions"
+                  },
+                  {
+                    "en": "Brazilian phonk soundtrack with heavy bass and raw beats",
+                    "de": "Brasilianischer Phonk-Soundtrack mit sattem Bass und rohen Beats"
+                  },
+                  {
+                    "en": "Build combos for higher rewards",
+                    "de": "Combos für höhere Belohnungen aufbauen"
+                  },
+                  {
+                    "en": "Colourful low-poly style with special camera effects on hit streaks",
+                    "de": "Farbenfroher Low-Poly-Stil mit Kameraeffekten bei Trefferserien"
+                  }
+                ]
+              },
+              "info": {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "Title",
+                      "de": "Titel"
+                    },
+                    "value": "Trash Phonk"
+                  },
+                  {
+                    "label": "Genre",
+                    "value": "Arcade, Casual"
+                  },
+                  {
+                    "label": {
+                      "en": "Developer",
+                      "de": "Entwickler"
+                    },
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": "Publisher",
+                    "value": "Soulven Games"
+                  },
+                  {
+                    "label": {
+                      "en": "Platform",
+                      "de": "Plattform"
+                    },
+                    "value": {
+                      "en": "Android (smartphone)",
+                      "de": "Android (Smartphone)"
+                    }
+                  },
+                  {
+                    "label": {
+                      "en": "Age rating",
+                      "de": "Altersfreigabe"
+                    },
+                    "value": {
+                      "en": "Rated for 3+",
+                      "de": "USK ab 0 Jahren"
+                    }
+                  }
+                ],
+                "contentNote": {
+                  "en": "According to its data safety information on Google Play, Trash Phonk does not collect or share any data.",
+                  "de": "Laut den Angaben zur Datensicherheit bei Google Play erhebt Trash Phonk keine Daten und gibt keine weiter."
+                },
+                "requirementsNote": {
+                  "en": "You can find the current version and device requirements on [Google Play](link:googlePlay.trashPhonk).",
+                  "de": "Die aktuelle Version und die Geräteanforderungen findest du bei [Google Play](link:googlePlay.trashPhonk)."
+                }
+              },
+              "media": {
+                "images": []
+              },
+              "closing": {
+                "title": {
+                  "en": "Get Trash Phonk on Google Play",
+                  "de": "Hol dir Trash Phonk bei Google Play"
+                },
+                "text": {
+                  "en": "Grab your phone and chase the next combo.",
+                  "de": "Schnapp dir dein Smartphone und jag die nächste Combo."
+                }
+              }
+            },
             "video": {
               "youtubeId": "2Zqn1z1h3kQ",
               "title": { "en": "Trash Phonk: video", "de": "Trash Phonk: Video" }

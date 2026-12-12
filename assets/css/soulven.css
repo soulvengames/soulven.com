@@ -525,6 +525,13 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 
 /* Slideshow: the pictures lie on top of each other, the active one fades in above the one before.
    The dots and the pause button are added by the script (soulven.js, initSlideshows). */
+/* A heading that is also a link to the game page: looks like the heading, no link colour or underline */
+.title-link { color: inherit; text-decoration: none; }
+.slideshow__slides { color: inherit; text-decoration: none; }
+/* game pages: the media section waits until the game has pictures */
+.game-media:not(:has(.media-grid)) { display: none; }
+.title-link:hover { color: inherit; text-decoration: none; }
+.title-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
 .slideshow { position: relative; }
 .slideshow__slides { position: relative; display: block; overflow: hidden; }
 .slideshow__slides img { display: block; opacity: 0; transition: opacity .8s ease; }

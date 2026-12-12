@@ -1,0 +1,62 @@
+<section class="hero hero--image hero--game" data-theme="dark">
+{{backdrop .details}}
+<div class="wrap hero__content hero__content--left">
+<a class="back-link" href="{{href page:consumer#showcases}}">{{icon arrow-left}} {{t pages.consumer.showcases.gamePage.back}}</a>
+<p><span class="badge badge--status">{{t .status}}</span></p>
+<h1 class="display">{{t .name}}</h1>
+<p class="hero__lead">{{t .details.tagline}}</p>
+{{platforms .platforms}}
+<div class="btn-row">
+<a class="btn btn--primary" href="{{hrefOf .primary.to}}"{{ext .primary.to}}>{{t .primary.label}}</a>
+<a class="btn btn--outline" href="{{hrefOf .secondary.to}}"{{ext .secondary.to}} title="{{a .secondary.title}}">{{icon play}} {{t .secondary.label}}</a>
+</div>
+</div>
+</section>
+<section class="sec" id="story">
+<div class="wrap split">
+<div>
+<p class="eyebrow">{{t .name}}</p>
+<h2>{{t pages.consumer.showcases.gamePage.storyTitle}}</h2>
+<ul class="tags" aria-label="{{a pages.consumer.showcases.tagsLabel}}">{{#each .tags}}<li>{{t .}}</li>{{/each}}</ul>
+{{#each .details.story.paragraphs}}<p>{{t .}}</p>
+{{/each}}<h3>{{t pages.consumer.showcases.gamePage.featuresTitle}}</h3>
+<ul class="check-list">
+{{#each .details.story.features}}<li>{{icon check}}<span>{{t .}}</span></li>
+{{/each}}</ul>
+</div>
+<aside class="card info-card">
+<h3>{{t pages.consumer.showcases.gamePage.infoTitle}}</h3>
+<dl>
+{{#each .details.info.rows}}<div><dt>{{t .label}}</dt><dd>{{t .value}}</dd></div>
+{{/each}}<div><dt>{{t pages.consumer.showcases.gamePage.statusLabel}}</dt><dd>{{t .status}}</dd></div>
+</dl>
+<p class="fineprint">{{t .details.info.contentNote}}</p>
+<p class="fineprint">{{t .details.info.requirementsNote}}</p>
+{{funding .}}
+</aside>
+</div>
+</section>
+<section class="sec sec--alt game-media" id="media">
+<div class="wrap">
+<div class="sec__top">
+<div class="sec__head">
+<p class="eyebrow">{{t pages.consumer.showcases.gamePage.mediaEyebrow}}</p>
+<h2>{{t pages.consumer.showcases.gamePage.mediaTitle}}</h2>
+</div>
+<div class="sec__actions">
+<a class="btn btn--outline" href="{{hrefOf .secondary.to}}"{{ext .secondary.to}} title="{{a .secondary.title}}">{{icon play}} {{t .secondary.label}}</a>
+</div>
+</div>
+{{gallery .}}
+</div>
+</section>
+<section class="sec sec--center">
+<div class="wrap">
+<h2>{{t .details.closing.title}}</h2>
+<p class="lead">{{t .details.closing.text}}</p>
+<div class="btn-row">
+<a class="btn btn--primary" href="{{hrefOf .primary.to}}"{{ext .primary.to}}>{{t .primary.label}}</a>
+<a class="btn btn--outline" href="{{hrefOf .secondary.to}}"{{ext .secondary.to}} title="{{a .secondary.title}}">{{icon play}} {{t .secondary.label}}</a>
+</div>
+</div>
+</section>

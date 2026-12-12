@@ -18,7 +18,7 @@
 </div>
 <div class="feature__body">
 <p class="eyebrow">{{t pages.consumer.featured.eyebrow}}</p>
-<h2>{{t pages.consumer.featured.title}}</h2>
+<h2><a class="title-link" href="{{href page:gameMyDearEmma}}">{{t pages.consumer.featured.title}}</a></h2>
 <p><span class="badge badge--status"><span id="mde-release-status">{{t shared.dynamicTexts.releaseStatus.released}}</span></span></p>
 {{platforms pages.consumer.featured.platforms}}
 <ul class="tags" aria-label="{{a pages.consumer.featured.tagsLabel}}">{{#each pages.consumer.featured.tags}}<li>{{t .}}</li>{{/each}}</ul>
@@ -41,11 +41,11 @@
 <div class="cards cards--4">
 {{#each pages.consumer.showcases.items}}<article class="card game-card" id="{{a .anchor}}">
 <div class="game-card__media slideshow" data-tilt="3" data-slideshow data-slideshow-group="showcases" data-slideshow-interval="4000" data-video-sound="off"{{video .}}>
-<div class="slideshow__slides">{{slides .}}</div>
+<a class="slideshow__slides" href="{{hrefOf .page}}" aria-label="{{a pages.consumer.showcases.gamePage.openGame}}: {{a .name}}">{{slides .}}</a>
 <span class="badge badge--status">{{t .status}}</span>
 </div>
 <div class="game-card__body">
-<h3>{{t .name}}</h3>
+<h3><a class="title-link" href="{{hrefOf .page}}">{{t .name}}</a></h3>
 {{platforms .platforms}}
 <ul class="tags" aria-label="{{a pages.consumer.showcases.tagsLabel}}">{{#each .tags}}<li>{{t .}}</li>{{/each}}</ul>
 <p>{{t .description}}</p>

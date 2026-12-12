@@ -133,6 +133,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/careers/voluntary-internship/"/>
   </url>
   <url>
+    <loc>https://www.soulven.com/consumer/persevera/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/persevera/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/persevera/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/persevera/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/consumer/persevera/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/persevera/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/persevera/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/persevera/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/consumer/absinth/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/absinth/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/absinth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/absinth/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/consumer/absinth/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/absinth/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/absinth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/absinth/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/consumer/trash-phonk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/trash-phonk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/trash-phonk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/trash-phonk/"/>
+  </url>
+  <url>
+    <loc>https://www.soulven.com/de/consumer/trash-phonk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/consumer/trash-phonk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/consumer/trash-phonk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soulven.com/consumer/trash-phonk/"/>
+  </url>
+  <url>
     <loc>https://www.soulven.com/blog/office-move-bertramshof-games-hub/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soulven.com/blog/office-move-bertramshof-games-hub/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.soulven.com/de/blog/office-move-bertramshof-games-hub/"/>

@@ -59,6 +59,14 @@ for (const role of pages.careers.roleList) {
   PAGES[`job-${role.slug}`] = { path: `careers/${role.slug}/index.html`, theme: 'dark', template: 'job', scope: role,
     meta: { title: both(role.title, ' – Soulven'), description: role.summary } };
 }
+/* One page per game in "pages.consumer.showcases.items" that has "slug" and "details" (template game.html).
+   My Dear Emma keeps its own page (gameMyDearEmma); its entry names that page in "page". */
+for (const game of pages.consumer.showcases.items) {
+  if (!game.slug || !game.details) continue;
+  game.page = `page:game-${game.slug}`;
+  PAGES[`game-${game.slug}`] = { path: `consumer/${game.slug}/index.html`, theme: 'dark', branch: 'consumer', template: 'game', scope: game,
+    scripts: ['ambient.js'], meta: game.details.meta };
+}
 for (const article of pages.blog.articles) {
   article.page = `page:article-${article.slug}`;
   PAGES[`article-${article.slug}`] = { path: `blog/${article.slug}/index.html`, theme: 'dark', template: 'article', scope: article,
@@ -323,6 +331,29 @@ class Page {
     return `<img class="is-active" src="${first.src}" width="${first.w}" height="${first.h}" alt="${escAttr(first.alt)}" loading="lazy"${more}>`;
   }
 
+  /** Pictures of a game page: "details.media.images" (names from "images") followed by every picture in
+      the game's "slidesFolder". Nothing when there are none yet. */
+  gallery(game) {
+    const figures = [];
+    for (const key of game.details?.media?.images ?? []) figures.push(`<figure data-tilt="2">${this.image(key, ' loading="lazy"')}</figure>`);
+    if (game.slidesFolder) {
+      const label = this.text(shared.slideshow.screenshotAlt);
+      const name = this.text(game.name ?? '');
+      picturesIn(game.slidesFolder, this.where).forEach((p, i) => {
+        const alt = label.replace('{name}', name).replace('{n}', i + 1);
+        figures.push(`<figure data-tilt="2"><img src="${this.root}${p.file}" width="${p.width}" height="${p.height}" alt="${escAttr(alt)}" loading="lazy"></figure>`);
+      });
+    }
+    return figures.length ? `<div class="media-grid">\n${figures.join('\n')}\n</div>` : '';
+  }
+
+  /** The darkened background picture of a page hero; nothing without a picture. */
+  backdrop(key) {
+    if (!key) return '';
+    if (!images[key]) { problems.push(`Unknown image "${key}" (${this.where})`); return ''; }
+    return `<span class="backdrop" aria-hidden="true" style="background-image: url('${this.root}${images[key].file}')"></span>`;
+  }
+
   /** Attributes for a video over the first picture of a slideshow ("video": { "youtubeId", "title" });
       nothing when the entry has no video. The script (initSlideshows) plays it only after consent. */
   videoAttrs(spec) {
@@ -443,6 +474,8 @@ class Page {
         case 'slides': return this.slides(lookup(arg, scope, this.where) ?? {});
         case 'platforms': return this.platforms(lookup(arg, scope, this.where));
         case 'video': return this.videoAttrs(lookup(arg, scope, this.where) ?? {});
+        case 'gallery': return this.gallery(lookup(arg, scope, this.where) ?? {});
+        case 'backdrop': return this.backdrop((lookup(arg, scope, this.where) ?? {}).backdrop);   /* {{backdrop .details}} */
         case 'funding': return this.funding((lookup(arg, scope, this.where) ?? {}).funding);
         case 'articleCover': return this.articleCover(scope);
         case 'articleFigure': return this.articleFigure(scope);

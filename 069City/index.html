@@ -790,7 +790,7 @@ body.hud1.arm #pP{border-color:#58b6ff;box-shadow:0 0 0 2px rgba(88,182,255,.55)
         <button class="mmb" type="button" data-pg="cred"><i>©</i><span>Credits</span></button>
       </nav>
       <section id="mmPanel" class="slab" hidden><div class="mmph"><b id="mmPT"></b><button id="mmBack" class="btn plain" type="button">Zurück</button></div><div id="mmPB"></div></section>
-      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 30</span></footer>
+      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 31</span></footer>
     </div>
   </div>
 
@@ -949,6 +949,37 @@ function worldExt(){
   for(const q of [[170,-23],[181,-23],[170,-15],[181,-15],[179,2],[187,2]])lamps.push([q[0]*T+8,q[1]*T+8]);
   [['KAFFEEKÜSTE','coffee',-93.5],['BURGER BARON','burger',-88.5],['KLEIDERKISTE','c0',-77.5],['KRUSTENKÖNIG','bakery',-72.5],['BLOCKWEAR','c1',-61.5]].forEach(d=>SHOPS.push({name:d[0],type:d[1],x:d[2]*T,y:63*T+10,b:[Math.floor(d[2])-1,62,3,1,'glass'],air:1}));
 }
+/* ---------- Version 31: Stege, Marina und der Meinsee im Osten ----------
+   NAV markiert alles, was Boote befahren dürfen: Wasser und die Durchfahrt unter den Brücken. */
+const NAV=new Uint8Array(MW*AH),LAKE={cx:167.5,cy:68,rx:20.5,ry:21.5},BERTH={x:128.5*T,y:67*T},ISLE={x:171*T,y:72*T};
+function waterExt(){
+  const Wt=(x,y)=>ET(x,y,WA,1,0);
+  for(let y=64;y<72;y++)for(let x=144;x<149;x++)Wt(x,y);
+  for(let y=44;y<93;y++)for(let x=146;x<190;x++){const dx=(x+.5-LAKE.cx)/LAKE.rx,dy=(y+.5-LAKE.cy)/LAKE.ry;if(dx*dx+dy*dy<1+.07*Math.sin(x*.9)+.06*Math.cos(y*.8+x*.35))Wt(x,y);}
+  ER_(157,46,15,5,WA,1,0);
+  /* Insel: Sand außen, Gras innen */
+  for(let y=67;y<78;y++)for(let x=165;x<178;x++){const dx=(x+.5-171.5)/4.6,dy=(y+.5-72.5)/3.4,d=dx*dx+dy*dy;if(d<1)ET(x,y,d<.5?GR:T_SD,0,0);}
+  ER_(165,72,2,1,DK,0,0);
+  /* Sandstrand rund um den See */
+  const sand=[];for(let y=42;y<95;y++)for(let x=144;x<191;x++){if(tiles[I(x,y)]!==FR)continue;let w=false;for(let j=-1;j<=1&&!w;j++)for(let i=-1;i<=1;i++)if(inb(x+i,y+j)&&tiles[I(x+i,y+j)]===WA){w=true;break;}if(w)sand.push([x,y]);}
+  for(const q of sand)ET(q[0],q[1],T_SD,0,0);
+  /* Station der Küstenwache am Nordufer */
+  ER_(157,41,15,5,PZ,0,0);ER_(164,46,2,4,DK,0,0);
+  {const b=[159,41,7,3,'stone','KÜSTENWACHE'];BUILD.push(b);ER_(b[0],b[1],b[2],b[3],BL,1,1);}
+  for(const t of [[170,71],[173,73],[172,70]]){if(tiles[I(t[0],t[1])]!==GR)continue;trees.push(t);solid[I(t[0],t[1])]=1;treeAt.set(I(t[0],t[1]),t);}
+  /* Stege in der Stadt: Bootsverleih am Meinufer, Marina im Osterend */
+  ER_(96,64,9,2,DK,0,0);ER_(118,64,16,2,DK,0,0);for(const x of [121,126,131])ER_(x,66,1,2,DK,0,0);
+  for(const x of [96,104,119,132])lamps.push([x*T+8,64*T+6]);lamps.push([158*T+8,45*T+4]);lamps.push([170*T+8,45*T+4]);
+  for(let y=Y0;y<Y1;y++)for(let x=XA0;x<XA1;x++){const t=tiles[I(x,y)];NAV[I(x,y)]=t===WA||(y>=64&&y<72&&x>=X0&&x<X1&&(t===RD||t===WK||t===CR))?1:0;}
+  for(let y=67;y<69;y++)for(let x=84;x<94;x++)NAV[I(x,y)]=0; /* das Ausflugsschiff liegt hier fest */
+}
+function lakeEdge(g,x,y,px,py,tt){
+  const s='rgba(222,206,160,.5)',f='rgba(190,228,236,.3)';
+  if(tt(x,y-1)!==WA){g.fillStyle=s;g.fillRect(px,py,T,3);g.fillStyle=f;g.fillRect(px,py+3,T,2);}
+  if(tt(x,y+1)!==WA){g.fillStyle=s;g.fillRect(px,py+13,T,3);g.fillStyle=f;g.fillRect(px,py+11,T,2);}
+  if(tt(x-1,y)!==WA){g.fillStyle=s;g.fillRect(px,py,3,T);g.fillStyle=f;g.fillRect(px+3,py,2,T);}
+  if(tt(x+1,y)!==WA){g.fillStyle=s;g.fillRect(px+13,py,3,T);g.fillStyle=f;g.fillRect(px+11,py,2,T);}
+}
 (function buildMap(){
   tiles.fill(WK);for(let y=Y1;y<YA;y++)for(let x=XA0;x<XA1;x++){const i=I(x,y);tiles[i]=VO;solid[i]=1;opaque[i]=1;}
   fill(16,11,28,9,PZ);fill(48,11,28,7,PZ);fill(82,26,14,12,PZ);fill(82,12,14,6,PZ);fill(58,46,8,8,PZ);
@@ -1039,13 +1070,13 @@ function worldExt(){
     for(const hy of HR)for(const vx of VR){if(hy>=vEnd(vx))continue;const sg=hy===HR[1]||((vx===12||vx===44||vx===76)&&(hy===40||hy===56));
       const b={vx,hy,x:vx*T,y:hy*T,sig:sg,off:(VR.indexOf(vx)*7+HR.indexOf(hy)*11)%28,occ:[]};XBOX.push(b);for(const g of XING)if(g.bk===vx+','+hy){g.box=b;if(sg)g.sig=b;}}
     for(const g of XING)if(!g.box&&zone50(g.x0,g.y0)){g.sig=g;g.mid=1;g.t=g.i%17;} }
-  shopInit();bankCarve();worldExt();
+  shopInit();bankCarve();worldExt();waterExt();
   // öffentliche Toiletten
   [[17,16],[74,16],[58,35],[65,47],[45,61],[88,61],[136,31],[40,73],[100,73],[-4,24],[95,13],[100,25],[-30,45],[60,-14],[10,45]].forEach(q=>{const x=q[0],y=q[1];if(!inb(x,y)||solid[I(x,y)]||solid[I(x,y+1)])return;const k=tiles[I(x,y)];if(k!==WK&&k!==PZ&&k!==GR&&k!==PA)return;WCS.push(q);block(x,y,1,1,0);for(let i=bins.length-1;i>=0;i--)if(Math.hypot(bins[i].x-(x+.5)*T,bins[i].y-(y+.8)*T)<16)bins.splice(i,1);});
 })();
 const civOK=(x,y)=>{const t=tiles[I(x,y)];return !solid[I(x,y)]&&(t===WK||t===PZ||t===CR||t===PA||t===GR||(t===DK&&x>=46&&x<74));};
 function district(tx,ty){
-  if(ty<Y1&&tx<X0)return ty>=36?'Flughafen':'Stadtwald';if(ty<Y1&&tx>=X1)return ty<14?'Falkenhorst-Kaserne':'Stadtwald';
+  if(ty<Y1&&tx<X0)return ty>=36?'Flughafen':'Stadtwald';if(ty<Y1&&tx>=X1)return ty<14?'Falkenhorst-Kaserne':ty>=40?'Meinsee':'Stadtwald';
   if(ty>=Y1)return INS.on?bankNice(BANKS[INS.i]):'Dribbdebach';
   if(ty>=72)return 'Dribbdebach';
   if(ty>=58)return tx<44?'Wursthafen':'Meinufer';
@@ -1146,7 +1177,7 @@ function paintGround(g,tx0,ty0,tx1,ty1){
       if(isRoad(tt(x,y+1)))cb(px,py+14,T,2,px,py+14,T,U);if(isRoad(tt(x,y-1)))cb(px,py,T,2,px,py+1.5,T,U);
       if(isRoad(tt(x+1,y)))cb(px+14,py,2,T,px+14,py,U,T);if(isRoad(tt(x-1,y)))cb(px,py,2,T,px+1.5,py,U,T);
       if(t===WK){for(const s of [-1,1])if(tt(x+s,y)===WA){const ex=s<0?px:px+14;g.fillStyle='#22252b';g.fillRect(ex,py,2,T);g.fillStyle='#8d9199';g.fillRect(s<0?px+1.5:px+14,py,U,T);g.fillStyle='#5a5f68';for(let k=1;k<T;k+=4)g.fillRect(ex,py+k,2,1);}}}
-    if(t===WA){if(tt(x,y-1)!==WA){g.fillStyle='#3a3e45';g.fillRect(px,py,T,6);g.fillStyle='#575c64';g.fillRect(px,py,T,1);g.fillStyle='#2a2d33';for(let k=px+(((x+OX)&1)?2:6);k<px+T;k+=8)g.fillRect(k,py+1,U,5);g.fillRect(px,py+3,T,U);g.fillStyle='rgba(120,170,200,.35)';g.fillRect(px,py+6,T,U);}
+    if(t===WA&&x>=X1+2){lakeEdge(g,x,y,px,py,tt);}else if(t===WA){if(tt(x,y-1)!==WA){g.fillStyle='#3a3e45';g.fillRect(px,py,T,6);g.fillStyle='#575c64';g.fillRect(px,py,T,1);g.fillStyle='#2a2d33';for(let k=px+(((x+OX)&1)?2:6);k<px+T;k+=8)g.fillRect(k,py+1,U,5);g.fillRect(px,py+3,T,U);g.fillStyle='rgba(120,170,200,.35)';g.fillRect(px,py+6,T,U);}
       if(tt(x,y+1)!==WA){g.fillStyle='#2c3036';g.fillRect(px,py+13,T,3);g.fillStyle='rgba(120,170,200,.3)';g.fillRect(px,py+12.5,T,U);}
       g.fillStyle='#2c3036';if(tt(x-1,y)!==WA)g.fillRect(px,py,2,T);if(tt(x+1,y)!==WA)g.fillRect(px+14,py,2,T);
       if(tt(x-1,y)===WK||tt(x+1,y)===WK){g.fillStyle='rgba(6,10,18,.3)';g.fillRect(tt(x-1,y)===WK?px+2:px+9,py,5,T);}}
@@ -1178,7 +1209,7 @@ function paintStatic(g,L,x0,y0,x1,y1){
   for(const q of SHOPS){const w=pw(q.name)+10,x=Math.round(q.x-w/2),y=q.y-13;if(!vis(x-2,y-2,w+4,22))continue;const c=SHOPCOL[q.type]||SHOPCOL[q.type[0]]||SHOPCOL.r;
     g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+1,y+11,w,2);g.fillStyle='#14161b';g.fillRect(x-1,y-1,w+2,11);g.fillStyle=c[0];g.fillRect(x,y,w,9);for(let i=0;i<w;i+=4){g.fillStyle=(i>>2)&1?c[0]:c[1];g.fillRect(x+i,y+9,Math.min(4,w-i),2);}
     g.fillStyle=c[1];g.fillRect(x+1,y+1,3,7);ptext(g,q.name,x+6,y+2,c[2]);g.fillStyle='#3a2a1e';g.fillRect(q.x-5,q.y-1,10,3);}
-  paintBanks(g,vis);paintExt(g,L,vis);
+  paintBanks(g,vis);paintExt(g,L,vis);paintBoats(g,L,vis);
   for(const q of CAMPS){const x=q[0]*T,y=q[1]*T;if(!vis(x-12,y-10,26,20))continue;g.fillStyle='rgba(0,0,0,.2)';g.fillRect(x-9,y+3,20,2);g.fillStyle='#8a6a42';g.fillRect(x-9,y-5,18,8);g.fillStyle='#a8845a';g.fillRect(x-8,y-4,16,2);g.fillStyle='#4a5a7a';g.fillRect(x-7,y-3,11,5);g.fillStyle='#2f3a55';g.fillRect(x-7,y-3,11,1);g.fillStyle='#3a3f48';g.fillRect(x+5,y-7,5,6);g.fillStyle='#14161b';g.fillRect(x+10,y+2,6,3);g.fillStyle='#2a2d35';g.fillRect(x+11,y+2,4,2);g.fillStyle='#f6c531';g.fillRect(x+12,y+2,1,1);g.fillRect(x+13,y+3,1,1);}
   if(FEST.on){const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);},sx=64*T,sy=26*T+4;if(vis(sx-4,sy-4,150,190)){
     F('rgba(0,0,0,.25)',sx+2,sy+26,92,4);F('#14161b',sx-1,sy-1,94,28);F('#3a2a1e',sx,sy+14,92,12);F('#5a4130',sx,sy+14,92,2);F('#2a1030',sx,sy,92,14);for(let i=0;i<6;i++)F(['#ff5ad1','#f6e04a','#5fd08a','#39e0ff'][i&3],sx+6+i*15,sy+1,4,3);F('#14161b',sx+6,sy+8,8,12);F('#14161b',sx+78,sy+8,8,12);
@@ -1829,7 +1860,7 @@ function populate2(){
     const x=b[0]*T,y=b[1]*T;if(blocked(x,y))return;bikes.push({kind:'bike',x,y,ang:i&1?0:Math.PI,col:cols[i%cols.length],locked:true,stolen:false,mine:false});});
   for(const q of spots)if(q.sleep)q.bn=benches.find(b=>Math.abs(b[0]+6-q.x)<3&&Math.abs(b[1]+9-q.y)<4)||null;
   cityExtras();
-  parkCars();extPopulate();
+  parkCars();extPopulate();boatPopulate();
 }
 /* Geparkte Autos stehen auf dem Parkstreifen am Fahrbahnrand, der Gehweg bleibt frei. Abgeschlossen: erst das Türschloss, dann die Zündung. */
 function parkCars(){
@@ -2163,7 +2194,7 @@ const KRAUSE={look:null,name:'Wachtmeisterin Krause',role:'Polizeipräsidium · 
 function sentence(why,extra){
   if(CO.g){coDown();return;}if(INS.on)bankExit(1);
   const viol=!!S.viol,petty=!!W.petty&&S.rap<1.5&&!viol&&!extra,pts=petty?0:Math.round(S.rap+W.lvl*4+S.esc*5+(extra||0)+(viol?8:0)),secs=clamp(30+pts*4,30,300),fine=Math.min(P.money,petty?35:100+pts*15),dep=Math.min(5000,150+pts*50),bail=fine+dep,prob=clamp(90+pts*8,90,420);
-  S.busts++;sfx.bad();if(PK.on)pickEnd();if(P.bus){P.bus=null;P.tick=null;}
+  S.busts++;sfx.bad();if(PK.on)pickEnd();if(P.boat)boatOff();if(P.bus){P.bus=null;P.tick=null;}
   if(!petty){S.blkM=Math.min(8,(blkOn()?(S.blkM||2):1)*2);S.blkT=absH()+72;}
   const rs=(W.log||[]).slice(-4);W.log=[];if(petty&&!rs.length)rs.push('Öffentliches Urinieren');if(why==='AUFGEFLOGEN')rs.unshift('Offene Fahndungen bei der Ausweiskontrolle aufgeflogen');if(viol)rs.unshift('Verstoß gegen die Kautionsauflagen');if(!rs.length)rs.push('Störung der öffentlichen Ordnung');const rsT=rs.join(' · ');
   fadeScreen(why,viol?'Verstoß gegen die Kautionsauflagen. Diesmal gibt es keine Kaution.':'Die Polizei bringt dich aufs Präsidium.',()=>{
@@ -3155,7 +3186,7 @@ function calmAll(){
   if(Mia.follow){Mia.follow=false;}
 }
 let fadeT=0;
-function fadeScreen(t,s,cb){if(CO.sw)return;if(P.bus){P.bus.req=0;P.bus=null;P.tick=null;}mode='fade';$('fTitle').textContent=t;$('fSub').textContent=s;$('fade').hidden=false;K.hit=false;
+function fadeScreen(t,s,cb){if(CO.sw)return;if(P.boat)boatOff();if(P.bus){P.bus.req=0;P.bus=null;P.tick=null;}mode='fade';$('fTitle').textContent=t;$('fSub').textContent=s;$('fade').hidden=false;K.hit=false;
   clearTimeout(fadeT);fadeT=setTimeout(()=>{cb();$('fade').hidden=true;if(mode==='fade')mode='play';PF=field(Math.floor(P.x/T),Math.floor(P.y/T),PF);},3400);}
 function busted(){if(CO.g){coDown();return;}const lg=W.log||[];if(W.lvl<=1&&!S.viol&&lg.length&&lg.every(r=>/Urinieren|Aufbrechen|Versuchter/.test(r))&&!(P.veh&&P.veh.stolen)){const big=lg.some(r=>/Aufbrechen|Versuchter/.test(r));W.log=[];calmAll();W.tkT=0;ticket(big?100:15,big?'Versuchter Diebstahl':'Öffentliches Urinieren');return;}const cc=npcs.filter(n=>n.kind==='cop'&&n.ko<=0&&dist(n,P)<70).sort((a,b)=>dist(a,P)-dist(b,P))[0];if(cc&&cc.corr&&!S.viol&&mode==='play'){bribeDlg(cc);return;}sentence('FESTGENOMMEN',0);}
 function knockedOut(){if(CO.g){coDown();return;}if(INS.on)bankExit(1);const rob=MUG.act?Math.min(P.money,Math.max(10,Math.round(P.money*.1))):0,robL=pick(['„Hättest du gleich gezahlt, wär es die Hälfte gewesen. Arbeitszuschlag, Bruder.“','„Zehn Prozent. Meine Faust tut schließlich auch weh.“','„Du hast uns ins Schwitzen gebracht. Schwitzen kostet extra.“','„Sieh es als Lehrgeld. Quittung gibt es keine.“','„Erst frech werden, dann umfallen. Das macht das Doppelte.“','„Für die Umstände, Kollege. Wir sind ja keine Unmenschen – nur fast.“','„Nächstes Mal gleich zahlen. Spart dir die Beule und fünf Prozent.“']),fee=Math.min(P.money-rob,200);sfx.bad();if(rob)S.robbed+=rob;
@@ -3172,7 +3203,7 @@ function hitNPC(v,by,dmg){
     onKO(v);}
 }
 function hurtPlayer(d,by){
-  if(P.inv>0||mode!=='play'||(P.hide&&!P.hide.seen))return;if(CO.sw===1){P.inv=.35;coSend(['hu',d,by?Math.round(by.x):0,by?Math.round(by.y):0,by&&(by.kind==='cop'||(by.by&&by.by.kind==='cop'))?1:0]);return;}if(P.veh&&P.veh.type==='apc'){apcHit(d,by);return;}if(by&&by.rk&&P.veh&&P.veh.kind==='car')damageCar(P.veh,3,false,true);if(by&&by.kind==='cop'&&P.veh&&P.veh.kind==='car'){damageCar(P.veh,.3);burst(P.x,P.y-6,'#ffd24f');return;}if(PK.on)pickEnd();P.calm=0;d=armorHit(d);if(d<=0){P.inv=.25;P.flash=.06;sfx.clang();burst(P.x,P.y-9,'#7cc4ff');return;}P.hp-=d;P.flash=.15;P.inv=.3;if(!noMotion)shake=3;const a=Math.atan2(P.y-by.y,P.x-by.x);P.kx=Math.cos(a)*110;P.ky=Math.sin(a)*110;sfx.hurt();burst(P.x,P.y-9,'#ff6a6a');
+  if(P.inv>0||mode!=='play'||(P.hide&&!P.hide.seen))return;if(CO.sw===1){P.inv=.35;coSend(['hu',d,by?Math.round(by.x):0,by?Math.round(by.y):0,by&&(by.kind==='cop'||(by.by&&by.by.kind==='cop'))?1:0]);return;}if(P.veh&&P.veh.type==='apc'){apcHit(d,by);return;}if(by&&by.rk&&P.veh&&P.veh.kind==='car')damageCar(P.veh,3,false,true);if(by&&by.kind==='cop'&&P.veh&&P.veh.kind==='car'){damageCar(P.veh,.3);burst(P.x,P.y-6,'#ffd24f');return;}if(PK.on)pickEnd();P.calm=0;boatHurt(by);d=armorHit(d);if(d<=0){P.inv=.25;P.flash=.06;sfx.clang();burst(P.x,P.y-9,'#7cc4ff');return;}P.hp-=d;P.flash=.15;P.inv=.3;if(!noMotion)shake=3;const a=Math.atan2(P.y-by.y,P.x-by.x);P.kx=Math.cos(a)*110;P.ky=Math.sin(a)*110;sfx.hurt();burst(P.x,P.y-9,'#ff6a6a');
   if(P.hp<=0){P.hp=0;if(INS.on){bankFail();return;}const src=by&&by.by?by.by:by;if((src&&src.kind==='cop')||(W.lvl>0&&npcs.some(c=>c.kind==='cop'&&c.ko<=0&&dist(c,P)<150))){(W.log=W.log||[]).push('Widerstand gegen Polizeibeamte');sentence('ÜBERWÄLTIGT',3);}else knockedOut();}
 }
 function npcShoot(e,tg){
@@ -3215,7 +3246,7 @@ function fight(e,tg,dt,sp){
 }
 const SW=.34;let hitstop=0;
 function setWep(w){if(w===1&&!hasGun()){toast(S.gunOwn?'Keine Munition. Waffen Willi im Bösleutviertel verkauft sie frei.':'Keine Pistole. Waffen Willi im Bösleutviertel verkauft eine – mit Waffenschein. Bewaffnete Bandenmitglieder tragen auch eine.');return;}if(P.wep===w)w=3;if(P.wep!==w){P.wep=w;P.swing=0;sfx.ui();}}
-function attack(){if(PK.on){pickTry();return;}if(P.hide){hideExit();return;}if(P.drunk>0&&!P.atkGo){if(!(P.atkQ>0))P.atkQ=.16+.3*clamp(P.drunk/45,.4,1);return;}if(P.veh){if(!S.vehHint){S.vehHint=1;toast('Im Sattel oder am Steuer kannst du nicht zuschlagen. R steigt ab.');}return;}if(P.wep===1&&hasGun())fire();else swing();}
+function attack(){if(PK.on){pickTry();return;}if(P.hide){hideExit();return;}if(P.drunk>0&&!P.atkGo){if(!(P.atkQ>0))P.atkQ=.16+.3*clamp(P.drunk/45,.4,1);return;}if(P.boat&&!(P.wep===1&&hasGun()))return;if(P.veh){if(!S.vehHint){S.vehHint=1;toast('Im Sattel oder am Steuer kannst du nicht zuschlagen. R steigt ab.');}return;}if(P.wep===1&&hasGun())fire();else swing();}
 function swing(){if(mode!=='play'||P.cd>0||P.veh||P.air>0||PK.on||RIDE.t>0)return;
   if(P.wep===3){if(!S.noWep||time-S.noWep>6){S.noWep=time+.01;toast(touch?'Du hast nichts in der Hand. Halte den Aktionsknopf und wähl im Rad eine Waffe.':`Du hast nichts in der Hand. Taste ${keyName(keyOf('w1'))} hebt die Fäuste, ${keyName(keyOf('w2'))} zieht den Schläger.`);}return;}
   const f=P.wep!==0,c=f?3:6;if(P.st<c)return;P.cd=f?.36:.52;P.swT=f?.24:SW;P.swing=P.swT;P.st-=c;P.hitDone=false;P.lunged=false;
@@ -3272,7 +3303,7 @@ function updBullets(dt){
         if(dead)break;}
       if(b.by!==P){if(b.tg===P){if(mode==='play'&&P.air<=0&&Math.abs(P.x-b.x)<5.5&&Math.abs(P.y-b.y)<6.5){{const hp0=P.hp,m=Math.hypot(b.vx,b.vy);hurtPlayer(P.veh&&P.veh.kind==='car'?b.dmg>>1:b.dmg,b);if(P.hp<hp0&&!P.veh){P.kx=b.vx/m*165;P.ky=b.vy/m*165;}}dead=true;}}
         else if(b.tg&&b.tg.ko<=0&&Math.abs(b.tg.x-b.x)<5.5&&Math.abs(b.tg.y-b.y)<6.5){{const m=Math.hypot(b.vx,b.vy),t=b.tg;hitNPC(t,b.by,1);t.kx=b.vx/m*170;t.ky=b.vy/m*170;}dead=true;}}
-      else{for(const n of npcs){if(n.ko>0||n.pal||Math.abs(n.x-b.x)>=5.5||Math.abs(n.y-b.y)>=6.5)continue;const sd=(n.state==='fight'||n.fst)&&n.target===P,m=Math.hypot(b.vx,b.vy);hitNPC(n,P,b.dmg);n.kx=b.vx/m*185;n.ky=b.vy/m*185;struck(n,sd);wxp('g');dead=true;break;}
+      else{if(boatShot(b)){dead=true;break;}for(const n of npcs){if(n.ko>0||n.pal||Math.abs(n.x-b.x)>=5.5||Math.abs(n.y-b.y)>=6.5)continue;const sd=(n.state==='fight'||n.fst)&&n.target===P,m=Math.hypot(b.vx,b.vy);hitNPC(n,P,b.dmg);n.kx=b.vx/m*185;n.ky=b.vy/m*185;struck(n,sd);wxp('g');dead=true;break;}
         if(!dead)for(const c of cars){if(c.st==='player'||c.dead)continue;if(Math.abs(b.x-c.x)<(c.dy?7:14)&&Math.abs(b.y-c.y)<(c.dy?14:7)){dead=true;burst(b.x,b.y-6,'#ffd24f');sfx.clang();if(!(c.fire>0)&&c.st!=='wreck'){propCrime('Sachbeschädigung');damageCar(c,1.5,true);if(!(c.fire>0)&&c.st==='drive'&&!c.driver)driverOut(c,'lock');}break;}}}}
     if(dead){if(b.rk)rkBoom(b);bullets.splice(i,1);}}
 }
@@ -3344,11 +3375,12 @@ function aiDriver(e,dt){
 function findVeh(){
   let best=null,bd=19;for(const b of bikes){const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b;}}
   if(!best)for(const c of cars){if(c.st==='drive'||c.st==='wreck'||c.st==='player'||c.st==='coop'||c.st==='amb'||c.fire>0)continue;if(Math.abs(P.x-c.x)<(c.dy?7:14)+15&&Math.abs(P.y-c.y)<(c.dy?14:7)+15){best=c;break;}}
-  return best;
+  return best||boatNear();
 }
 function loseStolen(){milLose();if(P.veh&&P.veh.stolen&&P.veh.kind==='bike'){P.veh=null;P.vx=P.vy=0;}for(let i=bikes.length-1;i>=0;i--)if(bikes[i].mine&&bikes[i].stolen)bikes.splice(i,1);}
 function useVehicle(){
   if(mode!=='play'||PK.on||P.air>0)return;if(P.hide){hideExit();return;}
+  if(P.boat){boatExit();return;}
   if(P.bus){if(!P.bus.req){P.bus.req=1;toast('Halt gewünscht. Der Bus bremst und lässt dich raus.');}return;}
   if(P.veh){const v=P.veh;P.veh=null;P.vx=P.vy=0;sfx.ui();
     if(v.kind==='bike'){v.x=P.x;v.y=P.y;bikes.push(v);return;}
@@ -3356,6 +3388,7 @@ function useVehicle(){
     for(const o of [[v.dy*14,-v.dx*14],[-v.dy*14,v.dx*14],[v.dx*21,v.dy*21],[-v.dx*21,-v.dy*21]])if(!blocked(P.x+o[0],P.y+o[1])){P.x+=o[0];P.y+=o[1];break;}
     return;}
   const v=findVeh();if(!v){const j=jackTarget();if(j){jackCar(j);return;}toast('Kein Fahrrad und kein Auto in Reichweite.');return;}
+  if(v.kind==='boat'){boatEnter(v);return;}
   if(v.kind==='bike'){if(v.locked){startPick(v);return;}bikes.splice(bikes.indexOf(v),1);P.veh=v;v.ang=v.ang||0;P.swing=0;sfx.ui();if(!S.bikeHint){S.bikeHint=1;toast('Auf dem Rad bist du schnell, kannst aber nicht zuschlagen. Mit R steigst du wieder ab.');}return;}
   if(v.st==='cab'){const n=by('cab'+v.cab);if(n&&n.ko<=0)taxiDlg(n);else toast('Der Fahrer ist gerade nicht ansprechbar.');return;}
   if(v.st==='park'){startPick(v);return;}
@@ -3600,7 +3633,7 @@ function updTraffic(dt){
     for(const e of npcs){if(e.gone||e.ko>0)continue;const tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);if(!inb(tx,ty)||!isRoad(tiles[I(tx,ty)])){e.rdT=0;continue;}e.rdT=(e.rdT||0)+.12;
       if(e.rdT>5&&(e.state==='wander'||e.state==='idle')&&!e.target&&!e.fixed){if(e.cv)e.cv=null;e.idle=0;e.talk=null;if(!e.rdG||e.rdT>e.rdG){e.rdG=e.rdT+2;const f=freeNear(tx,ty);e.tgt={x:f[0]*T,y:f[1]*T};e.wd=-1;}}
       if(e.rdT<9)reg(e.x,e.y);}
-    if(mode==='play'&&!P.bus&&!(P.veh&&P.veh.kind==='car')){reg(P.x,P.y);
+    if(mode==='play'&&!P.bus&&!P.boat&&!(P.veh&&P.veh.kind==='car')){reg(P.x,P.y);
       for(const g of XING)if(g.mid&&P.x>g.px0-14&&P.x<g.px1+14&&P.y>g.py0-14&&P.y<g.py1+14)g.want=time+1;}
     for(let i=cars.length-1;i>=0;i--){const c=cars[i];if((c.st==='open'||c.st==='wreck')&&!c.mine&&!c.tl&&c!==P.veh&&!(c.fire>0)){c.abT=(c.abT||0)+.12;if(c.abT>(c.st==='wreck'?140:75)&&Math.hypot(c.x-P.x,c.y-P.y)>520){const tx=Math.floor(c.x/T),ty=Math.floor(c.y/T);if(inb(tx,ty)&&isRoad(tiles[I(tx,ty)]))cars.splice(i,1);}}}
     EMV.length=0;carTile.fill(0);
@@ -3627,7 +3660,7 @@ function laneClear(c,px,py,dx,dy,off,s0,s1,onc){
   for(const o of cars){if(o===c)continue;const rx=o.x-qx,ry=o.y-qy;if(rx>s1+270||rx<-s1-270||ry>s1+270||ry<-s1-270)continue;const al=rx*dx+ry*dy,la=rx*lx+ry*ly;if(la>=15||la<=-15)continue;
     const par=(o.dx||0)*dx+(o.dy||0)*dy,ext=onc&&par<-.7?90+(o.v||0)*1.6:24;if(al>s0-24&&al<s1+ext)return false;}
   for(const e of npcs){const rx=e.x-qx,ry=e.y-qy,al=rx*dx+ry*dy,la=rx*lx+ry*ly;if(la<12&&la>-12&&al>s0&&al<s1)return false;}
-  if(!P.veh&&!P.bus){const rx=P.x-qx,ry=P.y-qy,al=rx*dx+ry*dy,la=rx*lx+ry*ly;if(la<12&&la>-12&&al>s0&&al<s1)return false;}
+  if(!P.veh&&!P.bus&&!P.boat){const rx=P.x-qx,ry=P.y-qy,al=rx*dx+ry*dy,la=rx*lx+ry*ly;if(la<12&&la>-12&&al>s0&&al<s1)return false;}
   return true;
 }
 /* Überholt wird nur, was wirklich steht: Liegende, Fußgänger, Wracks, abgestellte Wagen, der Bus an der Haltestelle.
@@ -3679,7 +3712,7 @@ function drive(c,dt){
     const al=rx*dx+ry*dy;if(al<=0)continue;const la=rx*lx+ry*ly,par=ox*dx+oy*dy,pl=par>.7||par<-.7,ol=pl?vext(o):vwid(o),ow=pl?vwid(o):vext(o);
     if(la>=hw+ow+.5||la<=-hw-ow-.5)continue;const g=al-hl-ol;if(g<lg){lg=g;lead=o;lv=par>.7&&(o.st==='drive'||o.st==='player')?ov:0;ll=ol;}}
   const ped=e=>{const rx=e.x-cx,ry=e.y-cy;if(rx>look+20||rx<-look-20||ry>look+20||ry<-look-20)return;const al=rx*dx+ry*dy;if(al<=0)return;const la=rx*lx+ry*ly;if(la>=hw+5.5||la<=-hw-5.5)return;{const tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);if(!inb(tx,ty)||!isRoad(tiles[I(tx,ty)]))return;}const g=al-hl-5;if(g<lg){lg=g;lead=e;lv=0;ll=5;}};
-  for(const e of npcs)ped(e);if(mode==='play'&&!P.bus&&!(P.veh&&P.veh.kind==='car'))ped(P);
+  for(const e of npcs)ped(e);if(mode==='play'&&!P.bus&&!P.boat&&!(P.veh&&P.veh.kind==='car'))ped(P);
   if(lead)lim(lg-5,lv,1);c.lead=lead;
   let lastK=-1;c.dbg='';
   for(let s=hl-2;s<hl+look+24;s+=8){const tx=Math.floor((px+dx*s)/T),ty=Math.floor((py+dy*s)/T);if(!inb(tx,ty))break;const k=XI[I(tx,ty)];if(k<0||k===lastK)continue;lastK=k;const g=XING[k];
@@ -3719,7 +3752,7 @@ function drive(c,dt){
     if(!(c.ghost>0)&&!(c.cw>6))for(const o of cars){if(o===c||o.tl)continue;const oz=Math.abs(o.dx)>Math.abs(o.dy),bx=oz?vext(o):vwid(o),by=oz?vwid(o):vext(o);const mg=(o.v||0)>10?14:0;if(ax+bx+mg-Math.abs(b[0]-o.x)>1.5&&ay+by+mg-Math.abs(b[1]-o.y)>1.5){c.v=0;c.cw=(c.cw||0)+dt;c.x=px+lx*lat;c.y=py+ly*lat;return;}}
     c.cw=0;c.x=b[0];c.y=b[1];c.seg=(c.seg+1)%n;c.lat=0;c.latT=0;if(c.ov){if(c.ov.o.ovBy===c)c.ov.o.ovBy=null;c.ov=null;}c.dx=ndx;c.dy=ndy;}
   else{px+=dx*st;py+=dy*st;c.lat=lat;c.x=px+lx*lat;c.y=py+ly*lat;}
-  if(c.v>14&&mode==='play'&&P.air<=0&&P.inv<=0&&!P.bus&&!(P.veh&&P.veh.kind==='car')){const rx=P.x-c.x,ry=P.y-c.y,al=rx*dx+ry*dy,la=Math.abs(ry*dx-rx*dy);if(al>2&&al<17&&la<8.5)carHit(c,dx,dy);}
+  if(c.v>14&&mode==='play'&&P.air<=0&&P.inv<=0&&!P.bus&&!P.boat&&!(P.veh&&P.veh.kind==='car')){const rx=P.x-c.x,ry=P.y-c.y,al=rx*dx+ry*dy,la=Math.abs(ry*dx-rx*dy);if(al>2&&al<17&&la<8.5)carHit(c,dx,dy);}
 }
 /* Straßenfeld für Einsatzfahrten: nur Fahrbahn, Zebrastreifen und Parkstreifen. */
 function roadField(tx,ty){
@@ -3813,7 +3846,7 @@ function updCar(c,dt){
   if(c.type==='police'&&polCar(c,dt))return;
   drive(c,dt);
 }
-function carPush(){if(P.air>0)return;const m=P.veh&&P.veh.kind==='car'?9:3,apc=P.veh&&P.veh.type==='apc';for(const c of cars){if(c.st==='player')continue;const hw=(c.dy?vwid(c):vext(c))+m,hh=(c.dy?vext(c):vwid(c))+m,dx=P.x-c.x,dy=P.y-c.y;
+function carPush(){if(P.air>0||P.boat)return;const m=P.veh&&P.veh.kind==='car'?9:3,apc=P.veh&&P.veh.type==='apc';for(const c of cars){if(c.st==='player')continue;const hw=(c.dy?vwid(c):vext(c))+m,hh=(c.dy?vext(c):vwid(c))+m,dx=P.x-c.x,dy=P.y-c.y;
   if(Math.abs(dx)<hw&&Math.abs(dy)<hh){if(apc&&c.type!=='apc'){apcRam(c);continue;}const px=hw-Math.abs(dx),py=hh-Math.abs(dy);if(px<py){moveEnt(P,Math.sign(dx||1)*px,0);P.vx*=.3;}else{moveEnt(P,0,Math.sign(dy||1)*py);P.vy*=.3;}}}}
 
 /* ================= PLAYER ================= */
@@ -3863,7 +3896,7 @@ function updPlayer(dt){
     if(P.pee>=100&&P.peeT<=0)peePants();
   }
   const veh=P.veh;let sprint=false;
-  if(veh){const car=veh.kind==='car',top=car?(veh.fire>0?0:veh.type==='apc'?48*KMH:veh.hp<=1.2?40*KMH:veh.hp<=2.5?55*KMH:72*KMH):26*KMH,acc=car?2.2:5;if(m<.15)ix=iy=0;
+  if(P.boat)boatDrive(ix,iy,m,dt);else if(veh){const car=veh.kind==='car',top=car?(veh.fire>0?0:veh.type==='apc'?48*KMH:veh.hp<=1.2?40*KMH:veh.hp<=2.5?55*KMH:72*KMH):26*KMH,acc=car?2.2:5;if(m<.15)ix=iy=0;
     P.vx+=(ix*top-P.vx)*Math.min(1,dt*acc);P.vy+=(iy*top-P.vy)*Math.min(1,dt*acc);
     const ox=P.x,oy=P.y;moveEnt(P,P.vx*dt,P.vy*dt,car?6:3);
     if(car){const imp=Math.max(Math.abs(P.x-ox)<Math.abs(P.vx*dt)*.5?Math.abs(P.vx):0,Math.abs(P.y-oy)<Math.abs(P.vy*dt)*.5?Math.abs(P.vy):0);if(imp>140&&!(veh.fire>0)){sfx.crash();if(!noMotion)shake=5;floatTxt(P.x,P.y-20,'RUMMS!','#fff');damageCar(veh,(imp-110)/95,true);}}
@@ -3887,8 +3920,8 @@ function updPlayer(dt){
   if(P.atkQ>0){P.atkQ-=dt;if(P.atkQ<=0){P.atkQ=0;P.atkGo=1;attack();P.atkGo=0;}}
   if(P.swing>0){P.swing-=dt;const p=1-P.swing/(P.swT||SW);if(!P.lunged&&p>.22){P.lunged=true;const l=P.wep!==0?26:55;P.kx+=P.fx*l;P.ky+=P.fy*l;}if(!P.hitDone&&p>=.46){P.hitDone=true;doHit();}}
   carPush();
-  near=null;nearSpot=null;nearBin=null;nearBtl=null;nearV=P.veh||PK.on?null:findVeh();
-  if(!P.veh&&!PK.on){let bd=30;for(const e of npcs)if(e.id&&e.ko<=0&&!(e===Mia.e&&Mia.follow)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}
+  near=null;nearSpot=null;nearBin=null;nearBtl=null;nearV=P.veh||PK.on||P.boat?null:findVeh();
+  if(!P.veh&&!PK.on&&!P.boat){let bd=30;for(const e of npcs)if(e.id&&e.ko<=0&&!(e===Mia.e&&Mia.follow)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}
     if(!near){bd=24;for(const e of npcs)if(!e.id&&e.ko<=0&&!(e.kind==='cop'&&W.lvl>0)){const d=dist(e,P);if(d<bd){bd=d;near=e;}}}
     if(near&&((near.bank&&!near.bankC)||near.nochat))near=null;
     if(near&&near.bs&&spots.some(q=>q.bus&&Math.hypot(q.x-P.x,q.y-P.y)<20))near=null;
@@ -4274,7 +4307,7 @@ function drinkWine(){P.pee=Math.min(99,P.pee+16);P.drinks.push(time);P.drinks=P.
   if(k>=3){const was=P.drunk>0;P.drunk=Math.min(150,Math.max(P.drunk,20)+25);if(!was)toast('Du bist besoffen: Die Steuerung reagiert verzögert und du läufst Schlangenlinien.',true);}
   return k;}
 function eat(n,hp){P.hunger=Math.min(100,P.hunger+n);if(hp)P.hp=Math.min(100,P.hp+hp);P.starveT=0;}
-function interact(){if(coGuestUse())return;if(mode==='play'&&P.hide){hideExit();return;}if(mode==='play'&&P.bus){useVehicle();return;}if(mode!=='play'||P.veh||PK.on)return;
+function interact(){if(coGuestUse())return;if(mode==='play'&&P.hide){hideExit();return;}if(mode==='play'&&(P.bus||P.boat)){useVehicle();return;}if(mode!=='play'||P.veh||PK.on)return;
   if(!near&&!nearSpot&&!nearBtl&&!nearBin&&nearV&&trunkOK(nearV)){trunkUse(nearV);return;}
   if(!near){const q=nearSpot;
     if(!q){if(nearBtl&&nearBtl.type==='trash'){csPick(nearBtl);return;}
@@ -4705,7 +4738,7 @@ function renderMenu(){
     $('bigmap').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*MW-OX)*T,y=((e.clientY-r.top)/r.height*MH-OY)*T,i=PINS.findIndex(q=>Math.hypot(q.x-x,q.y-y)<5*T);if(i>=0)PINS.splice(i,1);else{PINS.push({x,y});if(PINS.length>6)PINS.shift();}sfx.ui();renderMenu();});
     const g=$('bigmap').getContext('2d'),K=3,bx=x=>(x/T+OX)*K,by=y=>(y/T+OY)*K;g.imageSmoothingEnabled=false;g.drawImage(miniBase,0,0,MW*K,MH*K);
     if(!turfCv)turfPaint();if(MAPF.turf){g.globalAlpha=.3;g.drawImage(turfCv,0,0,MW*K,MH*K);g.globalAlpha=1;}
-    if(MAPF.names)[['HBF',26,3],['MESSER',55,3],['POLIZEI',83,14],['BAHNHOFSVIERTEL',16,31],['PARK',58,29],['BONZEN',84,37],['WURSTHAFEN',2,61],['MEINUFER',58,61],['MEIN',40,67],['WILD-WESTEND',-44,8],['RADLADEN',-15,24],['NORDPOL',60,-22],['GLEISFELD',22,-22],['OSTEREND',118,8],['PUBLIC VIEWING',112,23],['ÄPPELWEI',44,72],['RIESENRAD',66,72],['KAISERSTRASSE',16,41],['ESSEN',56,9],['JOB-CENTER',-1,8],['FANSHOP',67,43],['069 SHOP',44,43],['DRIBBDEBACH',40,78],['FLUGHAFEN',-96,45],['ROLLFELD',-92,82],['KASERNE',150,-29],['SPERRGEBIET',171,-13]].forEach(l=>{const tw=pw(l[0]);g.fillStyle='rgba(10,12,16,.6)';g.fillRect((l[1]+OX)*K-2,(l[2]+OY)*K-2,tw+4,9);ptext(g,l[0],(l[1]+OX)*K,(l[2]+OY)*K,'#e8ebef');});
+    if(MAPF.names)[['HBF',26,3],['MESSER',55,3],['POLIZEI',83,14],['BAHNHOFSVIERTEL',16,31],['PARK',58,29],['BONZEN',84,37],['WURSTHAFEN',2,61],['MEINUFER',58,61],['MEIN',40,67],['WILD-WESTEND',-44,8],['RADLADEN',-15,24],['NORDPOL',60,-22],['GLEISFELD',22,-22],['OSTEREND',118,8],['PUBLIC VIEWING',112,23],['ÄPPELWEI',44,72],['RIESENRAD',66,72],['KAISERSTRASSE',16,41],['ESSEN',56,9],['JOB-CENTER',-1,8],['FANSHOP',67,43],['069 SHOP',44,43],['DRIBBDEBACH',40,78],['FLUGHAFEN',-96,45],['ROLLFELD',-92,82],['KASERNE',150,-29],['SPERRGEBIET',171,-13],['MEINSEE',160,58],['KÜSTENWACHE',157,38],['VERLEIH',96,67],['MARINA',120,68]].forEach(l=>{const tw=pw(l[0]);g.fillStyle='rgba(10,12,16,.6)';g.fillRect((l[1]+OX)*K-2,(l[2]+OY)*K-2,tw+4,9);ptext(g,l[0],(l[1]+OX)*K,(l[2]+OY)*K,'#e8ebef');});
     if(MAPF.food)for(const q of spots.concat([by0('henni'),by0('manni'),by0('baba'),by0('sato'),by0('aldo'),by0('tran'),by0('maik')])){if(!q||q.wc||q.sleep||q.ride||q.fl!==undefined||q.bus||q.cap||q.shop!==undefined||q.kid||q.bank!==undefined||q.bex!==undefined||q.act)continue;g.fillStyle='#000';g.fillRect(bx(q.x)-3,by(q.y)-3,5,5);g.fillStyle='#f08a2e';g.fillRect(bx(q.x)-2,by(q.y)-2,3,3);}
     if(MAPF.wc)for(const q of WCS){g.fillStyle='#000';g.fillRect((q[0]+OX)*K-1,(q[1]+OY)*K-1,5,5);g.fillStyle='#7fd0ff';g.fillRect((q[0]+OX)*K,(q[1]+OY)*K,3,3);}
     for(const q of markers()){g.fillStyle='#000';g.fillRect(bx(q.x)-4,by(q.y)-4,8,8);g.fillStyle='#f6c531';g.fillRect(bx(q.x)-3,by(q.y)-3,6,6);}
@@ -4723,7 +4756,7 @@ function renderMenu(){
       return `<div class="card"><span class="st ${st[1]}">${st[0]}</span><b style="font-weight:400;color:var(--gold)">${q.title}</b><p>${q.txt}</p><p>Auftraggeber: ${q.who} · ${q.where} · Lohn ${fmt(q.pay)} €</p>${ob}</div>`;}).join('');
   }else if(tabI===2){m.innerHTML=['kaiser','hafen','turm','heim'].map(k=>{const G=GANGS[k],r=G.rep,st=(r<=-70?'Feindlich – greift dich an, wenn keine Polizei in der Nähe ist':r<=-20?'Angespannt – duldet dich, solange du nur durchläufst':r>=30?'Verbündet – hilft dir im Kampf':'Neutral – lässt dich in Ruhe')+(k==='heim'?' · Rechtsextreme Schläger: Sie dulden nur, wen sie für deutsch halten'+(P.par?', und dich halten sie nicht dafür.':'. Wer sich mit ihnen einlässt, verliert Mia und den Rückhalt im Viertel.'):'');
       const l=r<0?50+r/2:50,w=Math.abs(r)/2;return `<div class="card rep"><b style="font-weight:400;color:${G.col}">${G.name}</b><span>${r>0?'+':''}${r|0}</span><div class="bar"><i style="left:${l}%;width:${w}%;background:${G.col}"></i></div><p style="grid-column:1/3">Viertel: ${DNAMES.filter(n=>TURF[n]===k).join(', ')||'keine'} · ${st}</p></div>`;}).join('')+`<div class="card"><h3>Wem gehört welches Viertel</h3>${WAR.act?`<p style="color:#ff9a9a">Gerade umkämpft: ${WAR.d} – ${GANGS[WAR.att].name}${WAR.def?' gegen '+GANGS[WAR.def].name:' rückt ein'}</p>`:''}<div class="turfs">${DNAMES.map(n=>{const k=TURF[n];return `<span><i style="background:${k?GANGS[k].col:'#6b7480'}"></i>${n}: ${k?GANGS[k].name:'neutral'}</span>`;}).join('')}<span><i style="background:#4a8fe0"></i>Präsidium: Polizei</span></div><p>Du bist gerade in: ${district(Math.floor(P.x/T),Math.floor(P.y/T))}.${WAR.log.length?'<br>'+WAR.log.join('<br>'):''}</p></div>`+'<p style="margin:0;color:var(--dim)">Die Bandenführungen entscheiden selbst, wann sie ein Nachbarviertel angreifen. Die Stammviertel sind sicher. Wer ein Bandenmitglied schlägt, verliert Respekt bei dessen Bande – wer in einem Bandenkrieg der Siegerseite hilft, gewinnt dort Respekt.</p>';
-  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div>${popHTML()}${resHTML()}<div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Waffenstufen: Fäuste ${wlv('f')}, Schläger ${wlv('b')}, Pistole ${wlv('g')} · Ausrüstung: ${eqText()} · Bankguthaben: ${fmt(S.bank?S.bank.dep:0)} € · Flüge: ${S.flights||0} · Schmuggelfahrten: ${S.smgN||0} · Gestohlene Radpanzer: ${S.apc||0} · Verschenkte Flaschen: ${S.given} · Almosen: ${fmt(S.alms)} € · In die Hose gemacht: ${S.pants} · Klinik: ${S.hosp} · Sozialstunden: ${S.cs} · Unternehmungen mit Mia: ${S.dates} · Tipps von Kalle: ${S.tips} · Kaputtgemacht: ${S.wrecked} · Nickerchen: ${S.naps} · Sozialhilfe bisher: ${fmt(SOZ.total)} € · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
+  }else if(tabI===3){m.innerHTML=`<div class="card"><h3>Stadtstatus – 069 City</h3>${statHTML()}</div>${popHTML()}${resHTML()}<div class="card"><h3>Mia</h3><div class="stat"><span>Beziehung</span><div class="bar"><i class="p" style="width:${Mia.rel|0}%"></i></div></div><p>${Mia.rel>=70?'Sie ist verrückt nach dir.':Mia.rel>=40?'Läuft gut zwischen euch.':Mia.rel>=20?'Sie ist genervt von deinen Schlägereien.':'Sie will dich gerade nicht sehen.'} Unschuldige vor ihren Augen umzuhauen kostet Punkte.</p></div><div class="card"><h3>Bilanz</h3><p>Niedergeschlagen: ${S.kos} · Festnahmen: ${S.busts} · Offene Fahndungen: ${S.esc} · Geknackte Räder: ${S.bikesStolen} · Haftzeit: ${Math.round(S.jailT)} s · Kautionen: ${S.bails} · Waffenstufen: Fäuste ${wlv('f')}, Schläger ${wlv('b')}, Pistole ${wlv('g')} · Ausrüstung: ${eqText()} · Bankguthaben: ${fmt(S.bank?S.bank.dep:0)} € · Flüge: ${S.flights||0} · Schmuggelfahrten: ${S.smgN||0} · Gestohlene Radpanzer: ${S.apc||0} · Gemietete Boote: ${S.rents||0} · Geklaute Boote: ${S.boatsStolen||0} · Versenkte Patrouillenboote: ${S.cgSunk||0} · Verschenkte Flaschen: ${S.given} · Almosen: ${fmt(S.alms)} € · In die Hose gemacht: ${S.pants} · Klinik: ${S.hosp} · Sozialstunden: ${S.cs} · Unternehmungen mit Mia: ${S.dates} · Tipps von Kalle: ${S.tips} · Kaputtgemacht: ${S.wrecked} · Nickerchen: ${S.naps} · Sozialhilfe bisher: ${fmt(SOZ.total)} € · Gute Führung: ${S.goodOut} · Von Räubern erbeutet: ${fmt(S.robbed)} € · Geklaute Autos: ${S.carsStolen} · Mandel-Portionen: ${S.portions} · Kontostand: ${fmt(P.money)} €</p></div>`;
   }else if(tabI===4){m.innerHTML=helpHTML()+'<div class="card">'+credHTML()+'</div>';}
   else if(tabI===5){m.innerHTML=optHTML()+saveHTML();optBind(m);saveBind(m);}
   else if(tabI===6){m.innerHTML=workHTML();jobsBind(m);}
@@ -4922,7 +4955,7 @@ function saveData(){return {v:1,at:Date.now(),P:{x:INS.on?INS.ret.x:P.x,y:INS.on
 function saveNow(silent){if(CO.g)return false;if(NEWG||mode==='title'||mode==='cc'||mode==='jail'||mode==='fade')return false;try{localStorage.setItem(SAVEK,JSON.stringify(saveData()));saveOk=true;}catch(e){saveOk=false;}if(!silent)toast(saveOk?'Spielstand gespeichert.':'Speichern nicht möglich: Der Browser lässt hier keinen Speicher zu. Sichere den Spielstand als Text.',!saveOk);return saveOk;}
 function loadData(){try{const d=JSON.parse(localStorage.getItem(SAVEK)||'null');return d&&d.v===1&&d.P?d:null;}catch(e){return null;}}
 function applySave(d){
-  Object.assign(P,d.P);if(P.y>=WY1){P.x=30.5*T;P.y=17.3*T;}{const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);if(!inb(tx,ty)||solid[I(tx,ty)]){const f=freeNear(tx,ty);P.x=f[0]*T;P.y=f[1]*T;}}P.bus=null;P.tick=null;fixLook(P.look);P.st=stMax();P.drunk=0;P.ex=0;P.veh=null;P.wep=3;Object.assign(S,d.S);if(P.gun>0&&!S.gunOwn)S.gunOwn=2;if(S.biz){let rf=0;for(const k in S.biz)if(!BIZK[k]){rf+=S.biz[k].p||0;delete S.biz[k];}if(rf){P.money+=rf;setTimeout(()=>toast(`Die Stadt wurde umgebaut: Ein Laden von dir steht nicht mehr. Du bekommst den Kaufpreis von ${fmt(rf)} € zurück.`,true),2500);}}if(S.tips&&!S.lex)S.lex=0;S.prob=0;S.dep=0;S.viol=false;ENV.day=d.env[0];DSTART=d.d0||0;ENV.h=d.env[1];for(const k in d.rep)if(GANGS[k])GANGS[k].rep=d.rep[k];
+  Object.assign(P,d.P);if(P.y>=WY1){P.x=30.5*T;P.y=17.3*T;}{const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);if(!inb(tx,ty)||solid[I(tx,ty)]){const f=freeNear(tx,ty);P.x=f[0]*T;P.y=f[1]*T;}}P.bus=null;P.tick=null;fixLook(P.look);P.st=stMax();P.drunk=0;P.ex=0;P.veh=null;P.wep=3;Object.assign(S,d.S);boatLoad();if(P.gun>0&&!S.gunOwn)S.gunOwn=2;if(S.biz){let rf=0;for(const k in S.biz)if(!BIZK[k]){rf+=S.biz[k].p||0;delete S.biz[k];}if(rf){P.money+=rf;setTimeout(()=>toast(`Die Stadt wurde umgebaut: Ein Laden von dir steht nicht mehr. Du bekommst den Kaufpreis von ${fmt(rf)} € zurück.`,true),2500);}}if(S.tips&&!S.lex)S.lex=0;S.prob=0;S.dep=0;S.viol=false;ENV.day=d.env[0];DSTART=d.d0||0;ENV.h=d.env[1];for(const k in d.rep)if(GANGS[k])GANGS[k].rep=d.rep[k];
   for(const k in TURF)delete TURF[k];Object.assign(TURF,d.turf);turfCv=null;Object.assign(done,d.done);ST.ch=d.ch;BRO=d.bro;Mia.rel=d.mia;Mia.follow=false;Object.assign(SOZ,d.soz);HOSP.n=d.hosp[0];HOSP.last=time-d.hosp[1];
   PINS.length=0;for(const q of d.pins||[])PINS.push(q);PH.log=d.log||[];PH.hi=1;PH.pend=null;PH.unread=0;for(const k in DATE)delete DATE[k];Object.assign(DATE,d.date);Object.assign(JOB,d.job);Object.assign(FLAT,d.flat);Object.assign(PET,d.pet);Object.assign(DAY,d.day);
   (d.res||[]).forEach((q,i)=>{const r=RES[i];if(r){r.si=q[0];r.sday=q[1];r.met=q[2];r.mad=q[3];}});MU.st=d.radio||0;A=null;W.lvl=0;
@@ -4993,6 +5026,7 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Einwohner, Pendler und dein altes Viertel','Jeder feste Einwohner hat eine Haustür, aus der er kommt und in der er verschwindet. Werktags kommen Pendler von außerhalb dazu, am Wochenende Besucher. Die Zahlen stehen im Reiter Stadt. Ganz im Nordwesten liegt das Haus, in dem deine Familie früher gewohnt hat: Die Nachbarn dort kennen dich noch und grüßen dich. Auf der Straße unterhalten sich Leute über Stadt, Land und Welt.')
   +c('Radio, Stadtfest und Straße','Das Handy hat zehn Sender mit je vier Titeln; jeder Sender spielt dort weiter, wo du ihn verlassen hast. Samstags und an manchen anderen Tagen ist ab 13 Uhr Stadtfest im Parkring mit Bühne und Ständen. Obdachlose haben feste Schlafplätze rund um den Hauptbahnhof; in die Mütze dort kannst du einen Euro legen. Abhängige teilen sich Reviere und sind nicht alle gleichzeitig unterwegs. Meldungen verschwinden, wenn du sie antippst, und der Knopf „HUD aus“ oben blendet alle Anzeigen aus.')
   +c('Bank, Geldautomaten und Ausrüstung','Drei Banken stehen in der Stadt: Sparstrumpf im Bösleut, Meinbank in Dribbdebach und Tresor & Taler im Osterend. Am Schalter legst du Geld an (0,3 % Zinsen pro Tag, sicher vor Räubern) oder nimmst einen Kredit über 7, 10 oder 14 Spieltage auf. Die Bank prüft Guthaben und regelmäßige Einnahmen; die Rate wird jeden Morgen abgebucht, und nach drei verpassten Raten zeigt sie dich an. Wer in der Bank Schläger oder Pistole zieht, wird aufgefordert, die Waffe wegzustecken – sonst beginnt der Bankraub: Wachleute ausschalten, am Schalter das Geld fordern, einsammeln und raus. Draußen wartet je nach Beute eine Fahndung mit bis zu fünf Sternen; ab fünf Sternen kommt die Spezialeinheit. Wirst du in der Bank überwältigt, sitzt du die Strafe voll ab – eine Kaution halbiert nur die Zeit. Geldautomaten knackst du mit dem Schläger; kurz vor dem Aufbrechen lösen sie stillen Alarm aus. Schutzweste und Helm gibt es bei Waffen Willi: Der blaue Balken fängt Schaden ab, bevor es ans Leben geht, und lädt sich nach vier ruhigen Sekunden wieder auf – zehnmal pro Teil, dann ist es verschlissen. Schnellere Schuhe verkaufen die Modeläden.')
+  +c('Boote und Küstenwache','Auf dem Mein fahren Boote. Der Bootsverleih liegt am Meinufer östlich der Riesenrad-Brücke, gleich hinter dem Ausflugsschiff: Ruderboot 20 €, Motorboot 90 € am Tag, dazu eine Kaution, die es bei der Rückgabe am selben Steg zurückgibt. Jeder weitere Tag geht von der Kaution ab. In der Marina im Osterend verkauft Wiebke Petersen Ruderboot, Motorboot und Sportboot; ein eigenes Boot bleibt liegen, wo du es festmachst, und die Marina bringt es gegen Gebühr an deinen Liegeplatz, repariert es oder birgt es, wenn es gesunken ist. Festgemachte Boote lassen sich auch klauen – das ist Bootsdiebstahl. Einsteigen und Anlegen geht mit der Fahrzeugtaste, anlegen kannst du an jedem Steg und Ufer. Unter den Brücken kommst du durch, im Osten öffnet sich der Meinsee mit einer Insel. Im Boot kannst du schießen, aber nicht zuschlagen. Streifenpolizisten kommen nicht aufs Wasser. Erst ab vier Sternen läuft die Küstenwache aus: Ihre Patrouillenboote sind schneller als ein Motorboot, schießen auf dich und dein Boot und holen dich von Bord, wenn du stehen bleibst. Sinkt dein Boot, schwimmst du ans Ufer – oder wirst gleich festgenommen. Nur das Sportboot fährt der Küstenwache davon.')
   +c('Flughafen und Kaserne','Der Flughafen liegt im Westen: Folge der Straße durch das Wild-Westend bis hinter den Stadtrand. Die Falkenhorst-Kaserne liegt im Nordosten am Ende der Straße durch den Nordpol. Beide haben einen Taxistand. Im Terminal gibt es Läden und am gelben Schalter Tickets: Wer wegfliegt, überspringt zwei bis fünf Tage, und Fahndung sowie offene Akten verfallen – Miete und Raten laufen weiter. Mit einem oder zwei Sternen kostet das Ticket das Doppelte, ab drei Sternen gibt es keins. Hinter der Sicherheitskontrolle geht es nur mit Bordkarte weiter. Das Rollfeld ist Sperrbereich: Nach vier Sekunden gibt es zwei Sterne. Mirko im Terminal vergibt Schichten am Gepäckband, Rollo auf dem Parkplatz einen Schmuggel-Auftrag. In der Kaserne ist der vordere Bereich für Besucher offen. Hinter dem zweiten Zaun liegt der Technische Bereich: Wer dort ohne Dienstausweis herumläuft, hat nach vier Sekunden drei Sterne, und die Wache schießt. Frei bewegen dürfen sich Zivilangestellte (Stelle in der Stellenbörse) und sonntags alle, am Tag der offenen Tür. Aus Munitionslager und Waffenkammer lassen sich ein Sturmgewehr und die beste Schutzausrüstung stehlen. Der Radpanzer hält Kugeln und Rammstöße aus; wer ihn stiehlt, wird sofort mit vier Sternen gejagt. Erst die Spezialeinheit bei fünf Sternen hat Panzerfäuste, die ihm schaden, und sie errichtet Straßensperren.')
   +c('Passanten und HUD','Du kannst jeden ansprechen. HUD-Fenster: Antippen klappt ein Fenster ein oder aus, lange halten und ziehen verschiebt es. Ton, Lautstärke, Grafikstufe und Tasten stellst du im Reiter Optionen ein.');
 }
@@ -5008,7 +5042,7 @@ function optBind(m){
   m.querySelectorAll('[data-r]').forEach(r=>{r.addEventListener('input',()=>{const k=r.dataset.r;O[k]=+r.value;r.nextElementSibling.textContent=r.value;saveO();try{if(k==='mus'&&MU.g)MU.g.gain.value=.55*O.mus/100;if(k==='sfx'&&SG)SG.gain.value=O.sfx/100;}catch(e){}});r.addEventListener('change',()=>sfx.coin());});
   m.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{rebind=b.dataset.k;optRe();}));
 }
-function markers(){const r=extMarks();if(!A){if(ST.ch===0)r.push(by('kalle'));if(ST.ch===2)r.push(by('kaiserin'));if(!done.m1)r.push(by('henni'));if(!done.m2)r.push(by('kaiserin'));if(!done.m3)r.push(Mia.e);}else{const t=target();if(t)r.push(t);}if(CS.act){const t=csNear();if(t)r.push(t);}return r.filter(Boolean);}
+function markers(){const r=extMarks().concat(boatMarks());if(!A){if(ST.ch===0)r.push(by('kalle'));if(ST.ch===2)r.push(by('kaiserin'));if(!done.m1)r.push(by('henni'));if(!done.m2)r.push(by('kaiserin'));if(!done.m3)r.push(Mia.e);}else{const t=target();if(t)r.push(t);}if(CS.act){const t=csNear();if(t)r.push(t);}return r.filter(Boolean);}
 
 /* ================= RENDER ================= */
 const world=$('world'),fx=$('fx'),wctx=world.getContext('2d'),fctx=fx.getContext('2d'),mctx=$('mini').getContext('2d');
@@ -5486,8 +5520,8 @@ function render(){
   for(const b of bins)if(vis(b.x,b.y))list.push([b.y+3,6,b]);
   if(vis(WHEEL.x,WHEEL.y-30,60))list.push([WHEEL.y+3,7,WHEEL]);
   for(const e of npcs)if(vis(e.x,e.y))list.push([e.ko>0?e.y-8:e.y,0,e]);
-  if(mode!=='fade'&&!(RIDE.t>0)&&BUSY.k!=='wc'&&BUSY.k!=='job'&&!P.bus)list.push([P.y,4,P]);
-  coDrawList(list,vis);for(const a of ATMS)if(vis(a.x,a.y))list.push([a.y-2,10,a]);extList(list,vis);
+  if(mode!=='fade'&&!(RIDE.t>0)&&BUSY.k!=='wc'&&BUSY.k!=='job'&&!P.bus&&!(P.boat&&boatUnder(P.boat)))list.push([P.y,4,P]);
+  coDrawList(list,vis);for(const a of ATMS)if(vis(a.x,a.y))list.push([a.y-2,10,a]);extList(list,vis);boatList(list,vis);
   const drawPl=()=>{if(P.hide||(CO.sw&&P.veh&&P.veh.kind==='car'))return;const sx=rZ(P.x-cx),sy=rZ(P.y-cy),v=P.veh;P.ride=!!(v&&v.kind!=='car');
       if(BUSY.k==='sleep'&&!CO.sw){P.ko=1;drawPerson(g,P,sx,sy-2);P.ko=0;const zy=(time*5|0)%6;ptext(g,'Z',sx+9,sy-16-zy,'#cfe6fa');ptext(g,'Z',sx+14,sy-23-zy,'#9fb8cc');return;}
       if(v&&v.kind==='car')drawCar(g,v,sx,sy);
@@ -5571,11 +5605,11 @@ function renderFx(){
   if(SR.bin&&mode==='play'){const b=SR.bin,x=X(b.x),y=Y(b.y)-scale*14,w=scale*18;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle='#7fd08a';f.fillRect(x-w/2,y-8,w*clamp(1-SR.t/1.3,0,1),6);label(f,x,y-12,'Du wühlst …',{col:'#b9e6bf'});}
   else if(nearBtl&&mode==='play')label(f,X(nearBtl.x),Y(nearBtl.y)-scale*9,(touch?'E antippen: ':'[E] ')+(nearBtl.type==='trash'?'Müll aufsammeln':'Pfandflasche aufheben'),{bg:'#2a2410',border:'#f6c531',col:'#f6c531'});
   else if(nearBin&&mode==='play')label(f,X(nearBin.x),Y(nearBin.y)-scale*12,(touch?'E antippen: ':'[E] ')+'Mülltonne durchsuchen',{bg:'#2a2410',border:'#f6c531',col:'#f6c531'});
-  if(nearV&&mode==='play'){const v=nearV,x=X(v.x),y=Y(v.y)-scale*(v.kind==='bike'?13:11),k=touch?'':'[R] ',t=v.kind==='bike'?(v.locked?k+'Schloss knacken':k+'Aufsteigen'):(v.st==='locked'?'Abgeschlossen':v.st==='park'?k+'Auto knacken':v.st==='cab'?k+'Taxi nehmen':k+'Einsteigen')+(!touch&&trunkOK(v)?' · ['+keyName(keyOf('use'))+'] Kofferraum':'');label(f,x,y,t,{bg:'#2a2410',border:'#f6c531',col:'#f6c531'});}
+  if(nearV&&mode==='play'){const v=nearV,x=X(v.x),y=Y(v.y)-scale*(v.kind==='bike'?13:11),k=touch?'':'[R] ',t=v.kind==='boat'?k+boatLab(v):v.kind==='bike'?(v.locked?k+'Schloss knacken':k+'Aufsteigen'):(v.st==='locked'?'Abgeschlossen':v.st==='park'?k+'Auto knacken':v.st==='cab'?k+'Taxi nehmen':k+'Einsteigen')+(!touch&&trunkOK(v)?' · ['+keyName(keyOf('use'))+'] Kofferraum':'');label(f,x,y,t,{bg:'#2a2410',border:'#f6c531',col:'#f6c531'});}
   if(P.hide&&mode==='play')label(f,X(P.x),Y(P.y)-scale*12,P.hide.seen?'Entdeckt!':'Versteckt'+(W.lvl>0?' · Fahndung kühlt ab':''),{bg:'#14161b',border:P.hide.seen?'#e2262d':'#9be67f',col:P.hide.seen?'#ffb3b3':'#9be67f'});
   if(IDC.cop&&mode==='play'){const e=IDC.cop,x=X(e.x),y=Y(e.y)-scale*30;if(IDC.ph===1){const w=scale*22;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle='#f6c531';f.fillRect(x-w/2,y-8,w*clamp(1-IDC.t/2.4,0,1),6);label(f,x,y-12,'Ausweis wird geprüft …',{col:'#f6c531'});}}
   if(BC.cop&&mode==='play'){const x=X(P.x),y=Y(P.y)-scale*27,w=scale*22;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle='#e2262d';f.fillRect(x-w/2,y-8,w*clamp(BC.t/5,0,1),6);label(f,x,y-12,'Schläger weglegen! '+Math.ceil(BC.t),{col:'#ffb3b3'});}
-  extFx(f,X,Y,scale);
+  extFx(f,X,Y,scale);boatFx(f,X,Y,scale);
   if(INS.on&&INS.st===1&&mode==='play'){const x=X(P.x),y=Y(P.y)-scale*27,w=scale*22;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle='#e2262d';f.fillRect(x-w/2,y-8,w*clamp(INS.wt/(INS.w0||4),0,1),6);label(f,x,y-12,'Waffe wegstecken! '+Math.ceil(INS.wt),{col:'#ffb3b3'});}
   if(W.bust>0&&mode==='play'){const x=X(P.x),y=Y(P.y)-scale*24,w=scale*20;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle='#2f9bea';f.fillRect(x-w/2,y-8,w*clamp(W.bust/1.5,0,1),6);label(f,x,y-12,'Festnahme …',{col:'#9fd2ff'});}
   // objective pointer
@@ -5605,13 +5639,13 @@ function hud(dt){
   {const k=(P.pee>=85?1:0)+(P.energy<=5?2:0)+(P.pee>=50?4:0);if(cache.nd!==k){cache.nd=k;$('peeB').classList.toggle('low',P.pee>=85);$('slpB').classList.toggle('low',P.energy<=5);$('bPee').hidden=P.pee<50;}}
   {const cp=Math.round(stMax());if(cache.cp!==cp){cache.cp=cp;$('stCap').style.left=cp+'%';}const tr=P.fitTr>.02?'up':P.fitTr<-.005?'down':'';if(cache.tr!==tr){cache.tr=tr;$('fitTr').className=tr;}const lo=P.hunger<25;if(cache.lo!==lo){cache.lo=lo;$('hung').classList.toggle('low',lo);}}setT('money',fmt(P.money));setW('rel',Mia.rel);setT('kits',P.kits);
   let s='';for(let i=0;i<5;i++)s+=i<W.lvl?'<b>★</b>':'★';setH('stars',s);
-  const gunOn=P.wep===1&&hasGun(),hk=PK.on?(PK.mode==='wire'?'Halten':'Jetzt!'):gunOn?'Schuss':'Schlag',vk=P.bus?'Raus':P.veh?'Ab':nearV?(nearV.kind==='bike'?'Rad':'Auto'):'';
+  const gunOn=P.wep===1&&hasGun(),hk=PK.on?(PK.mode==='wire'?'Halten':'Jetzt!'):gunOn?'Schuss':'Schlag',vk=P.bus?'Raus':P.boat?'Anlegen':P.veh?'Ab':nearV?(nearV.kind==='boat'?'Boot':nearV.kind==='bike'?'Rad':'Auto'):'';
   if(cache.hk!==hk){cache.hk=hk;$('bHit').textContent=hk;}
   if(cache.vk!==vk){cache.vk=vk;const b=$('bVeh');b.hidden=!vk;b.textContent=vk;b.classList.toggle('ready',!!nearV);}
   const gk=P.wep+(hasGun()?10:0);if(cache.gk!==gk){cache.gk=gk;$('slotGun').classList.toggle('lock',!hasGun());$('slotGun').classList.toggle('on',P.wep===1);$('slotBat').classList.toggle('on',P.wep===0);$('slotFist').classList.toggle('on',P.wep===2);$('bWep').textContent=P.wep===2?'Faust':P.wep===0?'Keule':P.wep===1?(S.rifle?'Gewehr':'Pistole'):'Leer';}
   {const pk=PH.unread;if(cache.phn!==pk){cache.phn=pk;const el=$('phBtn');el.textContent=pk?'Handy · '+pk:'Handy';el.classList.toggle('new',!!pk);}}
   setT('ammo',P.gun>0?P.gun:'');setT('btl',P.bottles);
-  {let k='';if(P.bus){const nq=busNext(P.bus);k='Linie 69 · '+Math.round(P.bus.v/KMH)+' km/h'+(nq?' · nächster Halt: '+nq.name:'');}else if(P.veh){k=Math.round(Math.hypot(P.vx,P.vy)/KMH)+' km/h · Zone '+(zone50(Math.floor(P.x/T),Math.floor(P.y/T))?50:30);}else if(P.tick)k='Busticket'+(P.tick.dest?' bis '+P.tick.dest.name:'');if(cache.spd!==k){cache.spd=k;const el=$('spd');el.hidden=!k;el.textContent=k;}}
+  {let k='';if(P.bus){const nq=busNext(P.bus);k='Linie 69 · '+Math.round(P.bus.v/KMH)+' km/h'+(nq?' · nächster Halt: '+nq.name:'');}else if(P.boat){k=BDEF[P.boat.t].n+' · '+Math.round(Math.hypot(P.boat.vx,P.boat.vy)/KMH)+' km/h';}else if(P.veh){k=Math.round(Math.hypot(P.vx,P.vy)/KMH)+' km/h · Zone '+(zone50(Math.floor(P.x/T),Math.floor(P.y/T))?50:30);}else if(P.tick)k='Busticket'+(P.tick.dest?' bis '+P.tick.dest.name:'');if(cache.spd!==k){cache.spd=k;const el=$('spd');el.hidden=!k;el.textContent=k;}}
   {const dk=P.ex>15?-1:P.drunk>0?Math.ceil(P.drunk):0;if(cache.dk!==dk){cache.dk=dk;const el=$('drunk');el.hidden=!dk;el.textContent=dk<0?'Übermüdet · schlaf!':'Besoffen · '+dk+' s';}{const ck=CS.act?CS.done+'/'+CS.need+' · '+mmss(CS.until-time):'';if(cache.ck!==ck){cache.ck=ck;const el=$('soz');el.hidden=!ck;el.textContent='Sozialstunden '+ck;}}{const pk=S.prob>0?Math.ceil(S.prob):0;if(cache.pk!==pk){cache.pk=pk;const el=$('prob');el.hidden=!pk;el.textContent='Auflagen · '+mmss(pk);}}if(cache.pf!==P.bottles){cache.pf=P.bottles;const el=$('pf');el.hidden=!P.bottles;el.textContent='Pfand: '+P.bottles;}}
   const cool=W.lvl>0&&W.unseen>5;if(cache.cool!==cool){cache.cool=cool;$('stars').classList.toggle('cool',cool);}
   setT('miaState',Mia.e.ko>0?'ohnmächtig':Mia.follow?'folgt dir':dist(Mia.e,Mia.e.home)>8?'geht zurück':'am Wasserhäuschen');
@@ -5638,7 +5672,7 @@ function update(dt){
   coNpcUpd(dt);
   if(!CO.g){separate(dt);updTraffic(dt);for(const c of cars.slice())updCar(c,dt);}updBullets(dt);coUpd(dt);
   envUpdate(dt);planeTick(dt);
-  if(mode==='play'&&!CO.g){updV24(dt);updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updBus(dt);updCrowd(dt);updDebate(dt);updFest(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);bankTick(dt);extTick(dt);
+  if(mode==='play'&&!CO.g){updV24(dt);updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updBus(dt);updCrowd(dt);updDebate(dt);updFest(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);bankTick(dt);extTick(dt);boatTick(dt);
     if(ST.ch===1&&done.m1&&done.m2&&done.m3){ST.ch=2;toast('Die Kaiserin will dich sehen. Es geht um deinen Bruder.',true);phoneIn('Die Kaiserin hat nach dir fragen lassen. Was hast du mit der zu schaffen?');}
     if(P.par&&GANGS.heim.rep>-40)GANGS.heim.rep=-40;
     if(GANGS.heim.rep>=30&&!S.heimIn){S.heimIn=1;Mia.rel=0;Mia.follow=false;GANGS.kaiser.rep=Math.min(GANGS.kaiser.rep,-40);GANGS.hafen.rep=Math.min(GANGS.hafen.rep,-40);toast('Du läufst jetzt mit der Heimatwacht. Mia will nichts mehr von dir wissen, und im Viertel hat sich das herumgesprochen.',true);}}
@@ -5646,7 +5680,7 @@ function update(dt){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g!==0)p.vy+=160*dt;if(p.t<=0)parts.splice(i,1);}
   for(let i=floats.length-1;i>=0;i--){floats[i].t-=dt;if(floats[i].t<=0)floats.splice(i,1);}
   S.heat=Math.max(0,S.heat-dt*.5);if(W.lvl===0&&!(S.prob>0))S.rap=Math.max(0,S.rap-dt*.05);
-  {const cv=P.bus||(P.veh&&P.veh.kind==='car'?P.veh:null),lx=cv?clamp((P.bus?cv.dx*cv.v:P.vx)*.3,-vw*.22,vw*.22):0,ly=cv?clamp((P.bus?cv.dy*cv.v:P.vy)*.3,-vh*.22,vh*.22):0,k=Math.min(1,dt*2.2);CAML.x+=(lx-CAML.x)*k;CAML.y+=(ly-CAML.y)*k;}
+  {const cv=P.bus||P.boat||(P.veh&&P.veh.kind==='car'?P.veh:null),lx=cv?clamp((P.bus?cv.dx*cv.v:P.vx)*.3,-vw*.22,vw*.22):0,ly=cv?clamp((P.bus?cv.dy*cv.v:P.vy)*.3,-vh*.22,vh*.22):0,k=Math.min(1,dt*2.2);CAML.x+=(lx-CAML.x)*k;CAML.y+=(ly-CAML.y)*k;}
   cam.x=clamp(P.x+CAML.x-vw/2,CBX0,CBX1-vw);cam.y=clamp(P.y+CAML.y-vh/2-8+(touch?vh*.07:0),CBY0,CBY1-vh);
   if(P.drunk>0&&!noMotion){const lv=clamp(P.drunk/45,.4,1);cam.x=clamp(cam.x+Math.sin(time*1.1)*9*lv,CBX0,CBX1-vw);cam.y=clamp(cam.y+Math.cos(time*.8)*6*lv,CBY0,CBY1-vh);}
 }
@@ -5967,7 +6001,7 @@ function mmHelp(){return `<div class="card"><h3>Worum es geht</h3><p>Drei Banden
 <div class="card"><h3>Controller</h3><p>Einfach anschließen und einen Knopf drücken: Das Spiel erkennt ihn von selbst, zeigt überall die Controller-Knöpfe an und blendet auf dem Handy die Bildschirmknöpfe aus. Greifst du wieder zu Tastatur oder Bildschirm, stellt es zurück. Die Belegung steht unter Einstellungen.</p></div>
 <div class="card"><h3>Im Hauptmenü</h3><p>Pfeiltasten oder Tab wählen, Eingabe bestätigt, Esc geht zurück. Ein Tipp in den Himmel zündet Feuerwerk, ein Tipp auf den Platz lässt die Leute springen, der Zeiger führt den Suchscheinwerfer.</p></div>`;}
 function mmExtra(){const d=loadData();return `<div class="card"><h3>Titelsong „Stadtgeläut 069“</h3><p>Eigene Komposition, live im Browser erzeugt: Acid-Bass und Viertel-Kick aus dem Techno-Keller, breite Trance-Akkorde, tiefer 808-Bass mit Trap-Hi-Hats, dazu Kirchenglocken, eine Jazz-Posaune und ein Wirtshaus-Akkordeon.</p><div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="re">Von vorn</button><button class="btn plain" type="button" data-x="fw">Feuerwerk</button><button class="btn plain" type="button" data-x="tr">Zug rufen</button><button class="btn plain" type="button" data-x="he">Hubschrauber</button></div></div>
-<div class="card"><h3>Neu in Version 30</h3><p>Flughafen im Westen mit Terminal, Läden, startenden und landenden Flugzeugen, Gepäck-Job, Schmuggel-Auftrag und Flugreisen · Falkenhorst-Kaserne im Nordosten mit Sperrgebiet, Zivil-Job, Beute und Radpanzer · bei fünf Sternen Panzerfäuste und Straßensperren · Taxistände an Flughafen und Kaserne · Banken mit Konto, Zinsen und Kredit · Bankraub in drei Banken · Geldautomaten knacken · Schutzweste und Helm mit blauem Rüstungsbalken · schnellere Schuhe · fünfter Fahndungsstern mit Spezialeinheit · Koop zu zweit: hosten, Code weitergeben, beitreten · Verstecken im Kofferraum · geschmierte Streifen bei Aufträgen · weniger Verfolger und kürzere Sichtweite der Polizei · Sprechblasen nur im Umkreis · Neue Touch-Steuerung mit Lauf-Stick, Aktionsrad und Antippen der Welt · drei HUD-Stufen · Vollständige Controller-Steuerung mit automatischer Erkennung · Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
+<div class="card"><h3>Neu in Version 31</h3><p>Boote auf dem Mein: mieten beim Bootsverleih am Meinufer, kaufen in der Marina im Osterend oder einfach klauen · Durchfahrt unter allen Brücken · der Meinsee im Osten mit Insel und Station der Küstenwache · die Küstenwache jagt dich erst ab vier Sternen und schießt · </p><h3>Neu in Version 30</h3><p>Flughafen im Westen mit Terminal, Läden, startenden und landenden Flugzeugen, Gepäck-Job, Schmuggel-Auftrag und Flugreisen · Falkenhorst-Kaserne im Nordosten mit Sperrgebiet, Zivil-Job, Beute und Radpanzer · bei fünf Sternen Panzerfäuste und Straßensperren · Taxistände an Flughafen und Kaserne · Banken mit Konto, Zinsen und Kredit · Bankraub in drei Banken · Geldautomaten knacken · Schutzweste und Helm mit blauem Rüstungsbalken · schnellere Schuhe · fünfter Fahndungsstern mit Spezialeinheit · Koop zu zweit: hosten, Code weitergeben, beitreten · Verstecken im Kofferraum · geschmierte Streifen bei Aufträgen · weniger Verfolger und kürzere Sichtweite der Polizei · Sprechblasen nur im Umkreis · Neue Touch-Steuerung mit Lauf-Stick, Aktionsrad und Antippen der Welt · drei HUD-Stufen · Vollständige Controller-Steuerung mit automatischer Erkennung · Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
 <div class="card"><h3>Spielstand</h3><p>${d?`Gespeichert: ${escH(d.P.name||'Alex')} · Tag ${d.env[0]-(d.d0||0)+1} · ${Math.round(d.P.money)} €. Der Stand liegt nur in diesem Browser.`:'Noch kein Spielstand in diesem Browser.'}</p>${d?'<div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="del">Spielstand löschen</button></div>':''}</div>`;}
 function mmExtraBind(b){b.querySelectorAll('[data-x]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.x;mmWake();
   if(k==='re'){TS.audio=null;}else if(k==='fw'){for(let i=0;i<7;i++)mmFire(.1+i*.14,.1+Math.random()*.3);}else if(k==='tr')MM.train=0;else if(k==='he')MM.heli=0;
@@ -5976,7 +6010,7 @@ function credHTML(){const R=['Idee und Game Direction','Game Design und Balancin
   return `<div class="cred"><h2>069 CITY™</h2><h3>Ein Spiel von</h3><div class="lead">Eyüp Zengin</div><h3>Lead in allen Bereichen</h3><ul>${R.map(r=>`<li><b>${r}</b>Eyüp Zengin</li>`).join('')}</ul>
 <div class="ai"><b>Hinweis zum Einsatz von KI:</b> Bei der Erstellung dieses Spiels wurde Künstliche Intelligenz eingesetzt – für Programmcode, Grafik, Animation, Texte und Musik. Idee, Vorgaben, Auswahl und Abnahme lagen bei Eyüp Zengin.</div>
 <p><small>Musik: eigene Kompositionen, im Browser erzeugt, ohne Samples. Schriften: Barlow Semi Condensed und Bungee (SIL Open Font License). Netzwerk im Koop-Modus: PeerJS (MIT-Lizenz, © 2015 Michelle Bu und Eric Zhang).<br>069 City ist eine Parodie. Orte, Personen, Banden, Läden und Marken im Spiel sind frei erfunden.</small></p>
-<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 30</p></div>`;}
+<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 31</p></div>`;}
 function mmKey(e){
   const bs=[...document.querySelectorAll('#mmNav .mmb')].filter(b=>!b.hidden),i=bs.indexOf(document.activeElement);
   if(e.code==='Escape'){if(MM.page){mmPage(null);e.preventDefault();}return;}
@@ -6203,7 +6237,7 @@ function idleTip(){
 }
 function updV24(dt){
   if(P.say){P.say.t-=dt;if(P.say.t<=0)P.say=null;}
-  if(P.moving||P.veh||P.swing>0||P.air>0||BUSY.t>0||P.bus||PK.on){IDL.t=0;if(P.say&&P.say.idle&&(P.moving||P.veh))P.say=null;}
+  if(P.moving||P.veh||P.boat||P.swing>0||P.air>0||BUSY.t>0||P.bus||PK.on){IDL.t=0;if(P.say&&P.say.idle&&(P.moving||P.veh))P.say=null;}
   else{IDL.t+=dt;if(IDL.t>(IDL.said?13:20)){IDL.t=0;IDL.said=1;const x=idleTip();if(x)P.say={text:x,t:7.5,idle:1};}}
   if(P.moving||P.veh)IDL.said=0;
   updDemo(dt);IDL.ui=(IDL.ui||0)-dt;if(IDL.ui<=0){IDL.ui=.6;rdoUI();}
@@ -6426,7 +6460,7 @@ function tStickEnd(){const s=$('tStick');joy.x=joy.y=0;K.sprint=false;TC.st=null
 function tAutoEnd(){if(TC.auto){TC.auto=null;if(!TC.st)joy.x=joy.y=0;}}
 function tFace(o){const dx=o.x-P.x,dy=o.y-P.y,d=Math.hypot(dx,dy)||1;P.fx=dx/d;P.fy=dy/d;if(Math.abs(dx)>Math.abs(dy))P.dir=dx<0?1:2;else P.dir=dy<0?3:0;}
 function worldTap(cx,cy){
-  if(mode!=='play'||PK.on||P.bus)return false;const r=$('stage').getBoundingClientRect(),wx=rcx+(cx-r.left)/scale,wy=rcy+(cy-r.top)/scale;
+  if(mode!=='play'||PK.on||P.bus||P.boat)return false;const r=$('stage').getBoundingClientRect(),wx=rcx+(cx-r.left)/scale,wy=rcy+(cy-r.top)/scale;
   if(P.hide){if(Math.hypot(wx-P.x,wy-P.y)<30){hideExit();return true;}return false;}
   if(P.veh){if(Math.hypot(wx-P.x,wy-P.y)<26){useVehicle();return true;}return false;}
   let o=null,k='',bd=1e9;const tr=(q,kk,d,lim)=>{if(d<lim&&d<bd){bd=d;o=q;k=kk;}};
@@ -6443,7 +6477,7 @@ function worldTap(cx,cy){
 }
 function tAuto(dt){
   const a=TC.auto;if(!a)return;const o=a.o;a.t+=dt;
-  if(TC.st||K.up||K.down||K.left||K.right||P.veh||P.bus||P.hide||PK.on||INP==='pad'||a.t>9||BUSY.t>0||(a.k==='n'||a.k==='a')&&(npcs.indexOf(o)<0||o.ko>0)||a.k==='v'&&cars.indexOf(o)<0&&bikes.indexOf(o)<0||a.k==='p'&&pickups.indexOf(o)<0){tAutoEnd();return;}
+  if(TC.st||K.up||K.down||K.left||K.right||P.veh||P.bus||P.boat||P.hide||PK.on||INP==='pad'||a.t>9||BUSY.t>0||(a.k==='n'||a.k==='a')&&(npcs.indexOf(o)<0||o.ko>0)||a.k==='v'&&cars.indexOf(o)<0&&bikes.indexOf(o)<0||a.k==='p'&&pickups.indexOf(o)<0){tAutoEnd();return;}
   const dx=o.x-P.x,dy=o.y-P.y,d=Math.hypot(dx,dy)||1;let ok=false;
   if(a.k==='n'){if(near===o||d<22){near=o;nearSpot=null;tAutoEnd();interact();return;}}
   else if(a.k==='a'){if(d<24){tFace(o);tAutoEnd();attack();return;}}
@@ -6456,7 +6490,7 @@ function tAuto(dt){
 }
 /* ---------- Zeiger ---------- */
 function tArm(p){p.timer=setTimeout(()=>{if(TC.act===p&&!TC.wheel)wheelOpen(p);},230);}
-function tActDo(){if(mode!=='play')return;if(P.hide){hideExit();return;}if(P.bus||P.veh){useVehicle();return;}if(P.wep===3&&!PK.on){setWep(2);return;}attack();}
+function tActDo(){if(mode!=='play')return;if(P.hide){hideExit();return;}if(P.bus||P.veh||P.boat){useVehicle();return;}if(P.wep===3&&!PK.on){setWep(2);return;}attack();}
 function tDown(e){
   if(e.pointerType!=='touch')return;audioOn();setTouch();if(mode!=='play')return;e.preventDefault();try{world.setPointerCapture(e.pointerId);}catch(_){}
   const now=performance.now(),p={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t0:now,role:''};
@@ -6479,7 +6513,7 @@ function tEnd(e,cancel){
   if(p.role==='act'){clearTimeout(p.timer);TC.act=null;$('tAct').classList.remove('down');
     if(TC.wheel){wheelClose(!cancel);return;}if(cancel)return;
     if(p.btn)tActDo();
-    else if(tap&&!worldTap(p.x,p.y)&&!P.veh&&!P.bus)tActDo();
+    else if(tap&&!worldTap(p.x,p.y)&&!P.veh&&!P.bus&&!P.boat)tActDo();
     return;}
   if(tap)worldTap(p.x,p.y);
 }
@@ -6490,7 +6524,7 @@ function tInit(){
     const p={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t0:performance.now(),role:'act',btn:true};TC.pts.set(p.id,p);TC.act=p;ab.classList.add('down');tArm(p);});
   ab.addEventListener('pointermove',tMove);ab.addEventListener('pointerup',e=>tEnd(e,false));ab.addEventListener('pointercancel',e=>tEnd(e,true));ab.addEventListener('contextmenu',e=>e.preventDefault());
   const tapB=(id,fn)=>{const b=$(id);b.addEventListener('pointerdown',e=>{audioOn();setTouch();e.preventDefault();e.stopPropagation();if(mode==='play')fn();});b.addEventListener('contextmenu',e=>e.preventDefault());};
-  tapB('tCtx',()=>interact());tapB('tCtx2',()=>{if(P.veh||P.bus)radioNext();else useVehicle();});
+  tapB('tCtx',()=>interact());tapB('tCtx2',()=>{if(P.veh||P.bus||P.boat)radioNext();else useVehicle();});
   $('hudBtn').addEventListener('click',e=>{e.stopPropagation();audioOn();setHud(((O.hud|0)+1)%3);});$('hudBtn').addEventListener('pointerdown',e=>e.stopPropagation());
   hudApply();
 }
@@ -6508,14 +6542,14 @@ function tUI(dt){
   if(TC.hintT>0){TC.hintT-=.12;if(TC.hintT<=0)$('tHint').hidden=true;}
   if(P.pull>0){if(!TC.pv){TC.pv=true;vib(70);}}else TC.pv=false;
   /* Aktionsknopf */
-  let al,ai;if(P.hide){al='Raus';ai=9;}else if(P.bus||P.veh){al=P.veh&&P.veh.kind==='bike'?'Absteigen':'Aussteigen';ai=9;}else if(P.wep===1&&hasGun()){al='Schießen';ai=2;}else if(P.wep===0){al='Schlagen';ai=1;}else if(P.wep===2){al='Schlagen';ai=0;}else{al='Fäuste';ai=8;}
+  let al,ai;if(P.hide){al='Raus';ai=9;}else if(P.bus||P.veh||P.boat){al=P.boat?'Anlegen':P.veh&&P.veh.kind==='bike'?'Absteigen':'Aussteigen';ai=9;}else if(P.wep===1&&hasGun()){al='Schießen';ai=2;}else if(P.wep===0){al='Schlagen';ai=1;}else if(P.wep===2){al='Schlagen';ai=0;}else{al='Fäuste';ai=8;}
   set('al',al,v=>{$('tActL').textContent=v;});
   set('ai',ai,v=>{const g=$('tActI').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);g.globalAlpha=1;
     if(v===9){g.setTransform(4,0,0,4,0,0);g.lineCap=g.lineJoin='round';g.lineWidth=2.4;g.strokeStyle='#17130a';g.stroke(new Path2D('M13 4h6v16h-6M4 12h10M10 8l4 4-4 4'));}
     else{if(v===8)g.globalAlpha=.55;try{g.drawImage($('ic'+(v===8?0:v)),0,0,96,96);}catch(e){}}});
   /* Kontextknöpfe */
   let c1='',c2='';
-  if(play&&touch&&!P.hide){if(P.veh||P.bus)c2='Radio';else if(!PK.on){
+  if(play&&touch&&!P.hide){if(P.veh||P.bus||P.boat)c2='Radio';else if(!PK.on){
       if(near)c1=near.id?'Reden':'Ansprechen';
       else if(nearSpot){const q=nearSpot;c1=q.fl!==undefined?'Wohnung':q.bus?'Fahrplan':q.bank!==undefined?'Bank':q.bex!==undefined?'Raus':q.shop!==undefined?'Laden':q.sleep?'Schlafen':q.wc?'WC':q.cap?'1 € geben':q.ride?'Mitfahren':q.kid?'Ansehen':'Benutzen';}
       else if(nearBtl)c1='Aufheben';else if(nearBin)c1='Durchsuchen';else if(nearV&&trunkOK(nearV))c1='Kofferraum';
@@ -6585,10 +6619,10 @@ function hideUpd(dt){
   if(h.t>.4&&(K.up||K.down||K.left||K.right||Math.hypot(joy.x,joy.y)>.7)){hideExit();return;}
   if(h.seen){const cop=npcs.find(e=>e.kind==='cop'&&e.ko<=0&&dist(e,P)<28);if(cop){h.pt+=dt;if(h.pt>.7){hideExit();say(cop,pick(['Raus aus dem Kofferraum!','Hab ich dich. Aussteigen!','Kuckuck. Hände hoch!']),2.4);toast('Die Polizei zerrt dich aus dem Kofferraum.',true);if(!noMotion)shake=4;}}}
 }
-/* ================= KOOP · Version 30 =================
+/* ================= KOOP · Version 31 =================
    Einer hostet (rechnet die Welt), einer tritt mit Code bei (spiegelt die Welt, steuert nur die eigene Figur).
    Vermittlung über PeerJS, danach direkte Verbindung zwischen beiden Browsern. */
-const CO={ver:30,role:'',g:false,on:false,code:'',peer:null,conn:null,tr:null,O:null,sw:0,sv:{},seq:0,tick:0,
+const CO={ver:31,role:'',g:false,on:false,code:'',peer:null,conn:null,tr:null,O:null,sw:0,sv:{},seq:0,tick:0,
   nM:new Map(),cM:new Map(),bM:new Map(),pkM:new Map(),pkS:'',tA:0,tS:0,tQ:0,tC:0,lastRx:0,status:'',err:'',wal:0,wseq:0,wack:0,
   q:null,qS:'',pfg:null,pfT:0,hpz:0,ended:false,jT:0,dummy:{x:0,y:0,ko:0},txB:0,rxB:0,name:'',lastVeh:null,hint:0};
 const CO_NF=['dir','moving','ko','state','flash','wind','sit','surr','armed','lift','still','scram','peed','fear','guard','knife','btl','fst','hp','pal','arrT','chase'],
@@ -6737,7 +6771,7 @@ function coScan(arr,map,R,FK,FS,gx,gy,tick,out,rm,isCar,budget,mv){
   for(const id of Array.from(map.keys()))if(!seen.has(id)){map.delete(id);rm.push(id);}
 }
 function coSnapOut(){
-  const O=CO.O;if(!O)return;const s=O.st,gx=O.nx,gy=O.ny,tick=++CO.tick,nd=[],nr=[],cd=[],cr=[],bd=[],br=[],mn=[],mc=[],mb=[];
+  const O=CO.O;if(!O)return;coBoatOut();const s=O.st,gx=O.nx,gy=O.ny,tick=++CO.tick,nd=[],nr=[],cd=[],cr=[],bd=[],br=[],mn=[],mc=[],mb=[];
   coScan(npcs,CO.nM,470,CO_NF,CO_NS,gx,gy,tick,nd,nr,false,[22],mn);coScan(cars,CO.cM,600,CO_CF,CO_CS,gx,gy,tick,cd,cr,true,[12],mc);coScan(bikes,CO.bM,470,CO_BF,CO_BS,gx,gy,tick,bd,br,true,[8],mb);
   const pk=[];for(const p of pickups)if(Math.abs(p.x-gx)<480&&Math.abs(p.y-gy)<480)pk.push([coNid(p),coR1(p.x),coR1(p.y),p.type,p.amt||0,p.v||0]);const pj=JSON.stringify(pk);
   const m=['s',coR2(time),[ENV.day,Math.round(ENV.h*1000)/1000,ENV.wx,ENV.to,coR2(ENV.k)],[W.lvl,mode==='play'?0:mode==='title'||mode==='cc'?2:1,coR2(P.money),CO.wack],nd,nr,cd,cr,bd,br,mn,mc,mb];
@@ -6823,6 +6857,7 @@ function coGuestMsg(m){
   else if(k==='to')toast(String(m[1]).slice(0,300),!!m[2]);
   else if(k==='ft')floats.push({x:+m[1],y:+m[2],text:String(m[3]).slice(0,40),col:String(m[4]||'#fff').slice(0,24),t:1.4});
   else if(k==='q'){CO.q=m[1];hudT=0;}
+  else if(k==='bt'){if(CO.g&&Array.isArray(m[1]))coBoatIn(m[1],!!m[2]);}
   else if(k==='jok'){const c=coC(m[1]);if(c&&!P.veh&&mode==='play'){if(c.tl){for(const i of c.tl)solid[i]=0;c.tl=null;}c.st='player';c.mine=true;c.ang=Math.atan2(c.dy,c.dx);P.veh=c;P.x=c.x;P.y=c.y;P.vx=c.dx*(c.v||0)*.5;P.vy=c.dy*(c.v||0)*.5;P.swing=0;sfx.crash();floatTxt(P.x,P.y-24,'Gekapert!','#ffd75a');}}
   else if(k==='jno')toast('Zu schnell – da kommst du nicht an die Tür.');
   else if(k==='bye')coLost('bye');
@@ -7447,6 +7482,238 @@ function extPopulate(){
   spots.push({x:173*T,y:-1*T+7,act:milLootB,lab:'Waffenkammer plündern',cond:()=>S.milB!==ENV.day});
 }
 
+/* ================= Version 31: Boote und Küstenwache ================= */
+const BDEF={row:{n:'Ruderboot',top:13*KMH,acc:1.5,hp:3,rent:20,dep:80,buy:900,len:11,wid:4.4,col:'#8a5a34',d:'gemächlich, aber leise'},
+  motor:{n:'Motorboot',top:40*KMH,acc:1.5,hp:6,rent:90,dep:350,buy:7500,len:13,wid:5.2,col:'#e9edf2',d:'flott und wendig'},
+  speed:{n:'Sportboot',top:62*KMH,acc:1.8,hp:6,buy:28000,len:15,wid:5.4,col:'#d6332b',d:'schneller als die Küstenwache'},
+  cg:{n:'Patrouillenboot',top:54*KMH,acc:1.6,hp:14,len:17,wid:6.2,col:'#e9edf2'}};
+const BOATS=[],CG={t:0,fT:0,bust:0,say:0,n:0,off:0},WF=new Int16Array(MW*AH),BT={day:-1};let BID=1;
+function mkBoat(t,x,y,ang,o){const b=Object.assign({id:BID++,t,x,y,ang:ang||0,vx:0,vy:0,hp:BDEF[t].hp,own:'priv',hx:x,hy:y,ha:ang||0,sunk:0,sink:0,stolen:0,kind:'boat',col:BDEF[t].col,cd:0},o);b.d=(g,sx,sy)=>drawBoat(g,b,sx,sy);BOATS.push(b);return b;}
+const navAt=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return inb(tx,ty)&&NAV[I(tx,ty)]===1;};
+const navOK=(x,y,h)=>navAt(x-h,y-h)&&navAt(x+h,y-h)&&navAt(x-h,y+h)&&navAt(x+h,y+h);
+const boatUnder=b=>{const tx=Math.floor(b.x/T),ty=Math.floor(b.y/T);return inb(tx,ty)&&tiles[I(tx,ty)]!==WA;};
+const myBoat=()=>BOATS.find(b=>b.own==='mine')||null;
+const rentBoat=()=>S.rent?BOATS.find(b=>b.id===S.rent.id)||null:null;
+const boatMine=b=>b.own==='mine'||(b.own==='rent'&&S.rent&&S.rent.id===b.id);
+function boatLab(b){return b.own==='mine'?'Dein '+BDEF[b.t].n:boatMine(b)?'Dein Mietboot':b.stolen?BDEF[b.t].n+' (geklaut)':BDEF[b.t].n+' klauen';}
+function boatNear(){let best=null,bd=30;for(const b of BOATS){if(b.sunk||b.sink>0||b.own==='cgai')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b;}}return best;}
+function landNear(x,y){const tx=Math.floor(x/T),ty=Math.floor(y/T);for(let r=1;r<70;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const a=tx+i,b=ty+j;if(!inb(a,b)||b>=Y1||solid[I(a,b)]||NAV[I(a,b)])continue;const t=tiles[I(a,b)];if(t===RD||t===CR||t===RL)continue;return [a*T+8,b*T+8];}return [30.5*T,17.3*T];}
+function splash(x,y,n){for(let k=0;k<(n||8);k++){const a=Math.random()*6.283,s=rnd(18,70);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:rnd(.25,.6),col:pick(['#dfeef7','#a9cbe0','#ffffff'])});}at(x,y,()=>noise(.16,.06),500);}
+/* ---------- Ein- und Aussteigen ---------- */
+function boatEnter(b){
+  if(CO.g){toast('Boote fährt im Koop vorerst nur der Host.');return;}
+  if(b.sunk||b.sink>0||mode!=='play')return;
+  if(!boatMine(b)&&!b.stolen){b.stolen=1;S.boatsStolen=(S.boatsStolen||0)+1;
+    if(b.own==='cg'){S.rap+=6;if(W.lvl<4)addWanted(4-W.lvl,'Diebstahl eines Patrouillenboots',true);banner('PATROUILLENBOOT GESTOHLEN – DIE KÜSTENWACHE LÄUFT AUS');}
+    else{S.rap+=2;propCrime('Bootsdiebstahl');if(b.own==='rent'){const n=by('brent');if(n&&n.ko<=0&&dist(n,P)<150)say(n,'He! Das Boot ist nicht bezahlt!',2.6);}}}
+  P.boat=b;P.veh=null;P.x=b.x;P.y=b.y;P.vx=P.vy=P.kx=P.ky=0;b.vx=b.vy=0;P.wep=3;P.swing=0;K.hit=false;sfx.ui();splash(b.x,b.y,5);
+  if(!S.boatHint){S.boatHint=1;toast(touch?'Du bist an Bord. Der Stick steuert, „Anlegen“ bringt dich an Stegen und am Ufer wieder an Land.':`Du bist an Bord. Mit ${keyName(keyOf('veh'))} legst du an Stegen und am Ufer wieder an. Schießen geht, zuschlagen nicht.`,false,2500);}
+}
+function boatOff(){const b=P.boat;if(!b)return;P.boat=null;S.onb=0;b.vx=b.vy=0;if(b.own==='mine'&&S.boat){S.boat.x=b.x;S.boat.y=b.y;S.boat.ang=b.ang;S.boat.hp=b.hp;}if(b.own==='rent'&&S.rent&&S.rent.id===b.id){S.rent.x=b.x;S.rent.y=b.y;S.rent.ang=b.ang;}}
+/* Niemand soll am See stranden: Liegt kein Boot in der Nähe, treibt ein altes Ruderboot ans Ufer. */
+function boatRescue(say){
+  if(P.boat||CO.g||!(P.x>=144*T&&P.y>=40*T&&P.y<Y1*T))return;for(const b of BOATS)if(!b.sunk&&!(b.sink>0)&&b.own!=='cgai'&&Math.hypot(b.x-P.x,b.y-P.y)<90)return;
+  const r=BOATS.find(b=>b.lake);if(!r)return;let best=null,bd=1e9;const cx=Math.floor(P.x/T),cy=Math.floor(P.y/T);
+  for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++){const x=(cx+i)*T+8,y=(cy+j)*T+8;if(!navOK(x,y,4.5))continue;const d=Math.hypot(x-P.x,y-P.y);if(d<bd){bd=d;best=[x,y];}}
+  if(!best)return;r.x=best[0];r.y=best[1];r.vx=r.vy=0;r.sunk=0;r.sink=0;r.hp=BDEF.row.hp;r.stolen=0;if(say)setTimeout(()=>toast('Am Ufer liegt ein altes Ruderboot. Damit kommst du wieder weg.'),say);
+}
+function boatExit(){
+  const b=P.boat;if(!b)return;if(Math.hypot(b.vx,b.vy)>70){toast('Erst langsamer werden, dann anlegen.');return;}
+  let best=null,bd=31;const cx=Math.floor(b.x/T),cy=Math.floor(b.y/T);
+  for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const tx=cx+i,ty=cy+j;if(!inb(tx,ty)||solid[I(tx,ty)]||NAV[I(tx,ty)])continue;const t=tiles[I(tx,ty)];if(t===RD||t===CR)continue;const d=Math.hypot(tx*T+8-b.x,ty*T+8-b.y);if(d<bd){bd=d;best=[tx*T+8,ty*T+8];}}
+  if(!best){toast('Hier kannst du nicht anlegen. Fahr an einen Steg oder ans Ufer.');return;}
+  boatOff();P.vx=P.vy=0;P.x=best[0];P.y=best[1];P.inv=Math.max(P.inv,.3);sfx.ui();splash(b.x,b.y,4);PF=field(Math.floor(P.x/T),Math.floor(P.y/T),PF);
+  if(miaWith()){const f=freeNear(P.x/T+.6,P.y/T);Mia.e.x=f[0]*T;Mia.e.y=f[1]*T;}
+  if(b.own==='rent'&&S.rent&&S.rent.id===b.id&&Math.hypot(b.x-b.hx,b.y-b.hy)<150){const dp=S.rent.dep;S.rent=null;P.money+=dp;b.x=b.hx;b.y=b.hy;b.ang=b.ha;b.hp=BDEF[b.t].hp;sfx.coin();toast(`Mietboot zurückgegeben. Kaution: ${fmt(dp)} € zurück.`);}
+}
+/* ---------- Fahren ---------- */
+function boatMove(b,dt){
+  const h=4.5;let hit=0;const nx=b.x+b.vx*dt;if(navOK(nx,b.y,h))b.x=nx;else{hit=Math.abs(b.vx);b.vx*=-.25;}
+  const ny=b.y+b.vy*dt;if(navOK(b.x,ny,h))b.y=ny;else{hit=Math.max(hit,Math.abs(b.vy));b.vy*=-.25;}
+  const sp=Math.hypot(b.vx,b.vy);if(sp>6){let da=Math.atan2(b.vy,b.vx)-b.ang;da=Math.atan2(Math.sin(da),Math.cos(da));b.ang+=clamp(da,-5*dt,5*dt);}
+  if(sp>34&&Math.random()<dt*(sp>120?26:13)){const c=Math.cos(b.ang),s=Math.sin(b.ang),L=BDEF[b.t].len;parts.push({x:b.x-c*L+rnd(-2,2),y:b.y-s*L+rnd(-2,2),vx:-b.vx*.12+rnd(-10,10),vy:-b.vy*.12+rnd(-10,10),t:rnd(.35,.8),col:pick(['#dfeef7','#a9cbe0','#c8e2f0']),g:0});}
+  return hit;
+}
+function boatDrive(ix,iy,m,dt){
+  const b=P.boat,d=BDEF[b.t];if(m<.15)ix=iy=0;const top=d.top*(b.hp<=d.hp*.34?.6:1);
+  if(ix||iy){const k=Math.min(1,dt*d.acc);b.vx+=(ix*top-b.vx)*k;b.vy+=(iy*top-b.vy)*k;}else{const f=Math.pow(.3,dt);b.vx*=f;b.vy*=f;if(Math.hypot(b.vx,b.vy)<3)b.vx=b.vy=0;}
+  const hit=boatMove(b,dt);if(hit>150){sfx.crash();if(!noMotion)shake=4;floatTxt(b.x,b.y-18,'RUMMS!','#fff');boatDmg(b,.5);if(!P.boat)return;}
+  S.onb=b.own==='mine'?'m':boatMine(b)?'r':0;P.x=b.x;P.y=b.y;P.vx=b.vx;P.vy=b.vy;const sp=Math.hypot(b.vx,b.vy);if(sp>8&&P.wep===3){P.fx=b.vx/sp;P.fy=b.vy/sp;P.dir=Math.abs(P.fx)>Math.abs(P.fy)?(P.fx<0?1:2):(P.fy<0?3:0);}
+  else if(ix||iy){const q=Math.hypot(ix,iy);P.fx=ix/q;P.fy=iy/q;P.dir=Math.abs(P.fx)>Math.abs(P.fy)?(P.fx<0?1:2):(P.fy<0?3:0);}
+  P.moving=false;P.act=b.t==='row'&&sp>20?.3:0;P.st=Math.min(stMax(),P.st+12*dt*P.reg);
+  if(b.own==='mine'&&S.boat){S.boat.x=b.x;S.boat.y=b.y;S.boat.ang=b.ang;S.boat.hp=b.hp;}
+  else if(b.own==='rent'&&S.rent&&S.rent.id===b.id){S.rent.x=b.x;S.rent.y=b.y;S.rent.ang=b.ang;}
+}
+/* ---------- Schaden und Untergang ---------- */
+function boatDmg(b,d){if(b.sunk||b.sink>0)return;b.hp-=d;burst(b.x,b.y-4,'#ffd24f');if(b===P.boat&&d>=1)floatTxt(b.x,b.y-22,'Treffer im Rumpf!','#ff9a9a');if(b.hp<=0)boatSink(b);}
+function boatHurt(by){if(P.boat&&by&&by.by&&by.by.cg&&Math.random()<.4)boatDmg(P.boat,1);}
+function boatSink(b){
+  b.hp=0;b.sink=1.4;b.vx*=.3;b.vy*=.3;splash(b.x,b.y,16);at(b.x,b.y,sfx.crash,700);
+  if(b.own==='cgai'){S.cgSunk=(S.cgSunk||0)+1;S.rap+=4;floatTxt(b.x,b.y-22,'Patrouillenboot versenkt!','#fff');if(W.lvl<5)addWanted(1,'Angriff auf die Küstenwache',true);return;}
+  if(b.own==='mine'&&S.boat){S.boat.wreck=1;S.boat.hp=0;}
+  if(b.own==='rent'&&S.rent&&S.rent.id===b.id){const dp=S.rent.dep;S.rent=null;setTimeout(()=>toast(`Das Mietboot ist gesunken. Die Kaution von ${fmt(dp)} € ist weg.`,true),4200);}
+  if(P.boat!==b)return;P.boat=null;S.onb=0;P.vx=P.vy=0;
+  if(CG.n>0&&W.lvl>0){toast('Die Küstenwache fischt dich aus dem Wasser.',true);const q=landNear(b.x,b.y);P.x=q[0];P.y=q[1];busted();return;}
+  fadeScreen('ÜBER BORD','Dein Boot ist gesunken. Du schwimmst ans Ufer.',()=>{const q=landNear(b.x,b.y);P.x=q[0];P.y=q[1];P.hp=Math.max(10,P.hp-15);addH(.3);boatRescue(5200);
+    if(b.own==='mine')setTimeout(()=>toast('Dein Boot liegt auf Grund. Die Marina im Osterend kann es bergen und reparieren.',true),600);});
+}
+function boatShot(b){
+  for(const q of BOATS){if(q.own!=='cgai'||q.sunk||q.sink>0)continue;if(Math.abs(b.x-q.x)<11&&Math.abs(b.y-q.y)<9){boatDmg(q,(b.dmg||2)*.5);sfx.clang();q.cd=Math.min(q.cd,.2);return true;}}
+  return false;
+}
+/* ---------- Küstenwache: erst ab vier Sternen ---------- */
+function wfield(){
+  WF.fill(-1);let tx=Math.floor(P.x/T),ty=Math.floor(P.y/T);
+  if(!inb(tx,ty)||!NAV[I(tx,ty)]){let f=false;for(let r=1;r<9&&!f;r++)for(let j=-r;j<=r&&!f;j++)for(let i=-r;i<=r&&!f;i++){const x=tx+i,y=ty+j;if(inb(x,y)&&NAV[I(x,y)]){tx=x;ty=y;f=true;}}if(!f)return false;}
+  let h=0,t=0,n;WF[I(tx,ty)]=0;Q[t++]=I(tx,ty);
+  while(h<t){const c=Q[h++],cx=c%MW,nd=WF[c]+1;if(cx>0&&WF[n=c-1]<0&&NAV[n]){WF[n]=nd;Q[t++]=n;}if(cx<MW-1&&WF[n=c+1]<0&&NAV[n]){WF[n]=nd;Q[t++]=n;}if(c>=MW&&WF[n=c-MW]<0&&NAV[n]){WF[n]=nd;Q[t++]=n;}if(WF[n=c+MW]<0&&NAV[n]){WF[n]=nd;Q[t++]=n;}}
+  return true;
+}
+function cgSpawn(){
+  if(!wfield())return false;const cand=[];let far=null,fd=0;
+  for(let y=44;y<93;y++)for(let x=X0;x<XA1;x++){const i=I(x,y),v=WF[i];if(v<0)continue;if(v>fd){fd=v;far=[x,y];}if(v<22||v>40)continue;const px=x*T+8,py=y*T+8;if(Math.abs(px-P.x)<vw*.5+24&&Math.abs(py-P.y)<vh*.5+24)continue;if(!navOK(px,py,6))continue;cand.push([x,y]);}
+  const q=cand.length?pick(cand):far;if(!q||(fd<8&&!cand.length))return false;
+  const b=mkBoat('cg',q[0]*T+8,q[1]*T+8,Math.atan2(P.y-q[1]*T,P.x-q[0]*T),{own:'cgai',hp:W.lvl>=5?16:12,cd:rnd(1,2),crew:{kind:'cop',cg:1,x:0,y:0,ko:0,name:'Küstenwache'},lv:0});
+  b.crew.x=b.x;b.crew.y=b.y;
+  if(!CG.n){banner('DIE KÜSTENWACHE LÄUFT AUS');at(P.x,P.y,()=>tone(520,.5,'square',.035,390));}
+  return true;
+}
+function cgShoot(b){
+  const sp=.07+Math.min(1,Math.hypot(P.vx,P.vy)/200)*.2,a=Math.atan2(P.y-b.y,P.x-b.x)+rnd(-sp,sp),c=Math.cos(a),s=Math.sin(a);
+  bullets.push({x:b.x+c*11,y:b.y+s*11,vx:c*330,vy:s*330,t:.7,dmg:W.lvl>=5?10:7,by:b.crew,tg:P});at(b.x,b.y,sfx.shot);parts.push({x:b.x+c*12,y:b.y-8+s*12,vx:0,vy:0,t:.06,star:true});
+}
+function cgAI(b,dt){
+  const d=dist(b,P),chase=mode==='play'&&W.lvl>=4,top=BDEF.cg.top*(W.lvl>=5?1.07:1);let tx=b.x,ty=b.y,go=0;b.crew.x=b.x;b.crew.y=b.y;
+  if(chase){b.lv=0;
+    if(P.boat&&d<64&&navAt((b.x+P.x)/2,(b.y+P.y)/2)){tx=P.x;ty=P.y;go=d>44?.6:0;}
+    else{const cx=Math.floor(b.x/T),cy=Math.floor(b.y/T);let best=inb(cx,cy)?WF[I(cx,cy)]:-1,bx=cx,by2=cy;if(best<0)best=1e9;
+      for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const x=cx+i,y=cy+j;if(!inb(x,y))continue;const v=WF[I(x,y)];if(v<0||v>=best)continue;if(i&&j&&(!NAV[I(cx+i,cy)]||!NAV[I(cx,cy+j)]))continue;best=v;bx=x;by2=y;}
+      tx=bx*T+8;ty=by2*T+8;go=(bx!==cx||by2!==cy)&&(P.boat||d>120)?1:0;}
+    if(d<210&&los(b,P)){b.cd-=dt;if(b.cd<=0&&P.inv<=0){b.cd=W.lvl>=5?.8:1.15;cgShoot(b);}}
+    if(d<320){W.unseen=0;W.radio=0;W.last={x:P.x,y:P.y};W.lf=null;}
+  }else{b.lv+=dt;const cx=Math.floor(b.x/T),cy=Math.floor(b.y/T);let best=inb(cx,cy)?WF[I(cx,cy)]:-1,bx=cx,by2=cy;
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(i&&j)continue;const x=cx+i,y=cy+j;if(!inb(x,y))continue;const v=WF[I(x,y)];if(v>best){best=v;bx=x;by2=y;}}
+    tx=bx*T+8;ty=by2*T+8;go=bx!==cx||by2!==cy?.7:0;
+    if(b.lv>3&&(Math.abs(b.x-P.x)>vw*.5+30||Math.abs(b.y-P.y)>vh*.5+30||b.lv>30)){b.sunk=1;return;}}
+  let dx=tx-b.x,dy=ty-b.y;const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+  for(const o of BOATS)if(o!==b&&o.own==='cgai'&&!o.sunk){const rx=b.x-o.x,ry=b.y-o.y,r=Math.hypot(rx,ry);if(r<30&&r>.1){dx+=rx/r*.8;dy+=ry/r*.8;}}
+  const k=Math.min(1,dt*BDEF.cg.acc);b.vx+=(dx*top*go-b.vx)*k;b.vy+=(dy*top*go-b.vy)*k;boatMove(b,dt);
+  if(go===0&&P.boat&&d<80){let da=Math.atan2(P.y-b.y,P.x-b.x)-b.ang;da=Math.atan2(Math.sin(da),Math.cos(da));b.ang+=clamp(da,-2*dt,2*dt);}
+}
+function cgTick(dt){
+  CG.n=0;for(const b of BOATS)if(b.own==='cgai'&&!b.sunk&&!(b.sink>0))CG.n++;
+  const hunt=mode==='play'&&W.lvl>=4&&!!P.boat;
+  if(hunt){CG.t-=dt;if(CG.t<=0&&CG.n<(W.lvl>=5?3:2)){CG.t=cgSpawn()?(CG.n?10:7):3;}}else CG.t=2.5;
+  if(!CG.n){CG.bust=0;return;}
+  CG.fT-=dt;if(CG.fT<=0){CG.fT=.4;wfield();}
+  let close=false;for(const b of BOATS)if(b.own==='cgai'&&!b.sunk&&!(b.sink>0)){cgAI(b,dt);if(dist(b,P)<58)close=true;}
+  if(W.lvl>=4){CG.say-=dt;if(CG.say<=0){CG.say=rnd(5,9);const b=BOATS.find(q=>q.own==='cgai'&&!q.sunk&&dist(q,P)<260);if(b)floatTxt(b.x,b.y-22,pick(['Küstenwache! Maschine stopp!','Sofort beidrehen!','Stoppen Sie das Boot!','Letzte Warnung – wir schießen!']),'#9fd0ff');}}
+  else if(!CG.off){CG.off=1;toast('Die Küstenwache dreht ab.');}
+  if(W.lvl>=4)CG.off=0;
+  if(P.boat&&W.lvl>0&&close&&Math.hypot(P.boat.vx,P.boat.vy)<14){CG.bust+=dt;if(CG.bust>2.4){CG.bust=0;toast('Die Küstenwache geht längsseits und holt dich von Bord.',true);const q=landNear(P.x,P.y);boatOff();P.x=q[0];P.y=q[1];busted();}}else CG.bust=Math.max(0,CG.bust-dt);
+}
+/* ---------- Takt ---------- */
+function boatTick(dt){
+  if(CO.g)return;
+  if(BT.day<0)BT.day=ENV.day;else if(BT.day!==ENV.day){BT.day=ENV.day;boatDay();}
+  if(S.rent&&ENV.day>S.rent.day){const n=ENV.day-S.rent.day,fee=BDEF[S.rent.t].rent*n;S.rent.day=ENV.day;S.rent.dep=Math.max(0,S.rent.dep-fee);
+    if(S.rent.dep<=0){const b=rentBoat();S.rent=null;if(b){b.stolen=1;}S.rap+=3;S.heat=Math.min(90,S.heat+8);toast('Bootsverleih: Die Kaution ist aufgebraucht. Der Verleih hat das Boot als gestohlen gemeldet.',true);}
+    else toast(`Bootsverleih: ${n>1?n+' weitere Miettage':'ein weiterer Miettag'}, ${fmt(fee)} € von der Kaution abgezogen. Rest: ${fmt(S.rent.dep)} €.`);}
+  for(let i=BOATS.length-1;i>=0;i--){const b=BOATS[i];
+    if(b.sink>0){b.sink-=dt;if(b.sink<=0){b.sink=0;b.sunk=1;}}
+    if(b.sunk&&(b.own==='cgai'||b.own==='mine')){BOATS.splice(i,1);continue;}
+    if(b!==P.boat&&b.own!=='cgai'&&!b.sunk&&(b.vx||b.vy)){const f=Math.pow(.3,dt);b.vx*=f;b.vy*=f;if(Math.hypot(b.vx,b.vy)<3)b.vx=b.vy=0;else boatMove(b,dt);}}
+  if(P.boat&&miaWith()){const b=P.boat;Mia.e.x=b.x-Math.cos(b.ang)*5;Mia.e.y=b.y-Math.sin(b.ang)*5+1;Mia.e.moving=false;}
+  else if(!P.boat&&Mia.follow&&Mia.e&&navAt(Mia.e.x,Mia.e.y)){const f=freeNear(P.x/T+.6,P.y/T);Mia.e.x=f[0]*T;Mia.e.y=f[1]*T;}
+  cgTick(dt);
+}
+function boatDay(){if(!P.boat&&P.x>=144*T&&P.y>=40*T){boatRescue(0);return;}for(const b of BOATS){if(b===P.boat||b.own==='mine'||b.own==='cgai'||boatMine(b))continue;if(Math.hypot(b.x-P.x,b.y-P.y)<420&&!b.sunk)continue;b.x=b.hx;b.y=b.hy;b.ang=b.ha;b.vx=b.vy=0;b.hp=BDEF[b.t].hp;b.sunk=0;b.sink=0;b.stolen=0;}}
+function boatSync(){for(let i=BOATS.length-1;i>=0;i--)if(BOATS[i].own==='mine'&&BOATS[i]!==P.boat)BOATS.splice(i,1);const o=S.boat;if(!o||o.wreck||myBoat())return;const ok=navOK(o.x,o.y,4.5);mkBoat(o.t,ok?o.x:BERTH.x,ok?o.y:BERTH.y,ok?o.ang:-Math.PI/2,{own:'mine',hp:Math.max(.5,o.hp||BDEF[o.t].hp)});}
+function boatLoad(){P.boat=null;for(let i=BOATS.length-1;i>=0;i--){const b=BOATS[i];if(b.own==='cgai'||b.own==='mine'){BOATS.splice(i,1);continue;}b.x=b.hx;b.y=b.hy;b.ang=b.ha;b.vx=b.vy=0;b.hp=BDEF[b.t].hp;b.sunk=0;b.sink=0;b.stolen=0;}BT.day=-1;CG.t=0;boatSync();
+  const rb=rentBoat();if(rb&&S.rent.x!==undefined&&navOK(S.rent.x,S.rent.y,4.5)){rb.x=S.rent.x;rb.y=S.rent.y;rb.ang=S.rent.ang||0;}
+  const ob=S.onb==='m'?myBoat():S.onb==='r'?rb:null;S.onb=0;
+  if(ob){P.boat=ob;P.x=ob.x;P.y=ob.y;P.vx=P.vy=0;S.onb=ob.own==='mine'?'m':'r';}
+  else if(navAt(P.x,P.y)||(inb(Math.floor(P.x/T),Math.floor(P.y/T))&&solid[I(Math.floor(P.x/T),Math.floor(P.y/T))])){const q=landNear(P.x,P.y);P.x=q[0];P.y=q[1];}
+  boatRescue(0);}
+function boatBerth(){const b=myBoat();if(!b)return;b.x=BERTH.x;b.y=BERTH.y;b.ang=-Math.PI/2;b.vx=b.vy=0;S.boat.x=b.x;S.boat.y=b.y;S.boat.ang=b.ang;}
+/* ---------- Bootsverleih und Marina ---------- */
+function rentTalk(n){
+  if(W.lvl>0)return dlg(n,'Abweisend',[[n.name,'Dir hängt doch die Polizei am Heck. So einem geb ich kein Boot.']],[bye('Schon gut.')]);
+  if(S.rent){const b=rentBoat();return dlg(n,'Brummig',[[n.name,`Dein ${BDEF[S.rent.t].n} ist noch draußen. Leg hier am Steg wieder an, dann gibt es die Kaution zurück: ${fmt(S.rent.dep)} €. Jeder weitere Tag geht von der Kaution ab.`]],
+    [{t:'Boot als verloren melden.',s:'Die Kaution ist weg, das Boot holt der Verleih selbst',f:()=>{if(b&&b!==P.boat){b.x=b.hx;b.y=b.hy;b.ang=b.ha;b.vx=b.vy=0;b.hp=BDEF[b.t].hp;b.sunk=0;}S.rent=null;closeDlg();toast('Kaution einbehalten. Der Verleih kümmert sich um das Boot.');}},bye('Ich bring es zurück.')]);}
+  const ch=['row','motor'].map(t=>{const d=BDEF[t],b=BOATS.find(q=>q.own==='rent'&&q.t===t&&!q.sunk&&!q.stolen&&Math.hypot(q.x-q.hx,q.y-q.hy)<6),pr=d.rent+d.dep;
+    return {t:`${d.n} mieten (${fmt(d.rent)} € pro Tag).`,s:b?`${d.d} · dazu ${fmt(d.dep)} € Kaution, die du bei der Rückgabe hier am Steg wiederbekommst`:'Gerade keins am Steg',off:!b||P.money<pr,f:()=>{P.money-=pr;S.rent={id:b.id,t,dep:d.dep,day:ENV.day};S.rents=(S.rents||0)+1;sfx.coin();closeDlg();toast(`${d.n} gemietet. Es liegt gleich hier am Steg – steig ein.`,false,2000);}};});
+  dlg(n,'Wettergegerbt',[[n.name,pick(['Moin. Ruderboot oder Motorboot? Kaution gibt es zurück, wenn der Kahn heil wieder hier liegt.','Moin. Der Mein ist heute ruhig. Unter den Brücken kommst du durch, hinterm Osterend wartet der Meinsee.','Na, Landratte? Auf dem Wasser hat dich die Streife nicht – nur die Küstenwache, und die kommt erst, wenn es richtig ernst ist.'])]],ch.concat([bye('Heute nicht.')]));
+}
+function dealTalk(n){
+  const o=S.boat,ch=[],val=o&&!o.wreck?Math.round(BDEF[o.t].buy*.5):0,b=myBoat();
+  if(o&&o.wreck){const c=Math.round(BDEF[o.t].buy*.3);ch.push({t:`${BDEF[o.t].n} bergen und reparieren (${fmt(c)} €).`,s:'Das Wrack wird gehoben, instand gesetzt und an deinen Liegeplatz gelegt',off:P.money<c,f:()=>{P.money-=c;o.wreck=0;o.hp=BDEF[o.t].hp;o.x=BERTH.x;o.y=BERTH.y;o.ang=-Math.PI/2;boatSync();sfx.coin();closeDlg();toast('Dein Boot schwimmt wieder und liegt an deinem Liegeplatz in der Marina.');}});}
+  else if(o&&b){
+    if(b.hp<BDEF[o.t].hp){const c=Math.max(20,Math.round(BDEF[o.t].buy*.25*(1-b.hp/BDEF[o.t].hp)));ch.push({t:`Rumpf reparieren (${fmt(c)} €).`,s:'Danach ist das Boot wie neu',off:P.money<c,f:()=>{P.money-=c;b.hp=BDEF[o.t].hp;o.hp=b.hp;sfx.coin();closeDlg();toast('Der Rumpf ist geflickt.');}});}
+    if(b!==P.boat&&Math.hypot(b.x-BERTH.x,b.y-BERTH.y)>60)ch.push({t:'Boot zum Liegeplatz bringen lassen (40 €).',s:'Ein Werftarbeiter holt es, wo immer es liegt',off:P.money<40,f:()=>{P.money-=40;boatBerth();sfx.coin();closeDlg();toast('Dein Boot liegt wieder an deinem Liegeplatz in der Marina.');}});
+    if(b!==P.boat)ch.push({t:`${BDEF[o.t].n} verkaufen (${fmt(val)} €).`,s:'Die Hälfte vom Neupreis',f:()=>{P.money+=val;S.boat=null;boatSync();sfx.coin();closeDlg();toast(`Verkauft für ${fmt(val)} €.`);}});}
+  if(!(b&&b===P.boat))for(const t of ['row','motor','speed']){if(o&&o.t===t&&!o.wreck)continue;const d=BDEF[t],pr=d.buy-val;
+    ch.push({t:`${d.n} kaufen (${pr>=0?fmt(pr)+' €':'du bekommst '+fmt(-pr)+' € heraus'}).`,s:d.d+(val?` · dein ${BDEF[o.t].n} wird für ${fmt(val)} € in Zahlung genommen`:'')+' · Liegeplatz in der Marina inklusive',off:P.money<pr,f:()=>{P.money-=pr;S.boat={t,x:BERTH.x,y:BERTH.y,ang:-Math.PI/2,hp:d.hp,wreck:0};S.boatsBought=(S.boatsBought||0)+1;boatSync();sfx.win();closeDlg();toast(`${d.n} gekauft. Es liegt an deinem Liegeplatz, gleich hier am Steg.`,false,2500);}});}
+  dlg(n,'Geschäftig',[[n.name,o&&o.wreck?'Ihr Boot liegt auf Grund, hab ich gehört. Wir holen es wieder hoch – umsonst ist das nicht.':o?'Willkommen zurück in der Marina. Was darf es sein?':'Willkommen in der Marina. Ein eigenes Boot bleibt Ihres, wo immer Sie es festmachen. Was darf es sein?']],ch.concat([bye('Ich schau mich nur um.')]));
+}
+function isleDig(){S.isle=1;P.money+=3000;sfx.win();floatTxt(P.x,P.y-22,'+3.000 €','#f6c531');toast('Unter der Wurzel liegt eine verrostete Kassette: 3.000 € in alten Scheinen. Wer immer sie hier vergraben hat, kommt nicht wieder.',false,2500);}
+function boatPopulate(){
+  const E=0,N=-Math.PI/2,S_=Math.PI/2;
+  for(const q of [[97.3,'row'],[99.7,'row'],[102.1,'motor'],[104.6,'motor']])mkBoat(q[1],q[0]*T,66*T+8,E,{own:'rent',col:q[1]==='row'?'#c98a2c':'#f1d98a'});
+  mkBoat('speed',119.5*T,67*T,N,{own:'shop'});mkBoat('motor',123*T,67*T,N,{own:'shop',col:'#9fd0ff'});mkBoat('row',125*T,67*T,N,{own:'shop'});mkBoat('motor',133*T,67*T+2,N,{col:'#3d7a5a'});
+  mkBoat('row',24.5*T,69*T+7,E);mkBoat('motor',31*T,69*T+7,E,{col:'#d8d2c0'});mkBoat('row',-12*T,68*T+7,E,{col:'#6f5140'});mkBoat('motor',-38.5*T,69*T+7,E,{col:'#2f5d8a'});
+  mkBoat('row',100.5*T,71*T+8,E,{col:'#3d7a5a'});mkBoat('motor',40*T,71*T+8,E,{col:'#b33a34'});mkBoat('row',165.6*T,73*T+8,E,{col:'#6f5140',lake:1});
+  mkBoat('cg',163.1*T,48*T,S_,{own:'cg'});mkBoat('cg',166.9*T,48*T,S_,{own:'cg'});
+  mk('npc',100.5,64.7,{id:'brent',name:'Käpt’n Hinnerk',role:'Bootsverleih am Meinufer',fixed:true,talkF:rentTalk,state:'idle',hp:2,look:mkLook({shirt:'#14213a',top:1,pants:'#23252d',bot:0,hat:'#f1ece2',hatT:1,acc:0,glasses:0})});
+  mk('npc',124.5,64.7,{id:'bdeal',name:'Wiebke Petersen',role:'Marina Osterend · Bootshandel',fixed:true,talkF:dealTalk,state:'idle',hp:2,look:mkLook({shirt:'#f1ece2',top:5,inner:'#2f6fb5',pants:'#14213a',bot:0,hat:null,hatT:0,acc:0})});
+  for(const q of [[160.5,44.6],[169.5,44.6]])mk('cop',q[0],q[1],{hp:6,armed:true,look:LOOKS.cop(),speed:28,name:'Küstenwache',post:{x:164.5*T,y:44.5*T,r:70}});
+  spots.push({x:ISLE.x+8,y:ISLE.y+8,act:isleDig,lab:'Unter der Wurzel graben',cond:()=>!S.isle});
+}
+/* ---------- Zeichnen ---------- */
+function drawBoat(g,b,sx,sy){
+  const d=BDEF[b.t],L=d.len,Wd=d.wid,bob=noMotion?0:Math.sin(time*2.1+b.id)*.5,F=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+  const hull=(c,l,w)=>{g.fillStyle=c;g.beginPath();g.moveTo(l,0);g.quadraticCurveTo(l*.5,-w,-l*.7,-w);g.lineTo(-l,-w*.78);g.lineTo(-l,w*.78);g.lineTo(-l*.7,w);g.quadraticCurveTo(l*.5,w,l,0);g.closePath();g.fill();};
+  g.save();
+  {const ty=Math.floor(b.y/T);if(ty>=64&&ty<72&&b.x<X1*T){const x0=Math.floor((b.x-22)/T),x1=Math.floor((b.x+22)/T);let all=true;for(let x=x0;x<=x1;x++)if(inb(x,ty)&&tiles[I(x,ty)]!==WA&&tiles[I(x,ty)]!==DK){all=false;break;}
+    if(!all){g.beginPath();for(let x=x0;x<=x1;x++)if(inb(x,ty)&&(tiles[I(x,ty)]===WA||tiles[I(x,ty)]===DK))g.rect(sx+(x*T-b.x),sy-30,T+.5,60);g.clip();}}}
+  if(b.sink>0)g.globalAlpha=clamp(b.sink/1.4,0,1);
+  g.translate(sx,sy+bob);g.rotate(b.ang);
+  g.globalAlpha*=.3;hull('#00121c',L+2,Wd+2);g.globalAlpha/=.3;hull('#14161b',L+.9,Wd+.9);hull(b.col,L,Wd);
+  if(b.t==='row'){hull(shade(b.col,.72),L-2.2,Wd-1.6);F(shade(b.col,1.25),-4.5,-Wd+1,2,Wd*2-2);F(shade(b.col,1.25),2.5,-Wd+1.4,2,Wd*2-2.8);
+    const sw=b===P.boat&&Math.hypot(b.vx,b.vy)>12?Math.sin(time*7)*2.5:0;g.strokeStyle='#d8c9a0';g.lineWidth=1;g.beginPath();g.moveTo(-1,-Wd+1);g.lineTo(-3+sw,-Wd-5.5);g.moveTo(-1,Wd-1);g.lineTo(-3+sw,Wd+5.5);g.stroke();}
+  else if(b.t==='motor'){F('#2f6fb5',-L+1,-Wd+.6,L*1.35,1.1);F('#2f6fb5',-L+1,Wd-1.7,L*1.35,1.1);hull(shade(b.col,.8),L-3.5,Wd-1.9);F('#1b2a33',2.5,-Wd+1.6,2,Wd*2-3.2);F('#7cc4ff',3,-Wd+2,1,Wd*2-4);F('#59616c',-5,-2.2,4,4.4);F('#14161b',-L-2.2,-1.7,3.2,3.4);F('#3a3f48',-L-1.8,-1.2,2.2,2.4);}
+  else if(b.t==='speed'){F('#f1ece2',-L+1,-.9,L*1.75,1.8);hull('#1c1d22',L-6,Wd-2.2);F('#1b2a33',3.5,-Wd+1.8,2.4,Wd*2-3.6);F('#9fd0ff',4.2,-Wd+2.2,1,Wd*2-4.4);F('#f1ece2',-6,-2.4,4.4,4.8);F('#14161b',-L-1.6,-3.4,2.4,2.2);F('#14161b',-L-1.6,1.2,2.4,2.2);}
+  else{F('#e07b1e',-L+2,-Wd+.7,3.2,Wd*2-1.4);F('#e07b1e',4,-Wd+1.2,2.2,Wd*2-2.4);F('#14213a',-6.5,-3.8,10.5,7.6);F('#3a4a6a',-5.7,-3,9,6);F('#9fd0ff',1.4,-2.6,1.6,5.2);F('#14161b',7.5,-1,5,2);F('#59616c',8,-.5,4.4,1);
+    if(b.own==='cgai'){const on=(time*5|0)&1;F(on?'#39a0ff':'#e2262d',-2.5,-1.2,2.4,2.4);}else F('#3a6fa8',-2.5,-1.2,2.4,2.4);}
+  g.restore();
+}
+function boatList(list,vis){for(const b of BOATS)if(!b.sunk&&vis(b.x,b.y,40))list.push([b.y-7,11,b]);}
+function paintBoats(g,L,vis){
+  const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);},board=(t,x,y,bg,fg,sc)=>{const w=pw(t,sc||1)+6,h=5*(sc||1)+4;F('#14161b',x-1,y-1,w+2,h+2);F(bg,x,y,w,h);ptext(g,t,x+3,y+2,fg,sc||1);};
+  const ring=(x,y)=>{F('#14161b',x-3.5,y-3.5,7,7);F('#e2262d',x-3,y-3,6,6);F('#f1ece2',x-3,y-1,6,2);F('#6f5140',x-1,y-1,2,2);};
+  const poll=(x,y)=>{F('#14161b',x-1.5,y-1.5,3,3);F('#8d9199',x-1,y-1,2,2);};
+  if(vis(94*T,62*T,14*T,6*T)){board('BOOTSVERLEIH',97*T,64*T-9,'#14213a','#f1d98a',2);ring(96*T+7,64*T+7);ring(104*T+9,64*T+7);for(const x of [97.3,99.7,102.1,104.6])poll(x*T,66*T-3);glow(L,100*T,65*T,70,'255,236,190',.36);}
+  if(vis(116*T,62*T,20*T,8*T)){board('MARINA · BOOTSHANDEL',120*T,64*T-9,'#1d3b31','#f1d98a',2);board('DEIN LIEGEPLATZ',127*T-1,66*T-6,'#f6c531','#14161b');for(const x of [119.5,123,125,128.5,133])poll(x*T,66*T-3);ring(118*T+7,64*T+7);glow(L,126*T,65*T,90,'255,236,190',.36);}
+  if(vis(155*T,40*T,20*T,12*T)){F('#c9ced6',171*T+6,41*T-20,1.5,30);F('#14213a',171*T+8,41*T-20,13,7);F('#e07b1e',171*T+8,41*T-17,13,2);poll(164*T+2,49*T+10);poll(165*T+14,49*T+10);ring(164*T+3,46*T+5);glow(L,165*T,45*T,90,'190,220,255',.3);}
+  if(vis(163*T,66*T,16*T,12*T)){F('#5a4130',171*T+6,72*T+6,5,3);F('#3d2c20',171*T+7,72*T+7,3,1);}
+}
+function boatFx(f,X,Y,scale){
+  if(mode!=='play'||!P.boat)return;const b=P.boat,mx=BDEF[b.t].hp;if(b.hp>=mx)return;
+  const x=X(P.x),y=Y(P.y)-scale*24,w=scale*22;f.fillStyle='#111';f.fillRect(x-w/2-2,y-10,w+4,10);f.fillStyle=b.hp<=mx*.34?'#e2262d':'#7cc4ff';f.fillRect(x-w/2,y-8,w*clamp(b.hp/mx,0,1),6);label(f,x,y-12,'Rumpf',{col:'#ffd9a0'});
+}
+function boatMarks(){const r=[];if(S.rent&&!P.boat){const b=rentBoat();if(b&&!b.sunk)r.push({x:b.x,y:b.y,name:'Dein Mietboot'});}return r;}
+/* ---------- Koop: der Host schickt die Boote, der Gast zeigt sie nur an ---------- */
+function coBoatOut(){
+  if(CO.g)return;const now=performance.now();if(now-(CO.btT||0)<120)return;CO.btT=now;const full=now-(CO.btF||0)>2000,l=[];
+  for(const b of BOATS){if(b.sunk)continue;const k=Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.ang*50);if(!full&&b.ck===k)continue;b.ck=k;l.push([b.id,b.t,Math.round(b.x),Math.round(b.y),Math.round(b.ang*100),b.own==='cgai'?1:0,b.col]);}
+  if(full){CO.btF=now;coSend(['bt',l,1]);}else if(l.length)coSend(['bt',l,0]);
+}
+function coBoatIn(l,full){
+  const m=new Map(BOATS.map(b=>[b.id,b]));if(full)BOATS.length=0;
+  for(const q of l){let b=m.get(q[0]);if(!b||b.t!==q[1]){if(!BDEF[q[1]])continue;b={id:q[0],t:q[1],kind:'boat',own:'co',hp:1,vx:0,vy:0,sunk:0,sink:0,cd:0};b.d=((o)=>(g,sx,sy)=>drawBoat(g,o,sx,sy))(b);if(!full)BOATS.push(b);}
+    b.x=+q[2]||0;b.y=+q[3]||0;b.ang=(+q[4]||0)/100;b.own=q[5]?'cgai':'co';b.col=typeof q[6]==='string'&&/^#[0-9a-f]{6}$/i.test(q[6])?q[6]:BDEF[b.t].col;if(full)BOATS.push(b);}
+}
+
 function boot(d){
   prerender();populate();icons();menuExtras();tInit();coInit();applyA11y();try{document.fonts.load('700 12px "Barlow Semi Condensed"').then(()=>{chunks.clear();});}catch(e){}drawFace($('pP'),P.look);drawFace($('pM'),Mia.e.look);resize();
   if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)setTouch();
@@ -7459,7 +7726,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={PLANES,ZN,BASE,AIRJ,RBS,DEST,extTick,planeTick,plDepart,plLand,airFly,bagStart,tixTalk,milAlert,rbSpawn,WORK,JOB,MILJ,cars0:cars,get XA(){return [XA0,XA1,X0,X1];},saveData,hitNPC,jlUI,quizAns,ARMDEF,SHOEDEF,INS,BANKS,ATMS,HOUSES,SHOPS,bankEnter,bankExit,bankAlarm,bankTalk,bankTick,bankLimit,bankIncome,bk,arGet,arCur,arBuy,armorHit,atmHit,hurtPlayer,addWanted,sentence,get JLs(){return JL;},S,get D(){return D;},choose,spots,tiles,solid,I,CO,coTest,coHost,coJoin,coQuit,coSwap,coUI,npcs,bikes,pickups,P,W,ENV,get mode(){return mode;},set mode(v){mode=v;},PK,MZ,copCap,carCap,trunkOK,trunkUse,hideIn,hideExit,interact,startM,get A(){return A;},get cam(){return [rcx,rcy,scale];},TC,setHud,worldTap,tUI,hudApply,wheelOpen,get near(){return near;},get nearV(){return nearV;},PAD,padPoll,setInp,get INP(){return INP;},get touch(){return touch;},radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={BOATS,BDEF,CG,NAV,WF,BERTH,boatEnter,boatExit,boatSink,boatDmg,boatLoad,boatSync,cgSpawn,rentTalk,dealTalk,landNear,PLANES,ZN,BASE,AIRJ,RBS,DEST,extTick,planeTick,plDepart,plLand,airFly,bagStart,tixTalk,milAlert,rbSpawn,WORK,JOB,MILJ,cars0:cars,get XA(){return [XA0,XA1,X0,X1];},saveData,hitNPC,jlUI,quizAns,ARMDEF,SHOEDEF,INS,BANKS,ATMS,HOUSES,SHOPS,bankEnter,bankExit,bankAlarm,bankTalk,bankTick,bankLimit,bankIncome,bk,arGet,arCur,arBuy,armorHit,atmHit,hurtPlayer,addWanted,sentence,get JLs(){return JL;},S,get D(){return D;},choose,spots,tiles,solid,I,CO,coTest,coHost,coJoin,coQuit,coSwap,coUI,npcs,bikes,pickups,P,W,ENV,get mode(){return mode;},set mode(v){mode=v;},PK,MZ,copCap,carCap,trunkOK,trunkUse,hideIn,hideExit,interact,startM,get A(){return A;},get cam(){return [rcx,rcy,scale];},TC,setHud,worldTap,tUI,hudApply,wheelOpen,get near(){return near;},get nearV(){return nearV;},PAD,padPoll,setInp,get INP(){return INP;},get touch(){return touch;},radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 </body></html>
