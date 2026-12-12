@@ -5,6 +5,26 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 32 – Karte mit Zoom und Kategorien (12.12.2026)
+-------------------------------------------------------
+Karte im Menü
+- Zoomen: Mausrad, zwei Finger, die Knöpfe + und − oder am Controller die Schultertasten. Der Zoom reicht von der ganzen Stadt bis auf Straßenhöhe.
+- Verschieben in alle Richtungen: mit Maus oder Finger ziehen, Pfeiltasten oder rechter Stick. Die Karte bleibt dabei immer im Rahmen.
+- Ein Knopf springt zur eigenen Position, ein weiterer zeigt die Karte bildschirmfüllend (auch Taste F, zurück mit Esc).
+- Auf kleinen Bildschirmen öffnet die Karte gleich etwas näher an der eigenen Position.
+Kategorien
+- Über der Karte stehen die Kategorien als Knöpfe: Banken, Geldautomaten, Boote, Essen & Trinken, Einkaufen, Kleidung, Freizeit, Wichtige Orte, Taxi, Bus, Toiletten, Wohnen, Markierungen, Viertelnamen, Bandenviertel.
+- Jede Kategorie lässt sich einzeln ein- und ausblenden. „Alle ausblenden“ räumt die Karte leer, „Alle einblenden“ zeigt wieder alles.
+- Die Auswahl bleibt gespeichert.
+Namen
+- Läden, Banken, Bootsverleih, Marina und wichtige Orte stehen mit Namen auf der Karte. Je weiter man hineinzoomt, desto mehr Namen haben Platz; sind nur wenige Symbole eingeblendet, erscheinen ihre Namen sofort.
+- Ein Tipp auf ein Symbol zeigt seinen vollen Namen, zum Beispiel den Taxistand oder die Haltestelle.
+- Der Knopf „Namen“ blendet die Beschriftung aus und wieder ein.
+Sonstiges
+- Ein Tipp auf eine freie Stelle setzt wie bisher eine Markierung (bis zu sechs).
+- Koop: Version 31 und 32 können zusammen spielen.
+
+
 VERSION 31 – Boote, Meinsee, Küstenwache (12.12.2026)
 -----------------------------------------------------
 Aus dem Feedback der Spieler, dritter von drei Teilen.
