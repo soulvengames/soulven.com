@@ -214,6 +214,7 @@
         "de": "ABSINTH: eine Gestalt in einem rot ausgeleuchteten Flur"
       }
     },
+    "trashPhonkVisual": { "file": "images/trash-phonk-visual.jpg", "width": 1536, "height": 1024, "alt": { "en": "Trash Phonk: the game logo above a street with a red trash bin", "de": "Trash Phonk: das Spiellogo über einer Straße mit roter Mülltonne" } },
     "absinthIcon": {
       "file": "images/absinth-gameicon.jpg",
       "width": 400,
@@ -2555,6 +2556,7 @@
                   "de": "Trash Phonk ist ein schnelles Arcade-Game für Android: Wirf Müll in die rote Tonne, im Takt harter brasilianischer Phonk-Beats. Jetzt bei Google Play."
                 }
               },
+              "backdrop": "trashPhonkVisual",
               "tagline": {
                 "en": "Aim, throw, score: a fast arcade game to hard-hitting Brazilian phonk beats.",
                 "de": "Zielen, werfen, punkten: ein schnelles Arcade-Game zu harten brasilianischen Phonk-Beats."
@@ -2648,7 +2650,7 @@
                 }
               },
               "media": {
-                "images": []
+                "images": ["trashPhonkVisual"]
               },
               "closing": {
                 "title": {
@@ -2665,7 +2667,7 @@
               "youtubeId": "2Zqn1z1h3kQ",
               "title": { "en": "Trash Phonk: video", "de": "Trash Phonk: Video" }
             },
-            "slides": [],
+            "slides": ["trashPhonkVisual"],
             "slidesFolder": "images/games/trash-phonk",
             "status": { "en": "Available", "de": "Verfügbar" },
             "tags": ["Arcade", "Casual", "Phonk"],
