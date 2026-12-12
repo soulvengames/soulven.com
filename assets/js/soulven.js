@@ -739,7 +739,7 @@
         layer.className = 'slideshow__video';
         frame = doc.createElement('iframe');
         frame.src = ORIGIN + '/embed/' + encodeURIComponent(videoId) +
-          '?enablejsapi=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0' +
+          '?enablejsapi=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&modestbranding=1&playsinline=1&rel=0' +
           '&loop=1&playlist=' + encodeURIComponent(videoId) + '&origin=' + encodeURIComponent(window.location.origin);
         frame.title = root.getAttribute('data-video-title') || '';
         frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
@@ -759,6 +759,7 @@
         if (!ready) { ready = true; update(); }
         var state = data.info && typeof data.info.playerState === 'number' ? data.info.playerState : null;
         if (state !== null) root.classList.toggle('is-video-playing', state === 1 && wanted());
+        if (state === 1) { send('unloadModule', ['captions']); send('unloadModule', ['cc']); }   /* captions load with playback */
       });
 
       function update() {
@@ -768,7 +769,12 @@
         if (!want) root.classList.remove('is-video-playing');
         if (want && !layer) build();
         if (!ready) return;
-        if (want) { send(muted || !soundAllowed ? 'mute' : 'unMute'); send('playVideo'); } else send('pauseVideo');
+        if (want) {
+          send(muted || !soundAllowed ? 'mute' : 'unMute');
+          send('unloadModule', ['captions']);                      /* no subtitles over the picture */
+          send('unloadModule', ['cc']);
+          send('playVideo');
+        } else send('pauseVideo');
       }
       show.onChange = update;
 

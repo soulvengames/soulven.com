@@ -544,11 +544,16 @@ canvas.seam { display: none; position: absolute; left: 0; top: 0; z-index: 3; ma
 .slideshow__sound[hidden] { display: none; }
 .slideshow__sound .icon { width: 14px; height: 14px; stroke-width: 2.25; }
 /* Video over the first picture (see initSlideshows): clicks pass through to the link below */
-.slideshow__video { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
+.slideshow__video { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s ease; container-type: size; }
 .slideshow__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* the 16:9 video always fills its picture, centred and cropped at the edges, whatever the picture's format */
+@supports (width: 1cqw) {
+  .slideshow__video iframe { inset: auto; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); }
+}
 .slideshow.is-video-playing .slideshow__video { opacity: 1; }
-/* game cards are 16:10: widen the 16:9 video so it fills the card without bars */
-.game-card__media .slideshow__video iframe { left: -5.6%; width: 111.2%; }
+/* silent videos (game cards): no dots or pause button over the running video */
+.slideshow__nav { transition: opacity .4s ease; }
+.slideshow[data-video-sound="off"].is-video-playing .slideshow__nav { opacity: 0; pointer-events: none; }
 .slideshow__dot:focus-visible, .slideshow__toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 .feature__body p:not(.eyebrow) { color: var(--muted); }
