@@ -11,6 +11,94 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.7.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Lichteffekte für Sonnenaufgang, Sonnenuntergang und Mondschein, die
+auf die Welt fallen, mit passenden Schatten.
+
+Neu: Tageslauf
+- Jede Vorbereitung ist jetzt ein ganzer Tag: Morgengrauen, Sonnenaufgang
+  (nach etwa 4 s), Vormittag, Mittag (bei 30 s), goldener Nachmittag,
+  Sonnenuntergang (ab etwa 50 s), Dämmerung.
+- Jeder Ansturm ist eine Mondnacht. Der Mond geht kurz nach Beginn auf, steht
+  zur Mitte des Ansturms am höchsten und sinkt danach. Das passt zum GDD
+  (7.22: Angriffe kommen im Dunkeln).
+- Vor dem Runen-Ritus herrscht Morgengrauen; die Sonne geht auf, sobald die
+  Rune aktiv ist.
+- "Früher starten": Die Uhr holt im Zeitraffer auf, der Sonnenuntergang
+  läuft dann in etwa 4 s durch. Die Uhr läuft nie rückwärts.
+- Die Spielzeiten (60 s Vorbereitung, Dauer der Anstürme) sind unverändert.
+
+Neu: Schatten
+- Alles wirft einen Schlagschatten auf den Boden: Helden, Gegner, Bosse,
+  Bewohner, Wild, Bäume (Stamm und Krone), Steine, Gebäude, Türme, Mauern,
+  Tore, Torpfosten, Bifröst-Bogen, Runensteine, Weltenbaum und Methalle.
+- Richtung und Länge folgen dem Stand von Sonne oder Mond: morgens lang nach
+  links, mittags kurz nach unten, abends lang nach rechts. Am Horizont
+  blenden die Schatten ein und aus; in der Dämmerung ohne Sonne und Mond
+  gibt es keinen Schlagschatten.
+- Nachts wirft zusätzlich das Feuer Schatten: in seiner Nähe fallen sie vom
+  Feuer weg und flackern leicht.
+- Überlappende Schatten werden nicht doppelt dunkel.
+- Die früheren festen Schatten im Gelände (Weltenbaum, Methalle, Runen) und
+  unter Mauern sind entfernt, sie werden jetzt mitberechnet.
+
+Neu: Licht
+- Lichtfarbe je Tageszeit: warmes Orange zum Sonnenaufgang und -untergang,
+  neutral am Tag, Violett in der Dämmerung, kühles Blau bei Mondschein.
+- Bei tiefem Stand ist die Seite zur Sonne heller und wärmer, die abgewandte
+  dunkler. Der Mond gibt einen schwachen kühlen Schein.
+- Nachts leuchten Lichtquellen die Umgebung aus: Feuerstelle (flackert, wird
+  mit sinkenden HP schwächer), Bifröst-Bogen, Helden, Fenster der Gebäude,
+  Türme, Tore, Runensteine, Weltenbaum, Brunnen, Geschosse. Gegner haben
+  einen schwachen Schein, damit sie im Dunkeln erkennbar bleiben.
+- Anzeigen über der Welt (Namen, Lebensbalken, Hinweise, Geschosse) werden
+  vom Licht nicht abgedunkelt. Die Ansage des schweren Schlags ist nachts
+  kräftiger.
+- Symbol oben in der Leiste: Sonne, tiefe Sonne (orange) oder Mond.
+- Das Hauptmenü zeigt die Basis im Abendlicht.
+
+Neu: Schalter
+- Einstellungen (jetzt "Ton und Bild", im Hauptmenü und in der Pause):
+  "Tageslicht und Schatten". Aus = fester Mittagsschatten und die einfache
+  Abdunklung der Nacht wie bis 0.6.0, für schwächere Geräte.
+
+Abweichungen von GDD / Backlog
+- ANNAHME: Die Sonne zieht im Bild von rechts (Osten) über oben nach links
+  (Westen), der Mond auf derselben Bahn. So fallen Schatten nie hinter die
+  Figuren und bleiben sichtbar.
+- ANNAHME: Zuordnung der Uhrzeiten zum Spielablauf (Tag = Vorbereitung,
+  Nacht = Ansturm) und alle Farben. Das GDD legt nur fest, dass Angriffe im
+  Dunkeln kommen.
+- Reine Darstellung: keine Änderung an Regeln, Werten oder Balancing.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- 14 neue Prüfungen, alle bestanden: Abendlicht im Menü, Schalter vorhanden,
+  Morgengrauen im Ritus, Sonnenstand und Schattenrichtung zu fünf Zeitpunkten
+  der Vorbereitung, Mondaufgang und Mondhöchststand im Ansturm, neuer
+  Sonnenaufgang nach dem Ansturm, Zeitraffer bei frühem Start, Uhr läuft nie
+  rückwärts, Schalter aus.
+- 15 Bildschirmfotos erzeugt (zehn Uhrzeiten, Weltenbaum, Methalle, Menü,
+  Ritus), elf davon angesehen. Dabei den Sonnenuntergang und die Dämmerung einmal aufgehellt,
+  weil das erste Ergebnis zu dunkel und zu bunt war.
+- 99 bisherige Prüfungen (Regeln, Menü und Solo, Bauplätze und Bewohner):
+  bestanden. Koop-Durchlauf über 50 Anstürme mit erhöhten Testwerten: Sieg,
+  kein Fehler. Solo-Durchlauf im Zeitraffer: 30 Anstürme ohne Programmfehler.
+- Ein Test war in dieser Runde unzuverlässig. Ursache war ein Fehler im
+  Testskript (es setzte die Heldenposition kurz auf einen ungültigen Wert),
+  nicht im Spiel. Skript korrigiert, danach sechs von sechs Läufen bestanden.
+- Zeit pro Bild im Testbrowser ohne Grafikkarte, geteiltes Bild, 93 Gegner:
+  Mittag 9 ms, Sonnenuntergang 13 ms, Nacht 15 ms; mit Schalter aus 8 ms.
+
+Nicht geprüft
+- Bildrate auf echten Geräten, vor allem Handys. Der Testbrowser rechnet ohne
+  Grafikkarte; die Zahlen oben sind nur ein Vergleich untereinander.
+- Wie gut Gegner nachts für Menschen erkennbar sind. Die Helligkeit der Nacht
+  ist nach Augenmaß an Bildschirmfotos eingestellt.
+
+
+--------------------------------------------------------------------------
 Version 0.6.0 – 13.12.2026
 --------------------------------------------------------------------------
 
