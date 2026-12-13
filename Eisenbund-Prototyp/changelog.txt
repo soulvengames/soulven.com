@@ -1,0 +1,144 @@
+EISENBUND – WEB-PROTOTYP (VERTICAL SLICE)
+Changelog
+==========================================================================
+
+Datei:      index.html (eine einzelne, eigenständige HTML-Datei)
+Grundlage:  GDD Stand 28.11.2026, Azure-DevOps-Export "All Epics Features PBI2"
+Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
+            Abweichungen von GDD/Backlog und was geprüft wurde.
+            "ANNAHME" = Wert, der im GDD ausdrücklich offen (OPEN) ist.
+
+
+--------------------------------------------------------------------------
+Version 0.2.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Rückmeldung, dass die Schlaganimation zu langsam ist und der nächste
+Schlag zu lange gesperrt bleibt.
+
+Geändert
+- Der nächste Schlag ist frei, sobald die Schlaganimation beendet ist. Das
+  gilt für den normalen und für den aufgeladenen Angriff.
+- Schlaganimation verkürzt: normal 0,28 s -> 0,20 s, aufgeladen 0,28 s -> 0,30 s
+  (eigener Wert für den aufgeladenen Schlag).
+- Feste Wartezeit zwischen zwei Schlägen entfernt: 1,5 s -> 0 s.
+- Die Abklinganzeige am Angriffs-Slot (HUD und Touch-Taste) folgt jetzt der
+  Animationsdauer.
+- Balancing-Regler in der Pause umbenannt: "Angriffsintervall" (0,3–1,5 s)
+  -> "Pause nach Schlag" (0–1,5 s, Standard: keine).
+
+Neu
+- Eingabepuffer: Ein Druck in den letzten 0,3 s der Animation wird vorgemerkt
+  und direkt nach deren Ende ausgeführt.
+
+Unverändert
+- Gedrückt halten löst keine Serienschläge aus. Jeder Schlag braucht einen
+  eigenen Druck; Halten lädt weiterhin auf (Schwelle 0,6 s).
+- Schaden, Reichweite, Treffertoleranz und Sammelschwellen (5/3/2).
+
+Abweichung von GDD/Backlog
+- PBI 708 nennt ein Angriffsintervall von 1,5 s. Diese Version weicht davon
+  bewusst ab. Kampf und Sammeln laufen dadurch deutlich schneller, die Wellen
+  sind leichter als im Backlog geplant. Über "Pause nach Schlag" lässt sich
+  wieder eine Wartezeit einstellen.
+
+Geprüft
+- 47 automatische Regelprüfungen im Desktop-Browser bestanden.
+- Schnelles Klicken: rund 4,8 Schläge pro Sekunde (vorher 1 Schlag je 1,5 s).
+- Aufgeladener Schlag und direkt folgender Klick ergeben zwei Treffer.
+- Nicht geprüft: echtes Handy, echter Controller, Höreindruck des Tons.
+
+Sonstiges
+- 13.12.2026: index.html dieser Version im Ordner
+  soulven.com/Eisenbund-Prototyp abgelegt. Nichts committet oder gepusht.
+
+
+--------------------------------------------------------------------------
+Version 0.1.0 – 12.12.2026
+--------------------------------------------------------------------------
+
+Erste spielbare Fassung.
+
+Umfang Vertical Slice
+- Zwei Helden im lokalen Koop. Eingabe: Tastatur + Maus, geteilte Tastatur,
+  ein oder zwei Controller, Touch.
+- Karte: Basis mit Mauern und vier Eingängen, sechs Bauplätze, Feuerstelle,
+  drei Waldgebiete, eine entfernte Steinmine, drei Wildgebiete mit je fünf
+  Hirschen, Fluss mit Furt.
+- Kampf: normaler Angriff, aufgeladener Angriff (doppelter Schaden), Dash mit
+  kurzer Unverwundbarkeit, Rundschlag als Flächenangriff. Höchstens ein Ziel
+  pro Schlag, nur in Blickrichtung.
+- Sammeln: Holz und Stein über Einzeltreffer, Schwelle 5/3/2 je nach Zahl der
+  funktionsfähigen Hütten. Bäume wachsen in Stufen nach.
+- Jagd: Hirsch fällt nach drei Standardtreffern, gibt 4 Rohfleisch und
+  2 Rohhaut, kehrt zu Beginn jeder Vorbereitung zurück.
+- Gebäude: Holzfällerhütte, Steinsammlerhütte, Küche, Raffinerie, Hūs mit
+  Kosten und HP aus GDD 13.1. Über 50 % HP funktionsfähig.
+- Bauplätze: Fokus über Nähe mit Hysterese, ein Besitzer pro Platz,
+  Hinweis "Blockiert" für den wartenden Helden.
+- Reparatur: anfragen und bestätigen, +25 % HP für 20 % der Baukosten, nur in
+  der Vorbereitung und ohne Gegner in der Basis.
+- Abriss: 1 s halten, dann bestätigen. Verarbeiten per Tap in Küche und
+  Raffinerie.
+- Wiederbeleben: halten, danach 1 s Stabilisierung von 1 HP auf 10 % HP.
+- Gegner: Ahnengeist (Nahkampf), Nachtkrieger (Fernkampf), Waldgeist (schwer,
+  angesagter Schlag unterbricht Aufladen und Wiederbeleben). Werte aus PBI 709.
+- Fünf Wellen nach PBI 672 mit Obergrenze aktiver Gegner, vier Spawnern und
+  60 s Vorbereitung. Angriffsrichtung wird vorher angekündigt.
+- Sieg nach Welle 5. Niederlage, wenn beide Helden am Boden sind oder die
+  Feuerstelle zerstört ist. Neustart stellt den Anfangszustand her.
+- HUD: geteilte Ressourcenleiste, Feuerstelle, Wohnraum, Phase und Timer,
+  Minimap, persönliche HUDs, Panels in der Welt am Bauplatz, Warnungen.
+- Kamera: gemeinsame Ansicht, leichtes Herauszoomen, vertikaler Split-Screen
+  mit Übergang und Randmarkern für den Partner.
+- Pause: jeder darf pausieren, weiter geht es erst, wenn beide bereit sind.
+  Enthält Lautstärke, Steuerungsübersicht, Balancing und Debug.
+- Audio: synthetisch, gleiche Schnittstelle wie 069 City, zusätzlich ein
+  eigener Kanal für Warnungen. Musik folgt der Spielphase.
+
+Über den Slice hinaus (im Startmenü abschaltbar)
+- Runen-Ritus zum Start (GDD 7.18).
+- Flüchtlings-Ereignisse vor Welle 3 und 5 mit gemeinsamer Abstimmung an der
+  Feuerstelle (PBI 665).
+- Heuschreckenplage vor Welle 4. Ablauf ist ein Vorschlag, im GDD offen.
+- Tag-und-Nacht-Stimmung, Übersicht "Relikte und Ausrüstung" (nur Anzeige).
+
+Testhilfe, nicht im GDD
+- Solo-Test: P2 wird von einem KI-Begleiter gesteuert.
+
+Annahmen für offene GDD-Punkte
+- Abriss-Erstattung 50 %, abgerundet. Reparaturkosten aufgerundet.
+- Wiederbeleben 1,5 s. Auflade-Schwelle 0,6 s.
+- Werte für Dash und Rundschlag.
+- Zielwahl der Gegner.
+- Auswahl und Abbruch: R/Q, Num +/Num −, LT + Steuerkreuz / LT + Y.
+- Feuerstelle nicht reparierbar (Schalter unter Pause -> Balancing,
+  vorgeschlagener Preis 20 Holz, 10 Stein).
+- Grundkapazität Wohnraum 10.
+- Sammelfortschritt bleibt erhalten, wenn sich die Schwelle ändert; ein
+  aufgeladener Schlag zählt als ein Sammeltreffer.
+- Verarbeiten ist auch während einer Welle erlaubt.
+
+Widersprüche zwischen GDD und Backlog und wie sie umgesetzt sind
+- Heilung nach Wiederbeleben: PBI 1213 bricht sie bei einem Treffer ab,
+  GDD 4.15 lässt das Budget weiterlaufen. Umgesetzt: GDD.
+- Sammelschwelle: PBI 1213 "5 -> 3 ab zwei Hütten", GDD 5.9 "5/3/2".
+  Umgesetzt: GDD.
+- Rechter Stick: GDD 4.3 "unbelegt", PBI 1154 "überschreibt Blickrichtung".
+  Umgesetzt: PBI.
+- Flüchtlinge: PBI 665 verlangt freien Wohnraum, GDD 5.16 erlaubt
+  Überbelegung. Umgesetzt: PBI.
+
+Nicht enthalten
+- Missionen 2–5, Modus "50 Anstürme".
+- Meta-Karten, Kampf-Artefakte, göttliche Sets (nur als Übersicht).
+- Arbeiter-Zuweisung, Nahrungsverbrauch und Moral.
+- Inventar, Speichern, Online-Koop.
+
+Geprüft
+- 47 automatische Regelprüfungen im Desktop-Browser bestanden.
+- Vollständiger Durchlauf bis zum Sieg mit Debug-Werten: alle drei
+  Gegnertypen, beide Ereignisse und der Neustart liefen fehlerfrei.
+- Lauf mit zwei KI-Helden und Originalwerten: Niederlage in Welle 3.
+- Handy-Ansicht nur in der Emulation.
+- Nicht geprüft: echtes Handy, echter Controller, Höreindruck des Tons.
