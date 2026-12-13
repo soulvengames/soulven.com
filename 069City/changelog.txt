@@ -5,6 +5,21 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 35 – Als App installieren (13.12.2026)
+----------------------------------------------
+Installieren
+- 069 City lässt sich als App installieren. Im Hauptmenü steht dafür der neue Knopf „Als App installieren“.
+- Wo der Browser es erlaubt, öffnet ein Tipp auf den Knopf direkt dessen Installationsdialog. Eine Bestätigung genügt.
+- Wo der Browser das nicht erlaubt, zeigt das Spiel die Schritte für das jeweilige Gerät, etwa den Weg über das Teilen-Menü am iPhone und iPad.
+- Die App hat ein eigenes Symbol und startet ohne Adressleiste. In der installierten App ist der Knopf ausgeblendet.
+Ohne Internet
+- Nach dem ersten Laden läuft das Spiel auch ohne Internet. Der Koop-Modus braucht weiter eine Verbindung.
+- Updates kommen von selbst, sobald das Spiel mit Internet gestartet wird.
+Sonstiges
+- Neue Dateien im Verzeichnis: manifest.json, sw.js und vier Symbole. Sie gehören zur index.html und müssen mit hochgeladen werden.
+- Spielinhalt und Koop sind unverändert; Version 34 und 35 können im Koop zusammen spielen.
+
+
 VERSION 34 – Noir im Hauptmenü, Nachrichten, Futtergass (13.12.2026)
 --------------------------------------------------------------------
 Noir-Modus

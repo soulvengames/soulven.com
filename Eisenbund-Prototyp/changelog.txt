@@ -2,11 +2,105 @@ EISENBUND – WEB-PROTOTYP (VERTICAL SLICE)
 Changelog
 ==========================================================================
 
-Datei:      index.html (eine einzelne, eigenständige HTML-Datei)
+Dateien:    index.html (das ganze Spiel in einer Datei), dazu seit 0.5.0
+            manifest.json, sw.js und vier Symbolbilder für die App-Installation
 Grundlage:  GDD Stand 28.11.2026, Azure-DevOps-Export "All Epics Features PBI2"
 Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
             Abweichungen von GDD/Backlog und was geprüft wurde.
             "ANNAHME" = Wert, der im GDD ausdrücklich offen (OPEN) ist.
+
+
+--------------------------------------------------------------------------
+Version 0.5.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Das Spiel soll sich als App installieren lassen und das auch
+anbieten. Dazu ein Hauptmenü und ein Solo-Modus, in dem man alleine dieselbe
+Schwierigkeit schaffen muss wie zu zweit.
+
+Neu: Hauptmenü
+- Startbild mit den Punkten Solo, Koop zu zweit, Steuerung, Einstellungen
+  und, wenn der Browser es anbietet, "Als App installieren".
+- Solo und Koop führen auf eine eigene Seite zum Einrichten (Klasse,
+  Ereignisse, bei Koop zusätzlich die Eingabegeräte), mit "Zurück".
+- Einstellungen im Menü: Lautstärke für Musik, Effekte, Hinweise und Stumm.
+  Dieselben Regler stehen weiter im Pausenmenü.
+- Bedienbar mit Maus, Touch, Pfeiltasten oder W/S plus Enter, Esc für zurück,
+  und mit dem ersten Controller (Steuerkreuz oder Stick, A wählt, B zurück).
+- Nach "Beenden" landet man wieder im Hauptmenü.
+
+Neu: Solo-Modus
+- Genau ein Held, kein Begleiter. Der Held hat dieselben Werte wie im Koop:
+  kein Bonus auf Leben, Schaden oder Tempo.
+- Anzahl, Stärke und Takt der 50 Anstürme, Kosten, Erfahrungspunkte und
+  Bosse sind unverändert, also dasselbe Balancing wie für zwei Helden.
+- Folgen, die sich daraus ergeben:
+    * Es gibt keine Wiederbelebung. Geht der Held zu Boden, ist die Runde
+      verloren.
+    * Runen-Ritus, Flüchtlings-Entscheidung, "früher starten" und Pause
+      brauchen nur die Zustimmung des einen Helden.
+    * Kein Splitscreen, keine P2-Anzeigen, eine Levelwahl pro Stufe.
+- Der bisherige Modus "Solo mit KI-Begleiter" bleibt als Testhilfe erhalten
+  und steht jetzt unter Koop zu zweit ("Mit KI-Begleiter").
+- Auswertung am Ende nennt den Modus.
+
+Neu: Als App installierbar
+- manifest.json: Name "Eisenbund Prototyp", Kurzname "Eisenbund", Start im
+  Vollbild, dunkle Farben, drei Symbole.
+- sw.js: Offline-Speicher. Nach dem ersten Aufruf startet die installierte
+  App auch ohne Netz. Die Seite selbst wird zuerst aus dem Netz geholt, damit
+  neue Versionen ankommen. Die Versionsnummer in sw.js setzt das Build-Skript
+  aus der Spielversion.
+- icon-192.png, icon-512.png, icon-maskable-512.png, icon-180.png: eigenes
+  Symbol (Bifröst-Bogen mit Wachfeuer), selbst gezeichnet, kein Cover-Bild.
+- Angebot im Hauptmenü:
+    * Chrome, Edge, Android: Knopf "Als App installieren", sobald der Browser
+      die Installation freigibt.
+    * iPhone und iPad: Hinweis "Teilen, dann Zum Home-Bildschirm". Apple
+      erlaubt Webseiten keinen eigenen Installationsknopf.
+    * Läuft das Spiel schon als App, steht das dort, der Knopf entfällt.
+- Voraussetzung: Die Seite kommt über HTTPS von einem Server. Als lokal
+  geöffnete Datei und in der Claude-Vorschau gibt es keine Installation;
+  das Menü sagt das dann.
+- Alle sieben Dateien müssen zusammen im selben Ordner liegen.
+
+Geändert
+- Die frühere Startkarte ist in Hauptmenü und Einrichten aufgeteilt.
+- Zeile "Wiederbelebungen P1 / P2" in der Auswertung durch "Modus" ersetzt.
+
+Abweichungen von GDD / Backlog
+- Das GDD beschreibt Eisenbund als Koop für zwei. Der Solo-Modus und die
+  App-Installation sind Ergänzungen des Prototyps auf Wunsch, keine
+  GDD-Inhalte.
+- ANNAHME: Solo ohne Wiederbelebung, weil niemand da ist, der beleben kann.
+  Das GDD regelt diesen Fall nicht.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- 27 neue Prüfungen: Menüwege mit Maus und Tastatur, Einstellungen, Solo
+  starten, ein Held und keine P2-Anzeige, Ritus alleine mit echter Taste,
+  Pause mit einem Bereit-Feld, früher starten alleine, eine Stimme
+  entscheidet, Levelwahl, zu Boden = Niederlage, zurück ins Menü,
+  Handy-Ansicht mit Touch-Steuerung. Alle bestanden, keine Fehlermeldungen.
+- 56 bisherige Regelprüfungen im Koop: bestanden.
+- Koop-Durchlauf über 50 Anstürme mit erhöhten Testwerten: Sieg, kein Fehler.
+- Solo-Durchlauf im Zeitraffer mit erhöhten Testwerten und Test-Bot: lief
+  40 Anstürme ohne Programmfehler, dann fiel die Feuerstelle.
+- Solo mit Originalwerten und Test-Bot (baut nicht, wählt keine Stufen):
+  verloren im 2. Ansturm. Zum Vergleich: zwei Bots hielten in 0.4.0 bis
+  Ansturm 20. Das sagt wenig über Menschen, zeigt aber: Solo ist deutlich
+  härter, wie gewünscht.
+- App-Teil über einen lokalen Testserver: Offline-Speicher aktiv, alle sechs
+  Dateien gespeichert, Spiel startet ohne Netz, Chrome meldet keine Fehler
+  im Manifest. Der Installationsknopf wurde mit einem nachgestellten
+  Browser-Signal geprüft.
+
+Nicht geprüft
+- Echte Installation auf Handy, Tablet oder Rechner.
+- Verhalten hinter einem Passwortschutz, falls der Ordner einen bekommt.
+  Offen ist vor allem, ob die installierte App auf dem iPhone die
+  Passwortabfrage zeigt.
+- Menü mit echtem Controller, Ton nach Gehör, Solo-Runde durch einen
+  Menschen.
 
 
 --------------------------------------------------------------------------

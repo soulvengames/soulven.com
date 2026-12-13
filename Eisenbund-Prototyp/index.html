@@ -8,6 +8,15 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
 <title>Eisenbund Prototyp</title>
+<!-- Als App installierbar (wirkt nur, wenn die Seite über HTTPS von einem Server kommt) -->
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eisenbund">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="claude:search" content="Spielbarer Web-Prototyp des Koop-Spiels Eisenbund: zwei Helden verteidigen einen Asgard-Vorposten mit Toren, Mauern und Pfeiltürmen gegen 50 Anstürme und bewachen das Tor zur Erde. Zwei Klassen, Level-Aufstieg, Waldgegner und drei Bosse. Top-down-Ansicht mit dunklem HUD, Minimap und Split-Screen; Steuerung per Tastatur, Maus, Controller oder Touch.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;900&display=swap">
 <style>
@@ -172,6 +181,11 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
 .endT.win{color:#f3e2b8}.endT.lose{color:var(--danger2)}
 /* ---- Klassenwahl, Dialoge zwischen den Wellen ---- */
 .goal{border-left:3px solid var(--bronze2);padding:2px 0 2px 10px;margin:0 0 4px;font-size:14px;font-weight:500}
+.menu{display:grid;gap:8px;margin-top:14px}
+.menu .btn{margin-top:0;text-align:left;padding:11px 14px}
+.btn small{display:block;font:500 13px var(--ui);letter-spacing:0;text-transform:none;color:var(--parch);opacity:.8;margin-top:2px}
+.btn.sec small{color:var(--dim);opacity:1}
+.lvl.one{grid-template-columns:1fr}
 .cls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cls fieldset{border:1px solid #3a3d44;border-radius:4px;margin:0;padding:6px 8px 8px;min-width:0}
 .cls legend{font-weight:700;padding:0 5px;border-radius:2px;color:#111}
@@ -261,37 +275,64 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
   </div>
 
   <div id="title" class="ov">
-    <div class="card slab">
+    <!-- Hauptmenü -->
+    <div class="card slab" id="menuMain">
       <h1 class="logo">EISENBUND</h1>
-      <p class="sub">Prototyp 0.4.1 · Asgard-Vorposten</p>
-      <p class="goal">Ziel: Haltet 50 Anstürmen stand und bewacht das Tor zur Erde. Der Vorposten ist anfangs offen: baut Wall und Tore entlang der markierten Linie, bevor die Anstürme zu stark werden. Erlischt die Feuerstelle oder liegen beide Helden am Boden, ist es verloren.</p>
-      <h3>Wer spielt womit?</h3>
-      <div class="modes" id="modes">
-        <label><input type="radio" name="mode" id="mSolo" value="solo" checked><span>Solo-Test mit KI-Begleiter<small>P1: Tastatur + Maus, Controller oder Touch. P2 wird vom Spiel gesteuert (nur Testhilfe, nicht im GDD).</small></span></label>
-        <label><input type="radio" name="mode" id="mKbPad" value="kbpad"><span>Tastatur + Maus und Controller<small>P1: WASD, Maus zielt. P2: Controller.</small></span></label>
-        <label><input type="radio" name="mode" id="mPads" value="pads"><span>Zwei Controller<small>P1: erster Controller. P2: zweiter Controller.</small></span></label>
-        <label><input type="radio" name="mode" id="mShared" value="shared"><span>Geteilte Tastatur<small>P1: WASD, Leertaste. P2: Pfeiltasten, Num 0. Keine Maus.</small></span></label>
+      <p class="sub">Prototyp 0.5.0 · Asgard-Vorposten</p>
+      <p class="goal">Haltet 50 Anstürmen stand und bewacht das Tor zur Erde. Der Vorposten ist anfangs offen: baut Wall und Tore entlang der markierten Linie, bevor die Anstürme zu stark werden.</p>
+      <div class="menu">
+        <button class="btn mb" id="mnSolo">Solo<small>Ein Held, kein Begleiter. Dieselben 50 Anstürme wie zu zweit.</small></button>
+        <button class="btn mb" id="mnCoop">Koop zu zweit<small>Zwei Helden an einem Gerät, wahlweise mit KI-Begleiter.</small></button>
+        <button class="btn sec mb" id="mnKeys">Steuerung</button>
+        <button class="btn sec mb" id="mnSet">Einstellungen</button>
+        <button class="btn sec mb" id="mnInst" hidden>Als App installieren<small>Eigenes Symbol, Vollbild, startet auch ohne Netz.</small></button>
       </div>
-      <p class="note" id="padInfo">Controller: noch keiner erkannt. Einmal eine Taste am Controller drücken.</p>
-      <h3>Klassen</h3>
-      <div class="cls">
+      <p class="note" id="instHint"></p>
+    </div>
+    <!-- Spiel einrichten -->
+    <div class="card slab" id="menuSetup" hidden>
+      <h1 class="endT" id="setupT">Solo</h1>
+      <p class="sub" id="setupSub"></p>
+      <div id="modesBox">
+        <h3>Wer spielt womit?</h3>
+        <div class="modes" id="modes">
+          <label><input type="radio" name="mode" id="mKbPad" value="kbpad" checked><span>Tastatur + Maus und Controller<small>P1: WASD, Maus zielt. P2: Controller.</small></span></label>
+          <label><input type="radio" name="mode" id="mPads" value="pads"><span>Zwei Controller<small>P1: erster Controller. P2: zweiter Controller.</small></span></label>
+          <label><input type="radio" name="mode" id="mShared" value="shared"><span>Geteilte Tastatur<small>P1: WASD, Leertaste. P2: Pfeiltasten, Num 0. Keine Maus.</small></span></label>
+          <label><input type="radio" name="mode" id="mSolo" value="solo"><span>Mit KI-Begleiter<small>P1: Tastatur + Maus, Controller oder Touch. P2 steuert das Spiel (Testhilfe, nicht im GDD).</small></span></label>
+        </div>
+        <p class="note" id="padInfo">Controller: noch keiner erkannt. Einmal eine Taste am Controller drücken.</p>
+      </div>
+      <h3 id="clsT">Klassen</h3>
+      <div class="cls" id="clsBox">
         <fieldset class="c0"><legend>P1</legend>
           <label><input type="radio" name="cls0" id="c0m" value="melee" checked><span>Axtkämpfer<small>Nahkampf, schnell. Dash stößt Gegner um.</small></span></label>
           <label><input type="radio" name="cls0" id="c0f" value="framea"><span>Framea-Werfer<small>Wurfspeer, +30 % Schaden, langsamer. Dash weicht aus.</small></span></label>
         </fieldset>
-        <fieldset class="c1"><legend>P2</legend>
+        <fieldset class="c1" id="cls1Box"><legend>P2</legend>
           <label><input type="radio" name="cls1" id="c1m" value="melee"><span>Axtkämpfer<small>Nahkampf, schnell. Dash stößt Gegner um.</small></span></label>
           <label><input type="radio" name="cls1" id="c1f" value="framea" checked><span>Framea-Werfer<small>Wurfspeer, +30 % Schaden, langsamer. Dash weicht aus.</small></span></label>
         </fieldset>
       </div>
       <h3>Ereignisse</h3>
       <div class="toggles">
-        <label><input type="checkbox" id="oRite" checked><span>Runen-Ritus zum Start<small>Beide Helden aktivieren gemeinsam die Siedlungsrune (GDD 7.18).</small></span></label>
-        <label><input type="checkbox" id="oRef" checked><span>Flüchtlings-Ereignisse<small>Vor Ansturm 3, 5 und danach jedem fünften; gemeinsame Entscheidung an der Feuerstelle (PBI 665).</small></span></label>
+        <label><input type="checkbox" id="oRite" checked><span>Runen-Ritus zum Start<small>Die Siedlungsrune wird zu Beginn aktiviert, zu zweit gemeinsam (GDD 7.18).</small></span></label>
+        <label><input type="checkbox" id="oRef" checked><span>Flüchtlings-Ereignisse<small>Vor Ansturm 3, 5 und danach jedem fünften; Entscheidung an der Feuerstelle (PBI 665).</small></span></label>
         <label><input type="checkbox" id="oLoc" checked><span>Heuschreckenplage<small>Vor Ansturm 4, 12, 20 und so weiter. Ablauf ist ein Vorschlag, im GDD noch offen.</small></span></label>
       </div>
       <button class="btn" id="btnStart">Spiel starten</button>
-      <details><summary>Steuerung</summary><div id="keysTitle"></div></details>
+      <button class="btn sec back">Zurück</button>
+    </div>
+    <div class="card slab" id="menuKeys" hidden>
+      <h1 class="endT">Steuerung</h1>
+      <div id="keysTitle"></div>
+      <button class="btn sec back">Zurück</button>
+    </div>
+    <div class="card slab" id="menuSet" hidden>
+      <h1 class="endT">Einstellungen</h1>
+      <h3>Lautstärke</h3>
+      <div id="menuVol"></div>
+      <button class="btn sec back">Zurück</button>
     </div>
   </div>
 
@@ -302,12 +343,12 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
       <div class="ready" id="ready"></div>
       <button class="btn" id="btnResume">Bereit</button>
       <h3>Lautstärke</h3>
-      <div class="set">
+      <div id="pauseVol"><div class="set" id="volBox">
         <label for="vMus">Musik</label><input type="range" id="vMus" min="0" max="100"><span id="vMusV" class="num"></span>
         <label for="vSfx">Effekte</label><input type="range" id="vSfx" min="0" max="100"><span id="vSfxV" class="num"></span>
         <label for="vUi">Warnungen</label><input type="range" id="vUi" min="0" max="100"><span id="vUiV" class="num"></span>
         <label for="vMute">Stumm</label><input type="checkbox" id="vMute"><span></span>
-      </div>
+      </div></div>
       <details><summary>Steuerung</summary><div id="keysPause"></div></details>
       <details><summary>Balancing und Debug</summary>
         <div class="set">
@@ -337,12 +378,12 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
 <script>
 'use strict';
 /* =====================================================================
-   EISENBUND – Web-Prototyp · Version 0.4.1
+   EISENBUND – Web-Prototyp · Version 0.5.0
    Quelle der Regeln: GDD (Stand 28.11.2026), Azure-DevOps-Backlog und die Vorgaben vom 13.12.2026.
    Jede Zahl steht zentral in CFG; der Kommentar nennt die Herkunft.
    "ANNAHME" = im GDD offen oder von mir als erster Balancing-Stand gesetzt.
    ===================================================================== */
-const VERSION='0.4.1';
+const VERSION='0.5.0';
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){return function(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -711,7 +752,7 @@ function soloReader(){const a=kbReader(KM1,true),b=padReader(0),c=touchReader();
 let PLAYERS=[];
 function assign(mode){
   const mk=(dev,read)=>({dev,read});
-  PLAYERS=mode==='kbpad'?[mk('kbm',kbReader(KM1,true)),mk('pad',padReader(0))]:mode==='pads'?[mk('pad',padReader(0)),mk('pad',padReader(1))]:mode==='shared'?[mk('kb1',kbReader(KM1,false)),mk('kb2',kbReader(KM2,false))]:[mk('solo',soloReader()),mk('bot',null)];
+  PLAYERS=mode==='kbpad'?[mk('kbm',kbReader(KM1,true)),mk('pad',padReader(0))]:mode==='pads'?[mk('pad',padReader(0)),mk('pad',padReader(1))]:mode==='shared'?[mk('kb1',kbReader(KM1,false)),mk('kb2',kbReader(KM2,false))]:mode==='solo1'?[mk('solo',soloReader())]:[mk('solo',soloReader()),mk('bot',null)];
 }
 const promptOf=i=>{const d=PLAYERS[i]?PLAYERS[i].dev:'kbm';return PROMPT[d==='solo'?(LASTDEV==='pad'?'pad':LASTDEV==='touch'?'touch':'kbm'):d];};
 
@@ -764,7 +805,7 @@ function refortify(){for(const p of G.plots)if(p.b){const k=p.b.hp/p.b.max;p.b.m
 function newGame(opts){const w=genWorld(),cls=opts.cls||['melee','melee'];
   G={t:0,opts,phase:'prep',wave:1,timer:CFG.prep,waveT:0,res:Object.assign({},CFG.start),gather:{wood:0,stone:0},plots:[],
     fire:Object.assign(mkB('fire'),{x:BX,y:BY,lit:!opts.rite}),
-    heroes:[mkHero(0,cls[0]),mkHero(1,cls[1])],enemies:[],shots:[],spears:[],arrows:[],fx:[],floaters:[],trees:w.trees,stones:w.stones,deer:w.deer,swarms:[],villagers:[],
+    heroes:opts.alone?[mkHero(0,cls[0])]:[mkHero(0,cls[0]),mkHero(1,cls[1])],   /* Solo: ein Held, gleiche Anstürme, keine Wiederbelebung */enemies:[],shots:[],spears:[],arrows:[],fx:[],floaters:[],trees:w.trees,stones:w.stones,deer:w.deer,swarms:[],villagers:[],
     pop:0,night:0,alerts:[],vote:null,penalty:0,spawn:null,telegraph:[],rite:0,locT:0,open:false,wmul:{hp:1,dmg:1},xp:0,lvl:1,
     stats:{kills:[0,0],revives:[0,0],downs:[0,0],lost:0,built:0,bosses:0},debug:false,ended:false,eid:1};
   const add=o=>{o.i=G.plots.length;o.owner=-1;o.sel=0;o.pending=null;o.flash=0;G.plots.push(o);return o;};
@@ -774,7 +815,8 @@ function newGame(opts){const w=genWorld(),cls=opts.cls||['melee','melee'];
   WALLSEG.forEach(s=>add({kind:'wall',x:s.x,y:s.y,nx:s.nx,ny:s.ny,hw:s.hw,rect:s.rect,b:null,lost:false,kinds:['wall'],fixed:true,name:s.name}));
   TOWERSLOTS.forEach(s=>add({kind:'tower',x:s.x,y:s.y,b:null,kinds:['tower'],R:16,name:'Turmplatz',cd:0}));
   LAIRS.forEach(l=>mkEnemy(l.type,l.x,l.y,{home:l}));spawnLurkers();
-  if(opts.rite){G.phase='rite';alertMsg('rite','Beide Helden: an der Rune die Interaktion halten',2,1e9);}
+  if(opts.alone)G.heroes[0].x=BX;
+  if(opts.rite){G.phase='rite';alertMsg('rite',opts.alone?'An der Rune die Interaktion halten':'Beide Helden: an der Rune die Interaktion halten',2,1e9);}
   else{settle();beginPrep(true);}
 }
 function settle(){G.fire.lit=true;G.pop=CFG.pop.start;syncVillagers();}
@@ -910,7 +952,7 @@ function hurtHero(h,dmg,heavy){if(h.down||h.inv>0)return;h.hp-=dmg*(1-CFG.hero.d
   if(heavy){if(h.charging){h.charging=false;h.chargeT=0;floater(h.x,h.y-26,'Unterbrochen','#e0614f');sfx.interrupt();}if(h.reviving>0){h.reviving=0;h.revGesture=false;floater(h.x,h.y-26,'Unterbrochen','#e0614f');sfx.interrupt();}}
   if(h.hp<=0)downHero(h);}
 function downHero(h){h.hp=0;h.down=true;h.stab=0;h.healLeft=0;h.charging=false;h.reviving=0;h.dashT=0;h.queue=0;releasePlot(h);h.focus=-1;G.stats.downs[h.i]++;sfx.down();
-  if(G.heroes.every(q=>q.down))return lose('Beide Helden sind am Boden.');
+  if(G.heroes.every(q=>q.down))return lose(G.heroes.length<2?'Dein Held ist am Boden. Allein gibt es keine Wiederbelebung.':'Beide Helden sind am Boden.');
   alertMsg('down'+h.i,'P'+(h.i+1)+' ist am Boden – Partner muss wiederbeleben',0,1e9,sfx.alarmDown);}
 function revive(t,by){const C=CFG.hero;t.down=false;t.hp=1;t.stab=C.stabTime;t.healLeft=Math.max(0,C.stabTarget*t.max-1);t.healRate=t.healLeft/C.stabTime;t.atkPrev=true;t.secPrev=true;
   G.stats.revives[by.i]++;alertOff('down'+t.i);at(t.x,t.y,sfx.revive);fxAdd({k:'ring',x:t.x,y:t.y,r:40,dur:.6,col:'#e7dcc5'});}
@@ -925,7 +967,7 @@ function heroUpdate(h,inp,dt){const C=CFG.hero,K=hcls(h),other=G.heroes[1-h.i];
   if(act&&h.aggro<=0&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+C.regen*dt);
   let mx=inp.mx,my=inp.my,m=hyp(mx,my);if(m>1){mx/=m;my/=m;m=1;}
   if(inp.aim){h.fx=inp.aim[0];h.fy=inp.aim[1];}else if(m>.25){h.fx=mx/m;h.fy=my/m;}
-  const canRev=act&&other.down&&hyp(other.x-h.x,other.y-h.y)<=C.reviveRange;
+  const canRev=act&&!!other&&other.down&&hyp(other.x-h.x,other.y-h.y)<=C.reviveRange;
   if(inp.priTap){if(inp.sameKey&&canRev)h.revGesture=true;else if(act)primaryTap(h);}
   if(!inp.revHold)h.revGesture=false;
   if(canRev&&inp.revHold&&(!inp.sameKey||h.revGesture)){h.charging=false;h.reviving+=dt;h.revTick-=dt;if(h.revTick<=0){h.revTick=.28;at(h.x,h.y,sfx.reviveTick);}
@@ -966,8 +1008,8 @@ function botInput(h){const o=NEUTRAL(),p=G.heroes[1-h.i],C=CFG.hero,K=hcls(h),rn
   const face=(tx,ty)=>{const dx=tx-h.x,dy=ty-h.y,d=hyp(dx,dy)||1;o.aim=[dx/d,dy/d];};
   let strike=false;
   if(h.down||h.stab>0){h.botHold=false;return o;}
-  if(p.down){if(go(p.x,p.y,34)<=C.reviveRange)o.revHold=true;}
-  else if(G.phase==='rite'){if(go(BX+(h.i?44:-44),BY+58,22)<70&&hyp(p.x-BX,p.y-BY)<112)o.priHeld=true;}
+  if(p&&p.down){if(go(p.x,p.y,34)<=C.reviveRange)o.revHold=true;}
+  else if(G.phase==='rite'){if(go(BX+(h.i?44:-44),BY+58,22)<70&&(!p||hyp(p.x-BX,p.y-BY)<112))o.priHeld=true;}
   else{let e=null,ed=1e9;for(const q of G.enemies){const d=hyp(q.x-h.x,q.y-h.y),w=d+hyp(q.x-BX,q.y-BY)*.5;if((q.wave||q.tgt)&&(d<340||hyp(q.x-BX,q.y-BY)<620)&&w<ed){ed=w;e=q;}}
     if(e){const d=go(e.x,e.y,rng0+e.r-10);face(e.x,e.y);if(d-e.r<=rng0-2)strike=true;if(h.powCd<=0&&G.enemies.filter(q=>hyp(q.x-h.x,q.y-h.y)<(h.cls==='framea'?200:C.power.radius)).length>=2)o.ab[0]=true;}
     else if(G.swarms.length){const s=G.swarms[0],d=go(s.x,s.y,rng0+8);face(s.x,s.y);if(d-20<=rng0-2)strike=true;}
@@ -1067,7 +1109,7 @@ function riteUpdate(dt){const both=G.heroes.every(h=>!h.down&&hyp(h.x-BX,h.y-BY)
   if(G.rite>=1){settle();at(BX,BY,sfx.rune);fxAdd({k:'ring',x:BX,y:BY,r:150,dur:1,col:'#75d9ea'});alertMsg('riteOk','Die Siedlungsrune ist aktiv. Haltet 50 Anstürme stand und bewacht das Tor zur Erde.',3,7);beginPrep(true);}}
 const voteHere=h=>G.vote&&!h.down&&h.stab<=0&&hyp(h.x-BX,h.y-BY)<=CFG.interact+24;
 function castVote(h,val){const v=G.vote;if(val===1&&G.pop+v.n>capacity())return deny(h,'Kein Wohnraum frei ('+G.pop+' / '+capacity()+')');
-  v.v[h.i]=val;sfx.ui();UI.voteDirty=true;if(PLAYERS[1].dev==='bot')v.v[1]=val;if(v.v[0]>=0&&v.v[0]===v.v[1])resolveVote(val);}
+  v.v[h.i]=val;sfx.ui();UI.voteDirty=true;if(G.heroes.length<2||PLAYERS[1].dev==='bot')v.v[1]=val;if(v.v[0]>=0&&v.v[0]===v.v[1])resolveVote(val);}
 function resolveVote(val,msg){const v=G.vote;G.vote=null;UI.voteDirty=true;alertOff('ref');
   if(val===1){G.pop+=v.n;syncVillagers();alertMsg('refR','Flüchtlinge aufgenommen: +'+v.n+' Bewohner',3,5,sfx.confirm);}
   else{G.penalty=CFG.refugees.penalty;alertMsg('refR',msg||'Flüchtlinge abgewiesen. Die nächste Welle wird stärker.',2,6,sfx.notice);}}
@@ -1076,7 +1118,7 @@ function lose(why){if(G.ended)return;G.ended=true;G.phase='lost';sfx.lose();UI.e
 
 function update(dt){G.t+=dt;G.open=G.plots.some(p=>isBarrier(p)&&!p.b);
   for(const h of G.heroes){const P=PLAYERS[h.i],inp=P.dev==='bot'?botInput(h):P.read(h);h.inp=inp;if(inp.pause){UI.escape();return;}heroUpdate(h,inp,dt);if(G.ended)return;}
-  const a=G.heroes[0],b=G.heroes[1],dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy)||.01;if(d<20&&!a.down&&!b.down){const k=(20-d)/2/d*.6;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;}
+  const a=G.heroes[0],b=G.heroes[1]||a,dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy)||.01;if(b!==a&&d<20&&!a.down&&!b.down){const k=(20-d)/2/d*.6;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;}
   if(G.phase==='rite')riteUpdate(dt);else if(G.phase==='prep')prepUpdate(dt);else if(G.phase==='wave')waveUpdate(dt);
   if(G.ended)return;
   for(const e of G.enemies.slice()){enemyUpdate(e,dt);if(G.ended)return;}
@@ -1100,7 +1142,7 @@ const world=$('world'),wctx=world.getContext('2d'),mctx=$('mini').getContext('2d
 function resize(){const r=$('stage').getBoundingClientRect();VIEW.W=Math.max(200,r.width);VIEW.H=Math.max(200,r.height);VIEW.dpr=Math.min(2,window.devicePixelRatio||1);world.width=Math.round(VIEW.W*VIEW.dpr);world.height=Math.round(VIEW.H*VIEW.dpr);
   const t=$('top');VIEW.topH=t&&!$('hud').hidden?Math.round(t.getBoundingClientRect().bottom):100;document.body.style.setProperty('--topH',VIEW.topH+'px');}
 const ease=t=>t*t*(3-2*t);
-function cameraUpdate(dt,snap){const a=G.heroes[0],b=G.heroes[1],W=VIEW.W,H=VIEW.H,C=CFG.cam,solo=PLAYERS[1].dev==='bot';
+function cameraUpdate(dt,snap){const a=G.heroes[0],b=G.heroes[1]||a,W=VIEW.W,H=VIEW.H,C=CFG.cam,solo=b===a||PLAYERS[1].dev==='bot';
   const z0=clamp(Math.sqrt(W*H)/920,.62,1.5),dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);let zf=1;
   if(solo){VIEW.split=false;}
   else{zf=1-C.zoomOut*ease(clamp((d-C.zoomA)/(C.zoomB-C.zoomA),0,1));const z=z0*zf;
@@ -1111,7 +1153,7 @@ function cameraUpdate(dt,snap){const a=G.heroes[0],b=G.heroes[1],W=VIEW.W,H=VIEW
   VIEW.s=snap?(VIEW.split?1:0):clamp(VIEW.s+(VIEW.split?dt:-dt)*2.2,0,1);VIEW.z=lerp(VIEW.z,z0*zf,snap?1:1-Math.exp(-dt*5));
   const mx=solo?a.x:(a.x+b.x)/2,my=solo?a.y:(a.y+b.y)/2;VIEW.mid.x=lerp(VIEW.mid.x,mx,k);VIEW.mid.y=lerp(VIEW.mid.y,my,k);
   const e=ease(VIEW.s),oy=H/2+(document.body.classList.contains('touch')?-10:14);
-  for(let i=0;i<2;i++){const h=G.heroes[i],c=VIEW.cam[i],isL=i===VIEW.left;
+  for(let i=0;i<2;i++){const h=G.heroes[i]||a,c=VIEW.cam[i],isL=i===VIEW.left;
     c.x=lerp(VIEW.mid.x,h.x,e);c.y=lerp(VIEW.mid.y,h.y,e);c.ax=lerp(W/2,isL?W/4:W*3/4,e);c.ay=oy;}
   if(VIEW.s>0){const L=G.heroes[VIEW.left],Rr=G.heroes[1-VIEW.left],al=Math.atan2(Rr.y-L.y,Math.max(1,Rr.x-L.x));VIEW.ang=lerp(al+Math.PI/2,Math.PI/2,e);}
 }
@@ -1288,7 +1330,7 @@ function drawWorld(g,i){const c=VIEW.cam[i],z=VIEW.z,d=VIEW.dpr,W=VIEW.W,H=VIEW.
   for(const s of G.swarms)bar(g,s.x,s.y-34,26,1-s.hits/CFG.locust.hits,'#d6d05a');
   if(vis(ARCH,120)&&G.heroes.some(h=>hyp(h.x-ARCH.x,h.y-ARCH.y)<110))label(g,ARCH.x,ARCH.y-74,'Tor zur Erde','#f3e2b8',12);
   for(const h of G.heroes){label(g,h.x,h.y-(h.down?18:25),'P'+(h.i+1),PCOL[h.i],12);
-    const o=G.heroes[1-h.i];if(h.down&&o.reviving>0){g.strokeStyle='#e7dcc5';g.lineWidth=5;g.beginPath();g.arc(h.x,h.y,22,-Math.PI/2,-Math.PI/2+TAU*o.reviving/CFG.hero.reviveTime);g.stroke();}
+    const o=G.heroes[1-h.i];if(o&&h.down&&o.reviving>0){g.strokeStyle='#e7dcc5';g.lineWidth=5;g.beginPath();g.arc(h.x,h.y,22,-Math.PI/2,-Math.PI/2+TAU*o.reviving/CFG.hero.reviveTime);g.stroke();}
     if(h.down)label(g,h.x,h.y+30,'am Boden','#e0614f');
     const bp=h.focus>=0?G.plots[h.focus]:null;if(bp&&bp.owner>=0&&bp.owner!==h.i&&h.stab<=0&&!h.down){lockIcon(g,h.x-(h.blockT<CFG.blockedHint?30:0),h.y-38,PCOL[h.i]);if(h.blockT<CFG.blockedHint)label(g,h.x+8,h.y-34,'Blockiert',PCOL[h.i]);}
     else if(h.denyT>0&&h.plot<0)label(g,h.x,h.y-36,h.deny,'#e0614f');}
@@ -1304,7 +1346,7 @@ function drawEdge(g,i,rx0,rx1){const d=VIEW.dpr,H=VIEW.H;g.setTransform(d,0,0,d,
     if(s[0]>=rx0&&s[0]<=rx1&&s[1]>=top&&s[1]<=H-40)return;
     const cx=(rx0+rx1)/2,cy=(top+H)/2,dx=s[0]-cx,dy=s[1]-cy,k=Math.min((rx1-rx0-m*2)/2/Math.max(1,Math.abs(dx)),(H-top-m*2-70)/2/Math.max(1,Math.abs(dy))),x=cx+dx*k,y=cy+dy*k,a=Math.atan2(dy,dx);
     g.save();g.translate(x,y);g.rotate(a);PG(g,col,[12,0,-6,-8,-2,0,-6,8]);g.restore();if(text)label(g,x,y+(dy>0?-12:22),text,col,12);};
-  const h=G.heroes[i],o=G.heroes[1-i];mark(o.x,o.y,PCOL[o.i],'P'+(o.i+1)+' · '+Math.round(hyp(o.x-h.x,o.y-h.y)/T)+' m');
+  const h=G.heroes[i],o=G.heroes[1-i];if(o)mark(o.x,o.y,PCOL[o.i],'P'+(o.i+1)+' · '+Math.round(hyp(o.x-h.x,o.y-h.y)/T)+' m');
   const sp=G.phase==='wave'&&G.spawn&&G.spawn.queue.length?G.spawn.spawners:G.telegraph;for(const n of sp)mark(SPAWN[n].x,SPAWN[n].y,'#e0614f','Angriff');
   if(hyp(h.x-BX,h.y-BY)>560)mark(BX,BY,'#f08a3c','Basis · '+Math.round(hyp(h.x-BX,h.y-BY)/T)+' m');}
 function render(){const g=wctx,d=VIEW.dpr,W=VIEW.W,H=VIEW.H;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
@@ -1333,11 +1375,11 @@ const costStr=c=>{const a=[];for(const k in c)a.push(c[k]+' '+RN[k]);return a.jo
 const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,false],alertDirty:true,voteDirty:true,relicDirty:true,rc:{},opts:null,mode:'solo',panelEl:[],panelSig:[],padPrev:[],tVote:0,
   bump(k){const el=document.querySelector('.res[data-k="'+k+'"]');if(!el)return;el.classList.add('bump');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('bump'),350);},
-  setTouch(){document.body.classList.toggle('touch',UI.mode==='solo'&&LASTDEV==='touch');document.body.classList.toggle('playing',UI.screen==='play');resize();},
+  setTouch(){document.body.classList.toggle('touch',(UI.mode==='solo'||UI.mode==='solo1')&&LASTDEV==='touch');document.body.classList.toggle('playing',UI.screen==='play');resize();},
   devChanged(){UI.setTouch();if(G&&UI.screen!=='title'){UI.buildPH();UI.panelSig=[];UI.relicDirty=true;UI.voteDirty=true;if(UI.modal)UI.drawModal();}},
   padInfo(){const n=pads().length;$('padInfo').textContent=n?'Controller erkannt: '+n+'.':'Controller: noch keiner erkannt. Einmal eine Taste am Controller drücken.';},
   /* ---- persönliche HUDs ---- */
-  buildPH(){for(let i=0;i<2;i++){const P=promptOf(i),el=$('ph'+i),h=G.heroes[i];
+  buildPH(){for(let i=0;i<2;i++){const P=promptOf(i),el=$('ph'+i),h=G.heroes[i];el.hidden=!h;if(!h){$('rel'+i).hidden=true;continue;}
     el.innerHTML='<div class="head"><span class="tag">P'+(i+1)+'</span><span class="lv" id="lv'+i+'"></span><span class="dev">'+hcls(h).name+'</span><span class="st" id="st'+i+'"></span></div>'+
       '<div class="hpbar"><span id="hp'+i+'"></span><b class="num" id="hpT'+i+'"></b></div><div class="xp"><span id="xp'+i+'"></span></div><div class="slots">'+
       '<div class="slot" id="sA'+i+'">Angriff<span class="k">'+P.atk+'</span><span class="cd"></span></div>'+
@@ -1352,7 +1394,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
     const pc=G.pop+' / '+capacity();if(UI.rc.pc!==pc){UI.rc.pc=pc;$('pop').textContent=pc;}
     const wn=wallBuilt()+' / '+wallTotal();if(UI.rc.wn!==wn){UI.rc.wn=wn;$('wallN').textContent=wn;}
     let chip,cls,wl,tm,ob;const WM=CFG.wave.max;
-    if(G.phase==='rite'){chip='Ankunft';cls='rite';wl='Siedlungsrune aktivieren';tm='--:--';ob='Beide Helden halten an der Rune die Interaktion';}
+    if(G.phase==='rite'){chip='Ankunft';cls='rite';wl='Siedlungsrune aktivieren';tm='--:--';ob=G.heroes.length<2?'An der Rune die Interaktion halten':'Beide Helden halten an der Rune die Interaktion';}
     else if(G.phase==='wave'){const s=G.spawn;chip='Ansturm';cls='wave';wl='Ansturm '+G.wave+' / '+WM;tm=fmtT(s.dur-G.waveT);ob='Gegner: '+(waveAlive()+s.queue.length)+' verbleibend';}
     else{chip='Vorbereitung';cls='';wl='Nächster Ansturm '+Math.min(G.wave,WM)+' / '+WM;tm=fmtT(G.timer);ob='Früher starten: '+promptOf(0).cancel+' · '+G.heroes.map(h=>'P'+(h.i+1)+(h.ready?' ✓':' –')).join('  ');}
     const ph=chip+wl+tm+ob;if(UI.rc.ph!==ph){UI.rc.ph=ph;const c=$('chip');c.textContent=chip;c.className=cls;$('waveLbl').textContent=wl;$('timer').textContent=tm;$('obj').textContent=ob;$('tQ').innerHTML=G.phase==='prep'?'Abbr.<br>Start':'Abbr.';const th=Math.round($('top').getBoundingClientRect().bottom);if(th!==VIEW.topH){VIEW.topH=th;document.body.style.setProperty('--topH',th+'px');}}
@@ -1371,8 +1413,8 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
     UI.panels();
     UI.tVote-=dt;if(UI.voteDirty||(G.vote&&UI.tVote<=0)){UI.voteDirty=false;UI.tVote=.3;const v=G.vote,el=$('vote');el.hidden=!v;
       if(v){const nm=x=>x<0?'noch offen':x?'Aufnehmen':'Abweisen',P=promptOf(0),full=G.pop+v.n>capacity();
-        el.innerHTML='<h4>Gemeinsame Entscheidung</h4>'+v.n+' Flüchtlinge bitten um Aufnahme. Wohnraum: '+G.pop+' / '+capacity()+(full?' – ohne weiteres Hūs ist keine Aufnahme möglich.':'.')+
-          '<div class="votes"><div class="v v0">P1: '+nm(v.v[0])+'</div><div class="v v1">P2: '+nm(v.v[1])+'</div></div><div class="hint">An der Feuerstelle: '+P.pri+' aufnehmen, '+P.sec+' abweisen. Umgesetzt wird nur bei Einigkeit. Abweisen verstärkt die nächste Welle um '+Math.round(CFG.refugees.penalty*100)+' %.</div>';}}
+        el.innerHTML='<h4>'+(G.heroes.length<2?'Entscheidung':'Gemeinsame Entscheidung')+'</h4>'+v.n+' Flüchtlinge bitten um Aufnahme. Wohnraum: '+G.pop+' / '+capacity()+(full?' – ohne weiteres Hūs ist keine Aufnahme möglich.':'.')+
+          (G.heroes.length<2?'':'<div class="votes"><div class="v v0">P1: '+nm(v.v[0])+'</div><div class="v v1">P2: '+nm(v.v[1])+'</div></div>')+'<div class="hint">An der Feuerstelle: '+P.pri+' aufnehmen, '+P.sec+' abweisen. '+(G.heroes.length<2?'':'Umgesetzt wird nur bei Einigkeit. ')+'Abweisen verstärkt die nächste Welle um '+Math.round(CFG.refugees.penalty*100)+' %.</div>';}}
   },
   /* ---- ein Panel pro Platz, bedienbar nur vom Besitzer, eingefärbt in dessen Spielerfarbe ---- */
   panels(){const box=$('panels');
@@ -1396,7 +1438,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
       const hb=el.querySelector('.hold>span');if(hb)hb.style.width=(h.secOn&&h.secPlot===p.i&&h.secT>CFG.tapMax?clamp(h.secT/CFG.demoHold,0,1)*100:0)+'%';
       /* Position am Platz, im Bild des Besitzers; das Panel weicht dem Besitzer und einem wartenden Partner aus */
       const s=VIEW.toScreen(p.x,p.y,o),W=VIEW.W,H=VIEW.H,pw=el.offsetWidth||214,phh=el.offsetHeight||120,split=VIEW.s>.5,isL=o===VIEW.left,rx0=split&&!isL?W/2+4:4,rx1=split&&isL?W/2-4:W-4;
-      const hs=VIEW.toScreen(h.x,h.y,o),ot=G.heroes[1-o],os=ot.focus===p.i?VIEW.toScreen(ot.x,ot.y,o):null,onR=hs[0]>s[0]||(os&&os[0]>s[0]),onL=hs[0]<=s[0]||(os&&os[0]<=s[0]),top=(VIEW.topH||100)+6,gap=46*VIEW.z;
+      const hs=VIEW.toScreen(h.x,h.y,o),ot=G.heroes[1-o],os=ot&&ot.focus===p.i?VIEW.toScreen(ot.x,ot.y,o):null,onR=hs[0]>s[0]||(os&&os[0]>s[0]),onL=hs[0]<=s[0]||(os&&os[0]<=s[0]),top=(VIEW.topH||100)+6,gap=46*VIEW.z;
       let x,y=clamp(s[1]-phh/2,top,Math.max(top,H-phh-8));
       if(onR&&onL){x=s[0]-pw/2;y=s[1]-gap-phh;if(y<top)y=s[1]+gap;}
       else{x=onR?s[0]-gap-pw:s[0]+gap;if(x+pw>rx1)x=s[0]-gap-pw;else if(x<rx0)x=s[0]+gap;}
@@ -1413,7 +1455,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
         '<tr class="sum"><td>Gesamt</td><td></td><td class="num">'+costStr(I.total)+'</td></tr><tr><td>Im Lager</td><td></td><td class="num">'+Object.keys(I.total).map(k=>'<span class="'+(I.lack[k]?'bad':'')+'">'+G.res[k]+' '+RN[k]+'</span>').join(', ')+'</td></tr></table>';
       if(I.afford)h+='<div class="row2"><button class="btn" data-act="yes">Alle reparieren ('+P.pri+')</button><button class="btn sec" data-act="no">Nicht reparieren ('+P.cancel+')</button></div>';
       else h+='<div class="lack">Das Lager reicht nicht für alle Reparaturen. Es fehlen: '+costStr(I.lack)+'. Einzelne Bauwerke könnt ihr weiter direkt am Bauwerk reparieren.</div><button class="btn" data-act="no">Verstanden ('+P.pri+')</button>';}
-    else{const L=CFG.level;h='<h1 class="endT">Level-Aufstieg</h1><p class="sub">Team-Level '+G.lvl+'. Jeder Held wählt selbst.</p><div class="lvl">'+G.heroes.map(q=>{const Pq=promptOf(q.i),bot=PLAYERS[q.i].dev==='bot';
+    else{const L=CFG.level;h='<h1 class="endT">Level-Aufstieg</h1><p class="sub">Team-Level '+G.lvl+'. '+(G.heroes.length<2?'':'Jeder Held wählt selbst.')+'</p><div class="lvl'+(G.heroes.length<2?' one':'')+'">'+G.heroes.map(q=>{const Pq=promptOf(q.i),bot=PLAYERS[q.i].dev==='bot';
         let c='<div class="col h'+q.i+'"><h4>P'+(q.i+1)+' · '+hcls(q).name+'</h4>';
         if(bot||q.pend<=0)return c+'<div class="done">'+(bot?'KI-Begleiter wählt selbst.':'Fertig.')+'</div></div>';
         c+='<div class="sub" style="text-align:left;margin:0">Noch '+q.pend+' Wahl'+(q.pend>1?'en':'')+' · '+(Pq===PROMPT.touch?'antippen':Pq.cyc+' wechseln, '+Pq.pri+' wählen')+'</div>';
@@ -1428,23 +1470,41 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
       if(UI.modal==='repair'){if(inp.priTap)return UI.modalAct('yes');if(inp.cancel)return UI.modalAct('no');}
       else if(h.pend>0){if(inp.cyc){UI.msel[h.i]=(UI.msel[h.i]+inp.cyc+4)%4;sfx.ui();UI.drawModal();}if(inp.priTap)UI.levelPick(h.i,CFG.level.ups[UI.msel[h.i]][0]);}}},
   /* ---- Pause: jeder darf pausieren, weiter geht es erst, wenn beide bereit sind (GDD 10.7) ---- */
-  escape(){if(UI.screen!=='play'||UI.paused)return;UI.paused=true;UI.ready=[false,PLAYERS[1].dev==='bot'];UI.padPrev=[];$('pause').hidden=false;$('keysPause').innerHTML=keysTable();UI.readyDraw();sfx.ui();},
+  escape(){if(UI.screen!=='play'||UI.paused)return;UI.paused=true;UI.ready=[false,!PLAYERS[1]||PLAYERS[1].dev==='bot'];UI.padPrev=[];$('pauseVol').appendChild($('volBox'));$('pause').hidden=false;$('keysPause').innerHTML=keysTable();UI.readyDraw();sfx.ui();},
   readyDraw(){const how=i=>{const d=PLAYERS[i].dev;return d==='bot'?'KI':d==='pad'?'A drücken':d==='kb2'?'Enter drücken':'E oder Schaltfläche';};
-    $('ready').innerHTML=[0,1].map(i=>'<span class="'+(UI.ready[i]?'ok':'')+'">P'+(i+1)+': '+(UI.ready[i]?'bereit':'wartet · '+how(i))+'</span>').join('');
+    $('ready').innerHTML=PLAYERS.map((q,i)=>i).map(i=>'<span class="'+(UI.ready[i]?'ok':'')+'">P'+(i+1)+': '+(UI.ready[i]?'bereit':'wartet · '+how(i))+'</span>').join('');
     if(UI.ready[0]&&UI.ready[1])UI.resume();},
-  pauseKey(code){for(let i=0;i<2;i++){const d=PLAYERS[i].dev;if(((d==='kbm'||d==='kb1'||d==='solo')&&code==='KeyE')||(d==='kb2'&&(code==='Enter'||code==='NumpadEnter'))){UI.ready[i]=!UI.ready[i];UI.readyDraw();return;}}},
-  pausePoll(){const L=pads();let n=0;for(let i=0;i<2;i++){const d=PLAYERS[i].dev;if(d!=='pad'&&d!=='solo')continue;const gp=L[d==='solo'?0:n++];if(!gp)continue;const a=!!(gp.buttons[0]&&gp.buttons[0].pressed);if(a&&UI.padPrev[i]===false){UI.ready[i]=!UI.ready[i];UI.readyDraw();}UI.padPrev[i]=a;}},
+  pauseKey(code){for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(((d==='kbm'||d==='kb1'||d==='solo')&&code==='KeyE')||(d==='kb2'&&(code==='Enter'||code==='NumpadEnter'))){UI.ready[i]=!UI.ready[i];UI.readyDraw();return;}}},
+  pausePoll(){const L=pads();let n=0;for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(d!=='pad'&&d!=='solo')continue;const gp=L[d==='solo'?0:n++];if(!gp)continue;const a=!!(gp.buttons[0]&&gp.buttons[0].pressed);if(a&&UI.padPrev[i]===false){UI.ready[i]=!UI.ready[i];UI.readyDraw();}UI.padPrev[i]=a;}},
   resume(){UI.paused=false;$('pause').hidden=true;UI.flush();},
   flush(){for(const k in KEY)if(!KEY[k])delete KEY[k];inputFrameEnd();for(const P of PLAYERS)if(P.read)P.read(null);if(G)for(const h of G.heroes){h.atkPrev=true;h.secPrev=true;h.secOn=false;h.revGesture=false;}MOUSE.down=false;MOUSE.wheel=0;},
   end(won,why){UI.screen='end';UI.modal=null;$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
-    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]],['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Wiederbelebungen P1 / P2',s.revives[0]+' / '+s.revives[1]],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
+    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',G.heroes.length<2?'Solo':PLAYERS[1].dev==='bot'?'Koop mit KI-Begleiter':'Koop zu zweit'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
     $('end').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;$('vote').hidden=true;},
-  start(){audioOn();const rv=n=>document.querySelector('input[name='+n+']:checked').value;UI.mode=rv('mode');UI.opts={rite:$('oRite').checked,refugees:$('oRef').checked,locust:$('oLoc').checked,cls:[rv('cls0'),rv('cls1')]};UI.begin();},
+  start(){audioOn();const rv=n=>document.querySelector('input[name='+n+']:checked').value;UI.mode=UI.setupKind==='solo'?'solo1':rv('mode');UI.opts={alone:UI.mode==='solo1',rite:$('oRite').checked,refugees:$('oRef').checked,locust:$('oLoc').checked,cls:[rv('cls0'),rv('cls1')]};UI.begin();},
+  /* ---- Hauptmenü: vier Ansichten in einer Karte, bedienbar mit Maus, Touch, Pfeiltasten und Controller ---- */
+  menu(view){UI.view=view;for(const id of ['menuMain','menuSetup','menuKeys','menuSet'])$(id).hidden=id!==view;if(view==='menuSet')$('menuVol').appendChild($('volBox'));if(view==='menuMain')UI.installUI();$('title').scrollTop=0;
+    const f=UI.menuItems()[0];if(f&&LASTDEV!=='touch')try{f.focus({preventScroll:true});}catch(e){}},
+  openSetup(kind){UI.setupKind=kind;const solo=kind==='solo';$('setupT').textContent=solo?'Solo':'Koop zu zweit';
+    $('setupSub').textContent=solo?'Ein Held, kein Begleiter, keine Wiederbelebung. Die Anstürme sind dieselben wie zu zweit.':'Zwei Helden an einem Gerät.';
+    $('modesBox').hidden=solo;$('cls1Box').hidden=solo;$('clsT').textContent=solo?'Klasse':'Klassen';$('clsBox').style.gridTemplateColumns=solo?'1fr':'';
+    if(!solo&&LASTDEV==='touch')$('mSolo').checked=true;UI.padInfo();UI.menu('menuSetup');},
+  menuItems(){const c=$(UI.view||'menuMain');return c?[...c.querySelectorAll('button,input')].filter(e=>!e.hidden&&e.offsetParent!==null):[];},
+  menuMove(d){const L=UI.menuItems();if(!L.length)return;let i=L.indexOf(document.activeElement);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;try{L[i].focus();L[i].scrollIntoView({block:'nearest'});}catch(e){}sfx.ui();},
+  menuBack(){if(UI.screen==='title'&&UI.view!=='menuMain'){UI.menu('menuMain');sfx.ui();}},
+  menuPoll(){const gp=pads()[0];if(!gp){UI.mp=null;return;}const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),y=gp.axes[1]||0,now={u:b(12)||y<-.6,d:b(13)||y>.6,a:b(0),b:b(1)},p=UI.mp||now;UI.mp=now;
+    if(now.d&&!p.d)UI.menuMove(1);if(now.u&&!p.u)UI.menuMove(-1);if(now.b&&!p.b)UI.menuBack();if(now.a&&!p.a){const e=document.activeElement;if(e&&UI.menuItems().includes(e))e.click();}},
+  /* ---- Installation als App: der Browser meldet, wenn er sie anbieten kann; iPhone und iPad haben nur den Weg über "Teilen" ---- */
+  installUI(){const mm=q=>{try{return matchMedia(q).matches;}catch(e){return false;}},inApp=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||navigator.standalone===true;
+    let framed=false;try{framed=window.top!==window.self;}catch(e){framed=true;}
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),b=$('mnInst'),h=$('instHint');b.hidden=!INSTALL||inApp;
+    h.textContent=inApp?'Läuft als installierte App. Version '+VERSION+'.':INSTALL?'Dein Browser kann das Spiel als App installieren.':framed?'Als App installieren geht in der Fassung auf eurem Server, nicht in dieser Vorschau. Version '+VERSION+'.':location.protocol!=='https:'&&location.hostname!=='localhost'?'Als App installieren geht nur, wenn die Seite über HTTPS von einem Server kommt. Version '+VERSION+'.':ios?'iPhone und iPad: im Browser auf Teilen tippen, dann „Zum Home-Bildschirm“. Version '+VERSION+'.':'Als App installieren: im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Version '+VERSION+'.';},
+  install(){if(!INSTALL)return;const ev=INSTALL;INSTALL=null;try{ev.prompt();ev.userChoice.then(()=>UI.installUI(),()=>UI.installUI());}catch(e){UI.installUI();}},
   /* Neustart stellt den Anfangszustand her; gehaltene Tasten lösen nichts aus (PBI 670) */
   begin(){assign(UI.mode);newGame(UI.opts);if(UI.tuned)G.debug=true;UI.screen='play';UI.paused=false;UI.modal=null;UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;
-    for(const id of ['title','pause','end','modal'])$(id).hidden=true;$('hud').hidden=false;$('ph1').style.opacity=PLAYERS[1].dev==='bot'?'.85':'1';
+    for(const id of ['title','pause','end','modal'])$(id).hidden=true;$('hud').hidden=false;$('ph1').style.opacity=PLAYERS[1]&&PLAYERS[1].dev==='bot'?'.85':'1';
     UI.setTouch();UI.buildPH();VIEW.split=false;VIEW.s=0;cameraUpdate(0,true);UI.flush();resize();},
-  toTitle(){UI.screen='title';UI.paused=false;UI.modal=null;for(const id of ['pause','end','modal'])$(id).hidden=true;$('hud').hidden=true;$('title').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;assign('solo');newGame({rite:false,refugees:false,locust:false});UI.setTouch();}
+  toTitle(){UI.screen='title';UI.paused=false;UI.modal=null;for(const id of ['pause','end','modal'])$(id).hidden=true;$('hud').hidden=true;$('title').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;assign('solo');newGame({rite:false,refugees:false,locust:false});UI.setTouch();UI.menu('menuMain');}
 };
 function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick'],['Blickrichtung','Maus · geteilt: Laufrichtung','Laufrichtung','Laufrichtung · rechter Stick überschreibt'],
   ['Angriff · halten lädt auf · Sammeln','Linke Maustaste, Leertaste','Num 0 (K)','RT'],['Dash','L Shift','Num , (L)','LB'],['Power-Fähigkeit','1','Num 1 (7)','A'],
@@ -1453,15 +1513,23 @@ function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick']
   return '<table class="keys"><tr><th>Aktion</th><th>P1 Tastatur</th><th>P2 Tastatur</th><th>Controller</th></tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><p class="note">* Im GDD noch offen, hier als Arbeitsbelegung. Tasten in Klammern: Ersatz ohne Ziffernblock. Touch: Stick links, Tasten rechts. Helden gehen durch Tore, Gegner nicht.</p>';}
 
 /* ================= START ================= */
-let last=0;
+let last=0,INSTALL=null;
 function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;
   try{if(UI.screen==='play'&&!UI.paused){if(UI.modal)UI.modalPoll();else update(dt);}else if(UI.paused)UI.pausePoll();
     cameraUpdate(dt);render();if(UI.screen!=='title'){UI.hud(dt);drawMini(dt);}
-    musicTick(dt);envTick(dt);inputFrameEnd();}catch(e){if(!frame.err){frame.err=true;console.error(e);}}
+    if(UI.screen==='title')UI.menuPoll();musicTick(dt);envTick(dt);inputFrameEnd();}catch(e){if(!frame.err){frame.err=true;console.error(e);}}
   requestAnimationFrame(frame);}
 function boot(){paintTerrain();bindInput();resize();addEventListener('resize',resize);
   assign('solo');newGame({rite:false,refugees:false,locust:false});cameraUpdate(0,true);UI.padInfo();$('keysTitle').innerHTML=keysTable();
-  $('btnStart').addEventListener('click',UI.start);$('btnRestart').addEventListener('click',()=>{audioOn();UI.begin();});$('btnExit').addEventListener('click',UI.toTitle);$('btnQuit').addEventListener('click',UI.toTitle);
+  $('btnStart').addEventListener('click',UI.start);
+  $('mnSolo').addEventListener('click',()=>{audioOn();UI.openSetup('solo');});$('mnCoop').addEventListener('click',()=>{audioOn();UI.openSetup('coop');});
+  $('mnKeys').addEventListener('click',()=>UI.menu('menuKeys'));$('mnSet').addEventListener('click',()=>{audioOn();UI.menu('menuSet');});$('mnInst').addEventListener('click',UI.install);
+  for(const b of document.querySelectorAll('#title .back'))b.addEventListener('click',()=>UI.menu('menuMain'));
+  addEventListener('keydown',e=>{if(UI.screen!=='title')return;const t=e.target&&e.target.type;if(e.code==='ArrowDown'||(e.code==='KeyS'&&t!=='range')){e.preventDefault();UI.menuMove(1);}else if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();UI.menuMove(-1);}else if(e.code==='Escape'||e.code==='Backspace')UI.menuBack();});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;UI.installUI();});addEventListener('appinstalled',()=>{INSTALL=null;UI.installUI();});
+  /* Offline-Speicher für die installierte App; in einer eingebetteten Vorschau wird er nicht angemeldet */
+  try{if('serviceWorker' in navigator&&window.top===window.self&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+  UI.menu('menuMain');$('btnRestart').addEventListener('click',()=>{audioOn();UI.begin();});$('btnExit').addEventListener('click',UI.toTitle);$('btnQuit').addEventListener('click',UI.toTitle);
   $('btnPause').addEventListener('click',()=>{audioOn();UI.escape();});$('btnResume').addEventListener('click',()=>{UI.ready[0]=true;if(UI.mode!=='shared'&&UI.mode!=='kbpad'&&UI.mode!=='pads')UI.ready[1]=true;UI.readyDraw();});
   /* Mausklick auf eine Option wählt sie aus (nur der Spieler mit der Maus) */
   $('panels').addEventListener('mousedown',e=>{const o=e.target.closest('.opt'),w=e.target.closest('.wp');if(!o||!w)return;const p=G.plots[+w.dataset.p],d=p&&p.owner>=0?PLAYERS[p.owner].dev:'';if(d==='kbm'||d==='solo'){p.sel=+o.dataset.n;p.pending=null;sfx.ui();}});
