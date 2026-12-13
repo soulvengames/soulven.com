@@ -11,6 +11,123 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.8.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Türme ohne Obergrenze und mit Besatzung, mehr Turmplätze, bis zu drei
+Bewohner in der Steinsammlerhütte, neue Ressourcen-Leiste, doppelte
+Vorbereitungszeit, 20 % mehr Gegner, neue Treffer-Geräusche, dynamische Musik.
+
+Geändert: Türme
+- Keine Obergrenze mehr (bisher 4). Es zählen nur die Turmplätze.
+- 16 statt 8 Turmplätze innen am Wall, an beiden Achsen gespiegelt:
+  oben und unten je sechs im Abstand 140 (je zwei flankieren das Tor), links
+  und rechts je zwei weitere im Abstand 169 zu den Ecken und zueinander.
+- Türme arbeiten jetzt bis zur Zerstörung. Die 50-%-Grenze gilt für Türme
+  nicht mehr; Risse zeigen den Schaden.
+- Ein Turm braucht einen Bewohner als Wache, sonst schießt er nicht. Einsetzen
+  und Abziehen wie bei den Hütten mit der Verarbeiten-Taste (F, LT + X,
+  Touch-Knopf). Unbesetzte Türme sind grau und tragen das Schild "unbesetzt".
+- ANNAHME: Die Wache bleibt auch im Ansturm auf dem Turm und schießt. Sonst
+  wären Türme nutzlos, weil das Volk bei Angriffen nicht arbeitet.
+- Wird ein Turm zerstört, ist sein Bewohner wieder frei.
+
+Geändert: Bewohner in Hütten
+- Steinsammlerhütte: bis zu 3 Bewohner. Jeder zählt einzeln: 1 Stein alle 8 s
+  je Bewohner, mit dreien also 22,5 Stein pro Minute.
+- Holzfällerhütte: weiter 1 Bewohner (die Vorgabe nannte nur Stein).
+- Bedienung: Die Taste setzt einen weiteren Bewohner ein, solange Platz und
+  ein freier Bewohner da sind. Sonst zieht sie alle ab. Das Panel zeigt, was
+  die Taste gerade tut, und wie viele Bewohner frei sind.
+- Hütten ruhen weiter im Ansturm und bei Gegnern in der Basis.
+
+Geändert: Werte
+- Vorbereitung 120 s statt 60 s. Der Tageslauf streckt sich mit
+  (Sonnenaufgang nach etwa 7 s, Mittag bei 60 s, Sonnenuntergang ab etwa
+  100 s). Der Regler im Pausenmenü reicht jetzt bis 240 s.
+- 20 % mehr Gegner in jedem Ansturm: 10 statt 8 im ersten, 34 statt 28 im
+  zehnten, 187 statt 156 im fünfzigsten. Dauer des Zeitfensters, Stärke und
+  die Höchstzahl gleichzeitig aktiver Gegner sind unverändert.
+
+Neu: Ressourcen-Leiste
+- Vier Gruppen statt einer losen Reihe, jede Ressource mit eigenem Symbol:
+    * Baustoffe: Holz, Stein, jeweils mit Ertrag der Bewohner pro Minute
+      (grün) oder "ruht"
+    * Nahrung: Rohfleisch › Nahrung
+    * Leder: Rohhaut › Haut › Leder
+    * Volk: Bewohner / Wohnraum, frei, in Hütten (arbeiten / zugewiesen),
+      Türme (besetzt / gebaut)
+- Feuerstelle (mit Balken) und Wall stehen jetzt in der Zeile darunter neben
+  Phase und Zeit. Die Leiste ist dadurch am Rechner eine Zeile niedriger.
+- Auf schmalen Bildschirmen nur Symbol und Zahl.
+
+Neu: Geräusche
+- Holz hacken: tiefer, hohler Schlag mit hölzernem Nachklang und kurzem
+  Knacken, jeder Schlag leicht anders gestimmt.
+- Auf Stein schlagen: hartes Klicken, heller kurzer Klang, dumpfer Stoß und
+  nachrieselnde Splitter.
+- Treffer auf Gegner: dumpfer Aufprall und dazu der Laut des Wesens.
+  Eisgeister knurren, Wölfe jaulen, Schwere und Schrate grunzen tief,
+  Fernkämpfer zischen, der Frostriese brüllt, der Lindwurm faucht. Beim Tod
+  ein längerer, absinkender Laut. Wild blökt.
+- Alles weiter synthetisiert, keine Tondateien.
+
+Neu: Dynamische Musik
+- Ruhige Ebene: friedliche Waldmusik in D-Dur mit Klangfläche, Leier und
+  Flöte, 74 Schläge pro Minute. Die Flöte spielt acht Takte und pausiert acht.
+- Kampf-Ebene: d-Moll mit großer Trommel, Rahmentrommel, Schellen, Bass,
+  kurzen Streichern und Horn, 132 Schläge pro Minute. Kritisch (Feuerstelle
+  unter 35 % oder Held am Boden): 146 Schläge, dichtere Trommeln.
+- Der Kampf setzt in gut einer Sekunde ein, sobald ein Ansturm läuft oder ein
+  Gegner einen Helden im Visier hat, mit Hornstoß und Becken. Nach 3,5 s Ruhe
+  blendet er in gut drei Sekunden zurück, mit aufsteigender Leier.
+- Eigene Komposition.
+
+Abweichungen von GDD / Backlog
+- Turmbesatzung, mehrere Bewohner je Hütte und die neuen Werte sind Vorgaben
+  vom 13.12., nicht aus dem GDD.
+- ANNAHME: Töne, Tonarten und Tempi der Musik und alle Klangfarben.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- 20 neue Prüfungen, alle bestanden: Turm mit echter Taste E bauen und mit F
+  besetzen und abziehen, Steinhütte mit F auf 1, 2, 3 und zurück auf 0,
+  Anzeige 22,5 pro Minute, 16 gespiegelte Plätze mit gleichen Abständen, alle
+  16 baubar, 15 Stein in 40 s mit drei Bewohnern und 5 mit einem, Holzhütte
+  nur ein Bewohner, nie mehr eingesetzt als vorhanden, Ablehnung ohne freien
+  Bewohner, Turm schießt mit 10 % HP, ohne Wache nicht, zerstörter Turm gibt
+  den Bewohner frei, Wache kämpft im Ansturm, Leiste mit vier Gruppen.
+- 113 bisherige Prüfungen nach Anpassung an die neuen Werte: bestanden.
+- Koop-Durchlauf über 50 Anstürme mit erhöhten Testwerten: Sieg, kein Fehler.
+  Solo-Durchlauf im Zeitraffer: 34 Anstürme ohne Programmfehler.
+- Ton, gemessen statt gehört (Geräusche und Musik im Rechner gerendert):
+    * Holz: Klangschwerpunkt 1,6 kHz, 74 % der Energie unter 350 Hz.
+      Stein: 5,5 kHz, 51 % über 2 kHz. Bisher lagen beide bei 9 bis 10 kHz
+      und klangen wie Rauschen.
+    * Treffer auf Gegner: 0,35 bis 1 kHz, je nach Wesen 20 bis 40 % in den
+      Mitten (der Laut), Dauer 70 bis 220 ms.
+    * Musik: Anschläge pro Sekunde 0,3 (ruhig), 3,1 (Kampf), 5,0 (kritisch).
+      Spitzenpegel der Musik höchstens 0,10 von 1, einzelner Geräusche
+      höchstens 0,28.
+    * Im laufenden Spiel: Spannung steigt, wenn ein Gegner den Helden ins
+      Visier nimmt, und fällt danach wieder; keine Fehlermeldung im Ton-Teil.
+
+Auffällig
+- Zwei Test-Bots, die nichts bauen, verlieren mit Originalwerten jetzt in
+  vier von sechs Läufen schon in Ansturm 3 bis 5 (Feuerstelle erlischt); in
+  den beiden anderen kamen sie über Ansturm 9 hinaus. Vorher hielten sie in
+  sechs Läufen 15 bis 20 Anstürme. Ursache ist
+  laut Gegenprobe allein die höhere Gegnerzahl. Die Bots nutzen weder die
+  längere Vorbereitung noch Wall oder Türme, für Menschen sagt das wenig.
+  Es zeigt aber: Ohne frühen Wall sind die ersten Anstürme deutlich härter.
+
+Nicht geprüft
+- Wie Geräusche und Musik klingen. Niemand hat sie gehört; die Messwerte
+  sagen nur, dass sie sich wie beabsichtigt unterscheiden.
+- Balancing mit Menschen: 16 Türme, drei Steinsammler, 120 s Vorbereitung.
+- Touch-Knopf und Controller für das Einsetzen, echte Geräte.
+
+
+--------------------------------------------------------------------------
 Version 0.7.0 – 13.12.2026
 --------------------------------------------------------------------------
 
