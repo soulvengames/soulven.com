@@ -11,6 +11,117 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.9.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Vier feste Modi im Hauptmenü. Neu darunter "Lokal Koop (2 PCs)" für
+zwei Rechner im selben WLAN, mit eigenem Bereich und Lobby.
+
+Geändert: Hauptmenü und Modi
+- Es gibt genau diese vier Modi, als Karten mit Symbol in zwei Bereichen:
+    Zusammen spielen
+      * Lokal Koop (1 PC): wie bisher "Koop zu zweit", geteilter Bildschirm
+      * Lokal Koop (2 PCs): neu, farblich abgesetzt
+    Allein spielen
+      * Singleplayer: wie bisher "Solo", ein Held ohne Begleiter
+      * Singleplayer mit KI-Partner: bisher eine Option unter Koop
+- Entfernt: die Auswahl "Mit KI-Begleiter" im Koop-Bereich. Beim KI-Partner
+  gibt es keine Klassenwahl für P2 mehr, er nimmt die Klasse, die man nicht
+  selbst spielt.
+- Steuerung, Einstellungen und "Als App installieren" stehen darunter.
+
+Neu: Lokal Koop (2 PCs)
+- Eigener Bereich mit drei Schritten: Rolle wählen, verbinden, Lobby.
+- Verbinden ohne Server: Der Host erzeugt eine Einladung (Text, auf einer
+  Webadresse auch als Link). Der zweite Spieler fügt sie ein oder öffnet den
+  Link und bekommt einen Antwort-Code, den er zurückschickt. Fügt der Host
+  ihn ein, steht die Verbindung. Beide Texte tauscht ihr selbst aus, etwa
+  per Chat.
+- Lobby für beide sichtbar:
+    * zwei Plätze (P1 Host, P2 Gast) mit Zustand "bereit / nicht bereit"
+    * jeder wählt seinen Helden; die Wahl des anderen sieht man sofort
+    * Spieleinstellungen (Runen-Ritus, Flüchtlinge, Heuschrecken) legt der
+      Host fest, der Gast sieht sie mit
+    * der Gast schaltet sich bereit; erst dann kann der Host starten
+    * ändert der Host danach eine Einstellung, muss der Gast neu bestätigen
+    * Anzeige der Antwortzeit, Warnung bei verschiedenen Spielversionen
+- Im Spiel hat jeder sein eigenes Bild ohne Teilung, die Kamera folgt dem
+  eigenen Helden. Ist der Partner außerhalb des Bildes, zeigt ein Marker
+  Richtung und Entfernung.
+- Gemeinsam wie am selben Rechner: Ressourcen, Bauen, Bewohner, Türme,
+  Ritus, Flüchtlings-Entscheidung, früher starten, Wiederbeleben.
+- Pause: jeder kann pausieren, weiter geht es, wenn beide bereit sind.
+- Dialoge zwischen den Anstürmen: Jeder wählt die Stufe nur für den eigenen
+  Helden. Die Reparatur-Abfrage kann jeder der beiden beantworten.
+- Ende: Beide sehen die Auswertung. Neustart kann nur der Host auslösen.
+  "Beenden" durch den Host führt beide zurück in die Lobby.
+- Geräusche hört jeder von seinem eigenen Helden aus; die Musik richtet sich
+  bei beiden nach dem Geschehen.
+
+Technik
+- Direkte Verbindung zwischen den beiden Browsern (WebRTC-Datenkanal). Es ist
+  kein Server und kein fremder Dienst beteiligt, auch kein öffentlicher
+  Vermittlungsserver. Folge: Die Rechner finden sich nur im selben Netz.
+- Nur der Host rechnet das Spiel. Der Gast schickt in jedem Bild seine
+  Eingaben und zeigt den Zustand, den der Host zurückschickt.
+- Alles, was vom anderen Rechner kommt, wird geprüft, bevor es wirkt
+  (Wertebereiche, bekannte Befehle, Besitz eines Bauplatzes).
+- Neue Quelldatei 45_net.js; ausgeliefert wird weiter eine index.html.
+
+Grenzen
+- Geht die Verbindung im Spiel verloren, pausiert das Spiel zuerst. Kommt sie
+  nicht wieder, endet der Lauf und beide landen im Bereich "2 PCs". Ein
+  Wiedereinstieg in ein laufendes Spiel ist nicht eingebaut.
+- Rückt der Host sein Fenster in den Hintergrund, pausiert das Spiel.
+- Der Held des Gasts reagiert mit der Laufzeit im Netz verzögert, weil der
+  Host rechnet.
+- Netze, die Geräte voneinander trennen (viele Gäste-WLANs), lassen die
+  Verbindung nicht zu.
+
+Abweichungen von GDD / Backlog
+- Das GDD beschreibt Koop an einem Gerät. Der Modus für zwei Rechner und der
+  Verbindungsweg über Einladung und Antwort-Code sind Ergänzungen auf Wunsch.
+- ANNAHME: Verbindung ohne Server über zwei ausgetauschte Texte. Ein
+  automatisches Finden im WLAN können Browser ohne Server nicht.
+
+Geprüft (automatisch)
+- 27 neue Prüfungen, alle bestanden. Dafür liefen zwei getrennte
+  Chrome-Programme auf einem Rechner mit echter Verbindung über Einladung und
+  Antwort-Code:
+    * Menü mit genau vier Modi; falscher Text und vertauschte Codes werden
+      erklärt; Einladung mit Zeilenumbruch und als Link funktioniert
+    * Lobby: Start gesperrt bis "bereit", Heldenwahl und Einstellungen kommen
+      auf beiden Seiten an, erneutes Bestätigen nach Änderung
+    * Spielstart mit gewählten Helden; Ritus mit gehaltener Taste auf beiden
+      Seiten; Gast läuft, baut, setzt einen Bewohner ein und greift an, alles
+      mit echten Tasten; jede Kamera folgt dem eigenen Helden
+    * Ansturm: gleiche Gegner, Anzeige, Nacht und Kampfmusik beim Gast;
+      Geräusche kommen an
+    * Pause durch den Gast, Fortsetzen erst mit beiden; Stufenwahl nur für
+      den eigenen Helden; Niederlage auf beiden, Neustart nur durch den Host,
+      zurück in die Lobby; Verlassen wird der anderen Seite gemeldet
+    * Gast verstummt: sein Held bleibt nach einer halben Sekunde stehen;
+      Verbindung weg: erst Pause mit Hinweis, nach 18 s zurück ins Menü
+    * Lokal Koop (1 PC) teilt weiter den Bildschirm; KI-Partner nimmt die
+      andere Klasse; Menü und Bereich passen auf einen Handy-Bildschirm
+- Datenmenge Host zu Gast im Ansturm mit 32 Gegnern: etwa 270 kB pro Sekunde
+  bei 60 Zuständen pro Sekunde. Bei sehr vielen Gegnern wird nur jeder zweite
+  Zustand geschickt.
+- 133 bisherige Prüfungen: bestanden. Koop-Durchlauf über 50 Anstürme mit
+  erhöhten Testwerten: Sieg, kein Fehler. Solo-Durchlauf: 29 Anstürme ohne
+  Programmfehler.
+
+Nicht geprüft
+- Zwei echte Rechner in einem echten WLAN. Die Prüfung lief auf einem
+  einzigen Rechner. Ob sich zwei Geräte in eurem Netz finden, hängt vom
+  WLAN und vom Browser ab und ist offen.
+- Andere Browser als Chrome (Firefox, Safari), Handy als zweites Gerät.
+- Spielgefühl mit Verzögerung für den Gast, lange Sitzungen, schwaches WLAN.
+- Ob der Modus in der Claude-Vorschau läuft. Gedacht ist er für die Seite
+  auf eurem Server oder die lokal geöffnete Datei.
+
+
+--------------------------------------------------------------------------
 Version 0.8.0 – 13.12.2026
 --------------------------------------------------------------------------
 

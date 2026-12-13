@@ -190,6 +190,35 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
 /* ---- Klassenwahl, Dialoge zwischen den Wellen ---- */
 .goal{border-left:3px solid var(--bronze2);padding:2px 0 2px 10px;margin:0 0 4px;font-size:14px;font-weight:500}
 .menu{display:grid;gap:8px;margin-top:14px}
+.card.wide{width:min(100%,700px)}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{display:flex;gap:11px;align-items:center;text-align:left;padding:11px 12px;border:1px solid var(--bronze2);border-radius:5px;background:linear-gradient(rgba(140,106,59,.34),rgba(93,69,36,.3));cursor:pointer;min-height:72px}
+.mode:hover,.mode:focus-visible{background:linear-gradient(rgba(160,122,68,.55),rgba(110,82,43,.5));outline:2px solid #f3e2b8;outline-offset:1px}
+.mode.net{border-color:var(--p1);background:linear-gradient(rgba(117,217,234,.2),rgba(60,110,120,.2))}
+.mode.net:hover,.mode.net:focus-visible{background:linear-gradient(rgba(117,217,234,.34),rgba(60,110,120,.32))}
+.mode svg{width:60px;height:38px;flex:none}
+.mode b{display:block;font:700 16px var(--ui);letter-spacing:.03em}
+.mode small{display:block;color:var(--parch);opacity:.82;font:500 13px var(--ui);margin-top:2px}
+.menurow{display:flex;gap:8px;margin-top:14px}.menurow .btn{margin-top:0;flex:1}
+.steps{margin:6px 0 0;padding-left:22px;display:grid;gap:12px}.steps li::marker{font-weight:700;color:var(--bronze2)}
+.steps textarea{display:block;width:100%;margin-top:6px;padding:7px 8px;background:#101215;color:var(--parch);border:1px solid #555a63;border-radius:4px;font:500 12px/1.35 ui-monospace,Menlo,Consolas,monospace;resize:vertical;word-break:break-all;user-select:text;-webkit-user-select:text}
+.steps textarea:focus{outline:2px solid var(--bronze2)}
+.steps .btn{margin-top:8px}
+.lob{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seat{border:1px solid #3a3d44;border-radius:5px;padding:8px 10px 6px;background:#191b20;min-width:0}
+.seat.me{border-color:var(--bronze2);background:rgba(140,106,59,.16)}
+.seat .sh{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.seat .tag{font-weight:700;padding:0 6px;border-radius:2px;color:#111}.seat.s0 .tag{background:var(--p1)}.seat.s1 .tag{background:var(--p2)}
+.seat label{display:flex;gap:7px;align-items:flex-start;padding:4px 0;cursor:pointer}.seat small{display:block;color:var(--dim);font-weight:500;font-size:12px}
+.seat:not(.me) label{cursor:default;opacity:.8}
+.chip{margin-left:auto;padding:1px 8px;border:1px solid #555a63;border-radius:10px;font-size:12px;color:var(--dim);white-space:nowrap}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.wait{border-color:#e8b35c;color:#e8b35c}
+#netOptsWho{font-weight:500;text-transform:none;letter-spacing:0;color:var(--dim)}
+#netOpts.ro label{cursor:default;opacity:.8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note.err{color:var(--danger2);font-size:13px;font-weight:600;min-height:1em}
+@media (max-width:560px){.modegrid,.lob{grid-template-columns:1fr}.menurow{flex-direction:column}}
+
 .menu .btn{margin-top:0;text-align:left;padding:11px 14px}
 .btn small{display:block;font:500 13px var(--ui);letter-spacing:0;text-transform:none;color:var(--parch);opacity:.8;margin-top:2px}
 .btn.sec small{color:var(--dim);opacity:1}
@@ -294,19 +323,85 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
   </div>
 
   <div id="title" class="ov">
-    <!-- Hauptmenü -->
-    <div class="card slab" id="menuMain">
+    <!-- Hauptmenü (0.9.0): vier Modi in zwei Bereichen, darunter Steuerung, Einstellungen und App -->
+    <div class="card slab wide" id="menuMain">
       <h1 class="logo">EISENBUND</h1>
-      <p class="sub">Prototyp 0.8.0 · Asgard-Vorposten</p>
+      <p class="sub">Prototyp 0.9.0 · Asgard-Vorposten</p>
       <p class="goal">Haltet 50 Anstürmen stand und bewacht das Tor zur Erde. Der Vorposten ist anfangs offen: baut Wall und Tore entlang der markierten Linie, bevor die Anstürme zu stark werden.</p>
-      <div class="menu">
-        <button class="btn mb" id="mnSolo">Solo<small>Ein Held, kein Begleiter. Dieselben 50 Anstürme wie zu zweit.</small></button>
-        <button class="btn mb" id="mnCoop">Koop zu zweit<small>Zwei Helden an einem Gerät, wahlweise mit KI-Begleiter.</small></button>
-        <button class="btn sec mb" id="mnKeys">Steuerung</button>
-        <button class="btn sec mb" id="mnSet">Einstellungen</button>
-        <button class="btn sec mb" id="mnInst" hidden>Als App installieren<small>Eigenes Symbol, Vollbild, startet auch ohne Netz.</small></button>
+      <h3>Zusammen spielen</h3>
+      <div class="modegrid">
+        <button class="mode" id="mnCoop"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="13" y="5" width="38" height="22" rx="2.5" fill="#191b20" stroke="#c79a55" stroke-width="2"/><path d="M26 33 h12 M32 27 v6" stroke="#c79a55" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="12" r="3.2" fill="#dcb592"/><path d="M21 21.5 a5 6 0 0 1 10 0 Z" fill="#75d9ea"/><circle cx="38" cy="12" r="3.2" fill="#dcb592"/><path d="M33 21.5 a5 6 0 0 1 10 0 Z" fill="#e8b35c"/></svg><span><b>Lokal Koop (1 PC)</b><small>Zwei Helden an einem Rechner. Der Bildschirm teilt sich, wenn ihr euch trennt.</small></span></button>
+        <button class="mode net" id="mnNet"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="3" y="5" width="24" height="22" rx="2.5" fill="#191b20" stroke="#c79a55" stroke-width="2"/><path d="M9 33 h12 M15 27 v6" stroke="#c79a55" stroke-width="2" stroke-linecap="round"/><rect x="37" y="5" width="24" height="22" rx="2.5" fill="#191b20" stroke="#c79a55" stroke-width="2"/><path d="M43 33 h12 M49 27 v6" stroke="#c79a55" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="3.2" fill="#dcb592"/><path d="M10 21.5 a5 6 0 0 1 10 0 Z" fill="#75d9ea"/><circle cx="49" cy="12" r="3.2" fill="#dcb592"/><path d="M44 21.5 a5 6 0 0 1 10 0 Z" fill="#e8b35c"/><path d="M28 34 q4 5 8 0" stroke="#8fbf6a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="37" r="1.6" fill="#8fbf6a"/></svg><span><b>Lokal Koop (2 PCs)</b><small>Zwei Rechner im selben WLAN. Mit Lobby, jeder hat sein eigenes Bild.</small></span></button>
+      </div>
+      <h3>Allein spielen</h3>
+      <div class="modegrid">
+        <button class="mode" id="mnSolo"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="17" y="5" width="30" height="22" rx="2.5" fill="#191b20" stroke="#c79a55" stroke-width="2"/><path d="M26 33 h12 M32 27 v6" stroke="#c79a55" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="12" r="3.2" fill="#dcb592"/><path d="M27 21.5 a5 6 0 0 1 10 0 Z" fill="#75d9ea"/></svg><span><b>Singleplayer</b><small>Ein Held ohne Begleiter. Dieselben 50 Anstürme wie zu zweit.</small></span></button>
+        <button class="mode" id="mnAI"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="13" y="5" width="38" height="22" rx="2.5" fill="#191b20" stroke="#c79a55" stroke-width="2"/><path d="M26 33 h12 M32 27 v6" stroke="#c79a55" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="12" r="3.2" fill="#dcb592"/><path d="M21 21.5 a5 6 0 0 1 10 0 Z" fill="#75d9ea"/><rect x="33.5" y="8.5" width="9" height="7" rx="1.5" fill="#9a958a"/><rect x="35.5" y="10.5" width="1.8" height="1.8" fill="#191b20"/><rect x="38.7" y="10.5" width="1.8" height="1.8" fill="#191b20"/><path d="M38 8.5 v-2.5" stroke="#9a958a" stroke-width="1.4"/><path d="M33 21.5 a5 6 0 0 1 10 0 Z" fill="#e8b35c"/></svg><span><b>Singleplayer mit KI-Partner</b><small>Du spielst P1, das Spiel steuert den zweiten Helden.</small></span></button>
+      </div>
+      <div class="menurow">
+        <button class="btn sec" id="mnKeys">Steuerung</button>
+        <button class="btn sec" id="mnSet">Einstellungen</button>
+        <button class="btn sec" id="mnInst" hidden>Als App installieren</button>
       </div>
       <p class="note" id="instHint"></p>
+    </div>
+    <!-- Lokal Koop (2 PCs): Rolle wählen, verbinden, Lobby -->
+    <div class="card slab wide" id="menuNet" hidden>
+      <h1 class="endT">Lokal Koop (2 PCs)</h1>
+      <p class="sub" id="netSub">Zwei Rechner im selben WLAN. Die Verbindung läuft direkt zwischen euren Rechnern, ohne Server.</p>
+      <div id="netPick">
+        <div class="modegrid">
+          <button class="mode" id="netHostBtn"><span><b>Spiel eröffnen</b><small>Du bist Host und P1. Du lädst ein, stellst das Spiel ein und startest es.</small></span></button>
+          <button class="mode" id="netJoinBtn"><span><b>Spiel beitreten</b><small>Du bist P2 und hast vom Host eine Einladung bekommen.</small></span></button>
+        </div>
+        <p class="note">So geht es: Der Host schickt eine Einladung (Text oder Link, etwa per Chat). Der zweite Spieler schickt einen Antwort-Code zurück. Danach seht ihr euch beide in der Lobby.</p>
+      </div>
+      <div id="netLinkHost" hidden>
+        <ol class="steps">
+          <li><b>Einladung an den zweiten Spieler schicken</b>
+            <textarea id="hOut" readonly rows="3" aria-label="Einladung"></textarea>
+            <div class="row2"><button class="btn sec" id="hCopy">Einladung kopieren</button><button class="btn sec" id="hCopyLink">Als Link kopieren</button></div></li>
+          <li><b>Antwort-Code des zweiten Spielers einfügen</b>
+            <textarea id="hIn" rows="3" placeholder="Antwort-Code hier einfügen (beginnt mit EBa)" aria-label="Antwort-Code"></textarea>
+            <button class="btn" id="hGo">Verbinden</button></li>
+        </ol>
+      </div>
+      <div id="netLinkGuest" hidden>
+        <ol class="steps">
+          <li><b>Einladung des Hosts einfügen</b>
+            <textarea id="gIn" rows="3" placeholder="Einladung hier einfügen (beginnt mit EBo)" aria-label="Einladung"></textarea>
+            <button class="btn" id="gGo">Antwort erzeugen</button></li>
+          <li id="gStep2" hidden><b>Antwort-Code an den Host zurückschicken</b>
+            <textarea id="gOut" readonly rows="3" aria-label="Antwort-Code"></textarea>
+            <button class="btn sec" id="gCopy">Antwort kopieren</button>
+            <p class="note">Sobald der Host den Code eingefügt hat, öffnet sich hier die Lobby.</p></li>
+        </ol>
+      </div>
+      <div id="netLobby" hidden>
+        <div class="lob">
+          <div class="seat s0" id="seat0">
+            <div class="sh"><span class="tag">P1</span><b>Host</b><span class="chip" id="seat0c"></span></div>
+            <label><input type="radio" name="ncls0" value="melee" checked><span>Axtkämpfer<small>Nahkampf, schnell. Dash stößt Gegner um.</small></span></label>
+            <label><input type="radio" name="ncls0" value="framea"><span>Framea-Werfer<small>Wurfspeer, +30 % Schaden. Dash weicht aus.</small></span></label>
+          </div>
+          <div class="seat s1" id="seat1">
+            <div class="sh"><span class="tag">P2</span><b>Gast</b><span class="chip" id="seat1c"></span></div>
+            <label><input type="radio" name="ncls1" value="melee"><span>Axtkämpfer<small>Nahkampf, schnell. Dash stößt Gegner um.</small></span></label>
+            <label><input type="radio" name="ncls1" value="framea" checked><span>Framea-Werfer<small>Wurfspeer, +30 % Schaden. Dash weicht aus.</small></span></label>
+          </div>
+        </div>
+        <h3>Spieleinstellungen <small id="netOptsWho"></small></h3>
+        <div class="toggles" id="netOpts">
+          <label><input type="checkbox" id="nRite" checked><span>Runen-Ritus zum Start<small>Beide Helden aktivieren die Siedlungsrune gemeinsam.</small></span></label>
+          <label><input type="checkbox" id="nRef" checked><span>Flüchtlings-Ereignisse<small>Vor Ansturm 3, 5 und danach jedem fünften.</small></span></label>
+          <label><input type="checkbox" id="nLoc" checked><span>Heuschreckenplage<small>Vor Ansturm 4, 12, 20 und so weiter.</small></span></label>
+        </div>
+        <button class="btn" id="netReady" hidden>Bereit</button>
+        <button class="btn" id="netStart" hidden disabled>Spiel starten</button>
+        <p class="note" id="netHint"></p>
+      </div>
+      <p class="note err" id="netMsg" role="status"></p>
+      <button class="btn sec" id="netBack">Zurück</button>
     </div>
     <!-- Spiel einrichten -->
     <div class="card slab" id="menuSetup" hidden>
@@ -318,7 +413,6 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
           <label><input type="radio" name="mode" id="mKbPad" value="kbpad" checked><span>Tastatur + Maus und Controller<small>P1: WASD, Maus zielt. P2: Controller.</small></span></label>
           <label><input type="radio" name="mode" id="mPads" value="pads"><span>Zwei Controller<small>P1: erster Controller. P2: zweiter Controller.</small></span></label>
           <label><input type="radio" name="mode" id="mShared" value="shared"><span>Geteilte Tastatur<small>P1: WASD, Leertaste. P2: Pfeiltasten, Num 0. Keine Maus.</small></span></label>
-          <label><input type="radio" name="mode" id="mSolo" value="solo"><span>Mit KI-Begleiter<small>P1: Tastatur + Maus, Controller oder Touch. P2 steuert das Spiel (Testhilfe, nicht im GDD).</small></span></label>
         </div>
         <p class="note" id="padInfo">Controller: noch keiner erkannt. Einmal eine Taste am Controller drücken.</p>
       </div>
@@ -339,6 +433,7 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
         <label><input type="checkbox" id="oRef" checked><span>Flüchtlings-Ereignisse<small>Vor Ansturm 3, 5 und danach jedem fünften; Entscheidung an der Feuerstelle (PBI 665).</small></span></label>
         <label><input type="checkbox" id="oLoc" checked><span>Heuschreckenplage<small>Vor Ansturm 4, 12, 20 und so weiter. Ablauf ist ein Vorschlag, im GDD noch offen.</small></span></label>
       </div>
+      <p class="note" id="setupNote"></p>
       <button class="btn" id="btnStart">Spiel starten</button>
       <button class="btn sec back">Zurück</button>
     </div>
@@ -391,6 +486,7 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
       <h1 class="endT" id="endT">Sieg</h1>
       <p class="sub" id="endSub"></p>
       <div class="stats" id="endStats"></div>
+      <p class="note" id="endNote"></p>
       <div class="row2"><button class="btn" id="btnRestart">Neustart</button><button class="btn sec" id="btnExit">Beenden</button></div>
     </div>
   </div>
@@ -398,12 +494,12 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
 <script>
 'use strict';
 /* =====================================================================
-   EISENBUND – Web-Prototyp · Version 0.8.0
+   EISENBUND – Web-Prototyp · Version 0.9.0
    Quelle der Regeln: GDD (Stand 28.11.2026), Azure-DevOps-Backlog und die Vorgaben vom 13.12.2026.
    Jede Zahl steht zentral in CFG; der Kommentar nennt die Herkunft.
    "ANNAHME" = im GDD offen oder von mir als erster Balancing-Stand gesetzt.
    ===================================================================== */
-const VERSION='0.8.0';
+const VERSION='0.9.0';
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){return function(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -500,7 +596,9 @@ function saveO(){try{localStorage.setItem('optEisenbund',JSON.stringify(O));}cat
    Neu gegenüber 069 City: eigener Kanal für Warnungen (uOut) und moderates Ducking der Musik (GDD 10.15.4). */
 let AC=null,mute=!!O.mute,SG=null,UG=null,SV=1;
 /* Geräusche aus der Welt werden mit der Entfernung zum näheren Helden leiser und verstummen ganz. */
-function at(x,y,f,far){let d=1e9;if(typeof G!=='undefined'&&G)for(const h of G.heroes)d=Math.min(d,hyp(x-h.x,y-h.y));const R=far||620;if(d>=R)return;const k=d<130?1:1-(d-130)/(R-130);SV=k*k;try{f();}finally{SV=1;}}
+function at(x,y,f,far){let d=1e9;if(typeof G!=='undefined'&&G){if(NET.role){const h=G.heroes[netMe()];if(h)d=hyp(x-h.x,y-h.y);}else for(const h of G.heroes)d=Math.min(d,hyp(x-h.x,y-h.y));}   /* auf zwei Rechnern zählt nur der eigene Held */
+  const R=far||620;if(d>=R){if(NET.rec){NET.silent=true;NET.at=[x,y,far];SV=0;try{f();}finally{NET.silent=false;NET.at=null;SV=1;}}return;}   /* für mich zu weit weg, für den Gast vielleicht nicht: nur vormerken */
+  const k=d<130?1:1-(d-130)/(R-130);SV=k*k;NET.at=[x,y,far];try{f();}finally{SV=1;NET.at=null;}}
 function sOut(){if(!SG){SG=AC.createGain();SG.gain.value=O.sfx/100;SG.connect(AC.destination);}return SG;}
 function uOut(){if(!UG){UG=AC.createGain();UG.gain.value=O.ui/100;UG.connect(AC.destination);}return UG;}
 function setMute(v){mute=O.mute=!!v;saveO();if(!v)audioOn();else if(ENV.g)try{ENV.g.gain.value=0;}catch(e){}}
@@ -793,7 +891,7 @@ const PROMPT={
   kb2:{name:'Tastatur rechts',atk:'Num 0',dash:'Num ,',pri:'Enter',rev:'Enter halten',sec:'R Strg',ab:['Num 1','Num 2','Num 3','Num 4'],cyc:'Num +',cancel:'Num −',relic:'R Shift'},
   pad:{name:'Controller',atk:'RT',dash:'LB',pri:'LT+A',rev:'LT+B halten',sec:'LT+X',ab:['A','B','X','Y'],cyc:'LT+↕',cancel:'LT+Y',relic:'View'},
   touch:{name:'Touch',atk:'Angriff',dash:'Dash',pri:'E',rev:'E halten',sec:'F',ab:['Rundschlag','–','–','–'],cyc:'Wahl',cancel:'Abbr.',relic:'–'},
-  bot:{name:'KI-Begleiter',atk:'–',dash:'–',pri:'–',rev:'–',sec:'–',ab:['–','–','–','–'],cyc:'–',cancel:'–',relic:'–'}
+  bot:{name:'KI-Partner',atk:'–',dash:'–',pri:'–',rev:'–',sec:'–',ab:['–','–','–','–'],cyc:'–',cancel:'–',relic:'–'}
 };
 const kd=cs=>cs.some(c=>KEY[c]||HIT[c]);
 function inputFrameEnd(){for(const k in HIT)delete HIT[k];MOUSE.hit=false;}
@@ -826,9 +924,9 @@ function soloReader(){const a=kbReader(KM1,true),b=padReader(0),c=touchReader();
 let PLAYERS=[];
 function assign(mode){
   const mk=(dev,read)=>({dev,read});
-  PLAYERS=mode==='kbpad'?[mk('kbm',kbReader(KM1,true)),mk('pad',padReader(0))]:mode==='pads'?[mk('pad',padReader(0)),mk('pad',padReader(1))]:mode==='shared'?[mk('kb1',kbReader(KM1,false)),mk('kb2',kbReader(KM2,false))]:mode==='solo1'?[mk('solo',soloReader())]:[mk('solo',soloReader()),mk('bot',null)];
+  PLAYERS=mode==='kbpad'?[mk('kbm',kbReader(KM1,true)),mk('pad',padReader(0))]:mode==='pads'?[mk('pad',padReader(0)),mk('pad',padReader(1))]:mode==='shared'?[mk('kb1',kbReader(KM1,false)),mk('kb2',kbReader(KM2,false))]:mode==='solo1'?[mk('solo',soloReader())]:mode==='host'?[mk('solo',soloReader()),mk('net',netRead)]:mode==='guest'?[mk('net',null),mk('solo',soloReader())]:[mk('solo',soloReader()),mk('bot',null)];   /* host/guest: Lokal Koop auf zwei Rechnern, der andere Held kommt über das Netz */
 }
-const promptOf=i=>{const d=PLAYERS[i]?PLAYERS[i].dev:'kbm';return PROMPT[d==='solo'?(LASTDEV==='pad'?'pad':LASTDEV==='touch'?'touch':'kbm'):d];};
+const promptOf=i=>{const d=PLAYERS[i]?PLAYERS[i].dev:'kbm';return PROMPT[d==='solo'?(LASTDEV==='pad'?'pad':LASTDEV==='touch'?'touch':'kbm'):d==='net'?NET.peerDev:d];};
 
 /* ---- Browser-Ereignisse ---- */
 const GAMEKEYS=new Set(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','NumpadEnter','ControlRight','ShiftRight','Numpad0','NumpadDecimal','NumpadAdd','NumpadSubtract','Numpad1','Numpad2','Numpad3','Numpad4','KeyW','KeyA','KeyS','KeyD','KeyE','KeyF','KeyQ','KeyR']);
@@ -860,6 +958,214 @@ function bindInput(){
     b.addEventListener('mousedown',()=>{if(mouseReal()){TB[k]=true;b.classList.add('on');}});b.addEventListener('mouseup',()=>{TB[k]=false;b.classList.remove('on');});b.addEventListener('mouseleave',()=>{TB[k]=false;b.classList.remove('on');});}
   addEventListener('touchstart',()=>{if(LASTDEV!=='touch'){LASTDEV='touch';UI.devChanged();}},{passive:true});
   addEventListener('gamepadconnected',()=>UI.padInfo());addEventListener('gamepaddisconnected',()=>UI.padInfo());
+}
+/* ================= NETZ: LOKAL KOOP AUF ZWEI RECHNERN (0.9.0) =================
+   Zwei Browser verbinden sich direkt miteinander (WebRTC-Datenkanal). Es gibt keinen Server und keinen fremden Dienst:
+   Der Host erzeugt eine Einladung, der zweite Spieler einen Antwort-Code; beide Texte tauscht ihr selbst aus (Chat, Mail).
+   Ohne Vermittlungsserver finden sich die Rechner nur im selben Netz, also im selben WLAN oder LAN.
+
+   Ablauf im Spiel: Nur der Host rechnet. Der Gast schickt in jedem Bild seine Eingaben und bekommt den Spielzustand zurück,
+   den er anzeigt. Geräusche schickt der Host als kurze Ereignisliste mit, jeder hört sie von seinem eigenen Helden aus. */
+const NET={role:null,pc:null,dc:null,open:false,peerDev:'kbm',peerV:'',rin:NEUTRAL(),held:{atk:false,priHeld:false,revHold:false,sec:false},
+  ev:[],rec:false,silent:false,at:null,who:-1,seq:0,got:0,tStage:[],tShake:[],sStock:[],sShake:[],emap:new Map(),sig:{},ping:-1,pingT:0,pingAt:0,padA:false,
+  lob:{cls:['melee','framea'],ready:false,opts:{rite:true,refugees:true,locust:true}},view:'pick',busy:false,odd:false,big:0,err:'',inAt:0};
+const NTYPES=['wood','stone','kitchen','refinery','hus','fire','gate','wall','tower'],NCLS=['melee','framea'];
+let NENEMY=null;
+const netMe=()=>NET.role==='guest'?1:0;
+
+/* Jedes Geräusch läuft durch diese Hülle: Der Host merkt es sich während der Spielrechnung (Name, Ort, Held) und schickt es dem Gast mit. */
+for(const k of Object.keys(sfx)){const f=sfx[k];sfx[k]=function(a){if(NET.rec&&NET.ev.length<48)NET.ev.push([k,typeof a==='string'?a:0,NET.at?Math.round(NET.at[0]):null,NET.at?Math.round(NET.at[1]):null,NET.at?(NET.at[2]||0):0,NET.who]);if(NET.silent)return;return f.apply(sfx,arguments);};}
+/* ---- Einladung und Antwort: die Verbindungsbeschreibung, gepackt als Text. EBo = Einladung, EBa = Antwort ---- */
+async function netPack(sdp,kind){const raw=new TextEncoder().encode(sdp);let b=raw,z='0';
+  try{if(typeof CompressionStream!=='undefined'){const cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();w.write(raw);w.close();b=new Uint8Array(await new Response(cs.readable).arrayBuffer());z='1';}}catch(e){b=raw;z='0';}
+  let s='';for(const v of b)s+=String.fromCharCode(v);return 'EB'+kind+z+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function netUnpack(code,kind){const m=/EB([oa])([01])\.([A-Za-z0-9_\-]{40,9000})/.exec(String(code).replace(/\s+/g,''));
+  if(!m)throw new Error('Das ist kein Eisenbund-Code. Bitte den ganzen Text kopieren.');
+  if(m[1]!==kind)throw new Error(kind==='o'?'Das ist ein Antwort-Code. Hier gehört die Einladung des Hosts hinein.':'Das ist eine Einladung. Hier gehört der Antwort-Code des zweiten Spielers hinein.');
+  let b;try{const bin=atob(m[3].replace(/-/g,'+').replace(/_/g,'/'));b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+    if(m[2]==='1'){const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(b);w.close();b=new Uint8Array(await new Response(ds.readable).arrayBuffer());}}catch(e){throw new Error('Der Code ist unvollständig oder beschädigt.');}
+  const sdp=new TextDecoder().decode(b);if(!/^v=0/.test(sdp)||sdp.length>8000)throw new Error('Der Code ist unvollständig oder beschädigt.');return sdp;}
+function netIce(pc){return new Promise(res=>{if(pc.iceGatheringState==='complete')return res();let fin=false;const done=()=>{if(fin)return;fin=true;res();};pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')done();});setTimeout(done,3000);});}
+function netWire(dc){NET.dc=dc;dc.onopen=()=>{NET.open=true;netOnOpen();};dc.onclose=()=>netDrop('Die Verbindung zum anderen Rechner wurde getrennt.');
+  dc.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}if(m&&typeof m==='object'&&typeof m.t==='string')try{netMsg(m);}catch(x){NET.err=x.message;}};}
+function netNew(){if(typeof RTCPeerConnection==='undefined')throw new Error('Dieser Browser kann keine direkte Verbindung aufbauen.');
+  const pc=NET.pc=new RTCPeerConnection({iceServers:[]});                                   /* bewusst ohne fremde Server: nur Wege im eigenen Netz */
+  pc.onconnectionstatechange=()=>{if(pc!==NET.pc)return;const st=pc.connectionState;
+    if(st==='failed')netDrop(NET.open?'Die Verbindung zum anderen Rechner ist abgebrochen.':'Keine Verbindung zustande gekommen. Sind beide Rechner im selben WLAN?');
+    else if(st==='disconnected'&&NET.open&&UI.screen==='play'){if(NET.role==='host')UI.escape();alertMsg('net','Verbindung zum anderen Rechner unterbrochen. Das Spiel wartet einen Moment.',0,12);}   /* kurzer Aussetzer: pausieren und abwarten */
+    else if(st==='connected'&&typeof G!=='undefined'&&G)alertOff('net');};return pc;}
+async function netHost(){netClose();NET.role='host';const pc=netNew();netWire(pc.createDataChannel('eisenbund'));await pc.setLocalDescription(await pc.createOffer());await netIce(pc);return netPack(pc.localDescription.sdp,'o');}
+async function netAccept(code){const sdp=await netUnpack(code,'a');if(!NET.pc||NET.role!=='host')throw new Error('Bitte zuerst ein Spiel eröffnen.');await NET.pc.setRemoteDescription({type:'answer',sdp});}
+async function netJoin(code){const sdp=await netUnpack(code,'o');netClose();NET.role='guest';const pc=netNew();pc.ondatachannel=e=>netWire(e.channel);
+  await pc.setRemoteDescription({type:'offer',sdp});await pc.setLocalDescription(await pc.createAnswer());await netIce(pc);return netPack(pc.localDescription.sdp,'a');}
+function netSend(m){if(NET.open&&NET.dc&&NET.dc.readyState==='open')try{NET.dc.send(JSON.stringify(m));return true;}catch(e){}return false;}
+function netClose(){const dc=NET.dc,pc=NET.pc;NET.dc=NET.pc=null;NET.open=false;NET.role=null;NET.ping=-1;NET.peerV='';NET.lob.ready=false;
+  try{if(dc){dc.onclose=null;dc.onmessage=null;dc.close();}}catch(e){}try{if(pc){pc.onconnectionstatechange=null;pc.close();}}catch(e){}}
+/* Verbindung weg: zurück in den Bereich "2 PCs" mit einer Meldung. Ein laufendes Spiel endet damit. */
+function netDrop(msg){if(!NET.role)return;netClose();if(UI.screen!=='title')UI.toTitle();netView('pick');UI.menu('menuNet');netSay(msg);}
+function netOnOpen(){NET.view='lobby';NET.lob.ready=false;netLobSend();netDraw();netSay('');if(UI.screen==='title')UI.menu('menuNet');sfx.confirm();}
+
+/* ---- Nachrichten ---- */
+function netMsg(m){
+  if(m.t==='pg'){netSend({t:'po',n:m.n});return;}
+  if(m.t==='po'){if(m.n===NET.pingT)NET.ping=Math.max(0,Math.round(performance.now()-NET.pingAt));if(NET.view==='lobby'&&UI.screen==='title')netDraw();return;}
+  if(m.t==='lob'){const L=NET.lob;NET.peerV=String(m.v||'').slice(0,12);
+    if(NET.role==='host'){if(NCLS.includes(m.cls))L.cls[1]=m.cls;L.ready=!!m.ready;}
+    else{if(NCLS.includes(m.cls))L.cls[0]=m.cls;const o=m.opts||{},n={rite:!!o.rite,refugees:!!o.refugees,locust:!!o.locust};
+      if(JSON.stringify(n)!==JSON.stringify(L.opts)){L.opts=n;if(L.ready){L.ready=false;netLobSend();}}}   /* ändert der Host die Einstellungen, muss der Gast neu bestätigen */
+    if(UI.screen==='title')netDraw();return;}
+  if(NET.role==='guest'){
+    if(m.t==='go'){const o=m.opts||{},c=Array.isArray(o.cls)?o.cls:[];UI.opts={rite:!!o.rite,refugees:!!o.refugees,locust:!!o.locust,cls:[NCLS.includes(c[0])?c[0]:'melee',NCLS.includes(c[1])?c[1]:'framea']};UI.mode='guest';UI.begin();return;}
+    if(m.t==='s'){if(UI.screen==='play'||UI.screen==='end')netApply(m);return;}
+    if(m.t==='tolobby'){NET.lob.ready=false;if(UI.screen!=='title')UI.toTitle();NET.view='lobby';UI.menu('menuNet');netLobSend();netDraw();return;}
+  }else if(NET.role==='host'){
+    if(m.t==='i'){netIn(m);return;}
+    if(m.t==='c')netCmd(m);
+  }}
+/* Befehle des Gasts außerhalb der laufenden Eingaben. Alles wird geprüft, bevor es wirkt. */
+function netCmd(m){if(UI.screen!=='play')return;
+  if(m.c==='pause')UI.escape();
+  else if(m.c==='ready'){if(UI.paused){UI.ready[1]=m.v===undefined?!UI.ready[1]:!!m.v;UI.readyDraw();}}
+  else if(m.c==='sel'){const p=G.plots[m.p|0];if(p&&p.owner===1&&m.n>=0&&m.n<12){p.sel=m.n|0;p.pending=null;}}
+  else if(m.c==='act'){if(m.a==='yes'||m.a==='no')UI.modalAct(m.a);}
+  else if(m.c==='lvl'){if(CFG.level.ups.some(u=>u[0]===m.k))UI.levelPick(1,m.k);}}
+/* Eingaben des Gasts. Kurze Tastendrücke bleiben erhalten, bis der Host sie in seinem nächsten Bild verarbeitet hat. */
+function netIn(m){const s=m.i;if(!s||typeof s!=='object')return;NET.inAt=performance.now();const r=NET.rin,num=v=>typeof v==='number'&&isFinite(v)?clamp(v,-1,1):0;
+  r.mx=num(s.mx);r.my=num(s.my);const mm=hyp(r.mx,r.my);if(mm>1){r.mx/=mm;r.my/=mm;}
+  r.aim=null;if(Array.isArray(s.aim)&&s.aim.length===2){const x=num(s.aim[0]),y=num(s.aim[1]),d=hyp(x,y);if(d>.01)r.aim=[x/d,y/d];}
+  for(const k of ['atk','priHeld','revHold','sec']){NET.held[k]=!!s[k];r[k]=r[k]||!!s[k];}
+  for(const k of ['dash','priTap','cancel','relic'])r[k]=r[k]||!!s[k];
+  if(Array.isArray(s.ab))for(let i=0;i<4;i++)r.ab[i]=r.ab[i]||!!s.ab[i];
+  r.cyc=clamp(r.cyc+(s.cyc>0?1:s.cyc<0?-1:0),-1,1);r.sameKey=s.sameKey!==false;
+  if((m.d==='kbm'||m.d==='pad'||m.d==='touch')&&NET.peerDev!==m.d){NET.peerDev=m.d;UI.devChanged();}}
+const netRead=()=>performance.now()-NET.inAt>500?NEUTRAL():Object.assign({},NET.rin,{ab:NET.rin.ab.slice(),pause:false});   /* kommt eine halbe Sekunde nichts vom Gast, steht sein Held still */
+function netFrameEnd(){const r=NET.rin,h=NET.held;r.dash=r.priTap=r.cancel=r.relic=false;r.ab=[false,false,false,false];r.cyc=0;r.atk=h.atk;r.priHeld=h.priHeld;r.revHold=h.revHold;r.sec=h.sec;}
+function netReset(){NET.seq=0;NET.got=0;NET.ev=[];NET.rin=NEUTRAL();NET.held={atk:false,priHeld:false,revHold:false,sec:false};NET.emap=new Map();NET.sig={};
+  NET.tStage=G.trees.map(t=>t.stage);NET.tShake=G.trees.map(()=>0);NET.sStock=G.stones.map(s=>s.stock);NET.sShake=G.stones.map(()=>0);if(!NENEMY)NENEMY=Object.keys(CFG.enemy);}
+
+/* ---- Host: Spielzustand packen und schicken ---- */
+const nr1=v=>Math.round(v*10)/10,nr2=v=>Math.round(v*100)/100;
+function netPk(o){const q={};for(const k in o){const v=o[k],t=typeof v;if(t==='number')q[k]=isFinite(v)?nr2(v):0;else if(t==='string'||t==='boolean')q[k]=v;else if(Array.isArray(v)){if(v.length<=16&&v.every(x=>x===null||typeof x!=='object'))q[k]=v.slice();}else if(v&&t==='object'&&k==='up')q[k]=Object.assign({},v);}return q;}
+function netSnap(){const s={t:'s',n:++NET.seq},sp=G.spawn;
+  s.g={t:nr2(G.t),phase:G.phase,wave:G.wave,timer:nr2(G.timer),waveT:nr2(G.waveT),clock:nr2(G.clock),pop:G.pop,lvl:G.lvl,xp:Math.round(G.xp),rite:nr2(G.rite),threat:!!G.threat,debug:!!G.debug,ended:!!G.ended};
+  s.res=G.res;s.st=G.stats;s.sp=sp?[nr1(sp.dur),sp.queue.length,sp.spawners]:0;s.tg=G.telegraph;s.vote=G.vote?{n:G.vote.n,v:G.vote.v}:0;
+  s.f=[nr1(G.fire.hp),G.fire.max,G.fire.lit?1:0];
+  s.h=G.heroes.map(netPk);
+  s.p=G.plots.map(p=>p.b?[NTYPES.indexOf(p.b.type),nr1(p.b.hp),p.b.max,p.b.worker||0,p.owner,p.sel,p.pending||0,nr2(Math.max(0,p.flash)),p.lost?1:0]:[-1,0,0,0,p.owner,p.sel,p.pending||0,0,p.lost?1:0]);
+  s.e=G.enemies.map(e=>[e.id,NENEMY.indexOf(e.type),Math.round(e.x),Math.round(e.y),nr2(e.fx),nr2(e.fy),Math.ceil(e.hp),Math.round(e.max),(e.wave?1:0)|(e.home?2:0),nr2(Math.max(0,e.flash)),nr2(Math.max(0,e.stun)),nr2(Math.max(0,e.wind)),nr2(Math.max(0,e.lunge||0))]);
+  s.d=G.deer.map(d=>[Math.round(d.x),Math.round(d.y),nr2(d.face),d.dead?1:0,nr2(Math.max(0,d.flash||0))]);
+  s.sh=G.shots.map(q=>[Math.round(q.x),Math.round(q.y),Math.round(q.vx),Math.round(q.vy),q.big?1:0]);
+  s.sr=G.spears.map(q=>[Math.round(q.x),Math.round(q.y),nr2(q.vx),nr2(q.vy),q.pierce?1:0,q.owner]);
+  s.ar=G.arrows.map(a=>[Math.round(a.x),Math.round(a.y),nr2(a.vx||0),nr2(a.vy||0)]);
+  s.sw=G.swarms.map(q=>[Math.round(q.x),Math.round(q.y),q.hits]);
+  s.fx=G.fx.slice(-60).map(netPk);s.fl=G.floaters.slice(-40).map(netPk);s.al=G.alerts.map(a=>[a.key,a.text,a.prio]);
+  /* Bäume und Steine: nur was sich geändert hat (Wachstum, Vorrat, frischer Treffer) */
+  const tt=[],so=[];
+  for(let i=0;i<G.trees.length;i++){const t=G.trees[i],sh=t.shake>0?t.shake:0;if(t.stage!==NET.tStage[i]||sh>NET.tShake[i]+.001){tt.push([i,t.stage,nr2(sh)]);NET.tStage[i]=t.stage;}NET.tShake[i]=sh;}
+  for(let i=0;i<G.stones.length;i++){const q=G.stones[i],sh=q.shake>0?q.shake:0;if(q.stock!==NET.sStock[i]||sh>NET.sShake[i]+.001){so.push([i,q.stock,nr2(sh)]);NET.sStock[i]=q.stock;}NET.sShake[i]=sh;}
+  if(tt.length)s.tr=tt;if(so.length)s.so=so;
+  s.ui=[UI.paused?1:0,UI.ready[0]?1:0,UI.ready[1]?1:0,UI.modal||0,UI.msel[0],UI.msel[1]];
+  if(G.ended)s.end=[G.phase==='won'?1:0,String(UI.endWhy||'')];
+  if(NET.ev.length){s.ev=NET.ev;NET.ev=[];}
+  return s;}
+function netHostFrame(){if(!NET.open)return;const now=performance.now();
+  if(now-NET.pingAt>1000){NET.pingAt=now;netSend({t:'pg',n:++NET.pingT});}
+  /* Zustand in jedem Bild schicken. Bei sehr vollen Bildern (viele Gegner) nur in jedem zweiten, bei Stau in der Leitung gar nicht. */
+  NET.odd=!NET.odd;if((UI.screen==='play'||UI.screen==='end')&&NET.dc.bufferedAmount<200000&&(NET.big<7000||NET.odd)){const m=netSnap(),j=JSON.stringify(m);NET.big=j.length;try{NET.dc.send(j);}catch(e){}}
+  netFrameEnd();}
+
+/* ---- Gast: Zustand übernehmen und anzeigen, Eingaben schicken ---- */
+function netApply(s){if(!(s.n>NET.got)||!s.g)return;NET.got=s.n;const g=s.g,P=G.plots;
+  for(const k of ['t','wave','timer','waveT','clock','pop','lvl','xp','rite'])if(typeof g[k]==='number'&&isFinite(g[k]))G[k]=g[k];
+  if(['rite','prep','wave','won','lost'].includes(g.phase))G.phase=g.phase;G.threat=!!g.threat;G.debug=!!g.debug;G.ended=!!g.ended;
+  if(s.res)for(const k in G.res){const v=s.res[k]|0;if(v>G.res[k])UI.bump(k);G.res[k]=v;}
+  if(s.st&&typeof s.st==='object'){const t=s.st,S=G.stats,n=v=>v|0;S.kills=[n(t.kills&&t.kills[0]),n(t.kills&&t.kills[1])];S.lost=n(t.lost);S.built=n(t.built);S.bosses=n(t.bosses);if(t.worked)S.worked={wood:n(t.worked.wood),stone:n(t.worked.stone)};}
+  G.spawn=Array.isArray(s.sp)?{dur:+s.sp[0]||0,queue:new Array(Math.min(999,s.sp[1]|0)),spawners:(s.sp[2]||[]).filter(n=>SPAWN[n])}:null;
+  G.telegraph=Array.isArray(s.tg)?s.tg.filter(n=>SPAWN[n]):[];
+  const vt=s.vote&&typeof s.vote==='object'?{n:s.vote.n|0,v:[s.vote.v[0]|0,s.vote.v[1]|0]}:null,vs=JSON.stringify(vt);if(vs!==NET.sig.vote){NET.sig.vote=vs;UI.voteDirty=true;}G.vote=vt;
+  if(Array.isArray(s.f)){G.fire.hp=+s.f[0]||0;G.fire.max=+s.f[1]||100;G.fire.lit=!!s.f[2];}
+  if(Array.isArray(s.h))s.h.forEach((d,i)=>{const h=G.heroes[i];if(!h||!d||typeof d!=='object')return;const cls=h.cls;for(const k in d){if(k==='i'||k==='inp')continue;const v=d[k];if(k==='up'){if(v&&typeof v==='object')for(const u in h.up)h.up[u]=v[u]|0;}else if(typeof v===typeof h[k]&&typeof v!=='object')h[k]=v;}
+    if(!NCLS.includes(h.cls))h.cls=cls;});
+  if(Array.isArray(s.p)&&s.p.length===P.length)for(let i=0;i<P.length;i++){const a=s.p[i],p=P[i],ty=NTYPES[a[0]];
+    if(p.kind==='fire'){p.b=G.fire;}else if(!ty)p.b=null;else{if(!p.b||p.b.type!==ty)p.b={type:ty,hp:0,max:1};p.b.hp=+a[1]||0;p.b.max=+a[2]||1;p.b.worker=a[3]|0;}
+    p.owner=a[4]===0||a[4]===1?a[4]:-1;p.sel=a[5]|0;p.pending=a[6]==='repair'||a[6]==='demo'?a[6]:null;p.flash=+a[7]||0;p.lost=!!a[8];}
+  G.open=P.some(p=>isBarrier(p)&&!p.b);
+  if(Array.isArray(s.e)){const nm=new Map(),L=[];for(const a of s.e){const ty=NENEMY[a[1]];if(!ty||L.length>400)continue;let e=NET.emap.get(a[0]);if(!e||e.type!==ty)e={id:a[0],type:ty,r:CFG.enemy[ty].r,ph:Math.random()*9,camp:-1};
+      e.x=+a[2]||0;e.y=+a[3]||0;e.fx=+a[4]||0;e.fy=+a[5]||0;e.hp=+a[6]||0;e.max=+a[7]||1;e.wave=!!(a[8]&1);e.home=a[8]&2?e:null;e.flash=+a[9]||0;e.stun=+a[10]||0;e.wind=+a[11]||0;e.lunge=+a[12]||0;nm.set(e.id,e);L.push(e);}
+    G.enemies=L;NET.emap=nm;}
+  if(Array.isArray(s.d))s.d.forEach((a,i)=>{const d=G.deer[i];if(d){d.x=+a[0]||0;d.y=+a[1]||0;d.face=+a[2]||0;d.dead=!!a[3];d.flash=+a[4]||0;}});
+  const arr=(v,f)=>Array.isArray(v)?v.slice(0,200).map(f):[];
+  G.shots=arr(s.sh,a=>({x:+a[0]||0,y:+a[1]||0,vx:+a[2]||0,vy:+a[3]||1,big:!!a[4]}));
+  G.spears=arr(s.sr,a=>({x:+a[0]||0,y:+a[1]||0,vx:+a[2]||0,vy:+a[3]||0,pierce:!!a[4],owner:a[5]===1?1:0}));
+  G.arrows=arr(s.ar,a=>({x:+a[0]||0,y:+a[1]||0,vx:+a[2]||0,vy:+a[3]||0}));
+  G.swarms=arr(s.sw,a=>({x:+a[0]||0,y:+a[1]||0,hits:a[2]|0}));
+  G.fx=arr(s.fx,f=>f&&typeof f==='object'&&typeof f.k==='string'?f:{k:'none',x:0,y:0,t:0,dur:1}).filter(f=>f.dur>0);
+  G.floaters=arr(s.fl,f=>({x:+f.x||0,y:+f.y||0,text:String(f.text||'').slice(0,60),col:/^#[0-9a-f]{3,8}$/i.test(f.col)?f.col:'#fff',t:+f.t||0}));
+  const al=arr(s.al,a=>({key:String(a[0]),text:String(a[1]).slice(0,200),prio:a[2]|0,t:1})),as=JSON.stringify(al);if(as!==NET.sig.al){NET.sig.al=as;UI.alertDirty=true;}G.alerts=al;
+  if(Array.isArray(s.tr))for(const a of s.tr){const t=G.trees[a[0]];if(t){t.stage=clamp(a[1]|0,0,4);t.shake=+a[2]||0;}}
+  if(Array.isArray(s.so))for(const a of s.so){const q=G.stones[a[0]];if(q){q.stock=a[1]|0;q.shake=+a[2]||0;}}
+  if(G.villagers.length!==G.pop)syncVillagers();G.workAt=workPlaces();
+  /* Pause, Dialoge und Spielende folgen dem Host */
+  if(Array.isArray(s.ui)){const u=s.ui,pz=!!u[0];UI.ready=[!!u[1],!!u[2]];
+    if(pz!==UI.paused){UI.paused=pz;$('pause').hidden=!pz;if(pz){$('pauseVol').appendChild($('volBox'));$('keysPause').innerHTML=keysTable();}else UI.flush();}
+    if(pz){const rs=UI.ready.join();if(rs!==NET.sig.rdy){NET.sig.rdy=rs;UI.readyDraw();}}else NET.sig.rdy='';
+    const md=u[3]==='repair'||u[3]==='level'?u[3]:null;UI.msel=[u[4]|0,u[5]|0];UI.modal=md;
+    const ms=md?md+UI.msel.join()+G.heroes.map(h=>h.pend+JSON.stringify(h.up)).join()+JSON.stringify(G.res):'';
+    if(ms!==NET.sig.modal){NET.sig.modal=ms;$('modal').hidden=!md;if(md){for(const el of UI.panelEl)if(el)el.hidden=true;UI.drawModal();}}}
+  if(Array.isArray(s.end)&&UI.screen==='play')UI.end(!!s.end[0],String(s.end[1]).slice(0,200));
+  if(Array.isArray(s.ev))for(const e of s.ev.slice(0,40))netSound(e);}
+/* Geräusch vom Host nachspielen: mit Ort von meinem Helden aus gehört, ohne Ort nur, wenn es nicht das persönliche Signal des Hosts war */
+function netSound(e){if(!Array.isArray(e))return;const k=String(e[0]),f=Object.prototype.hasOwnProperty.call(sfx,k)?sfx[k]:null;if(typeof f!=='function')return;const a=typeof e[1]==='string'?e[1]:undefined;
+  if(typeof e[2]==='number'&&typeof e[3]==='number')at(e[2],e[3],()=>f(a),+e[4]||undefined);else if(e[5]!==0&&!(k==='ui'&&e[5]!==1))f(a);}
+function netGuestFrame(dt){if(!NET.open)return;const h=G.heroes[1],now=performance.now();if(now-NET.pingAt>1000){NET.pingAt=now;netSend({t:'pg',n:++NET.pingT});}
+  for(const t of G.trees)if(t.shake>0)t.shake-=dt;for(const q of G.stones)if(q.shake>0)q.shake-=dt;
+  if(UI.screen!=='play'||!h)return;const o=PLAYERS[1].read(h);if(o.pause)netSend({t:'c',c:'pause'});
+  if(UI.paused){const gp=pads()[0],a=!!(gp&&gp.buttons[0]&&gp.buttons[0].pressed);if(a&&!NET.padA)netSend({t:'c',c:'ready'});NET.padA=a;}
+  netSend({t:'i',d:LASTDEV,i:{mx:nr2(o.mx),my:nr2(o.my),aim:o.aim?[nr2(o.aim[0]),nr2(o.aim[1])]:0,atk:o.atk,dash:o.dash,ab:o.ab,priTap:o.priTap,priHeld:o.priHeld,revHold:o.revHold,sec:o.sec,cyc:o.cyc,cancel:o.cancel,relic:o.relic,sameKey:o.sameKey}});}
+
+/* ================= LOBBY ================= */
+function netSay(t){const el=$('netMsg');if(el)el.textContent=t||'';}
+function netView(v){NET.view=v;netDraw();}
+function netLobSend(){const L=NET.lob;netSend(NET.role==='host'?{t:'lob',v:VERSION,cls:L.cls[0],opts:L.opts}:{t:'lob',v:VERSION,cls:L.cls[1],ready:L.ready});}
+function netDraw(){const v=NET.view,L=NET.lob,host=NET.role==='host',me=netMe(),same=!NET.peerV||NET.peerV===VERSION;
+  $('netPick').hidden=v!=='pick';$('netLinkHost').hidden=v!=='host';$('netLinkGuest').hidden=v!=='guest';$('netLobby').hidden=v!=='lobby';
+  $('netSub').textContent=v==='lobby'?'Lobby · verbunden'+(NET.ping>=0?' · Antwortzeit '+NET.ping+' ms':''):'Zwei Rechner im selben WLAN. Die Verbindung läuft direkt zwischen euren Rechnern, ohne Server.';
+  $('netBack').textContent=v==='pick'?'Zurück':v==='lobby'?'Lobby verlassen':'Abbrechen';
+  if(v!=='lobby')return;
+  for(let i=0;i<2;i++){const seat=$('seat'+i);seat.classList.toggle('me',i===me);for(const r of document.querySelectorAll('input[name=ncls'+i+']')){r.checked=r.value===L.cls[i];r.disabled=i!==me||(i===1&&L.ready);}}
+  const c0=$('seat0c'),c1=$('seat1c');c0.textContent=host?'du':'verbunden';c0.className='chip ok';
+  c1.textContent=(host?'':'du · ')+(L.ready?'bereit':'nicht bereit');c1.className='chip '+(L.ready?'ok':'wait');
+  $('netOptsWho').textContent=host?'· du legst sie fest':'· legt der Host fest';$('netOpts').classList.toggle('ro',!host);
+  for(const [id,k] of [['nRite','rite'],['nRef','refugees'],['nLoc','locust']]){const el=$(id);el.checked=!!L.opts[k];el.disabled=!host;}
+  const rb=$('netReady'),sb=$('netStart');rb.hidden=host;sb.hidden=!host;rb.textContent=L.ready?'Doch nicht bereit':'Bereit';rb.classList.toggle('sec',L.ready);
+  sb.disabled=!(NET.open&&L.ready&&same);
+  $('netHint').textContent=!same?'Die beiden Rechner haben verschiedene Versionen ('+VERSION+' und '+NET.peerV+'). Bitte auf beiden die Seite neu laden.':
+    host?(L.ready?'P2 ist bereit. Du kannst das Spiel starten.':'Wähle deinen Helden und die Einstellungen. Starten kannst du, sobald P2 bereit ist.'):
+    (L.ready?'Du bist bereit. Der Host startet das Spiel.':'Wähle deinen Helden und schalte dich bereit.');}
+async function netCopy(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove();}catch(x){}}
+  const old=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent=ok?'Kopiert':'Bitte von Hand markieren und kopieren';setTimeout(()=>{btn.textContent=old;},1600);}
+const netLink=code=>/^https?:$/.test(location.protocol)?location.origin+location.pathname+'#join='+code:'';
+async function netDo(fn){if(NET.busy)return;NET.busy=true;netSay('');try{await fn();}catch(e){netSay(e&&e.message?e.message:'Das hat nicht geklappt.');}NET.busy=false;}
+function netLeave(){const was=NET.role;netClose();netSay('');NET.view='pick';netDraw();return was;}
+function netStartGame(){const L=NET.lob;if(NET.role!=='host'||!NET.open||!L.ready)return;audioOn();UI.mode='host';UI.opts={rite:L.opts.rite,refugees:L.opts.refugees,locust:L.opts.locust,cls:L.cls.slice()};UI.begin();}
+function netBoot(){
+  $('mnNet').addEventListener('click',()=>{audioOn();if(!NET.role)NET.view='pick';netDraw();UI.menu('menuNet');});
+  $('netHostBtn').addEventListener('click',()=>netDo(async()=>{$('hOut').value='Einladung wird erzeugt …';$('hIn').value='';netView('host');const code=await netHost();$('hOut').value=code;$('hCopyLink').hidden=!netLink(code);}));
+  $('netJoinBtn').addEventListener('click',()=>{$('gIn').value='';$('gOut').value='';$('gStep2').hidden=true;netView('guest');});
+  $('hCopy').addEventListener('click',e=>netCopy($('hOut').value,e.currentTarget));$('hCopyLink').addEventListener('click',e=>netCopy(netLink($('hOut').value),e.currentTarget));$('gCopy').addEventListener('click',e=>netCopy($('gOut').value,e.currentTarget));
+  for(const id of ['hOut','gOut'])$(id).addEventListener('focus',e=>e.target.select());
+  $('hGo').addEventListener('click',()=>netDo(async()=>{await netAccept($('hIn').value);netSay('Verbindung wird aufgebaut …');}));
+  $('gGo').addEventListener('click',()=>netDo(async()=>{const code=await netJoin($('gIn').value);$('gOut').value=code;$('gStep2').hidden=false;netView('guest');}));
+  $('netBack').addEventListener('click',()=>{const v=NET.view;netLeave();if(v==='pick')UI.menu('menuMain');});
+  for(let i=0;i<2;i++)for(const r of document.querySelectorAll('input[name=ncls'+i+']'))r.addEventListener('change',()=>{if(i!==netMe()||!r.checked)return;NET.lob.cls[i]=r.value;netLobSend();netDraw();});
+  for(const [id,k] of [['nRite','rite'],['nRef','refugees'],['nLoc','locust']])$(id).addEventListener('change',e=>{if(NET.role!=='host')return;NET.lob.opts[k]=e.target.checked;NET.lob.ready=false;netLobSend();netDraw();});
+  $('netReady').addEventListener('click',()=>{if(NET.role!=='guest')return;audioOn();NET.lob.ready=!NET.lob.ready;netLobSend();netDraw();sfx.ui();});
+  $('netStart').addEventListener('click',netStartGame);
+}
+/* Einladung als Link: der Gast landet direkt beim Beitreten, die Einladung ist schon eingetragen */
+function netBootLink(){
+  const m=/#join=(EBo[01]\.[A-Za-z0-9_\-]+)/.exec(location.hash||'');
+  if(m){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}$('gIn').value=m[1];$('gOut').value='';$('gStep2').hidden=true;NET.view='guest';netDraw();UI.menu('menuNet');$('gGo').click();}
 }
 /* ================= SPIELZUSTAND ================= */
 let G=null;
@@ -919,10 +1225,9 @@ function workToggle(h,p){const b=p.b,mx=crewMax(p),n=b.worker||0;
   deny(h,G.pop<=0?'Noch keine Bewohner':'Kein freier Bewohner ('+workers()+' / '+G.pop+' eingesetzt)');}
 /* G.workAt: für jeden eingesetzten Bewohner sein Platz. null = ruht am Feuer, hide = steht im Turm (dort gezeichnet). */
 const WSPOT=[[53,15],[40,34],[-44,30]];
-function workUpdate(dt){G.threat=baseThreat();const L=G.workAt=[];
-  for(const p of G.plots){if(!isCrew(p)||!p.b.worker)continue;const n=p.b.worker,why=workWhy(p);
-    for(let k=0;k<n;k++)L.push(p.b.type==='tower'?{hide:true}:why?null:{x:p.x+WSPOT[k][0],y:p.y+WSPOT[k][1]});
-    if(p.b.type==='tower'||why)continue;const need=CFG.work[p.b.type];p.b.wt=(p.b.wt||0)+dt*n;                /* jeder Bewohner zählt einzeln */
+function workPlaces(){const L=[];for(const p of G.plots){if(!isCrew(p)||!p.b.worker)continue;const why=workWhy(p);for(let k=0;k<p.b.worker&&k<3;k++)L.push(p.b.type==='tower'?{hide:true}:why?null:{x:p.x+WSPOT[k][0],y:p.y+WSPOT[k][1]});}return L;}
+function workUpdate(dt){G.threat=baseThreat();G.workAt=workPlaces();
+  for(const p of G.plots){if(!isHut(p)||!p.b.worker||workWhy(p))continue;const need=CFG.work[p.b.type];p.b.wt=(p.b.wt||0)+dt*p.b.worker;                /* jeder Bewohner zählt einzeln */
     if(p.b.wt>=need){p.b.wt-=need;gain(p.b.type,CFG.work.perHut,p.x,p.y-26);G.stats.worked[p.b.type]+=CFG.work.perHut;}}}
 const capacity=()=>CFG.pop.baseCap+CFG.pop.perHus*G.plots.filter(p=>p.b&&p.b.type==='hus').length;
 const towerCount=()=>G.plots.filter(p=>p.kind==='tower'&&p.b).length;
@@ -1214,7 +1519,7 @@ function win(){if(G.ended)return;G.ended=true;G.phase='won';sfx.win();UI.end(tru
 function lose(why){if(G.ended)return;G.ended=true;G.phase='lost';sfx.lose();UI.end(false,why);}
 
 function update(dt){G.t+=dt;G.open=G.plots.some(p=>isBarrier(p)&&!p.b);
-  for(const h of G.heroes){const P=PLAYERS[h.i],inp=P.dev==='bot'?botInput(h):P.read(h);h.inp=inp;if(inp.pause){UI.escape();return;}heroUpdate(h,inp,dt);if(G.ended)return;}
+  for(const h of G.heroes){const P=PLAYERS[h.i],inp=P.dev==='bot'?botInput(h):P.read(h);h.inp=inp;if(inp.pause){UI.escape();return;}NET.who=h.i;heroUpdate(h,inp,dt);NET.who=-1;if(G.ended)return;}
   const a=G.heroes[0],b=G.heroes[1]||a,dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy)||.01;if(b!==a&&d<20&&!a.down&&!b.down){const k=(20-d)/2/d*.6;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;}
   if(G.phase==='rite')riteUpdate(dt);else if(G.phase==='prep')prepUpdate(dt);else if(G.phase==='wave')waveUpdate(dt);
   if(G.ended)return;
@@ -1247,7 +1552,7 @@ const world=$('world'),wctx=world.getContext('2d'),mctx=$('mini').getContext('2d
 function resize(){const r=$('stage').getBoundingClientRect();VIEW.W=Math.max(200,r.width);VIEW.H=Math.max(200,r.height);VIEW.dpr=Math.min(2,window.devicePixelRatio||1);world.width=Math.round(VIEW.W*VIEW.dpr);world.height=Math.round(VIEW.H*VIEW.dpr);
   const t=$('top');VIEW.topH=t&&!$('hud').hidden?Math.round(t.getBoundingClientRect().bottom):100;document.body.style.setProperty('--topH',VIEW.topH+'px');}
 const ease=t=>t*t*(3-2*t);
-function cameraUpdate(dt,snap){const a=G.heroes[0],b=G.heroes[1]||a,W=VIEW.W,H=VIEW.H,C=CFG.cam,solo=b===a||PLAYERS[1].dev==='bot';
+function cameraUpdate(dt,snap){const net=!!NET.role&&G.heroes.length>1,a=G.heroes[net?netMe():0],b=G.heroes[1]||a,W=VIEW.W,H=VIEW.H,C=CFG.cam,solo=net||b===a||PLAYERS[1].dev==='bot';   /* net: Lokal Koop auf zwei Rechnern */
   const z0=clamp(Math.sqrt(W*H)/920,.62,1.5),dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);let zf=1;
   if(solo){VIEW.split=false;}
   else{zf=1-C.zoomOut*ease(clamp((d-C.zoomA)/(C.zoomB-C.zoomA),0,1));const z=z0*zf;
@@ -1538,7 +1843,7 @@ function drawEdge(g,i,rx0,rx1){const d=VIEW.dpr,H=VIEW.H;g.setTransform(d,0,0,d,
   const sp=G.phase==='wave'&&G.spawn&&G.spawn.queue.length?G.spawn.spawners:G.telegraph;for(const n of sp)mark(SPAWN[n].x,SPAWN[n].y,'#e0614f','Angriff');
   if(hyp(h.x-BX,h.y-BY)>560)mark(BX,BY,'#f08a3c','Basis · '+Math.round(hyp(h.x-BX,h.y-BY)/T)+' m');}
 function render(){const g=wctx,d=VIEW.dpr,W=VIEW.W,H=VIEW.H;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;lightUpdate();
-  if(VIEW.s<.002){drawWorld(g,0);drawEdge(g,0,0,W);}
+  if(VIEW.s<.002){const me=NET.role&&G.heroes.length>1?netMe():0;drawWorld(g,me);drawEdge(g,me,0,W);}
   else{const e=ease(VIEW.s),a=VIEW.ang,tx=Math.cos(a),ty=Math.sin(a),nx=ty,ny=-tx,Lg=W+H,cx=W/2,cy=H/2;   /* n zeigt zur rechten Bildhälfte */
     for(let side=0;side<2;side++){const i=side===0?VIEW.left:1-VIEW.left,sg=side===0?-1:1;g.save();g.setTransform(d,0,0,d,0,0);g.beginPath();
       g.moveTo(cx-tx*Lg,cy-ty*Lg);g.lineTo(cx+tx*Lg,cy+ty*Lg);g.lineTo(cx+tx*Lg+nx*Lg*sg,cy+ty*Lg+ny*Lg*sg);g.lineTo(cx-tx*Lg+nx*Lg*sg,cy-ty*Lg+ny*Lg*sg);g.closePath();g.clip();
@@ -1563,7 +1868,7 @@ const costStr=c=>{const a=[];for(const k in c)a.push(c[k]+' '+RN[k]);return a.jo
 const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,false],alertDirty:true,voteDirty:true,relicDirty:true,rc:{},opts:null,mode:'solo',panelEl:[],panelSig:[],padPrev:[],tVote:0,
   bump(k){const el=document.querySelector('.res[data-k="'+k+'"]');if(!el)return;el.classList.add('bump');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('bump'),350);},
-  setTouch(){document.body.classList.toggle('touch',(UI.mode==='solo'||UI.mode==='solo1')&&LASTDEV==='touch');document.body.classList.toggle('playing',UI.screen==='play');resize();},
+  setTouch(){document.body.classList.toggle('touch',(UI.mode==='solo'||UI.mode==='solo1'||UI.mode==='host'||UI.mode==='guest')&&LASTDEV==='touch');document.body.classList.toggle('playing',UI.screen==='play');resize();},
   devChanged(){UI.setTouch();if(G&&UI.screen!=='title'){UI.buildPH();UI.panelSig=[];UI.relicDirty=true;UI.voteDirty=true;if(UI.modal)UI.drawModal();}},
   padInfo(){const n=pads().length;$('padInfo').textContent=n?'Controller erkannt: '+n+'.':'Controller: noch keiner erkannt. Einmal eine Taste am Controller drücken.';},
   /* ---- persönliche HUDs ---- */
@@ -1655,7 +1960,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
       else h+='<div class="lack">Das Lager reicht nicht für alle Reparaturen. Es fehlen: '+costStr(I.lack)+'. Einzelne Bauwerke könnt ihr weiter direkt am Bauwerk reparieren.</div><button class="btn" data-act="no">Verstanden ('+P.pri+')</button>';}
     else{const L=CFG.level;h='<h1 class="endT">Level-Aufstieg</h1><p class="sub">Team-Level '+G.lvl+'. '+(G.heroes.length<2?'':'Jeder Held wählt selbst.')+'</p><div class="lvl'+(G.heroes.length<2?' one':'')+'">'+G.heroes.map(q=>{const Pq=promptOf(q.i),bot=PLAYERS[q.i].dev==='bot';
         let c='<div class="col h'+q.i+'"><h4>P'+(q.i+1)+' · '+hcls(q).name+'</h4>';
-        if(bot||q.pend<=0)return c+'<div class="done">'+(bot?'KI-Begleiter wählt selbst.':'Fertig.')+'</div></div>';
+        if(bot||q.pend<=0)return c+'<div class="done">'+(bot?'KI-Partner wählt selbst.':'Fertig.')+'</div></div>';
         c+='<div class="sub" style="text-align:left;margin:0">Noch '+q.pend+' Wahl'+(q.pend>1?'en':'')+' · '+(Pq===PROMPT.touch?'antippen':Pq.cyc+' wechseln, '+Pq.pri+' wählen')+'</div>';
         L.ups.forEach((u,n)=>{const now=u[0]==='dmg'?'+'+Math.round(q.up.dmg*L.dmg*100)+' %':u[0]==='hp'?q.max+' HP':u[0]==='aspd'?'+'+Math.round(q.up.aspd*L.aspd*100)+' %':'+'+Math.round(q.up.mspd*L.mspd*100)+' %';
           c+='<button class="o'+(UI.msel[q.i]===n?' sel':'')+'" data-h="'+q.i+'" data-k="'+u[0]+'">'+u[1]+'<small>'+u[2]+' · bisher '+now+'</small></button>';});
@@ -1668,28 +1973,32 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
       if(UI.modal==='repair'){if(inp.priTap)return UI.modalAct('yes');if(inp.cancel)return UI.modalAct('no');}
       else if(h.pend>0){if(inp.cyc){UI.msel[h.i]=(UI.msel[h.i]+inp.cyc+4)%4;sfx.ui();UI.drawModal();}if(inp.priTap)UI.levelPick(h.i,CFG.level.ups[UI.msel[h.i]][0]);}}},
   /* ---- Pause: jeder darf pausieren, weiter geht es erst, wenn beide bereit sind (GDD 10.7) ---- */
-  escape(){if(UI.screen!=='play'||UI.paused)return;UI.paused=true;UI.ready=[false,!PLAYERS[1]||PLAYERS[1].dev==='bot'];UI.padPrev=[];$('pauseVol').appendChild($('volBox'));$('pause').hidden=false;$('keysPause').innerHTML=keysTable();UI.readyDraw();sfx.ui();},
-  readyDraw(){const how=i=>{const d=PLAYERS[i].dev;return d==='bot'?'KI':d==='pad'?'A drücken':d==='kb2'?'Enter drücken':'E oder Schaltfläche';};
+  escape(){if(NET.role==='guest'){if(UI.screen==='play'&&!UI.paused)netSend({t:'c',c:'pause'});return;}   /* der Gast bittet den Host um die Pause */
+    if(UI.screen!=='play'||UI.paused)return;UI.paused=true;UI.ready=[false,!PLAYERS[1]||PLAYERS[1].dev==='bot'];UI.padPrev=[];$('pauseVol').appendChild($('volBox'));$('pause').hidden=false;$('keysPause').innerHTML=keysTable();UI.readyDraw();sfx.ui();if(NET.role==='host')netHostFrame();},   /* der Gast erfährt sofort von der Pause, auch wenn dieses Fenster gleich in den Hintergrund geht */
+  readyDraw(){const how=i=>{const d=PLAYERS[i].dev;return d==='bot'?'KI':d==='net'?'am anderen Rechner':d==='pad'?'A drücken':d==='kb2'?'Enter drücken':'E oder Schaltfläche';};
     $('ready').innerHTML=PLAYERS.map((q,i)=>i).map(i=>'<span class="'+(UI.ready[i]?'ok':'')+'">P'+(i+1)+': '+(UI.ready[i]?'bereit':'wartet · '+how(i))+'</span>').join('');
-    if(UI.ready[0]&&UI.ready[1])UI.resume();},
-  pauseKey(code){for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(((d==='kbm'||d==='kb1'||d==='solo')&&code==='KeyE')||(d==='kb2'&&(code==='Enter'||code==='NumpadEnter'))){UI.ready[i]=!UI.ready[i];UI.readyDraw();return;}}},
-  pausePoll(){const L=pads();let n=0;for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(d!=='pad'&&d!=='solo')continue;const gp=L[d==='solo'?0:n++];if(!gp)continue;const a=!!(gp.buttons[0]&&gp.buttons[0].pressed);if(a&&UI.padPrev[i]===false){UI.ready[i]=!UI.ready[i];UI.readyDraw();}UI.padPrev[i]=a;}},
+    if(NET.role!=='guest'&&UI.ready[0]&&UI.ready[1])UI.resume();},
+  pauseKey(code){if(NET.role==='guest'){if(code==='KeyE')netSend({t:'c',c:'ready'});return;}for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(((d==='kbm'||d==='kb1'||d==='solo')&&code==='KeyE')||(d==='kb2'&&(code==='Enter'||code==='NumpadEnter'))){UI.ready[i]=!UI.ready[i];UI.readyDraw();return;}}},
+  pausePoll(){if(NET.role==='guest')return;const L=pads();let n=0;for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(d!=='pad'&&d!=='solo')continue;const gp=L[d==='solo'?0:n++];if(!gp)continue;const a=!!(gp.buttons[0]&&gp.buttons[0].pressed);if(a&&UI.padPrev[i]===false){UI.ready[i]=!UI.ready[i];UI.readyDraw();}UI.padPrev[i]=a;}},
   resume(){UI.paused=false;$('pause').hidden=true;UI.flush();},
   flush(){for(const k in KEY)if(!KEY[k])delete KEY[k];inputFrameEnd();for(const P of PLAYERS)if(P.read)P.read(null);if(G)for(const h of G.heroes){h.atkPrev=true;h.secPrev=true;h.secOn=false;h.revGesture=false;}MOUSE.down=false;MOUSE.wheel=0;},
-  end(won,why){UI.screen='end';UI.modal=null;$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
-    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',G.heroes.length<2?'Solo':PLAYERS[1].dev==='bot'?'Koop mit KI-Begleiter':'Koop zu zweit'],['Von Bewohnern geliefert',s.worked.wood+' Holz, '+s.worked.stone+' Stein'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
+  end(won,why){UI.screen='end';UI.endWhy=why;UI.modal=null;$('btnRestart').hidden=NET.role==='guest';$('endNote').textContent=NET.role==='guest'?'Der Host kann neu starten oder zurück in die Lobby gehen.':NET.role==='host'?'Neustart beginnt für beide neu. Beenden führt euch zurück in die Lobby.':'';$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
+    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',NET.role?'Lokal Koop (2 PCs)':G.heroes.length<2?'Singleplayer':PLAYERS[1].dev==='bot'?'Singleplayer mit KI-Partner':'Lokal Koop (1 PC)'],['Von Bewohnern geliefert',s.worked.wood+' Holz, '+s.worked.stone+' Stein'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
     $('end').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;$('vote').hidden=true;},
-  start(){audioOn();const rv=n=>document.querySelector('input[name='+n+']:checked').value;UI.mode=UI.setupKind==='solo'?'solo1':rv('mode');UI.opts={alone:UI.mode==='solo1',rite:$('oRite').checked,refugees:$('oRef').checked,locust:$('oLoc').checked,cls:[rv('cls0'),rv('cls1')]};UI.begin();},
+  start(){audioOn();if(NET.role)netLeave();const rv=n=>document.querySelector('input[name='+n+']:checked').value,k=UI.setupKind,c0=rv('cls0');UI.mode=k==='solo'?'solo1':k==='ai'?'solo':rv('mode');
+    UI.opts={alone:UI.mode==='solo1',rite:$('oRite').checked,refugees:$('oRef').checked,locust:$('oLoc').checked,cls:[c0,k==='ai'?(c0==='melee'?'framea':'melee'):rv('cls1')]};UI.begin();},   /* KI-Partner: nimmt die Klasse, die du nicht spielst */
   /* ---- Hauptmenü: vier Ansichten in einer Karte, bedienbar mit Maus, Touch, Pfeiltasten und Controller ---- */
-  menu(view){UI.view=view;for(const id of ['menuMain','menuSetup','menuKeys','menuSet'])$(id).hidden=id!==view;if(view==='menuSet')$('menuVol').appendChild($('volBox'));if(view==='menuMain')UI.installUI();$('title').scrollTop=0;
+  menu(view){UI.view=view;for(const id of ['menuMain','menuSetup','menuNet','menuKeys','menuSet'])$(id).hidden=id!==view;if(view==='menuSet')$('menuVol').appendChild($('volBox'));if(view==='menuMain')UI.installUI();$('title').scrollTop=0;
     const f=UI.menuItems()[0];if(f&&LASTDEV!=='touch')try{f.focus({preventScroll:true});}catch(e){}},
-  openSetup(kind){UI.setupKind=kind;const solo=kind==='solo';$('setupT').textContent=solo?'Solo':'Koop zu zweit';
-    $('setupSub').textContent=solo?'Ein Held, kein Begleiter, keine Wiederbelebung. Die Anstürme sind dieselben wie zu zweit.':'Zwei Helden an einem Gerät.';
-    $('modesBox').hidden=solo;$('cls1Box').hidden=solo;$('clsT').textContent=solo?'Klasse':'Klassen';$('clsBox').style.gridTemplateColumns=solo?'1fr':'';
-    if(!solo&&LASTDEV==='touch')$('mSolo').checked=true;UI.padInfo();UI.menu('menuSetup');},
+  openSetup(kind){UI.setupKind=kind;const solo=kind==='solo',ai=kind==='ai',one=solo||ai;
+    $('setupT').textContent=solo?'Singleplayer':ai?'Singleplayer mit KI-Partner':'Lokal Koop (1 PC)';
+    $('setupSub').textContent=solo?'Ein Held, kein Begleiter, keine Wiederbelebung. Die Anstürme sind dieselben wie zu zweit.':ai?'Du spielst P1 mit Tastatur und Maus, Controller oder Touch. Das Spiel steuert P2.':'Zwei Helden an einem Rechner.';
+    $('modesBox').hidden=one;$('cls1Box').hidden=one;$('clsT').textContent=one?'Klasse':'Klassen';$('clsBox').style.gridTemplateColumns=one?'1fr':'';
+    $('setupNote').textContent=ai?'Der KI-Partner nimmt die Klasse, die du nicht spielst. Er kämpft und belebt dich wieder, baut aber nicht (Testhilfe, nicht im GDD).':(!one&&LASTDEV==='touch'?'Zu zweit an einem Gerät braucht es Tastatur oder Controller. Mit Touch: Singleplayer oder Lokal Koop (2 PCs).':'');
+    UI.padInfo();UI.menu('menuSetup');},
   menuItems(){const c=$(UI.view||'menuMain');return c?[...c.querySelectorAll('button,input')].filter(e=>!e.hidden&&e.offsetParent!==null):[];},
   menuMove(d){const L=UI.menuItems();if(!L.length)return;let i=L.indexOf(document.activeElement);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;try{L[i].focus();L[i].scrollIntoView({block:'nearest'});}catch(e){}sfx.ui();},
-  menuBack(){if(UI.screen==='title'&&UI.view!=='menuMain'){UI.menu('menuMain');sfx.ui();}},
+  menuBack(){if(UI.screen!=='title'||UI.view==='menuMain')return;if(UI.view==='menuNet'){$('netBack').click();return;}UI.menu('menuMain');sfx.ui();},
   menuPoll(){const gp=pads()[0];if(!gp){UI.mp=null;return;}const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),y=gp.axes[1]||0,now={u:b(12)||y<-.6,d:b(13)||y>.6,a:b(0),b:b(1)},p=UI.mp||now;UI.mp=now;
     if(now.d&&!p.d)UI.menuMove(1);if(now.u&&!p.u)UI.menuMove(-1);if(now.b&&!p.b)UI.menuBack();if(now.a&&!p.a){const e=document.activeElement;if(e&&UI.menuItems().includes(e))e.click();}},
   /* ---- Installation als App: der Browser meldet, wenn er sie anbieten kann; iPhone und iPad haben nur den Weg über "Teilen" ---- */
@@ -1699,9 +2008,11 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
     h.textContent=inApp?'Läuft als installierte App. Version '+VERSION+'.':INSTALL?'Dein Browser kann das Spiel als App installieren.':framed?'Als App installieren geht in der Fassung auf eurem Server, nicht in dieser Vorschau. Version '+VERSION+'.':location.protocol!=='https:'&&location.hostname!=='localhost'?'Als App installieren geht nur, wenn die Seite über HTTPS von einem Server kommt. Version '+VERSION+'.':ios?'iPhone und iPad: im Browser auf Teilen tippen, dann „Zum Home-Bildschirm“. Version '+VERSION+'.':'Als App installieren: im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Version '+VERSION+'.';},
   install(){if(!INSTALL)return;const ev=INSTALL;INSTALL=null;try{ev.prompt();ev.userChoice.then(()=>UI.installUI(),()=>UI.installUI());}catch(e){UI.installUI();}},
   /* Neustart stellt den Anfangszustand her; gehaltene Tasten lösen nichts aus (PBI 670) */
-  begin(){assign(UI.mode);newGame(UI.opts);if(UI.tuned)G.debug=true;UI.screen='play';UI.paused=false;UI.modal=null;UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;
+  begin(){assign(UI.mode);newGame(UI.opts);if(NET.role){netReset();if(NET.role==='host')netSend({t:'go',opts:UI.opts});}if(UI.tuned)G.debug=true;UI.screen='play';UI.paused=false;UI.modal=null;UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;
     for(const id of ['title','pause','end','modal'])$(id).hidden=true;$('hud').hidden=false;$('ph1').style.opacity=PLAYERS[1]&&PLAYERS[1].dev==='bot'?'.85':'1';
     UI.setTouch();UI.buildPH();VIEW.split=false;VIEW.s=0;cameraUpdate(0,true);UI.flush();resize();},
+  /* Spiel verlassen. Auf zwei Rechnern: Der Host führt beide zurück in die Lobby, der Gast trennt die Verbindung. */
+  leave(){if(NET.role==='host'){netSend({t:'tolobby'});NET.lob.ready=false;UI.toTitle();NET.view='lobby';netDraw();UI.menu('menuNet');}else if(NET.role==='guest'){netLeave();UI.toTitle();}else UI.toTitle();},
   toTitle(){UI.screen='title';UI.paused=false;UI.modal=null;for(const id of ['pause','end','modal'])$(id).hidden=true;$('hud').hidden=true;$('title').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;assign('solo');newGame({rite:false,refugees:false,locust:false});G.clock=18.7;UI.setTouch();UI.menu('menuMain');}
 };
 function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick'],['Blickrichtung','Maus · geteilt: Laufrichtung','Laufrichtung','Laufrichtung · rechter Stick überschreibt'],
@@ -1713,25 +2024,29 @@ function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick']
 /* ================= START ================= */
 let last=0,INSTALL=null;
 function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;
-  try{if(UI.screen==='play'&&!UI.paused){if(UI.modal)UI.modalPoll();else update(dt);}else if(UI.paused)UI.pausePoll();
+  try{if(NET.role==='guest')netGuestFrame(dt);                                              /* der Gast rechnet nicht selbst, er zeigt den Zustand des Hosts */
+    else if(UI.screen==='play'&&!UI.paused){if(UI.modal)UI.modalPoll();else{NET.rec=NET.role==='host';try{update(dt);}finally{NET.rec=false;}}}else if(UI.paused)UI.pausePoll();
+    if(NET.role==='host')netHostFrame();
     cameraUpdate(dt);render();if(UI.screen!=='title'){UI.hud(dt);drawMini(dt);}
     if(UI.screen==='title')UI.menuPoll();musicTick(dt);envTick(dt);inputFrameEnd();}catch(e){if(!frame.err){frame.err=true;console.error(e);}}
   requestAnimationFrame(frame);}
 function boot(){paintTerrain();bindInput();resize();addEventListener('resize',resize);
   assign('solo');newGame({rite:false,refugees:false,locust:false});G.clock=18.7;cameraUpdate(0,true);UI.padInfo();$('keysTitle').innerHTML=keysTable();
   $('btnStart').addEventListener('click',UI.start);
-  $('mnSolo').addEventListener('click',()=>{audioOn();UI.openSetup('solo');});$('mnCoop').addEventListener('click',()=>{audioOn();UI.openSetup('coop');});
+  $('mnSolo').addEventListener('click',()=>{audioOn();UI.openSetup('solo');});$('mnCoop').addEventListener('click',()=>{audioOn();UI.openSetup('coop');});$('mnAI').addEventListener('click',()=>{audioOn();UI.openSetup('ai');});netBoot();
   $('mnKeys').addEventListener('click',()=>UI.menu('menuKeys'));$('mnSet').addEventListener('click',()=>{audioOn();UI.menu('menuSet');});$('mnInst').addEventListener('click',UI.install);
   for(const b of document.querySelectorAll('#title .back'))b.addEventListener('click',()=>UI.menu('menuMain'));
-  addEventListener('keydown',e=>{if(UI.screen!=='title')return;const t=e.target&&e.target.type;if(e.code==='ArrowDown'||(e.code==='KeyS'&&t!=='range')){e.preventDefault();UI.menuMove(1);}else if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();UI.menuMove(-1);}else if(e.code==='Escape'||e.code==='Backspace')UI.menuBack();});
+  addEventListener('keydown',e=>{if(UI.screen!=='title'||(e.target&&e.target.tagName==='TEXTAREA'))return;const t=e.target&&e.target.type;if(e.code==='ArrowDown'||(e.code==='KeyS'&&t!=='range')){e.preventDefault();UI.menuMove(1);}else if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();UI.menuMove(-1);}else if(e.code==='Escape'||e.code==='Backspace')UI.menuBack();});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;UI.installUI();});addEventListener('appinstalled',()=>{INSTALL=null;UI.installUI();});
   /* Offline-Speicher für die installierte App; in einer eingebetteten Vorschau wird er nicht angemeldet */
   try{if('serviceWorker' in navigator&&window.top===window.self&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
-  UI.menu('menuMain');$('btnRestart').addEventListener('click',()=>{audioOn();UI.begin();});$('btnExit').addEventListener('click',UI.toTitle);$('btnQuit').addEventListener('click',UI.toTitle);
-  $('btnPause').addEventListener('click',()=>{audioOn();UI.escape();});$('btnResume').addEventListener('click',()=>{UI.ready[0]=true;if(UI.mode!=='shared'&&UI.mode!=='kbpad'&&UI.mode!=='pads')UI.ready[1]=true;UI.readyDraw();});
+  UI.menu('menuMain');netBootLink();$('btnRestart').addEventListener('click',()=>{if(NET.role==='guest')return;audioOn();UI.begin();});$('btnExit').addEventListener('click',UI.leave);$('btnQuit').addEventListener('click',UI.leave);
+  $('btnPause').addEventListener('click',()=>{audioOn();UI.escape();});$('btnResume').addEventListener('click',()=>{if(NET.role==='guest'){netSend({t:'c',c:'ready',v:true});return;}UI.ready[0]=true;if(UI.mode!=='shared'&&UI.mode!=='kbpad'&&UI.mode!=='pads'&&UI.mode!=='host')UI.ready[1]=true;UI.readyDraw();});
   /* Mausklick auf eine Option wählt sie aus (nur der Spieler mit der Maus) */
-  $('panels').addEventListener('mousedown',e=>{const o=e.target.closest('.opt'),w=e.target.closest('.wp');if(!o||!w)return;const p=G.plots[+w.dataset.p],d=p&&p.owner>=0?PLAYERS[p.owner].dev:'';if(d==='kbm'||d==='solo'){p.sel=+o.dataset.n;p.pending=null;sfx.ui();}});
-  $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),o=e.target.closest('[data-k]');if(b)UI.modalAct(b.dataset.act);else if(o)UI.levelPick(+o.dataset.h,o.dataset.k);});
+  $('panels').addEventListener('mousedown',e=>{const o=e.target.closest('.opt'),w=e.target.closest('.wp');if(!o||!w)return;const p=G.plots[+w.dataset.p],d=p&&p.owner>=0?PLAYERS[p.owner].dev:'';if(NET.role==='guest'){if(p&&p.owner===1){netSend({t:'c',c:'sel',p:p.i,n:+o.dataset.n});sfx.ui();}return;}if(d==='kbm'||d==='solo'){p.sel=+o.dataset.n;p.pending=null;sfx.ui();}});
+  $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),o=e.target.closest('[data-k]');
+    if(NET.role==='guest'){if(b)netSend({t:'c',c:'act',a:b.dataset.act});else if(o&&o.dataset.h==='1')netSend({t:'c',c:'lvl',k:o.dataset.k});return;}
+    if(b)UI.modalAct(b.dataset.act);else if(o&&!(NET.role==='host'&&o.dataset.h==='1'))UI.levelPick(+o.dataset.h,o.dataset.k);});   /* auf zwei Rechnern wählt jeder nur für den eigenen Helden */
   /* Lautstärke und Balancing */
   const bind=(id,get,set,fmt)=>{const el=$(id),out=$(id+'V');el.value=get();const show=()=>{if(out)out.textContent=fmt(+el.value);};show();el.addEventListener('input',()=>{set(+el.value);show();});};
   bind('vMus',()=>O.mus,v=>{O.mus=v;setVol();},v=>v+' %');bind('vSfx',()=>O.sfx,v=>{O.sfx=v;setVol();},v=>v+' %');bind('vUi',()=>O.ui,v=>{O.ui=v;setVol();},v=>v+' %');
