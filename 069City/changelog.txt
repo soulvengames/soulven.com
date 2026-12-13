@@ -5,6 +5,39 @@ Spiel: 069 City · Lead in allen Bereichen: Eyüp Zengin · erstellt mit Unterst
 Datei: index.html im selben Verzeichnis
 
 
+VERSION 34 – Noir im Hauptmenü, Nachrichten, Futtergass (13.12.2026)
+--------------------------------------------------------------------
+Noir-Modus
+- Großer Noir-Schalter direkt im Hauptmenü: ein Tipp wechselt zwischen Farbe und Schwarz-Weiß, auch mitten im Menü hin und zurück.
+- Das Hauptmenü wechselt mit in den Noir-Stil: Schreibmaschinenschrift, Jalousien-Schatten, Regen, ruhigere Kulisse.
+- Eigenes Titellied „069 Noir“ im Hauptmenü.
+- Im Noir-Modus sind alle bisherigen Sender abgeschaltet. Es sendet nur „069 Noir“ mit fünf eigens geschriebenen Stücken: Regen auf Kopfsteinpflaster, Rauch im Hinterzimmer, Die Frau am anderen Ufer, Drei Uhr früh, Letzte Bahn nach Dribbdebach.
+- Die Stücke laufen nacheinander. Über den Radio-Knopf oder im Handy lässt sich ein Stück wählen oder das Radio ausschalten. Ab drei Sternen spielt der Sender das schnellste Stück.
+Nachrichten und Meldungen
+- Neuer Bereich „Nachrichten“ im Handy: der Verlauf der letzten 80 Meldungen mit Tag und Uhrzeit, darunter Hinweise, Warnungen, Abrechnungen und die Nachrichten von Mia.
+- Meldungen erscheinen nicht mehr gestapelt, sondern einzeln nacheinander. Ein Zähler zeigt, wie viele noch warten; ein Tipp holt sofort die nächste. Warnungen haben Vorrang.
+- Am Handy liegt die Meldung als Leiste am oberen Bildschirmrand. Am PC bleibt die Position wie bisher.
+Stillstand im Menü
+- Solange das Menü oder das Handy offen ist, steht die Welt still. Neu ist, dass jetzt auch die Meldungen warten und erst danach weiterlaufen. Im Koop läuft die Welt weiter, damit der Mitspieler nicht mit angehalten wird.
+Sprechblasen
+- Sprechblasen von Passanten überlagern sich nicht mehr. Reden mehrere nah beieinander, kommt eine nach der anderen dran. Polizisten und wichtige Figuren haben Vorrang.
+Stadt
+- Die vier Restaurants, die östlich des Hauptbahnhofs mitten auf dem Platz standen, sind umgezogen: Döner Baba, Kabuki, Aldos Pizza und K.Tran bilden jetzt die „Futtergass“ am Südrand des Parkrings, zwischen Park und Innenstadt. Der Platz am Messer ist frei begehbar.
+- Der Job als Küchenhilfe bei Döner Baba und die Toilette im Park sind mit umgezogen. Der Rest der Stadt ist unverändert.
+- Koop: Beide Spieler brauchen Version 34.
+
+
+VERSION 33 – Noir-Modus (12.12.2026)
+------------------------------------
+- Neuer Schalter „Noir-Modus“ in den Optionen unter „Das Wichtigste“. Die Einstellung bleibt gespeichert und gilt auch für den Titelbildschirm.
+- Bild: alles in Schwarz-Weiß mit härterem Kontrast, Filmkorn und dunklen Bildrändern.
+- Ton: Alle Geräusche klingen dumpfer und mit langem Hall. Dazu kommen ein tiefes Stadtgrollen, Wind, lauterer Regen, fernes Donnern, ein Nebelhorn am Fluss, ferne Sirenen, die Turmglocke zur vollen Stunde, die eigenen Schritte und bei wenig Gesundheit der Herzschlag.
+- Erzählstimme als Text am unteren Bildrand: Sie kommentiert Fahndung, Entkommen, Wetter, Tageszeit, Viertel, Bank und Überfall, wenig Gesundheit und leere Taschen.
+- Es regnet und nebelt häufiger.
+- Am Spiel selbst ändert sich nichts. Wer bewegte Bilder reduziert hat, bekommt ruhiges Filmkorn und Text ohne Schreibmaschinen-Effekt.
+- Gepäck-Job am Flughafen: Die Koffer tragen jetzt ihren Buchstaben, auch im normalen Modus.
+
+
 VERSION 32 – Karte mit Zoom und Kategorien (12.12.2026)
 -------------------------------------------------------
 Karte im Menü

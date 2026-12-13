@@ -612,11 +612,64 @@ body.hud1.arm #pP{border-color:#58b6ff;box-shadow:0 0 0 2px rgba(88,182,255,.55)
 .mapBox.full #bigmap{height:100%;max-height:none;aspect-ratio:auto}
 .mapCtl svg{display:block;margin:auto}
 @media (max-width:560px){.mapChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}}
+/* Version 33: Noir-Modus */
+body.noir #stage{filter:grayscale(1) contrast(1.17)}
+#noirFx{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+body.noir #noirFx{display:block;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 38%,rgba(0,0,0,.34) 74%,rgba(0,0,0,.66) 100%),rgba(0,0,0,.13)}
+#noirFx:before{content:"";position:absolute;inset:-70px;background-image:var(--grain);background-size:160px 160px;opacity:.16;animation:nGrain .55s steps(1) infinite}
+body.rm #noirFx:before{animation:none}
+@media (prefers-reduced-motion:reduce){#noirFx:before{animation:none}}
+@keyframes nGrain{0%{transform:translate(0,0)}20%{transform:translate(-23px,17px)}40%{transform:translate(31px,-9px)}60%{transform:translate(-12px,-29px)}80%{transform:translate(19px,26px)}}
+#noirVO{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);width:min(84vw,660px);text-align:center;font:italic 400 calc(19px*var(--uiz,1))/1.4 Georgia,"Times New Roman",serif;color:#f1f1f1;text-shadow:0 2px 0 #000,0 0 12px #000,0 0 3px #000;pointer-events:none;opacity:0;transition:opacity .5s;text-wrap:balance}
+#noirVO.on{opacity:1}
+body:not(.noir) #noirVO{display:none}
+body.noir #banner,body.noir #fTitle{font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:.05em}
+body.noir #fx{background:none}
+@media (max-height:540px){#noirVO{bottom:27%;font-size:16px}}
+/* Version 34: Meldungen einzeln, Nachrichten im Handy, Noir im Hauptmenü */
+#toast .t{position:relative}
+#toast .t[data-more]:after{content:attr(data-more);position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#17130a;font:700 12px/20px var(--ui);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+body.touch #toast{position:fixed;left:50%;top:max(4px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(62vw,600px);z-index:42}
+body.touch #toast .t{font-size:14px;max-width:none;padding:5px 14px;border-radius:0 0 12px 12px;animation:tDrop .22s ease-out}
+body.rm #toast .t{animation:none}
+@keyframes tDrop{from{transform:translateY(-110%)}to{transform:none}}
+@media (max-width:560px){body.touch #toast{max-width:92vw}}
+.msgl{display:flex;flex-direction:column;gap:6px}
+.msgl .mi{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05);border-left:3px solid #5b6577}
+.msgl .mi.w{border-left-color:var(--red)}
+.msgl .mi.m{border-left-color:#ea6ad9}
+.msgl .mi.b{border-left-color:var(--gold)}
+.msgl .mi time{font-size:13px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.msgl .mi span{min-width:0;overflow-wrap:anywhere}
+/* Noir im Hauptmenü */
+.mmnoir{background:repeating-linear-gradient(135deg,#0c0c0e 0 12px,#1d1d21 12px 24px);border-color:#f2f2f2}
+.mmnoir i{background:#f2f2f2;color:#0b0b0d}
+.mmsw{flex:none;width:46px;height:24px;border-radius:12px;border:2px solid #f2f2f2;position:relative;box-sizing:border-box}
+.mmsw u{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#f2f2f2;transition:left .15s}
+.mmnoir[aria-pressed="true"]{background:#f2f2f2;color:#0b0b0d}
+.mmnoir[aria-pressed="true"] i{background:#0b0b0d;color:#f2f2f2}
+.mmnoir[aria-pressed="true"] .mmsw{border-color:#0b0b0d;background:#0b0b0d}
+.mmnoir[aria-pressed="true"] .mmsw u{left:24px}
+@media (max-width:760px),(max-height:520px){#mmNoirB{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;min-height:42px;z-index:2;padding:5px 10px}#mmNoirB small{display:none}}
+#mmNoir{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+body.noir #mmNoir{display:block;background:radial-gradient(ellipse at 30% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 100%)}
+#mmNoir:before{content:"";position:absolute;inset:-20% -10%;background:repeating-linear-gradient(174deg,rgba(0,0,0,0) 0 26px,rgba(0,0,0,.46) 26px 46px);transform:skewX(-14deg);-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 62%);mask-image:linear-gradient(100deg,transparent 30%,#000 62%)}
+#mmNoir:after{content:"";position:absolute;inset:-140px;background:repeating-linear-gradient(104deg,rgba(255,255,255,0) 0 17px,rgba(255,255,255,.09) 17px 18px);background-size:74px 140px;animation:nRain .42s linear infinite}
+body.rm #mmNoir:after{animation:none}
+@media (prefers-reduced-motion:reduce){#mmNoir:after{animation:none}}
+@keyframes nRain{to{transform:translate(-35px,140px)}}
+body.noir #mmLogo{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:#fff;transform:none;letter-spacing:0;text-shadow:3px 4px 0 #000,0 0 34px rgba(255,255,255,.3)}
+body.noir #mmLogo span{font-family:"Courier New",Courier,monospace;font-style:normal;letter-spacing:.6em;text-shadow:2px 2px 0 #000}
+body.noir #mmHead .sub{font-family:"Courier New",Courier,monospace;letter-spacing:.16em}
+body.noir .mmb{border-radius:3px;border-width:1px;border-color:#f2f2f2;background:rgba(8,8,10,.84);font-family:"Courier New",Courier,monospace;letter-spacing:.03em}
+body.noir .mmb.pri,body.noir #start.solo,body.noir .mmnoir[aria-pressed="true"]{background:#f2f2f2;color:#0b0b0d}
+body.noir .mmb i{border-radius:2px}
 </style>
 
 <div id="stage">
   <canvas id="world"></canvas>
   <canvas id="fx"></canvas>
+  <div id="noirFx" aria-hidden="true"></div>
 
   <div id="hud">
     <div id="tl">
@@ -721,6 +774,7 @@ body.hud1.arm #pP{border-color:#58b6ff;box-shadow:0 0 0 2px rgba(88,182,255,.55)
     </div>
   </div>
 
+  <div id="noirVO" aria-hidden="true"></div>
   <div id="menu" class="overlay" hidden>
     <div class="slab mpanel">
       <div class="mhead"><b>069 City · Menü</b><span class="key">Q ◂ Reiter ▸ E</span><button id="mclose" class="btn plain" type="button" aria-label="Menü schließen">✕ Schließen</button></div>
@@ -797,11 +851,13 @@ body.hud1.arm #pP{border-color:#58b6ff;box-shadow:0 0 0 2px rgba(88,182,255,.55)
 
   <div id="title" class="overlay">
     <canvas id="mmC" aria-hidden="true"></canvas>
+    <div id="mmNoir" aria-hidden="true"></div>
     <div id="mmUI">
       <header id="mmHead"><h1 id="mmLogo">069<span>CITY</span><sup>™</sup></h1><p class="sub">DIE STADT AM MEIN</p></header>
       <nav id="mmNav" aria-label="Hauptmenü">
         <button id="cont" class="mmb pri" type="button" hidden><i>▶&#xFE0E;</i><span>Weiterspielen<small id="saveInfo" hidden></small></span></button>
         <button id="start" class="mmb" type="button">Spiel starten</button>
+        <button id="mmNoirB" class="mmb mmnoir" type="button" aria-pressed="false"><i>◐&#xFE0E;</i><span>Noir-Modus<small></small></span><b class="mmsw" aria-hidden="true"><u></u></b></button>
         <button class="mmb" type="button" data-pg="coop"><i class="mm2p">2P</i><span>Koop · zu zweit<small id="coNav" hidden></small></span></button>
         <button class="mmb" type="button" data-pg="opt"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM6.8 1h2.4l.4 1.9 1.3.6 1.7-1 1.7 1.7-1 1.7.6 1.3 1.9.4v2.4l-1.9.4-.6 1.3 1 1.7-1.7 1.7-1.7-1-1.3.6-.4 1.9H6.8l-.4-1.9-1.3-.6-1.7 1-1.7-1.7 1-1.7-.6-1.3L.2 9.2V6.8l1.9-.4.6-1.3-1-1.7 1.7-1.7 1.7 1 1.3-.6z" fill="currentColor" fill-rule="evenodd"/></svg></i><span>Einstellungen</span></button>
         <button class="mmb" type="button" data-pg="a11y"><i><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="2.6" r="1.9" fill="currentColor"/><path d="M2.2 5.4h11.6v1.9H9.7v2.6l1.9 5-1.8.7L8 10.8l-1.8 4.8-1.8-.7 1.9-5V7.3H2.2z" fill="currentColor"/></svg></i><span>Barrierefreiheit</span></button>
@@ -810,7 +866,7 @@ body.hud1.arm #pP{border-color:#58b6ff;box-shadow:0 0 0 2px rgba(88,182,255,.55)
         <button class="mmb" type="button" data-pg="cred"><i>©</i><span>Credits</span></button>
       </nav>
       <section id="mmPanel" class="slab" hidden><div class="mmph"><b id="mmPT"></b><button id="mmBack" class="btn plain" type="button">Zurück</button></div><div id="mmPB"></div></section>
-      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 32</span></footer>
+      <footer id="mmFoot"><button id="mmSnd" class="btn plain" type="button">♪ Tippen startet den Titelsong</button><span>069 City™ · © 2026 Eyüp Zengin · Version 34</span></footer>
     </div>
   </div>
 
@@ -879,7 +935,7 @@ const BUILD=[
  [51,26,3,2,'kiosk'],
  [82,26,6,7,'glass'],[90,26,6,9,'glass2'],[82,35,6,3,'stone','KLINIK'],
  [0,46,9,8,'ware'],[18,46,6,8,'ware'],[24,46,5,8,'stone','WAFFEN WILLI'],[31,46,11,8,'brick'],[50,46,7,8,'shop','069 SHOP'],[67,46,7,8,'fan','MEINTRACHT'],[82,46,14,8,'mall','SKYPLEITE PLAZA'],
- [48,11,6,3,'eat','DÖNER BABA'],[54,11,6,3,'eat','KABUKI'],[60,11,6,3,'eat','ALDOS PIZZA'],[66,11,5,3,'eat','K.TRAN'],
+ [50,35,6,3,'eat','DÖNER BABA'],[56,35,6,3,'eat','KABUKI'],[63,35,6,3,'eat','ALDOS PIZZA'],[69,35,5,3,'eat','K.TRAN'],
  [-14,26,8,5,'bike','RADLADEN'],[71,11,3,3,'stone','ZOO SHOP'],[59,46,6,3,'stone','ALEX COMEDY'],[49,64,9,4,'appel','ÄPPELWEI'],[63,64,3,2,'stall','GLÜHWEIN'],[67,64,3,2,'stall','LEBKUCHEN'],
 ];
 const CONT=[[2,61,4,2,'#b5482f'],[36,62,4,2,'#2f6fb5'],[5,66,4,2,'#3d8a5a'],[26,64,4,2,'#c9a02c'],[-40,61,4,2,'#b5482f'],[-31,62,4,2,'#3d8a5a'],[-12,61,4,2,'#2f6fb5'],[-43,65,4,2,'#c9a02c'],[-14,65,4,2,'#8a4a8a']];
@@ -1053,9 +1109,9 @@ function lakeEdge(g,x,y,px,py,tt){
   for(let i=0;i<tiles.length;i++)if(tiles[i]===WA)solid[i]=1;
   for(const c of CONT)block(c[0],c[1],c[2],c[3],1);
   block(61,31,2,2,0);block(23,31,2,1,0);block(19,11,4,1,0);block(38,11,4,1,0);block(33,15,1,1,0);block(23,13,1,1,0);block(125,28,6,1,1);block(71,66,3,1,0);
-  let n=0;while(n<22){const x=50+(srand()*24|0),y=26+(srand()*12|0);if(tiles[I(x,y)]!==GR||solid[I(x,y)]||(x<58&&y<32))continue;
+  let n=0;while(n<22){const x=50+(srand()*24|0),y=26+(srand()*12|0),ml=y>=35&&y<38&&x!==61&&x!==62;if((!ml&&(tiles[I(x,y)]!==GR||solid[I(x,y)]))||(x<58&&y<32))continue;
     let ok=true;for(const t of tr)if(Math.abs(t[0]-x)<2&&Math.abs(t[1]-y)<2)ok=false;
-    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(inb(x+i,y+j)&&tiles[I(x+i,y+j)]===PA)ok=false;
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(inb(x+i,y+j)&&(tiles[I(x+i,y+j)]===PA||(x+i===61&&y+j>=35&&y+j<38)))ok=false;
     if(ok){tr.push([x,y]);n++;}}
   for(const t of tr){if(!inb(t[0],t[1])||solid[I(t[0],t[1])])continue;if(t[0]>=120&&t[0]<136&&t[1]>=27&&t[1]<37)continue;const k=tiles[I(t[0],t[1])];if(k!==WK&&k!==PZ&&k!==GR)continue;if(t[0]===61&&t[1]===49)continue;trees.push(t);block(t[0],t[1],1,1,0);}
   const addL=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);if(!inb(tx,ty)||solid[I(tx,ty)])return;const k=tiles[I(tx,ty)];if(k===WK||k===PZ||k===DK||k===GR||k===PA)lamps.push([x,y]);};
@@ -1092,7 +1148,7 @@ function lakeEdge(g,x,y,px,py,tt){
     for(const g of XING)if(!g.box&&zone50(g.x0,g.y0)){g.sig=g;g.mid=1;g.t=g.i%17;} }
   shopInit();bankCarve();worldExt();waterExt();
   // öffentliche Toiletten
-  [[17,16],[74,16],[58,35],[65,47],[45,61],[88,61],[136,31],[40,73],[100,73],[-4,24],[95,13],[100,25],[-30,45],[60,-14],[10,45]].forEach(q=>{const x=q[0],y=q[1];if(!inb(x,y)||solid[I(x,y)]||solid[I(x,y+1)])return;const k=tiles[I(x,y)];if(k!==WK&&k!==PZ&&k!==GR&&k!==PA)return;WCS.push(q);block(x,y,1,1,0);for(let i=bins.length-1;i>=0;i--)if(Math.hypot(bins[i].x-(x+.5)*T,bins[i].y-(y+.8)*T)<16)bins.splice(i,1);});
+  [[17,16],[74,16],[59,29],[65,47],[45,61],[88,61],[136,31],[40,73],[100,73],[-4,24],[95,13],[100,25],[-30,45],[60,-14],[10,45]].forEach(q=>{const x=q[0],y=q[1];if(!inb(x,y)||solid[I(x,y)]||solid[I(x,y+1)])return;const k=tiles[I(x,y)];if(k!==WK&&k!==PZ&&k!==GR&&k!==PA)return;WCS.push(q);block(x,y,1,1,0);for(let i=bins.length-1;i>=0;i--)if(Math.hypot(bins[i].x-(x+.5)*T,bins[i].y-(y+.8)*T)<16)bins.splice(i,1);});
 })();
 const civOK=(x,y)=>{const t=tiles[I(x,y)];return !solid[I(x,y)]&&(t===WK||t===PZ||t===CR||t===PA||t===GR||(t===DK&&x>=46&&x<74));};
 function district(tx,ty){
@@ -1229,7 +1285,7 @@ function paintStatic(g,L,x0,y0,x1,y1){
   for(const q of SHOPS){const w=pw(q.name)+10,x=Math.round(q.x-w/2),y=q.y-13;if(!vis(x-2,y-2,w+4,22))continue;const c=SHOPCOL[q.type]||SHOPCOL[q.type[0]]||SHOPCOL.r;
     g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+1,y+11,w,2);g.fillStyle='#14161b';g.fillRect(x-1,y-1,w+2,11);g.fillStyle=c[0];g.fillRect(x,y,w,9);for(let i=0;i<w;i+=4){g.fillStyle=(i>>2)&1?c[0]:c[1];g.fillRect(x+i,y+9,Math.min(4,w-i),2);}
     g.fillStyle=c[1];g.fillRect(x+1,y+1,3,7);ptext(g,q.name,x+6,y+2,c[2]);g.fillStyle='#3a2a1e';g.fillRect(q.x-5,q.y-1,10,3);}
-  paintBanks(g,vis);paintExt(g,L,vis);paintBoats(g,L,vis);
+  paintBanks(g,vis);paintExt(g,L,vis);paintBoats(g,L,vis);paintMile(g,L,vis);
   for(const q of CAMPS){const x=q[0]*T,y=q[1]*T;if(!vis(x-12,y-10,26,20))continue;g.fillStyle='rgba(0,0,0,.2)';g.fillRect(x-9,y+3,20,2);g.fillStyle='#8a6a42';g.fillRect(x-9,y-5,18,8);g.fillStyle='#a8845a';g.fillRect(x-8,y-4,16,2);g.fillStyle='#4a5a7a';g.fillRect(x-7,y-3,11,5);g.fillStyle='#2f3a55';g.fillRect(x-7,y-3,11,1);g.fillStyle='#3a3f48';g.fillRect(x+5,y-7,5,6);g.fillStyle='#14161b';g.fillRect(x+10,y+2,6,3);g.fillStyle='#2a2d35';g.fillRect(x+11,y+2,4,2);g.fillStyle='#f6c531';g.fillRect(x+12,y+2,1,1);g.fillRect(x+13,y+3,1,1);}
   if(FEST.on){const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);},sx=64*T,sy=26*T+4;if(vis(sx-4,sy-4,150,190)){
     F('rgba(0,0,0,.25)',sx+2,sy+26,92,4);F('#14161b',sx-1,sy-1,94,28);F('#3a2a1e',sx,sy+14,92,12);F('#5a4130',sx,sy+14,92,2);F('#2a1030',sx,sy,92,14);for(let i=0;i<6;i++)F(['#ff5ad1','#f6e04a','#5fd08a','#39e0ff'][i&3],sx+6+i*15,sy+1,4,3);F('#14161b',sx+6,sy+8,8,12);F('#14161b',sx+78,sy+8,8,12);
@@ -1636,7 +1692,7 @@ function wander(e,dt,ok,sp){
 
 /* ================= STATE ================= */
 let mode='title',time=0,shake=0,touch=false;
-const ODEF={mute:false,mus:70,sfx:80,shake:true,wfx:true,run:false,hd:!(navigator.deviceMemory&&navigator.deviceMemory<=2),hud:0,rumble:true,dz:1,padl:0,lh:false,big:false,hc:false,rm:false,fl:false,slow:false,txt:0,spd:1,lk:false,keys:{}};
+const ODEF={mute:false,mus:70,sfx:80,shake:true,wfx:true,run:false,hd:!(navigator.deviceMemory&&navigator.deviceMemory<=2),hud:0,rumble:true,dz:1,padl:0,lh:false,big:false,hc:false,rm:false,fl:false,slow:false,txt:0,spd:1,lk:false,noir:false,keys:{}};
 let O=Object.assign({},ODEF);try{O=Object.assign(O,JSON.parse(localStorage.getItem('opt069')||'{}'));}catch(e){}
 if(!O.keys||typeof O.keys!=='object')O.keys={};
 const saveO=()=>{try{localStorage.setItem('opt069',JSON.stringify(O));}catch(e){}};Z=O.hd===false?2:4;
@@ -1859,10 +1915,10 @@ const FOOD={PIZZA:'ein Stück Pizza',DOENER:'einen Döner',BACKSTUBE:'eine Breze
 function populate2(){
   for(const b of BUILD){if(!FOOD[b[5]])continue;const x=(b[0]+b[2]/2)*T,y=(b[1]+b[3])*T+7;if(!blocked(x,y))spots.push({x,y,name:b[5],item:FOOD[b[5]]});}
   hoboSpawn();addictSpawn();
-  mk('npc',50.5,14.7,{id:'baba',name:'Baba Cem',role:'Döner Baba · am Messer',fixed:true,look:{skin:'#d09a6a',hair:'#17130f',hs:0,beard:3,shirt:'#f1ece2',top:0,pants:'#1f2430',apron:true,bw:.5,h:.5,hat:'#b4322d',hatT:1},state:'idle'});
-  mk('npc',56.5,14.7,{id:'sato',name:'Frau Sato',role:'Kabuki · japanische Küche · Luxus',fixed:true,look:{skin:'#f0c9a0',hair:'#17130f',hs:8,shirt:'#16161a',top:1,inner:'#c0282d',pants:'#16161a',h:.5},state:'idle'});
-  mk('npc',62.5,14.7,{id:'aldo',name:'Aldo',role:'Aldos Pizza · aus Neapel',fixed:true,look:{skin:'#e3b088',hair:'#2a1d14',hs:7,beard:3,shirt:'#f1ece2',top:0,pants:'#2b3350',apron:true,bw:.5,hat:'#f1ece2',hatT:3},state:'idle'});
-  mk('npc',68.5,14.7,{id:'tran',name:'Frau Tran',role:'K.Tran · vietnamesische Küche',fixed:true,look:{skin:'#e3b088',hair:'#17130f',hs:3,shirt:'#1f6a4a',top:0,pants:'#1f2430',apron:true,glasses:1},state:'idle'});
+  mk('npc',53,38.7,{id:'baba',name:'Baba Cem',role:'Döner Baba · Futtergass',fixed:true,look:{skin:'#d09a6a',hair:'#17130f',hs:0,beard:3,shirt:'#f1ece2',top:0,pants:'#1f2430',apron:true,bw:.5,h:.5,hat:'#b4322d',hatT:1},state:'idle'});
+  mk('npc',59,38.7,{id:'sato',name:'Frau Sato',role:'Kabuki · japanische Küche · Luxus',fixed:true,look:{skin:'#f0c9a0',hair:'#17130f',hs:8,shirt:'#16161a',top:1,inner:'#c0282d',pants:'#16161a',h:.5},state:'idle'});
+  mk('npc',66,38.7,{id:'aldo',name:'Aldo',role:'Aldos Pizza · aus Neapel',fixed:true,look:{skin:'#e3b088',hair:'#2a1d14',hs:7,beard:3,shirt:'#f1ece2',top:0,pants:'#2b3350',apron:true,bw:.5,hat:'#f1ece2',hatT:3},state:'idle'});
+  mk('npc',71.5,38.7,{id:'tran',name:'Frau Tran',role:'K.Tran · vietnamesische Küche',fixed:true,look:{skin:'#e3b088',hair:'#17130f',hs:3,shirt:'#1f6a4a',top:0,pants:'#1f2430',apron:true,glasses:1},state:'idle'});
   for(const q of WCS)spots.push({x:(q[0]+.5)*T,y:(q[1]+1)*T+7,wc:1,lab:'Toilette benutzen (0,50 €)'});
   for(let x=47;x<X1-4;x+=4){const bx=x*T+20,a=Math.floor(bx/T),b=Math.floor((bx+12)/T);if(tiles[I(a,61)]===PZ&&tiles[I(b,61)]===PZ&&!solid[I(a,61)]&&!solid[I(b,61)])spots.push({x:bx+6,y:61*T+11,sleep:1,lab:'Auf der Bank schlafen'});}
   [[59*T+8,50*T+9],[63*T+6,52*T+9]].forEach(q=>spots.push({x:q[0],y:q[1],sleep:1,lab:'Auf der Bank schlafen'}));
@@ -1924,7 +1980,7 @@ function populate(){
 let AC=null,mute=!!O.mute,SG=null,SV=1;
 /* Geräusche aus der Welt werden mit der Entfernung leiser und verstummen ganz. */
 function at(x,y,f,far){const d=Math.hypot(x-P.x,y-P.y),R=far||520;if(d>=R)return;const k=d<110?1:1-(d-110)/(R-110);SV=k*k;try{f();}finally{SV=1;}}
-function sOut(){if(!SG){SG=AC.createGain();SG.gain.value=O.sfx/100;SG.connect(AC.destination);}return SG;}
+function sOut(){if(!SG){SG=AC.createGain();SG.gain.value=O.sfx/100;nzBus();}return SG;}
 function setMute(v){mute=O.mute=!!v;saveO();if(!v)audioOn();else if(ENV.rainG)try{ENV.rainG.gain.value=0;}catch(e){}}
 function audioOn(){if(AC||mute)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
 /* Eigene Komposition: düsterer 16-Bit-Beat in f-Moll, ruhig im Alltag, treibend bei Fahndung */
@@ -1939,7 +1995,7 @@ function mNote(f,t,d,type,vol,to){const o=AC.createOscillator(),g=AC.createGain(
 function mNoise(t,d,vol,hp){const sN=AC.createBufferSource(),g=AC.createGain();sN.buffer=MU.nb;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);if(hp){const fl=AC.createBiquadFilter();fl.type='highpass';fl.frequency.value=hp;sN.connect(fl);fl.connect(g);}else sN.connect(g);g.connect(MU.g);sN.start(t);sN.stop(t+d+.02);}
 /* Zehn Sender, je vier Titel. Jeder Sender merkt sich Titel und Stelle und spielt dort weiter, wenn man zurückschaltet. */
 function musicTick(){
-  if(!AC||mute||!MU.on)return;
+  if(!AC||mute||!MU.on||O.noir)return;
   try{
     if(!MU.g){MU.g=AC.createGain();MU.g.gain.value=.55*O.mus/100;MU.g.connect(AC.destination);const n=AC.sampleRate*.4|0;MU.nb=AC.createBuffer(1,n,AC.sampleRate);const a=MU.nb.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;MU.next=AC.currentTime+.1;}
     const now=AC.currentTime;if(MU.next<now-.3)MU.next=now+.05;
@@ -1972,8 +2028,7 @@ const sfx={swing:()=>{tone(260,.2,'triangle',.04,70);noise(.14,.035);},hit:()=>{
   coin:()=>seq([880,1320]),quest:()=>seq([523,659,784]),win:()=>seq([523,659,784,1047,1319]),bad:()=>tone(200,.45,'sawtooth',.045,80),crate:()=>noise(.16,.15),siren:hi=>tone(hi?740:560,.3,'sine',.016),ui:()=>tone(660,.05,'square',.025),shot:()=>{noise(.09,.22);tone(240,.08,'square',.06,70);},clang:()=>{noise(.07,.16);tone(520,.12,'triangle',.06,210);tone(1300,.05,'square',.03);},crash:()=>{noise(.3,.28);tone(90,.3,'sawtooth',.09,35);},boom:()=>{noise(.8,.5);tone(72,.75,'sawtooth',.16,24);tone(150,.25,'square',.08,40);}};
 
 /* ================= UI HELPERS ================= */
-function toast(msg,warn,more){if(TMUTE)return;if(CO.sw===1){coSend(['to',String(msg),warn?1:0]);return;}const el=$('toast'),d=document.createElement('div');d.className='t'+(warn?' warn':'');d.textContent=msg;d.addEventListener('click',()=>{if(d.parentNode)d.parentNode.removeChild(d);});el.appendChild(d);while(el.children.length>3)el.removeChild(el.firstChild);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},(O.slow?9000:4200)+(more||0));}
-let banT=0;function banner(msg){const b=$('banner');b.textContent=msg;b.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>b.classList.remove('on'),O.slow?9000:4200);}
+let banT=0;function banner(msg){if(mode!=='title'&&mode!=='cc')msgLog(String(msg),'b');const b=$('banner');b.textContent=msg;b.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>b.classList.remove('on'),O.slow?9000:4200);}
 function say(e,text,t){e.say={text,t:(t||2.4)*1.2};}
 function floatTxt(x,y,text,col){floats.push({x,y,text,col:col||'#fff',t:1.4});coFloat(x,y,text,col);}
 function burst(x,y,col,big){for(let k=0;k<(big?16:7);k++){const a=Math.random()*6.283,s=rnd(30,big?150:90);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,t:rnd(.2,.45),col:col||(k&1?'#fff':'#ffd75a')});}parts.push({x,y,vx:0,vy:0,t:big?.17:.12,star:true,big});}
@@ -1983,14 +2038,14 @@ const ENV={day:4,h:15.5,wx:0,to:0,k:0,next:75,flash:0,thT:6,dark:.4,vis:1,rainG:
 const WXN=['klar','bewölkt','Regen','Gewitter','Nebel','Schnee'];
 function envUpdate(dt){
   {const oh=ENV.h;ENV.h=(ENV.h+dt/HSEC)%24;if(ENV.h<oh)ENV.day++;}const h=ENV.h;ENV.dark=h<5?1:h<7.5?1-(h-5)/2.5:h<17?0:h<21?(h-17)/4:1;
-  ENV.next-=dt;if(ENV.next<=0){ENV.next=rnd(55,130);const r=Math.random()*100;ENV.to=r<34?0:r<56?1:r<76?2:r<83?3:r<92?4:5;}
+  ENV.next-=dt;if(ENV.next<=0){ENV.next=rnd(55,130);const r=Math.random()*100;ENV.to=O.noir?(r<12?0:r<40?1:r<70?2:r<80?3:r<96?4:5):r<34?0:r<56?1:r<76?2:r<83?3:r<92?4:5;}
   if(ENV.wx!==ENV.to){ENV.k-=dt/6;if(ENV.k<=0){ENV.k=0;ENV.wx=ENV.to;if(mode==='play'&&ENV.wx>1)toast(['','','Es fängt an zu regnen.','Ein Gewitter zieht auf.','Nebel legt sich über die Stadt.','Es schneit.'][ENV.wx]);}}
   else if(ENV.wx!==0)ENV.k=Math.min(1,ENV.k+dt/8);
   if(ENV.wx===3&&ENV.k>.6){ENV.thT-=dt;if(ENV.thT<=0){ENV.thT=rnd(5,14);ENV.flash=.4;if(AC&&!mute){noise(.9,.18);tone(70,.9,'sawtooth',.06,28);}}}
   if(ENV.flash>0)ENV.flash-=dt;
   const w=ENV.wx,k=ENV.k;ENV.vis=(1-.15*ENV.dark)*(w===4?1-.4*k:w===3?1-.25*k:w===2||w===5?1-.15*k:1);
   if(AC&&!mute){try{if(!ENV.rainG){const n=AC.sampleRate*2|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const src=AC.createBufferSource();src.buffer=b;src.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.4;ENV.rainG=AC.createGain();ENV.rainG.gain.value=0;src.connect(f);f.connect(ENV.rainG);ENV.rainG.connect(sOut());src.start();}
-    ENV.rainG.gain.value=(w===2?.022:w===3?.04:0)*k;}catch(e){}}
+    ENV.rainG.gain.value=(w===2?.022:w===3?.04:0)*k*(O.noir?2.2:1);}catch(e){}}
 }
 function skyTint(){
   const N=[8,12,46,.52],D=[255,110,60,.16],M=[255,160,110,.12],O=[0,0,0,0],h=ENV.h,L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t];
@@ -3584,7 +3639,7 @@ function aiNamed(e,dt){
   e.sit=!!e.sits;if(dist(e,P)<60)face(e,P);else e.dir=0;
 }
 function updNPC(e,dt){
-  if(e.flash>0)e.flash-=dt;if(e.say){e.say.t-=dt;if(e.say.t<=0)e.say=null;}
+  if(e.flash>0)e.flash-=dt;if(e.say){if(e.say.hold){e.say.w=(e.say.w||0)+dt;if(e.say.w>7)e.say=null;}else{e.say.t-=dt;if(e.say.t<=0)e.say=null;}}
   if(e.kx||e.ky){moveEnt(e,e.kx*dt,e.ky*dt);const f=Math.pow(.002,dt);e.kx*=f;e.ky*=f;if(Math.abs(e.kx)+Math.abs(e.ky)<4)e.kx=e.ky=0;}
   if(e.bank&&e.ko<=0){bankAI(e,dt);return;}
   if(e.ext&&e.ko<=0&&!e.cuffed&&!e.surr){extAI(e,dt);return;}
@@ -4784,11 +4839,11 @@ function updPhone(dt){
   if(PH.pend){PH.pendT-=dt;if(PH.pendT<=0){PH.pend=null;Mia.rel=Math.max(0,Mia.rel-3);phoneIn('Okay. Dann eben nicht.');}return;}
   PH.next-=dt;if(PH.next<=0){PH.next=rnd(120,200);if(miaOK()&&!Mia.follow&&dist(Mia.e,P)>160&&mode==='play'){const m=pick(MIA_IN);PH.pend=m;PH.pendT=120;phoneIn(m.t);}}
 }
-function phoneHTML(){const a=PH.app||'mia',ap=[['mia','Mia und Radio'+(PH.unread?' · '+PH.unread:'')],['auf','Aufträge'],['jobs','Stellenbörse'],['flat','Wohnungen']];
-  return `<div class="apps">${ap.map(q=>`<button class="btn${a===q[0]?'':' plain'}" type="button" data-app="${q[0]}">${q[1]}</button>`).join('')}</div>`+(a==='jobs'?jobsHTML():a==='flat'?flatHTML():a==='auf'?aufHTML():phoneMia());}
+function phoneHTML(){const a=PH.app||'mia',ap=[['mia','Mia und Radio'+(PH.unread?' · '+PH.unread:'')],['msg','Nachrichten'],['auf','Aufträge'],['jobs','Stellenbörse'],['flat','Wohnungen']];
+  return `<div class="apps">${ap.map(q=>`<button class="btn${a===q[0]?'':' plain'}" type="button" data-app="${q[0]}">${q[1]}</button>`).join('')}</div>`+(a==='jobs'?jobsHTML():a==='flat'?flatHTML():a==='auf'?aufHTML():a==='msg'?msgHTML():phoneMia());}
 function phoneMia(){
   PH.unread=0;const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  let h=`<div class="card"><h3>Radio</h3><p>${MU.st>=1&&MU.st<=10?`Es läuft: „${RST[MU.st][2][RSTA[MU.st].k]}“ (Titel ${RSTA[MU.st].k+1} von 4). Jeder Sender spielt dort weiter, wo du ihn verlassen hast.`:'Zehn Sender mit je vier Titeln.'} Bei einer Fahndung übernimmt der Polizeifunk-Beat.</p><div class="mgb" style="margin-top:6px">${RADIO.map((r,i)=>`<button class="btn${MU.st===i?'':' plain'}" type="button" data-rad="${i}" style="font-size:16px;padding:2px 10px">${r}</button>`).join('')}</div></div>`;
+  let h=O.noir?nmRadioHTML():`<div class="card"><h3>Radio</h3><p>${MU.st>=1&&MU.st<=10?`Es läuft: „${RST[MU.st][2][RSTA[MU.st].k]}“ (Titel ${RSTA[MU.st].k+1} von 4). Jeder Sender spielt dort weiter, wo du ihn verlassen hast.`:'Zehn Sender mit je vier Titeln.'} Bei einer Fahndung übernimmt der Polizeifunk-Beat.</p><div class="mgb" style="margin-top:6px">${RADIO.map((r,i)=>`<button class="btn${MU.st===i?'':' plain'}" type="button" data-rad="${i}" style="font-size:16px;padding:2px 10px">${r}</button>`).join('')}</div></div>`;
   h+=`<div class="card"><h3>Nachrichten · Mia</h3><div class="sms" id="sms">${PH.log.length?PH.log.map(m=>`<div class="${m.w==='me'?'me':''}">${esc(m.t)}</div>`).join(''):'<small>Noch keine Nachrichten.</small>'}</div>`;
   if(PH.pend)h+=`<p style="margin-top:6px">Antworten (noch ${Math.max(1,Math.ceil(PH.pendT))} s):</p><div class="qa">${PH.pend.r.map((r,i)=>`<button class="btn plain" type="button" data-rep="${i}">${esc(r[0])}</button>`).join('')}</div>`;
   else if(!miaOK())h+='<p style="margin-top:6px;color:#ff9a9a">Mia antwortet dir gerade nicht.</p>';
@@ -4797,7 +4852,7 @@ function phoneMia(){
   return h+'</div>';
 }
 function phoneBind(m){
-  m.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{PH.app=b.dataset.app;sfx.ui();renderMenu();}));jobsBind(m);flatBind(m);
+  m.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{PH.app=b.dataset.app;sfx.ui();renderMenu();}));m.querySelectorAll('[data-msgclr]').forEach(b=>b.addEventListener('click',()=>{S.msgs=[];sfx.ui();renderMenu();}));m.querySelectorAll('[data-nr]').forEach(b=>b.addEventListener('click',()=>{nmPick(+b.dataset.nr);sfx.ui();renderMenu();}));jobsBind(m);flatBind(m);
   m.querySelectorAll('[data-ac]').forEach(b=>b.addEventListener('click',()=>{if(startC(b.dataset.ac))closeMenu();else renderMenu();}));
   const sm=$('sms');if(sm)sm.scrollTop=sm.scrollHeight;
   m.querySelectorAll('[data-rad]').forEach(b=>b.addEventListener('click',()=>{MU.st=+b.dataset.rad;sfx.ui();renderMenu();}));
@@ -4807,7 +4862,7 @@ function phoneBind(m){
 const WORK=[
  {t:'Lagerhelfer',f:'Hafenlogistik im Wursthafen',p:[20,61.5],s:6,e:14,w:14.5,req:()=>P.fit>=30?'':'Dafür bist du noch nicht fit genug (Fitness 30).'},
  {t:'Kassenkraft',f:'069 Shop',p:[54.7,55.6],s:9,e:17,w:14.2,req:()=>''},
- {t:'Küchenhilfe',f:'Döner Baba',p:[50.5,15.6],s:11,e:19,w:13.9,req:()=>''},
+ {t:'Küchenhilfe',f:'Döner Baba',p:[53,38.6],s:11,e:19,w:13.9,req:()=>''},
  {t:'Reinigungskraft',f:'Skypleite Plaza',p:[89,55.6],s:5,e:9,w:15,req:()=>''},
  {t:'Fahrradkurier',f:'Radladen Rudi',p:[-9,33.5],s:10,e:16,w:15,req:()=>bikes.some(b=>b.mine&&!b.stolen)||(P.veh&&P.veh.kind==='bike'&&!P.veh.stolen)?'':'Dafür brauchst du ein eigenes Fahrrad von Rudi.'},
  {t:'Sicherheitskraft',f:'Messerturm',p:[55,10.6],s:14,e:22,w:16.5,req:()=>P.fit<50?'Dafür bist du noch nicht fit genug (Fitness 50).':S.esc>0||S.busts>1?'Mit deinem Führungszeugnis wird das nichts.':''},
@@ -5004,7 +5059,7 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Stadtservice','Laternen und Mülltonnen lassen sich mit dem Auto umfahren, Tonnen auch mit dem Schläger umhauen; eine Explosion reißt beides mit. Nach ein bis zwei Minuten kommt ein Arbeiter vom Stadtservice und baut alles wieder auf.')
   +c('Weihnachtsmarkt am Meinufer','Neben dem Äppelwei stehen Glühwein- und Lebkuchenstand und ein kleines Riesenrad mit Neonlicht. Eine Runde kostet 5 € – mit Mia an deiner Seite freut sie sich besonders.')
   +c('Harndrang und Müdigkeit','Unter dem Hunger liegen zwei kurze Leisten: gelb der Harndrang, violett die Wachheit. Der Harndrang ist nach gut zehn Minuten voll, Getränke beschleunigen das. Öffentliche Toiletten (WC, blaue Punkte auf der Karte) kosten 50 Cent. Du kannst auch einfach lospinkeln: Dann laufen die Leute weg, und Polizisten in Sichtweite nehmen dich wegen öffentlichen Urinierens fest – dafür gibt es nur die Mindeststrafe von 30 Sekunden. Wartest du zu lange, geht es in die Hose, mit denselben Folgen. Wer Leute anpinkelt, erlebt, dass sie weglaufen, zuschlagen oder sich übergeben. Die Wachheit reicht etwa zehn Minuten; unter 5 % hast du nur noch die halbe Ausdauer. Schlaf auf einer Bank (Meinufer, Innenstadt, Ostpark) oder Kaffee im 069 Shop hilft.')
-  +c('Essen','Überall gilt: 1 € macht 5 Punkte satt, teureres Essen sättigt also mehr. Einzige Ausnahme ist das Kabuki am Messer – ein Luxusrestaurant, das mehr kostet, ohne mehr zu sättigen, dafür aber Leben zurückgibt. Daneben stehen Döner Baba, Aldos Pizza und K.Tran.')
+  +c('Essen','Überall gilt: 1 € macht 5 Punkte satt, teureres Essen sättigt also mehr. Einzige Ausnahme ist das Kabuki an der Futtergass am Parkring – ein Luxusrestaurant, das mehr kostet, ohne mehr zu sättigen, dafür aber Leben zurückgibt. Daneben stehen Döner Baba, Aldos Pizza und K.Tran.')
   +c('Arbeit und Sozialhilfe','Du hast keinen Job und keine Wohnung und bekommst deshalb Sozialhilfe: den Regelbedarf von 563 € im Monat, ausgezahlt als Tagessatz von 18,77 € jeden Morgen um 8 Uhr. Die Rechnung steht im Reiter Arbeit. Das Job-Center steht im Gockel, westlich vom Hauptbahnhof.')
   +c('Kaiserstraße und Hauptbahnhof','Die Kaiserstraße im Bahnhofsviertel ist das Rotlichtviertel der Stadt und gehört der Kaiser-Clique. Am Hauptbahnhof sprechen dich Abhängige an und erzählen eine Geschichte, warum sie Geld brauchen – ob du etwas gibst, entscheidest du. Räuber schlagen nicht an belebten Plätzen zu und auch nicht, wenn Polizei in der Nähe ist. Schüsse und Schlägereien hörst du nur noch, wenn du in der Nähe bist.')
   +c('Tagesarbeit','Der Türsteher am Job-Center vermittelt Tagesjobs vom Aushang: zwei bis vier Stunden zum Mindestlohn von 13,90 €, bar auf die Hand, höchstens ein Job am Tag. Der Lohn wird wie im echten Recht auf die Sozialhilfe angerechnet: 100 € im Monat bleiben frei, darüber nur ein Teil. Die Rechnung steht im Reiter Arbeit.')
@@ -5028,6 +5083,8 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
   +c('Einwohner, Pendler und dein altes Viertel','Jeder feste Einwohner hat eine Haustür, aus der er kommt und in der er verschwindet. Werktags kommen Pendler von außerhalb dazu, am Wochenende Besucher. Die Zahlen stehen im Reiter Stadt. Ganz im Nordwesten liegt das Haus, in dem deine Familie früher gewohnt hat: Die Nachbarn dort kennen dich noch und grüßen dich. Auf der Straße unterhalten sich Leute über Stadt, Land und Welt.')
   +c('Radio, Stadtfest und Straße','Das Handy hat zehn Sender mit je vier Titeln; jeder Sender spielt dort weiter, wo du ihn verlassen hast. Samstags und an manchen anderen Tagen ist ab 13 Uhr Stadtfest im Parkring mit Bühne und Ständen. Obdachlose haben feste Schlafplätze rund um den Hauptbahnhof; in die Mütze dort kannst du einen Euro legen. Abhängige teilen sich Reviere und sind nicht alle gleichzeitig unterwegs. Meldungen verschwinden, wenn du sie antippst, und der Knopf „HUD aus“ oben blendet alle Anzeigen aus.')
   +c('Bank, Geldautomaten und Ausrüstung','Drei Banken stehen in der Stadt: Sparstrumpf im Bösleut, Meinbank in Dribbdebach und Tresor & Taler im Osterend. Am Schalter legst du Geld an (0,3 % Zinsen pro Tag, sicher vor Räubern) oder nimmst einen Kredit über 7, 10 oder 14 Spieltage auf. Die Bank prüft Guthaben und regelmäßige Einnahmen; die Rate wird jeden Morgen abgebucht, und nach drei verpassten Raten zeigt sie dich an. Wer in der Bank Schläger oder Pistole zieht, wird aufgefordert, die Waffe wegzustecken – sonst beginnt der Bankraub: Wachleute ausschalten, am Schalter das Geld fordern, einsammeln und raus. Draußen wartet je nach Beute eine Fahndung mit bis zu fünf Sternen; ab fünf Sternen kommt die Spezialeinheit. Wirst du in der Bank überwältigt, sitzt du die Strafe voll ab – eine Kaution halbiert nur die Zeit. Geldautomaten knackst du mit dem Schläger; kurz vor dem Aufbrechen lösen sie stillen Alarm aus. Schutzweste und Helm gibt es bei Waffen Willi: Der blaue Balken fängt Schaden ab, bevor es ans Leben geht, und lädt sich nach vier ruhigen Sekunden wieder auf – zehnmal pro Teil, dann ist es verschlissen. Schnellere Schuhe verkaufen die Modeläden.')
+  +c('Nachrichten und Meldungen','Meldungen der Stadt erscheinen einzeln nacheinander; ein kleines Zeichen zeigt, wie viele noch warten. Ein Tipp auf die Meldung holt sofort die nächste, Warnungen haben Vorrang. Am Handy liegt die Meldung als Leiste am oberen Bildschirmrand, am PC wie bisher in der Bildmitte oben. Im Handy steht unter „Nachrichten“ der Verlauf der letzten 80 Meldungen mit Tag und Uhrzeit, auch die Nachrichten von Mia. Solange das Menü oder das Handy offen ist, steht die Welt still, und auch die Meldungen warten. Im Koop läuft die Welt weiter, weil dein Mitspieler sonst mit angehalten würde. Sprechblasen von Passanten überlagern sich nicht mehr: Reden mehrere nah beieinander, kommt eine nach der anderen dran.')
+  +c('Noir-Modus','Den Noir-Modus schaltest du im Hauptmenü mit dem großen Schalter oder in den Optionen unter „Das Wichtigste“ ein und aus. Das Bild wird schwarz-weiß, bekommt Filmkorn und dunkle Ränder, und die Stadt wirkt düsterer. Die übliche Musik schweigt. Im Hauptmenü läuft das Titellied „069 Noir“, im Spiel sendet nur der Sender 069 Noir: fünf eigene Stücke, eins nach dem anderen, ab drei Sternen das schnellste. Im Handy unter „Mia und Radio“ wählst du ein Stück oder schaltest das Radio aus. Alle Geräusche klingen dumpfer und mit langem Hall, dazu kommen Wind, fernes Grollen bei Regen, ein Nebelhorn am Fluss, die Turmglocke zur vollen Stunde, ferne Sirenen, deine eigenen Schritte und bei wenig Gesundheit deinen Herzschlag. Es regnet und nebelt häufiger. Eine Erzählstimme kommentiert als Text am unteren Bildrand, was gerade passiert: Fahndung, Wetter, Tageszeit, Viertel, Banküberfall. Am Spiel selbst ändert sich nichts. Die Lautstärke regelst du über „Effekte“. Wer bewegte Bilder reduziert hat, bekommt ruhiges Filmkorn und Text ohne Schreibmaschinen-Effekt.')
   +c('Karte','Die Karte im Menü zeigt die ganze Stadt samt Flughafen, Kaserne und Meinsee. Zoomen: Mausrad, zwei Finger, die Knöpfe + und − oder am Controller die Schultertasten LT und RT. Verschieben: mit der Maus oder dem Finger ziehen, Pfeiltasten oder rechter Stick. Der runde Knopf springt zu deiner Position. Über der Karte stehen die Kategorien: Banken, Geldautomaten, Boote, Essen und Trinken, Einkaufen, Kleidung, Freizeit, wichtige Orte, Taxi, Bus, Toiletten, Wohnen, Markierungen, Viertelnamen und Bandenviertel. Ein Tipp blendet eine Kategorie aus oder wieder ein, „Alle ausblenden“ räumt die Karte leer – danach schaltest du nur ein, was du suchst. „Namen“ zeigt die Beschriftung der Symbole; je weiter du hineinzoomst, desto mehr Namen haben Platz. Ein Tipp auf ein Symbol zeigt seinen Namen, ein Tipp auf eine freie Stelle setzt eine Markierung. Deine Auswahl bleibt gespeichert.')
   +c('Boote und Küstenwache','Auf dem Mein fahren Boote. Der Bootsverleih liegt am Meinufer östlich der Riesenrad-Brücke, gleich hinter dem Ausflugsschiff: Ruderboot 20 €, Motorboot 90 € am Tag, dazu eine Kaution, die es bei der Rückgabe am selben Steg zurückgibt. Jeder weitere Tag geht von der Kaution ab. In der Marina im Osterend verkauft Wiebke Petersen Ruderboot, Motorboot und Sportboot; ein eigenes Boot bleibt liegen, wo du es festmachst, und die Marina bringt es gegen Gebühr an deinen Liegeplatz, repariert es oder birgt es, wenn es gesunken ist. Festgemachte Boote lassen sich auch klauen – das ist Bootsdiebstahl. Einsteigen und Anlegen geht mit der Fahrzeugtaste, anlegen kannst du an jedem Steg und Ufer. Unter den Brücken kommst du durch, im Osten öffnet sich der Meinsee mit einer Insel. Im Boot kannst du schießen, aber nicht zuschlagen. Streifenpolizisten kommen nicht aufs Wasser. Erst ab vier Sternen läuft die Küstenwache aus: Ihre Patrouillenboote sind schneller als ein Motorboot, schießen auf dich und dein Boot und holen dich von Bord, wenn du stehen bleibst. Sinkt dein Boot, schwimmst du ans Ufer – oder wirst gleich festgenommen. Nur das Sportboot fährt der Küstenwache davon.')
   +c('Flughafen und Kaserne','Der Flughafen liegt im Westen: Folge der Straße durch das Wild-Westend bis hinter den Stadtrand. Die Falkenhorst-Kaserne liegt im Nordosten am Ende der Straße durch den Nordpol. Beide haben einen Taxistand. Im Terminal gibt es Läden und am gelben Schalter Tickets: Wer wegfliegt, überspringt zwei bis fünf Tage, und Fahndung sowie offene Akten verfallen – Miete und Raten laufen weiter. Mit einem oder zwei Sternen kostet das Ticket das Doppelte, ab drei Sternen gibt es keins. Hinter der Sicherheitskontrolle geht es nur mit Bordkarte weiter. Das Rollfeld ist Sperrbereich: Nach vier Sekunden gibt es zwei Sterne. Mirko im Terminal vergibt Schichten am Gepäckband, Rollo auf dem Parkplatz einen Schmuggel-Auftrag. In der Kaserne ist der vordere Bereich für Besucher offen. Hinter dem zweiten Zaun liegt der Technische Bereich: Wer dort ohne Dienstausweis herumläuft, hat nach vier Sekunden drei Sterne, und die Wache schießt. Frei bewegen dürfen sich Zivilangestellte (Stelle in der Stellenbörse) und sonntags alle, am Tag der offenen Tür. Aus Munitionslager und Waffenkammer lassen sich ein Sturmgewehr und die beste Schutzausrüstung stehlen. Der Radpanzer hält Kugeln und Rammstöße aus; wer ihn stiehlt, wird sofort mit vier Sternen gejagt. Erst die Spezialeinheit bei fünf Sternen hat Panzerfäuste, die ihm schaden, und sie errichtet Straßensperren.')
@@ -5035,7 +5092,7 @@ function helpHTML(){const k=a=>keyName(keyOf(a)),c=(h,t)=>`<div class="card"><h3
 }
 function optHTML(){
   const row=(l,c)=>`<div class="orow"><span>${l}</span>${c}</div>`,tg=(id,on,a,b)=>`<button class="btn plain" type="button" data-o="${id}">${on?(a||'an'):(b||'aus')}</button>`;
-  return `<div class="card"><h3>Das Wichtigste</h3>${row('HUD-Ansicht<small>Voll zeigt alles. Minimal nur das Nötigste. Ohne blendet alle Anzeigen aus.</small>',`<button class="btn plain" type="button" data-oc="hud">${HUDN[O.hud|0]}</button>`)}${row('Ton',tg('mute',!mute))}${row('Musik',`<input type="range" min="0" max="100" step="5" value="${O.mus}" data-r="mus" aria-label="Musiklautstärke"><em>${O.mus}</em>`)}${row('Effekte',`<input type="range" min="0" max="100" step="5" value="${O.sfx}" data-r="sfx" aria-label="Effektlautstärke"><em>${O.sfx}</em>`)}${row('Grafik',tg('hd',O.hd!==false,'HD · fein','klassisch · sparsam'))}${row('Textgröße',`<button class="btn plain" type="button" data-oc="txt">${['normal','groß','sehr groß'][O.txt|0]}</button>`)}${row('Linkshänder-Modus<small>Spiegelt die Touch-Steuerung.</small>',tg('lh',O.lh))}${row('Spieltempo',`<button class="btn plain" type="button" data-oc="spd">${Math.round((O.spd||1)*100)} %</button>`)}</div>`+padHTML()
+  return `<div class="card"><h3>Das Wichtigste</h3>${row('HUD-Ansicht<small>Voll zeigt alles. Minimal nur das Nötigste. Ohne blendet alle Anzeigen aus.</small>',`<button class="btn plain" type="button" data-oc="hud">${HUDN[O.hud|0]}</button>`)}${row('Ton',tg('mute',!mute))}${row('Musik',`<input type="range" min="0" max="100" step="5" value="${O.mus}" data-r="mus" aria-label="Musiklautstärke"><em>${O.mus}</em>`)}${row('Effekte',`<input type="range" min="0" max="100" step="5" value="${O.sfx}" data-r="sfx" aria-label="Effektlautstärke"><em>${O.sfx}</em>`)}${row('Noir-Modus<small>Schwarz-Weiß mit Filmkorn, eigener Sender 069 Noir, dunklere Klangwelt und eine Erzählstimme als Text. Auch im Hauptmenü umschaltbar.</small>',tg('noir',O.noir))}${row('Grafik',tg('hd',O.hd!==false,'HD · fein','klassisch · sparsam'))}${row('Textgröße',`<button class="btn plain" type="button" data-oc="txt">${['normal','groß','sehr groß'][O.txt|0]}</button>`)}${row('Linkshänder-Modus<small>Spiegelt die Touch-Steuerung.</small>',tg('lh',O.lh))}${row('Spieltempo',`<button class="btn plain" type="button" data-oc="spd">${Math.round((O.spd||1)*100)} %</button>`)}</div>`+padHTML()
   +`<div class="card"><h3>Anzeige</h3>${row('Bildschirmwackeln',tg('shake',O.shake))}${row('Regen und Schnee',tg('wfx',O.wfx))}${row('HUD-Fenster',`<button class="btn plain" type="button" data-o="hud">zurücksetzen</button>`)}</div>`
   +`<div class="card"><h3>Steuerung</h3>${row('Sprint',tg('run',O.run,'umschalten','halten'))}<p>Tastenbelegung: Feld anklicken, dann die neue Taste drücken. Esc bricht ab. Pfeiltasten, Eingabe und Tab funktionieren zusätzlich immer.</p><div class="kb">${Object.keys(KDEF).map(a=>`<span>${KLAB[a]}</span><button class="btn plain${rebind===a?' wait':''}" type="button" data-k="${a}">${rebind===a?'Taste drücken …':keyName(keyOf(a))}</button>`).join('')}</div><div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-o="keys">Tasten auf Standard</button></div><p>Auf dem Handy: Der Lauf-Stick erscheint links unter dem Daumen, weit schieben heißt sprinten. Rechts der Aktionsknopf: tippen schlägt oder schießt, halten öffnet das Aktionsrad. Leute, Fahrzeuge und Türen lassen sich direkt antippen.</p></div>`;
 }
@@ -5157,7 +5214,7 @@ function drawPerson(g,e,sx,sy){
   const d=e.dir,side=d===1||d===2,back=d===3,front=d===0,sit=e.sit?1:0,ride=e.ride?1:0;
   if(d===2)g.scale(-1,1);
   const am=sit?0:(e._am||0),ph=e._cy||0,run=ride?0:clamp(((e._v||0)-58)/26,0,1)*am,s=Math.sin(ph)*am,c=Math.cos(ph)*am,as=Math.abs(s),idle=1-am;
-  const talkM=!!(e.say&&e.say.t>0),talk=talkM&&!e.moving,cuffed=!!e.cuffed,fear=!!(e.fear>0||e.state==='flee'||e.scram>0),up=!cuffed&&!!e.surr,call=e.state==='call'&&!e.moving,fight=!!(e.guard||e.wind>0||(e.state==='fight'&&e.target));
+  const talkM=!!(e.say&&e.say.t>0&&!e.say.hold),talk=talkM&&!e.moving,cuffed=!!e.cuffed,fear=!!(e.fear>0||e.state==='flee'||e.scram>0),up=!cuffed&&!!e.surr,call=e.state==='call'&&!e.moving,fight=!!(e.guard||e.wind>0||(e.state==='fight'&&e.target));
   const gun=!!(e.armed||(e.isP&&P.wep===1&&hasGun()&&!P.veh)),strike=e.wind>0&&e.wind<.13,windup=e.wind>=.13;
   const fq=t*.11,fc=Math.floor(fq),fid=(e._am||0)<.05&&!e.moving&&!e.isP&&!sit&&!ride&&!talk&&!cuffed&&!up&&!fear&&!fight&&!gun&&!call&&!e.btl&&!e.knife&&!e.still&&e.x!==undefined&&(fq-fc)<.17?1+((fc*7+(id*3|0))%4):0;
   const tw=side?bw-1:bw,base=-(e.lift||0)-(sit?4:0);
@@ -5599,7 +5656,7 @@ function renderFx(){
     if(e.name&&(e.id||e.boss||(e.kind==='civ'&&!e.drv?(e===near||!!e.say||!!e.talk):dist(e,P)<70))){ty-=label(f,x,ty,e.name,{col:e.id?'#f6c531':e.mission?'#ff9a9a':'#f1f2f4'})+2;}
     if(e===near&&mode==='play'){const vb=e.id?'Reden':'Ansprechen';if((O.hud|0)===2){f.strokeStyle='rgba(255,255,255,.9)';f.lineWidth=1.5;f.beginPath();f.ellipse(x,y+scale,scale*7,scale*3.2,0,0,6.2832);f.stroke();}else ty-=label(f,x,ty,touch?'Antippen: '+vb:'['+keyName(keyOf('use'))+'] '+vb,{bg:'#2a2410',border:'#f6c531',col:'#f6c531'})+2;}
     if(e.state==='call'){const w=scale*14;f.fillStyle='#111';f.fillRect(x-w/2-1,ty-7,w+2,7);f.fillStyle='#e2262d';f.fillRect(x-w/2,ty-6,w*(1-e.t/4),5);ty-=9;ty-=label(f,x,ty,'ruft die Polizei',{col:'#ffb3b3'})+2;}
-    if(e.say&&(Math.hypot(e.x-P.x,e.y-P.y)<150||((e.target===P||e===IDC.cop||e===BC.cop||(e.kind==='cop'&&e.chase&&W.lvl>0))&&Math.hypot(e.x-P.x,e.y-P.y)<260)))ty-=bubble(f,x,ty,e.say.text)+2;
+    if(e.say&&!e.say.hold&&(Math.hypot(e.x-P.x,e.y-P.y)<150||((e.target===P||e===IDC.cop||e===BC.cop||(e.kind==='cop'&&e.chase&&W.lvl>0))&&Math.hypot(e.x-P.x,e.y-P.y)<260)))ty-=bubble(f,x,ty,e.say.text)+2;
     if(mk.indexOf(e)>=0){const b=Math.sin(time*5)*scale,s=scale*6;f.fillStyle='#14161b';f.fillRect(x-s/2-2,ty-s-4+b-2,s+4,s+6);f.fillStyle='#f6c531';f.fillRect(x-s/2,ty-s-4+b,s,s+2);f.fillStyle='#14161b';f.font=`${s*1.1}px "Barlow Semi Condensed","Arial Narrow",sans-serif`;f.fillText('!',x,ty-5+b);}
   }
   for(const t of floats){const x=X(t.x),y=Y(t.y)-(1.4-t.t)*scale*12;f.font=`${Math.max(16,7*scale)}px "Barlow Semi Condensed","Arial Narrow",sans-serif`;f.fillStyle='#000';f.fillText(t.text,x+1.5,y+1.5);f.fillStyle=t.col;f.fillText(t.text,x,y);}
@@ -5675,7 +5732,7 @@ function update(dt){
   coNpcUpd(dt);
   if(!CO.g){separate(dt);updTraffic(dt);for(const c of cars.slice())updCar(c,dt);}updBullets(dt);coUpd(dt);
   envUpdate(dt);planeTick(dt);
-  if(mode==='play'&&!CO.g){updV24(dt);updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updBus(dt);updCrowd(dt);updDebate(dt);updFest(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);bankTick(dt);extTick(dt);boatTick(dt);
+  if(mode==='play'&&!CO.g){updV24(dt);updWanted(dt);updMission(dt);updMug(dt);updFB(dt);updWar(dt);updProb(dt);updSvc(dt);updSoz(dt);updPhone(dt);updCS(dt);updDates(dt);updBus(dt);updCrowd(dt);updDebate(dt);updFest(dt);updGangCar(dt);updRes(dt);updJob(dt);updDaily(dt);bankTick(dt);extTick(dt);boatTick(dt);sayDirect();
     if(ST.ch===1&&done.m1&&done.m2&&done.m3){ST.ch=2;toast('Die Kaiserin will dich sehen. Es geht um deinen Bruder.',true);phoneIn('Die Kaiserin hat nach dir fragen lassen. Was hast du mit der zu schaffen?');}
     if(P.par&&GANGS.heim.rep>-40)GANGS.heim.rep=-40;
     if(GANGS.heim.rep>=30&&!S.heimIn){S.heimIn=1;Mia.rel=0;Mia.follow=false;GANGS.kaiser.rep=Math.min(GANGS.kaiser.rep,-40);GANGS.hafen.rep=Math.min(GANGS.hafen.rep,-40);toast('Du läufst jetzt mit der Heimatwacht. Mia will nichts mehr von dir wissen, und im Viertel hat sich das herumgesprochen.',true);}}
@@ -5690,7 +5747,7 @@ function update(dt){
 let last=0;const CAML={x:0,y:0};
 const hdG={n:0,t:0,bad:0,user:false};
 function hdGuard(dt){if(O.hd===false||hdG.user||mode!=='play'||document.hidden)return;hdG.n++;hdG.t+=dt;if(hdG.t>=1){const f=hdG.n/hdG.t;hdG.n=0;hdG.t=0;hdG.bad=f<24?hdG.bad+1:0;if(hdG.bad>=6){O.hd=false;saveO();setHD();banner('Grafik auf „klassisch · sparsam“ gestellt, damit es flüssig läuft. Unter Optionen → Anzeige kannst du HD wieder einschalten.');}}}
-function frame(ts){const dt0=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;hdGuard(dt0);padPoll(dt0);tUI(dt0);coTick();if(mode==='title'&&!$('title').hidden){tsTick();mmFrame(dt0);requestAnimationFrame(frame);return;}const dt=dt0*(mode==='play'?(O.spd||1):1)*(TC.wheel?.3:1);if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title'||mode==='cc')update(dt);else if(CO.on&&CO.O&&!CO.ended)(CO.g?coBgGuest:coBgUpd)(dt0);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='range')rgUpdate(dt);if(mode==='home')homeDraw(dt);if(mode==='jail')jailUpdate(dt);if(mode==='cc')tsTick();else{tsStop();musicTick();}render();hud(dt);requestAnimationFrame(frame);}
+function frame(ts){const dt0=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;hdGuard(dt0);padPoll(dt0);tUI(dt0);coTick();if(mode==='title'&&!$('title').hidden){tsTick();nmTick();mmFrame(dt0);noirFrame(dt0);toastTick(dt0);requestAnimationFrame(frame);return;}const dt=dt0*(mode==='play'?(O.spd||1):1)*(TC.wheel?.3:1);if(hitstop>0)hitstop-=dt;else if(mode==='play'||mode==='title'||mode==='cc')update(dt);else if(CO.on&&CO.O&&!CO.ended)(CO.g?coBgGuest:coBgUpd)(dt0);else time+=dt*.001;if(mode==='mini')miniUpdate(dt);if(mode==='range')rgUpdate(dt);if(mode==='home')homeDraw(dt);if(mode==='jail')jailUpdate(dt);if(mode==='cc')tsTick();else{tsStop();musicTick();}nmTick();noirFrame(dt0);toastTick(dt0);render();hud(dt);requestAnimationFrame(frame);}
 const SKIN10=['#f8dfc8','#f6d7bd','#f0c9a0','#e3b088','#d09a6a','#b97f52','#96623c','#7d4f30','#5f3a22','#4a2c1a'];
 const HEAD_M=[{hair:'#3a2616',hs:0,beard:2},{hair:'#17130f',hs:0,beard:0},{hair:'#17130f',hs:7,beard:3},{hair:'#6b4423',hs:5,beard:0},{hair:'#b98a4a',hs:0,beard:1},{hair:'#8a8a8f',hs:7,beard:2},{hair:'#17130f',hs:6,beard:2},{hair:'#a23b22',hs:1,beard:0},{hair:'#2a1d14',hs:1,beard:1,glasses:1},{hair:'#17130f',hs:4,beard:0,glasses:2}];
 const HEAD_F=[{hair:'#3a2616',hs:2},{hair:'#17130f',hs:3},{hair:'#b98a4a',hs:2},{hair:'#a23b22',hs:8},{hair:'#17130f',hs:8,glasses:1},{hair:'#6b4423',hs:4},{hair:'#d9bb7a',hs:3},{hair:'#17130f',hs:5},{hair:'#c0508f',hs:2},{hair:'#8a8a8f',hs:3,glasses:1}];
@@ -5803,7 +5860,7 @@ document.querySelectorAll('.hw').forEach(el=>{
 /* ================= BOOT ================= */
 /* ================= V23: BARRIEREFREIHEIT ================= */
 const LKEYS={up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',sprint:'ShiftRight',hit:'Space',use:'KeyO',veh:'KeyU',w1:'Digit7',w2:'Digit8',w3:'Digit9',w0:'Digit0',kit:'KeyH',pee:'KeyP',phone:'KeyB',menu:'KeyM',mute:'KeyN',radio:'KeyY',hud:'KeyV'};
-function applyA11y(){const c=document.body.classList;c.toggle('lh',!!O.lh);c.toggle('bigpad',!!O.big);c.toggle('hc',!!O.hc);c.toggle('rm',!!O.rm);document.documentElement.style.setProperty('--uiz',[1,1.15,1.3][O.txt|0]);noMotion=NM0||!!O.rm;hudApply();}
+function applyA11y(){const c=document.body.classList;c.toggle('lh',!!O.lh);c.toggle('bigpad',!!O.big);c.toggle('hc',!!O.hc);c.toggle('rm',!!O.rm);document.documentElement.style.setProperty('--uiz',[1,1.15,1.3][O.txt|0]);noMotion=NM0||!!O.rm;hudApply();noirApply();}
 function a11yHTML(){
   const row=(l,d,c)=>`<div class="orow"><span>${l}<small>${d}</small></span>${c}</div>`,tg=(id,on,a,b)=>`<button class="btn plain" type="button" data-o="${id}" aria-pressed="${!!on}">${on?(a||'an'):(b||'aus')}</button>`,cy=(id,x)=>`<button class="btn plain" type="button" data-oc="${id}">${x}</button>`;
   return `<div class="card"><h3>Steuerung</h3>${row('Linkshänder-Modus','Touch: Steuerkreis rechts, Knöpfe links. Gespräche erscheinen links.',tg('lh',O.lh))}${row('Tasten für die rechte Hand','Laufen mit I J K L, Aktionen drum herum – die Maus bleibt links. Pfeiltasten gehen immer.',cy('lkeys',O.lk?'aktiv · zurücksetzen':'einstellen'))}${row('Große Touch-Knöpfe','Steuerkreis und Knöpfe werden rund ein Fünftel größer.',tg('big',O.big))}${row('Sprint','Umschalten: einmal drücken statt gedrückt halten.',tg('run',O.run,'umschalten','halten'))}${row('Spieltempo','Langsamer spielen – die Stadt läuft entsprechend ruhiger.',cy('spd',Math.round((O.spd||1)*100)+' %'))}</div>`
@@ -5884,7 +5941,7 @@ function tsStep(n,t,au){
   if(ln===384){ev('kick');ev('stab');if(au){tsKick(t,.6,true);tsBell(t,53,.1,4);tsBell(t,65,.08,4);}}
 }
 function tsTick(){
-  const au=!!(AC&&!mute&&AC.state==='running');if(au){tsInit();TS.g.gain.value=.5*O.mus/100;}
+  const au=!!(AC&&!mute&&AC.state==='running'&&!O.noir);if(au){tsInit();TS.g.gain.value=.5*O.mus/100;}else if(O.noir&&TS.g)try{TS.g.gain.value=0;}catch(e){}
   const now=au?AC.currentTime:performance.now()/1000;
   if(TS.audio!==au){TS.audio=au;TS.step=0;TS.next=now+.08;TS.ev.length=0;}
   if(TS.next<now-.4)TS.next=now+.05;
@@ -5932,7 +5989,7 @@ function mmFrame(dt){
   mmInit();MM.t+=dt;time+=dt;
   const cv=$('mmC'),cw=cv.clientWidth||1,ch=cv.clientHeight||1,dp=Math.min(window.devicePixelRatio||1,cw>1400?1.25:2);
   if(cv.width!==Math.round(cw*dp)||cv.height!==Math.round(ch*dp)){cv.width=Math.round(cw*dp);cv.height=Math.round(ch*dp);}
-  const g=cv.getContext('2d'),W=cv.width,H=cv.height,port=ch>cw*1.15,VH=port?400:220,s=H/VH,VW=W/s,T2=MM.t,calm=noMotion,nof=!!O.fl||calm;MM.VW=VW;MM.VH=VH;
+  const g=cv.getContext('2d'),W=cv.width,H=cv.height,port=ch>cw*1.15,VH=port?400:220,s=H/VH,VW=W/s,T2=MM.t,calm=noMotion||!!O.noir,nof=!!O.fl||calm;MM.VW=VW;MM.VH=VH;
   const dk=Math.exp(-dt*7);MM.kick*=dk;MM.sn*=dk;MM.bell*=Math.exp(-dt*2.5);MM.flash*=Math.exp(-dt*3);for(let i=0;i<6;i++)MM.lv[i]*=Math.exp(-dt*(i===2?9:4.5));
   const kp=calm?0:MM.kick,beat=TS.step/4;
   document.documentElement.style.setProperty('--bt',kp.toFixed(3));
@@ -6004,7 +6061,7 @@ function mmHelp(){return `<div class="card"><h3>Worum es geht</h3><p>Drei Banden
 <div class="card"><h3>Controller</h3><p>Einfach anschließen und einen Knopf drücken: Das Spiel erkennt ihn von selbst, zeigt überall die Controller-Knöpfe an und blendet auf dem Handy die Bildschirmknöpfe aus. Greifst du wieder zu Tastatur oder Bildschirm, stellt es zurück. Die Belegung steht unter Einstellungen.</p></div>
 <div class="card"><h3>Im Hauptmenü</h3><p>Pfeiltasten oder Tab wählen, Eingabe bestätigt, Esc geht zurück. Ein Tipp in den Himmel zündet Feuerwerk, ein Tipp auf den Platz lässt die Leute springen, der Zeiger führt den Suchscheinwerfer.</p></div>`;}
 function mmExtra(){const d=loadData();return `<div class="card"><h3>Titelsong „Stadtgeläut 069“</h3><p>Eigene Komposition, live im Browser erzeugt: Acid-Bass und Viertel-Kick aus dem Techno-Keller, breite Trance-Akkorde, tiefer 808-Bass mit Trap-Hi-Hats, dazu Kirchenglocken, eine Jazz-Posaune und ein Wirtshaus-Akkordeon.</p><div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="re">Von vorn</button><button class="btn plain" type="button" data-x="fw">Feuerwerk</button><button class="btn plain" type="button" data-x="tr">Zug rufen</button><button class="btn plain" type="button" data-x="he">Hubschrauber</button></div></div>
-<div class="card"><h3>Neu in Version 32</h3><p>Die Karte im Menü lässt sich zoomen und in alle Richtungen verschieben · Kategorien wie Banken, Boote, Einkaufen oder Taxi einzeln ein- und ausblenden, dazu „Alle einblenden“ und „Alle ausblenden“ · Namen von Läden, Banken und wichtigen Orten stehen direkt auf der Karte · </p><h3>Neu in Version 31</h3><p>Boote auf dem Mein: mieten beim Bootsverleih am Meinufer, kaufen in der Marina im Osterend oder einfach klauen · Durchfahrt unter allen Brücken · der Meinsee im Osten mit Insel und Station der Küstenwache · die Küstenwache jagt dich erst ab vier Sternen und schießt · </p><h3>Neu in Version 30</h3><p>Flughafen im Westen mit Terminal, Läden, startenden und landenden Flugzeugen, Gepäck-Job, Schmuggel-Auftrag und Flugreisen · Falkenhorst-Kaserne im Nordosten mit Sperrgebiet, Zivil-Job, Beute und Radpanzer · bei fünf Sternen Panzerfäuste und Straßensperren · Taxistände an Flughafen und Kaserne · Banken mit Konto, Zinsen und Kredit · Bankraub in drei Banken · Geldautomaten knacken · Schutzweste und Helm mit blauem Rüstungsbalken · schnellere Schuhe · fünfter Fahndungsstern mit Spezialeinheit · Koop zu zweit: hosten, Code weitergeben, beitreten · Verstecken im Kofferraum · geschmierte Streifen bei Aufträgen · weniger Verfolger und kürzere Sichtweite der Polizei · Sprechblasen nur im Umkreis · Neue Touch-Steuerung mit Lauf-Stick, Aktionsrad und Antippen der Welt · drei HUD-Stufen · Vollständige Controller-Steuerung mit automatischer Erkennung · Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
+<div class="card"><h3>Neu in Version 34</h3><p>Noir-Schalter direkt im Hauptmenü, das Menü wechselt mit in den Noir-Stil · Titellied „069 Noir“ und der Sender 069 Noir mit fünf eigenen Stücken · Nachrichten im Handy: alle Meldungen zum Nachlesen · Meldungen erscheinen einzeln nacheinander, am Handy als Leiste am oberen Rand · Sprechblasen überlagern sich nicht mehr · die Restaurants vom Platz am Messer stehen jetzt als Futtergass am Parkring · </p><h3>Neu in Version 33</h3><p>Noir-Modus in den Optionen: die ganze Stadt in Schwarz-Weiß mit Filmkorn und dunklen Bildrändern · keine Musik, dafür Hall, Regen, Wind, Nebelhorn, Turmglocke, Schritte und Herzschlag · eine Erzählstimme kommentiert als Text, was passiert · mehr Regen und Nebel · </p><h3>Neu in Version 32</h3><p>Die Karte im Menü lässt sich zoomen und in alle Richtungen verschieben · Kategorien wie Banken, Boote, Einkaufen oder Taxi einzeln ein- und ausblenden, dazu „Alle einblenden“ und „Alle ausblenden“ · Namen von Läden, Banken und wichtigen Orten stehen direkt auf der Karte · </p><h3>Neu in Version 31</h3><p>Boote auf dem Mein: mieten beim Bootsverleih am Meinufer, kaufen in der Marina im Osterend oder einfach klauen · Durchfahrt unter allen Brücken · der Meinsee im Osten mit Insel und Station der Küstenwache · die Küstenwache jagt dich erst ab vier Sternen und schießt · </p><h3>Neu in Version 30</h3><p>Flughafen im Westen mit Terminal, Läden, startenden und landenden Flugzeugen, Gepäck-Job, Schmuggel-Auftrag und Flugreisen · Falkenhorst-Kaserne im Nordosten mit Sperrgebiet, Zivil-Job, Beute und Radpanzer · bei fünf Sternen Panzerfäuste und Straßensperren · Taxistände an Flughafen und Kaserne · Banken mit Konto, Zinsen und Kredit · Bankraub in drei Banken · Geldautomaten knacken · Schutzweste und Helm mit blauem Rüstungsbalken · schnellere Schuhe · fünfter Fahndungsstern mit Spezialeinheit · Koop zu zweit: hosten, Code weitergeben, beitreten · Verstecken im Kofferraum · geschmierte Streifen bei Aufträgen · weniger Verfolger und kürzere Sichtweite der Polizei · Sprechblasen nur im Umkreis · Neue Touch-Steuerung mit Lauf-Stick, Aktionsrad und Antippen der Welt · drei HUD-Stufen · Vollständige Controller-Steuerung mit automatischer Erkennung · Abschleppdienst und Unfälle mit Festnahme · Autos kapern · korrupte Polizisten · Bußgeld statt Knast für Kleinkram · Demos mit Eskalation · Aufträge für Obdachlose · neu arrangierte Radiosender mit Schnelltaste · scharfe Schriftzüge an Gebäuden · Sprechblasen im Hauptmenü.</p></div>
 <div class="card"><h3>Spielstand</h3><p>${d?`Gespeichert: ${escH(d.P.name||'Alex')} · Tag ${d.env[0]-(d.d0||0)+1} · ${Math.round(d.P.money)} €. Der Stand liegt nur in diesem Browser.`:'Noch kein Spielstand in diesem Browser.'}</p>${d?'<div class="mgb" style="margin-top:8px"><button class="btn plain" type="button" data-x="del">Spielstand löschen</button></div>':''}</div>`;}
 function mmExtraBind(b){b.querySelectorAll('[data-x]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.x;mmWake();
   if(k==='re'){TS.audio=null;}else if(k==='fw'){for(let i=0;i<7;i++)mmFire(.1+i*.14,.1+Math.random()*.3);}else if(k==='tr')MM.train=0;else if(k==='he')MM.heli=0;
@@ -6013,7 +6070,7 @@ function credHTML(){const R=['Idee und Game Direction','Game Design und Balancin
   return `<div class="cred"><h2>069 CITY™</h2><h3>Ein Spiel von</h3><div class="lead">Eyüp Zengin</div><h3>Lead in allen Bereichen</h3><ul>${R.map(r=>`<li><b>${r}</b>Eyüp Zengin</li>`).join('')}</ul>
 <div class="ai"><b>Hinweis zum Einsatz von KI:</b> Bei der Erstellung dieses Spiels wurde Künstliche Intelligenz eingesetzt – für Programmcode, Grafik, Animation, Texte und Musik. Idee, Vorgaben, Auswahl und Abnahme lagen bei Eyüp Zengin.</div>
 <p><small>Musik: eigene Kompositionen, im Browser erzeugt, ohne Samples. Schriften: Barlow Semi Condensed und Bungee (SIL Open Font License). Netzwerk im Koop-Modus: PeerJS (MIT-Lizenz, © 2015 Michelle Bu und Eric Zhang).<br>069 City ist eine Parodie. Orte, Personen, Banden, Läden und Marken im Spiel sind frei erfunden.</small></p>
-<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 32</p></div>`;}
+<p><b>069 City™ · © 2026 Eyüp Zengin.</b> Alle Rechte vorbehalten. · Version 34</p></div>`;}
 function mmKey(e){
   const bs=[...document.querySelectorAll('#mmNav .mmb')].filter(b=>!b.hidden),i=bs.indexOf(document.activeElement);
   if(e.code==='Escape'){if(MM.page){mmPage(null);e.preventDefault();}return;}
@@ -6315,8 +6372,8 @@ function radioStep(si,t,sl){
   }
   TS.out=null;
 }
-function radioNext(){MU.st=(MU.st+1)%RADIO.length;S.radioN=1;sfx.ui();rdoUI();toast('Radio: '+RADIO[MU.st]+(MU.st>=1&&MU.st<=10?' – „'+RST[MU.st][2][RSTA[MU.st].k]+'“':''));}
-function rdoUI(){const e=$('rdoT');if(!e)return;const s2=MU.st,x=s2===0?'Stadtklang':s2>=11?'Radio aus':RST[s2][0]+' · '+RST[s2][2][RSTA[s2].k];if(e.textContent!==x)e.textContent=x;}
+function radioNext(){if(O.noir){nmRadioNext();return;}MU.st=(MU.st+1)%RADIO.length;S.radioN=1;sfx.ui();rdoUI();toast('Radio: '+RADIO[MU.st]+(MU.st>=1&&MU.st<=10?' – „'+RST[MU.st][2][RSTA[MU.st].k]+'“':''));}
+function rdoUI(){const e=$('rdoT');if(!e)return;const s2=MU.st,x=O.noir?(O.nrOff||NM.si<0||NM.si>4?(O.nrOff?'Radio aus':'069 Noir'):'069 Noir · '+NSONG[NM.si].n):s2===0?'Stadtklang':s2>=11?'Radio aus':RST[s2][0]+' · '+RST[s2][2][RSTA[s2].k];if(e.textContent!==x)e.textContent=x;}
 /* ================= V24: Sprechblasen im Hauptmenü ================= */
 const MMSAY=['Na, auch schon wach?','Schön, dass du da bist!','Drück auf Start – die Stadt wartet.','Tipp mal in den Himmel!','Heute ist ein guter Tag für einen Äppler.','Vorsicht an der Bahnsteigkante!','Hast du schon die Einstellungen gesehen?','Linkshänder? Schau unter Barrierefreiheit.','Der DJ legt seit gestern durch.','Die Linie 69 kommt … irgendwann.','Hat jemand meinen Bembel gesehen?','Ich tanz nur, bis mein Bus kommt.','Dreh ruhig lauter!','Willkommen in 069 City!','Hier ist immer was los.','Pass auf dein Portemonnaie auf.','Einmal Handkäs mit Musik, bitte!','Der Hubschrauber sucht schon wieder wen.','Wer hat das Feuerwerk bestellt?','Speichern nicht vergessen!','Ich wollte eigentlich nur zum Kiosk.','Die Skyline tanzt mit!','Noch fünf Minuten, Mama!','Mein Fahrrad stand eben noch hier …','Montag ist erst morgen.','Wer zuletzt tanzt, tanzt am längsten.','Riecht ihr das? Gebrannte Mandeln!','Ich bleib, bis die Glocken läuten.',
  'Bruder, gib ihm!','Rasier, Digger, du kannst es schaffen!','Flieg durch die Zeit, Digger!','Ey, drück Start, Bre!','Bruder muss los – du auch!','Was los, Digger? Zock endlich!','Ich schwör, heute wird dein Tag!','Lak, worauf wartest du?','Bruder, das ist kein Menü, das ist ein Lebensgefühl.','Stabil, Digger, stabil!','Null Sechs Neun, Bruder. Merk dir die Zahl!','Läuft bei dir, Digger!','Gönn dir!','Ehrenmann drückt Start.','Bre, die Stadt wartet nicht.','Digger, was guckst du? Spiel!','Kopf hoch, Brust raus, Start drücken.','Heute rasierst du die Kaiserstraße!','Bruder, vergiss den Pfand nicht!','Alles gut bei dir? Bei uns eskaliert es!','Mach kein Auge, mach Start!','Digger, der Bass massiert mein Herz.','Lass knacken, Bruder!','Safe wird das dein Spiel.','Kein Stress, Bre. Erst mal ankommen.','Die Stadt gehört dir, Digger. Fast.','Yallah, los geht es!','Auf jetzt, Habibi!','Stabile Runde heute.','Ich feier das, ich feier dich.','Digger, schlaf nicht ein im Menü!','Bruder, wer bremst, verliert.','Ohne Flachs, Bre: bester Vorplatz der Stadt.','Gib Gas, Digger, die Bahn wartet nicht!','Was für ein Brett, Bruder!','Digger, ich hab Gänsehaut bis zum Hafen.','Bleib stabil, bleib 069.','Bruder, heute schreiben wir Geschichte. Oder Strafzettel.','Mach Meter, Digger!','Tief im Westend, Bruder, tief im Bass.',
@@ -6622,10 +6679,10 @@ function hideUpd(dt){
   if(h.t>.4&&(K.up||K.down||K.left||K.right||Math.hypot(joy.x,joy.y)>.7)){hideExit();return;}
   if(h.seen){const cop=npcs.find(e=>e.kind==='cop'&&e.ko<=0&&dist(e,P)<28);if(cop){h.pt+=dt;if(h.pt>.7){hideExit();say(cop,pick(['Raus aus dem Kofferraum!','Hab ich dich. Aussteigen!','Kuckuck. Hände hoch!']),2.4);toast('Die Polizei zerrt dich aus dem Kofferraum.',true);if(!noMotion)shake=4;}}}
 }
-/* ================= KOOP · Version 32 =================
+/* ================= KOOP · Version 34 =================
    Einer hostet (rechnet die Welt), einer tritt mit Code bei (spiegelt die Welt, steuert nur die eigene Figur).
    Vermittlung über PeerJS, danach direkte Verbindung zwischen beiden Browsern. */
-const CO={ver:31,role:'',g:false,on:false,code:'',peer:null,conn:null,tr:null,O:null,sw:0,sv:{},seq:0,tick:0,
+const CO={ver:34,role:'',g:false,on:false,code:'',peer:null,conn:null,tr:null,O:null,sw:0,sv:{},seq:0,tick:0,
   nM:new Map(),cM:new Map(),bM:new Map(),pkM:new Map(),pkS:'',tA:0,tS:0,tQ:0,tC:0,lastRx:0,status:'',err:'',wal:0,wseq:0,wack:0,
   q:null,qS:'',pfg:null,pfT:0,hpz:0,ended:false,jT:0,dummy:{x:0,y:0,ko:0},txB:0,rxB:0,name:'',lastVeh:null,hint:0};
 const CO_NF=['dir','moving','ko','state','flash','wind','sit','surr','armed','lift','still','scram','peed','fear','guard','knife','btl','fst','hp','pal','arrT','chase'],
@@ -6754,7 +6811,7 @@ function coDiff(e,cache,FK,FS,slow,isCar){
   let c=cache.get(e.nid),o=null;const nw=!c;if(nw){c={};cache.set(e.nid,c);}
   const put=(k,v)=>{if(c[k]!==v){c[k]=v;(o||(o={}))[k]=v;}};
   for(const k of FK){let v=e[k];if(v===undefined||v===null){if(c[k]!=null)put(k,null);continue;}const t=typeof v;if(t==='object')continue;put(k,coVal(k,v,e));}
-  if(!isCar){const sy=e.say&&e.say.t>0?String(e.say.text):null;if(c.say!==sy){c.say=sy;(o||(o={})).say=sy;if(sy)o.sayT=coR1(e.say.t);}
+  if(!isCar){const sy=e.say&&e.say.t>0&&!e.say.hold?String(e.say.text):null;if(c.say!==sy){c.say=sy;(o||(o={})).say=sy;if(sy)o.sayT=coR1(e.say.t);}
     put('tg',e.target?(e.target===P?(e._cg?2:1):3):0);put('cuffed',e.cuffed?1:0);}
   if(nw||slow){
     for(const k in e){if(CO_SKIP[k]||FS.has(k)||CO_SP[k]||k.charCodeAt(0)===95)continue;const v=e[k],t=typeof v;
@@ -7301,7 +7358,7 @@ function extList(list,vis){
   if(AIRJ.on){for(const b of AIRJ.bags)list.push([b.y,11,{x:b.x,y:b.y,d:(g,sx,sy)=>drawBag(g,sx,sy,b.c)}]);if(AIRJ.carry>=0)list.push([P.y+.5,11,{x:P.x,y:P.y-22,d:(g,sx,sy)=>drawBag(g,sx,sy,AIRJ.carry)}]);}
   for(const r of RBS)if(vis(r.x,r.y,90))list.push([r.y+(r.hz?r.hh:4),11,{x:r.x,y:r.y,d:(g,sx,sy)=>drawRB(g,r,sx,sy)}]);
 }
-function drawBag(g,sx,sy,c){const F=(cl,x,y,w,h)=>{g.fillStyle=cl;g.fillRect(x,y,w,h);};F('rgba(0,0,0,.25)',sx-5,sy+2,11,2);F('#14161b',sx-5.5,sy-6.5,11,9);F(BAGC[c],sx-4.5,sy-5.5,9,7);F('rgba(255,255,255,.3)',sx-4.5,sy-5.5,9,1);F('#14161b',sx-2,sy-8.5,4,2.5);F('#14161b',sx-4.5,sy-2.5,9,.75);}
+function drawBag(g,sx,sy,c){const F=(cl,x,y,w,h)=>{g.fillStyle=cl;g.fillRect(x,y,w,h);};F('rgba(0,0,0,.25)',sx-5,sy+2,11,2);F('#14161b',sx-5.5,sy-6.5,11,9);F(BAGC[c],sx-4.5,sy-5.5,9,7);F('rgba(255,255,255,.3)',sx-4.5,sy-5.5,9,1);F('#14161b',sx-2,sy-8.5,4,2.5);ptext(g,BAGN[c],sx-1.5,sy-4.5,'#14161b');}
 function drawRB(g,r,sx,sy){
   const F=(cl,x,y,w,h)=>{g.fillStyle=cl;g.fillRect(x,y,w,h);},L=r.hz?r.hh:r.hw,bl=Math.floor(time*5)&1;
   for(let k=-L;k<L;k+=6){const c=((k+L)/6|0)&1?'#e9edf2':'#d6332b';if(r.hz){F('#14161b',sx-3.5,sy+k-.5,7,7);F(c,sx-2.5,sy+k,5,6);}else{F('#14161b',sx+k-.5,sy-7.5,7,7);F(c,sx+k,sy-7,6,5);F('#2a2e36',sx+k+2,sy-2,1.5,5);}}
@@ -7821,6 +7878,287 @@ function mapKey(e){
 function mapPad(rs,z,dt){if(!$('bigmap'))return;let ch=false;if(rs[2]>.1){MV.x+=rs[0]*dt*MV.w/MV.s*.9;MV.y+=rs[1]*dt*MV.w/MV.s*.9;ch=true;}if(z){const f=Math.pow(2.2,z*dt);ch=mapZoom(f)||ch;}if(ch){mapClamp();mapDraw();}}
 window.addEventListener('resize',()=>{if(mode==='menu'&&tabI===0&&$('bigmap')){mapFit();mapDraw();}});
 
+/* ================= Version 33: Noir-Modus =================
+   Schwarz-Weiß mit Filmkorn und Vignette, keine Musik, dunklere Klangwelt und eine Erzählstimme als Text. */
+var NZ={lp:null,cv:null,wet:null,ag:null,wg:null,wn:null,grain:false,was:null,vo:'',voN:0,voC:0,voHold:0,cd:5,last:{},seen:{},p:null,pm:'',idle:0,t:{th:26,horn:38,sir:50,step:0,hb:0}};
+var NVO={
+ start:['Schwarz und Weiß. So hat diese Stadt für mich schon immer ausgesehen.','Die Stadt hatte keine Farbe mehr. Vielleicht hatte sie nie welche gehabt.'],
+ night:['Die Nacht kam nicht. Sie war schon da und hatte nur gewartet.','Nachts gehörte die Stadt denen, die nichts mehr zu verlieren hatten. Ich passte gut dazu.','Die Laternen gingen an. Viel heller wurde es davon nicht.'],
+ midnight:['Mitternacht. Die Stunde, in der die ehrlichen Leute schliefen und der Rest arbeitete.'],
+ morning:['Der Morgen kam grau über den Mein. Er versprach nichts, also konnte er nichts brechen.','Wieder ein Tag. Die Stadt tat so, als wäre nichts gewesen.'],
+ rain:['Der Regen kam, als hätte ihn jemand bestellt. Sauber wurde davon nichts.','Es regnete. In dieser Stadt wusch das nur die Spuren weg, nie die Schuld.','Regen auf dem Asphalt. Das einzige Geräusch, das mich hier nie angelogen hat.'],
+ storm:['Über den Dächern grollte es. Die Stadt und der Himmel hatten wieder Streit.'],
+ fog:['Der Nebel schluckte die Straße. Gut für Leute, die nicht gesehen werden wollten. Also für fast alle.'],
+ snow:['Schnee. Für eine Stunde sah die Stadt aus, als hätte sie ein reines Gewissen.'],
+ w1:['Jemand hatte mich gesehen. In dieser Stadt sah immer jemand etwas.','Die Polizei hatte meinen Namen. Fürs Erste nur den.'],
+ w3:['Jetzt meinten sie es ernst. Ich auch.','Sirenen. Früher hatte ich bei dem Geräusch an andere gedacht.'],
+ w5:['Sie schickten alles, was sie hatten. Ich fühlte mich fast geschmeichelt.'],
+ clear:['Die Sirenen wurden leiser. Vergessen würde die Stadt nichts, sie hatte nur gerade Besseres zu tun.','Ich war ihnen entwischt. Bis zum nächsten Mal, und das kam immer.'],
+ out:['Sie ließen mich gehen. Die Stadt nahm mich zurück, als wäre nichts gewesen.'],
+ lowhp:['Mein Herz schlug lauter als meine Schritte. Kein gutes Zeichen.','Ich schmeckte Blut. Es schmeckte nach schlechten Entscheidungen.'],
+ broke:['In meiner Tasche klimperte nichts mehr. Die Stadt nahm alles, zuletzt das Kleingeld.'],
+ rich:['So viel Geld hatte ich noch nie bei mir gehabt. Ruhiger schlief ich davon nicht.'],
+ bank:['Marmor, Messing und leise Stimmen. Hier roch sogar die Angst nach Geld.'],
+ robbery:['Der Alarm schrillte. Ab jetzt zählte jede Sekunde, und keine davon gehörte mir.'],
+ car:['Der Wagen gehörte jemand anderem. Wie das meiste in meinem Leben.'],
+ boat:['Auf dem Wasser war die Stadt nur noch ein Schatten mit Lichtern. So gefiel sie mir am besten.'],
+ gun:['Die Waffe lag schwer in der Hand. Schwerer wog nur, wie leicht mir das fiel.'],
+ idle:['Ich blieb stehen. Die Stadt nicht.','Manchmal half Warten. Meistens kam dann nur jemand, dem man Geld schuldete.'],
+ d_bhf:['Das Bahnhofsviertel. Hier kannte jeder jeden, und keiner hatte je etwas gesehen.'],
+ d_hafen:['Am Hafen roch es nach Diesel und nach Geschäften, über die niemand sprach.'],
+ d_bonzen:['Im Bonzenviertel waren die Hecken hoch. Dahinter wurde genauso gelogen, nur leiser.'],
+ d_ufer:['Am Ufer flanierten die Leute, als hätte die Stadt keine Rückseite.'],
+ d_air:['Der Flughafen. Von hier konnte man verschwinden, wenn man wusste, wohin.'],
+ d_mil:['Hinter dem Zaun herrschte Ordnung. Davor hatte ich immer den größten Respekt und den größten Abstand.'],
+ d_see:['Der See lag still. Wer hier etwas versenkte, bekam es nie zurück.'],
+ d_any:['Jedes Viertel hatte seine Regeln. Geschrieben stand keine davon.','Andere Straße, dieselben Gesichter. Die Stadt wiederholte sich gern.']};
+function nzImpulse(sec){const n=AC.sampleRate*sec|0,b=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const a=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){lp+=((Math.random()*2-1)-lp)*.3;a[i]=lp*Math.pow(1-i/n,2.6);}}return b;}
+/* Im Noir-Modus laufen alle Effekte durch einen dumpfen Filter und einen langen Hall – die Stadt klingt wie ein leeres Treppenhaus. */
+function nzBus(){
+  if(!AC||!SG)return;try{SG.disconnect();}catch(e){}
+  if(O.noir){try{if(!NZ.lp){NZ.lp=AC.createBiquadFilter();NZ.lp.type='lowpass';NZ.lp.frequency.value=2800;NZ.lp.Q.value=.4;NZ.cv=AC.createConvolver();NZ.cv.buffer=nzImpulse(2);NZ.wet=AC.createGain();NZ.wet.gain.value=.5;NZ.lp.connect(AC.destination);NZ.lp.connect(NZ.cv);NZ.cv.connect(NZ.wet);NZ.wet.connect(AC.destination);}SG.connect(NZ.lp);return;}catch(e){}}
+  SG.connect(AC.destination);
+}
+function nzAmb(){
+  if(!AC||NZ.ag)return;
+  try{const n=AC.sampleRate*4|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);let v=0;for(let i=0;i<n;i++){v=(v+(Math.random()*2-1)*.02)/1.02;a[i]=v*3.5;}const L=AC.sampleRate*.25|0;for(let i=0;i<L;i++){const k=i/L;a[n-L+i]=a[n-L+i]*(1-k)+a[i]*k;}
+    const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=170;NZ.ag=AC.createGain();NZ.ag.gain.value=0;s.connect(f);f.connect(NZ.ag);NZ.ag.connect(AC.destination);s.start();
+    const m=AC.sampleRate*2|0;NZ.wn=AC.createBuffer(1,m,AC.sampleRate);const w=NZ.wn.getChannelData(0);for(let i=0;i<m;i++)w[i]=Math.random()*2-1;
+    const s2=AC.createBufferSource();s2.buffer=NZ.wn;s2.loop=true;const f2=AC.createBiquadFilter();f2.type='bandpass';f2.frequency.value=480;f2.Q.value=1.3;NZ.wg=AC.createGain();NZ.wg.gain.value=0;s2.connect(f2);f2.connect(NZ.wg);NZ.wg.connect(AC.destination);s2.start();}catch(e){}
+}
+function nzOsc(f,type,t0,dur,vol,att,f2){if(!AC||mute)return;try{const t=AC.currentTime+(t0||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||.02));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(sOut());o.start(t);o.stop(t+dur+.05);}catch(e){}}
+function nzThunder(){if(!AC||mute||!NZ.wn)return;try{const t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NZ.wn;s.loop=true;f.type='lowpass';f.frequency.value=120;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.5,t+.5);g.gain.linearRampToValueAtTime(.22,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+3.4);s.connect(f);f.connect(g);g.connect(sOut());s.start(t);s.stop(t+3.5);}catch(e){}}
+function nzHorn(){nzOsc(87,'sawtooth',0,2.2,.028,.35);nzOsc(130.5,'sine',0,2.2,.05,.35);nzOsc(87,'sine',0,2.2,.06,.35);}
+function nzBell(n){for(let k=0;k<n;k++){const t=k*1.7;nzOsc(196,'sine',t,2.6,.06,.005);nzOsc(392.6,'sine',t,1.8,.03,.005);nzOsc(587,'sine',t,1.1,.014,.005);}}
+function nzSiren(){for(let k=0;k<3;k++){nzOsc(610,'sine',k*1.1,.55,.009,.1,760);nzOsc(760,'sine',k*1.1+.55,.55,.009,.1,610);}}
+function nzStep(){noise(.022,.05);tone(170,.035,'triangle',.03,95);}
+function nzHeart(){tone(58,.11,'sine',.17,40);setTimeout(()=>tone(52,.13,'sine',.13,36),170);}
+function noirSay(key,force){
+  if(!O.noir||!NVO[key])return false;if(!force&&(NZ.cd>0||NZ.vo))return false;if(!force&&NZ.seen[key]!==undefined&&time-NZ.seen[key]<150)return false;
+  const pool=NVO[key];let i=Math.random()*pool.length|0;if(pool.length>1&&i===NZ.last[key])i=(i+1)%pool.length;NZ.last[key]=i;NZ.seen[key]=time;
+  NZ.vo=pool[i];NZ.voN=0;NZ.voC=0;NZ.voHold=3.4+NZ.vo.length*.05;NZ.cd=17;const e=$('noirVO');if(e){e.textContent='';e.classList.add('on');}return true;
+}
+function noirApply(){
+  const on=!!O.noir;document.body.classList.toggle('noir',on);if(typeof NZ==='undefined'||!NZ)return;
+  if(on&&!NZ.grain){NZ.grain=true;try{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()<.5?0:60+Math.random()*120;}g.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')');}catch(e){}}
+  nzBus();try{if(MU.g)MU.g.gain.value=on?0:.55*O.mus/100;}catch(e){}
+  if(NZ.was!==on){const first=NZ.was===null;NZ.was=on;NZ.p=null;NZ.vo='';const e=$('noirVO');if(e){e.classList.remove('on');e.textContent='';}if(on){NZ.cd=0;NZ.intro=1;}}
+  try{rdoUI();}catch(e){}try{mmNoirUI();}catch(e){}
+}
+function noirTick(dt){
+  const tx=Math.floor(P.x/T),ty=Math.floor(P.y/T),dn=district(tx,ty),foot=!P.veh&&!P.boat&&!P.bus,
+    c={lvl:W.lvl,wx:ENV.wx,h:ENV.h,hp:P.hp,money:P.money,dn,ins:INS.on?1:0,rob:INS.on&&INS.st>=2?1:0,boat:P.boat?1:0,veh:P.veh&&P.veh.kind==='car'?1:0,gun:P.wep===1&&hasGun()?1:0},p=NZ.p;
+  NZ.cd-=dt;
+  if(NZ.intro){NZ.intro=0;noirSay('start',true);}
+  if(!p){NZ.p=c;return;}
+  if(NZ.pm!=='play'){if(NZ.jail){NZ.jail=0;noirSay('out',true);}NZ.p=c;return;}
+  if(c.lvl>p.lvl){if(c.lvl>=5&&p.lvl<5)noirSay('w5',true);else if(c.lvl>=3&&p.lvl<3)noirSay('w3',true);else if(p.lvl<1)noirSay('w1');}
+  else if(c.lvl===0&&p.lvl>0)noirSay('clear',true);
+  if(c.rob&&!p.rob)noirSay('robbery',true);else if(c.ins&&!p.ins)noirSay('bank');
+  if(c.wx!==p.wx&&c.wx>1)noirSay(['','','rain','storm','fog','snow'][c.wx]);
+  if(c.h<p.h-12){nzBell(3);noirSay('midnight');}else{const hh=Math.floor(c.h);if(hh!==Math.floor(p.h)&&(hh===6||hh===12||hh===18||hh===21))nzBell(1);if(p.h<21&&c.h>=21)noirSay('night');else if(p.h<6&&c.h>=6)noirSay('morning');}
+  if(c.hp<30&&p.hp>=30&&c.hp>0)noirSay('lowhp');
+  if(c.money<20&&p.money>=20)noirSay('broke');else if(c.money>=20000&&p.money<20000)noirSay('rich');
+  if(c.boat&&!p.boat)noirSay('boat');if(c.veh&&!p.veh&&P.veh.hot)noirSay('car');if(c.gun&&!p.gun)noirSay('gun');
+  if(c.dn!==p.dn&&!INS.on){const k=/Bahnhof/.test(dn)?'d_bhf':/Wursthafen/.test(dn)?'d_hafen':/Bonzen/.test(dn)?'d_bonzen':/Meinufer/.test(dn)?'d_ufer':/Flughafen/.test(dn)?'d_air':/Kaserne/.test(dn)?'d_mil':/Meinsee/.test(dn)?'d_see':'d_any';if(k!=='d_any'||Math.random()<.3)noirSay(k);}
+  if(P.moving||!foot||W.lvl>0){NZ.idle=0;}else{NZ.idle+=dt;if(NZ.idle>45){NZ.idle=0;noirSay('idle');}}
+  NZ.p=c;
+  /* Geräusche */
+  if(!AC||mute)return;const t=NZ.t,night=ENV.dark>.6;
+  if(foot&&P.moving&&!P.hide&&BUSY.t<=0){t.step-=dt;if(t.step<=0){t.step=K.sprint&&P.st>0?.23:.33;nzStep();}}else t.step=Math.min(t.step,.08);
+  if(P.hp<30&&P.hp>0){t.hb-=dt;if(t.hb<=0){t.hb=P.hp<15?.72:.95;nzHeart();}}
+  if(ENV.wx===2&&ENV.k>.5){t.th-=dt;if(t.th<=0){t.th=rnd(24,60);nzThunder();}}
+  if((night||ENV.wx===4)&&ty>48&&ty<86&&ty<Y1){t.horn-=dt;if(t.horn<=0){t.horn=rnd(38,85);nzHorn();}}
+  if(W.lvl===0){t.sir-=dt*(night?1.4:.8);if(t.sir<=0){t.sir=rnd(50,115);nzSiren();}}
+}
+function noirFrame(dt){
+  if(!O.noir){if(NZ.ag&&AC){try{NZ.ag.gain.value=0;NZ.wg.gain.value=0;}catch(e){}}return;}
+  if(mode==='play'){try{noirTick(dt);}catch(e){}NZ.pm='play';}else{if(mode==='jail')NZ.jail=1;NZ.pm=mode;}
+  if(NZ.vo){const e=$('noirVO');if(NZ.voN<NZ.vo.length){const o=Math.floor(NZ.voN);NZ.voN=noMotion?NZ.vo.length:Math.min(NZ.vo.length,NZ.voN+dt*30);const n=Math.floor(NZ.voN);if(n!==o&&e){e.textContent=NZ.vo.slice(0,n);if(!noMotion&&++NZ.voC%3===0&&AC&&!mute)try{noise(.012,.018);}catch(x){}}}
+    else if(mode==='play'||mode==='dialog'){NZ.voHold-=dt;if(NZ.voHold<=0){NZ.vo='';if(e)e.classList.remove('on');}}}
+  if(AC&&!mute){nzAmb();try{if(MU.g)MU.g.gain.value=0;const v=O.sfx/100,on=mode!=='title'&&mode!=='cc'?1:.6,ins=INS.on?.35:1;NZ.ag.gain.value=.11*v*on*ins*(.75+.25*ENV.dark);NZ.wg.gain.value=(.006+.012*(.5+.5*Math.sin(time*.23))*(.5+.5*Math.sin(time*.071+1.3))+(ENV.wx>=2?.008:0))*v*on*ins;}catch(e){}}
+  else if(NZ.ag&&AC){try{NZ.ag.gain.value=0;NZ.wg.gain.value=0;}catch(e){}}
+}
+noirApply();
+
+/* ================= Version 34 =================
+   1) Meldungen laufen einzeln nacheinander und landen im Nachrichten-Verlauf des Handys.
+   2) Sprechblasen überlagern sich nicht mehr.
+   3) Noir: Schalter im Hauptmenü, eigenes Titellied und der Sender „069 Noir“ mit fünf Stücken. */
+var TQ={q:[],cur:null,t:0,n:0};
+function msgLog(msg,kind){
+  if(!S.msgs)S.msgs=[];const L=S.msgs,l=L[L.length-1];if(l&&l.t===msg&&l.d===ENV.day&&Math.abs(l.h-ENV.h)<.5)return;
+  L.push({t:msg,k:kind||'',d:ENV.day,h:Math.round(ENV.h*100)/100});if(L.length>80)L.splice(0,L.length-80);
+}
+function toast(msg,warn,more){
+  if(TMUTE)return;if(CO.sw===1){coSend(['to',String(msg),warn?1:0]);return;}msg=String(msg);
+  if(mode!=='title'&&mode!=='cc')msgLog(msg,warn?'w':/^Mia schreibt/.test(msg)?'m':'');
+  if((TQ.cur&&TQ.cur.msg===msg)||TQ.q.some(x=>x.msg===msg))return;
+  const it={msg,warn:!!warn,dur:((O.slow?9000:4200)+(more||0))/1000};
+  if(warn){let i=0;while(i<TQ.q.length&&TQ.q[i].warn)i++;TQ.q.splice(i,0,it);}else TQ.q.push(it);
+  while(TQ.q.length>10){const i=TQ.q.findIndex(x=>!x.warn);TQ.q.splice(i<0?0:i,1);}
+  if(!TQ.cur)toastNext();else toastBadge();
+}
+function toastBadge(){const d=$('toast').firstChild;if(!d)return;if(TQ.q.length)d.dataset.more='+'+TQ.q.length;else delete d.dataset.more;}
+function toastNext(){
+  const el=$('toast');el.textContent='';TQ.cur=TQ.q.shift()||null;if(!TQ.cur)return;
+  const d=document.createElement('div');d.className='t'+(TQ.cur.warn?' warn':'');d.textContent=TQ.cur.msg;d.setAttribute('role','status');d.addEventListener('click',()=>toastNext());el.appendChild(d);
+  TQ.t=Math.max(2.2,TQ.cur.dur*(TQ.q.length>=3?.6:TQ.q.length?.8:1));toastBadge();
+}
+/* Im Menü und im Handy steht die Welt – auch die Meldungen warten. */
+function toastTick(dt){
+  const el=$('toast');if(el)el.style.visibility=mode==='menu'?'hidden':'';
+  if(!TQ.cur){if(TQ.q.length)toastNext();return;}
+  if(!el.firstChild){toastNext();return;}
+  if(mode==='menu')return;TQ.t-=dt;if(TQ.t<=0)toastNext();
+}
+function msgHTML(){
+  const L=S.msgs||[],esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),tm=q=>WD[q.d%7]+' '+String(Math.floor(q.h)).padStart(2,'0')+':'+String(Math.floor(q.h%1*60)).padStart(2,'0');
+  let h=`<div class="card"><h3>Nachrichten</h3><p>Hier steht alles, was dir die Stadt gemeldet hat: Hinweise, Warnungen, Abrechnungen und was Mia schreibt. Die neuesten stehen oben, behalten werden die letzten 80.</p>`;
+  if(!L.length)h+='<p class="jh">Noch keine Nachrichten.</p></div>';
+  else{h+=`<div class="mgb" style="margin:6px 0"><button class="btn plain" type="button" data-msgclr="1" style="font-size:16px;padding:2px 10px">Verlauf leeren</button></div><div class="msgl">`;for(let i=L.length-1;i>=0;i--){const q=L[i];h+=`<div class="mi${q.k?' '+q.k:''}"><time>${tm(q)}</time><span>${esc(q.t)}</span></div>`;}h+='</div></div>';}
+  return h;
+}
+/* ---------- Sprechblasen: nacheinander statt übereinander ---------- */
+var SAYN=0;
+function sayDirect(){
+  const act=[];for(const e of npcs){const s=e.say;if(!s)continue;if(e.ko>0||Math.abs(e.x-P.x)>300||Math.abs(e.y-P.y)>210){s.hold=false;continue;}if(s.n===undefined)s.n=++SAYN;act.push(e);}
+  if(!act.length)return;if(act.length<2&&!P.say){act[0].say.hold=false;return;}
+  const pri=e=>(e.kind==='cop'||e.target===P||e.id)?0:1;
+  act.sort((a,b)=>pri(a)-pri(b)||(a.say.hold?1:0)-(b.say.hold?1:0)||a.say.n-b.say.n);
+  const R=[],rect=(x,y,t)=>{const w=Math.min(76,t.length*2.4+5),h=Math.ceil(t.length*2.4/72)*6.2+4;return [x-w/2,y-30-h,w,h+10];};
+  if(P.say)R.push(rect(P.x,P.y,String(P.say.text)));
+  for(const e of act){const r=rect(e.x,e.y,String(e.say.text));let hit=false;for(const q of R)if(r[0]<q[0]+q[2]+3&&r[0]+r[2]+3>q[0]&&r[1]<q[1]+q[3]+2&&r[1]+r[3]+2>q[1]){hit=true;break;}e.say.hold=hit;if(!hit)R.push(r);}
+}
+/* ================= Noir-Musik: eigenes Titellied und Sender „069 Noir“ =================
+   Alle Stücke sind eigens für das Spiel geschrieben. Akkorde je Takt, Melodie als [Takt, Zählzeit, Länge, Ton]. */
+var NM={g:null,rv:null,wn:null,si:-1,k:0,T:0,next:0,song:null,H:0,done:false,gap:0,ui:''};
+var NSONG=[
+ {n:'Regen auf Kopfsteinpflaster',bpm:64,bpb:4,sw:1,feel:'ballad',lead:'tp',lead2:'vib',
+  ch:['Cm6','Cm6','Fm7','Fm7','Dh7','G7b9','Cm6','G7b9','Cm6','Cm6','Fm7','Bb7','EbM7','AbM7',['Dh7','G7b9'],'Cm6'],
+  mel:[[1,1,1.5,'G4'],[1,2.5,.5,'C5'],[1,3,1.5,'Eb5'],[1,4.5,.5,'D5'],[2,1,3,'C5'],[3,1,1.5,'Ab4'],[3,2.5,.5,'C5'],[3,3,1.5,'F5'],[3,4.5,.5,'Eb5'],[4,1,2,'C5'],[4,3,1,'Ab4'],[4,4,1,'F4'],
+   [5,1,1,'F4'],[5,2,1,'Ab4'],[5,3,1,'C5'],[5,4,1,'D5'],[6,1,2,'B4'],[6,3,.5,'D5'],[6,3.5,.5,'F5'],[6,4,1,'Eb5'],[7,1,1.5,'C5'],[7,2.5,.5,'G4'],[7,3,2,'A4'],[8,1,2,'G4'],[8,3,.5,'D4'],[8,3.5,.5,'F4'],[8,4,.5,'Ab4'],[8,4.5,.5,'B4'],
+   [9,1,1.5,'C5'],[9,2.5,.5,'Eb5'],[9,3,1.5,'G5'],[9,4.5,.5,'F5'],[10,1,2,'Eb5'],[10,3,1,'C5'],[10,4,1,'G4'],[11,1,1,'Ab4'],[11,2,1,'C5'],[11,3,1,'Eb5'],[11,4,1,'F5'],[12,1,2,'D5'],[12,3,.5,'F5'],[12,3.5,.5,'Ab5'],[12,4,1,'G5'],
+   [13,1,2,'G5'],[13,3,1,'Eb5'],[13,4,1,'Bb4'],[14,1,2,'C5'],[14,3,1,'Ab4'],[14,4,1,'G4'],[15,1,1,'F4'],[15,2,1,'Ab4'],[15,3,1,'B4'],[15,4,1,'D5'],[16,1,4,'C5']]},
+ {n:'Rauch im Hinterzimmer',bpm:116,bpb:4,sw:1,feel:'walk',lead:'sax',lead2:'tp',rp:4,
+  ch:['Fm7','Fm7','Fm7','Fm7','Bbm7','Bbm7','Fm7','Fm7','Db7','C7b9','Fm7','C7b9'],
+  mel:[[1,1,.5,'C5'],[1,1.5,.5,'Eb5'],[1,2,1,'F5'],[1,4,.5,'Eb5'],[1,4.5,.5,'C5'],[2,1,.5,'Bb4'],[2,1.5,.5,'Ab4'],[2,2,2,'F4'],[3,1,.5,'C5'],[3,1.5,.5,'Eb5'],[3,2,1,'F5'],[3,4,.5,'Eb5'],[3,4.5,.5,'C5'],[4,1,.5,'Bb4'],[4,1.5,.5,'B4'],[4,2,2,'C5'],[4,4.5,.5,'Eb5'],
+   [5,1,.5,'Db5'],[5,1.5,.5,'F5'],[5,2,1,'Ab5'],[5,4,.5,'F5'],[5,4.5,.5,'Db5'],[6,1,.5,'C5'],[6,1.5,.5,'Bb4'],[6,2,2,'Ab4'],[7,1,.5,'C5'],[7,1.5,.5,'Eb5'],[7,2,1,'F5'],[7,4,.5,'Eb5'],[7,4.5,.5,'C5'],[8,1,.5,'Bb4'],[8,1.5,.5,'Ab4'],[8,2,1,'F4'],[8,3,.5,'Eb4'],[8,3.5,1.5,'F4'],
+   [9,1,1,'Ab4'],[9,2,1,'B4'],[9,3,1,'Db5'],[9,4,1,'F5'],[10,1,1.5,'E5'],[10,2.5,.5,'Db5'],[10,3,1,'C5'],[10,4,1,'Bb4'],[11,1,.5,'Ab4'],[11,1.5,2.5,'F4'],[12,3,.5,'G4'],[12,3.5,.5,'Bb4'],[12,4,.5,'C5'],[12,4.5,.5,'Eb5']]},
+ {n:'Die Frau am anderen Ufer',bpm:100,bpb:4,sw:0,feel:'bossa',lead:'vib',lead2:'tp',
+  ch:['Dm9','Dm9','Eh7','A7b9','Dm9','Dm9','Gm7','C7','FM7','BbM7','Eh7','A7b9','Dm9','Gm7',['Eh7','A7b9'],'Dm9'],
+  mel:[[1,1,1.5,'A4'],[1,2.5,1.5,'F5'],[1,4,1,'E5'],[2,1,2.5,'D5'],[2,3.5,.5,'A4'],[2,4,1,'C5'],[3,1,1.5,'Bb4'],[3,2.5,1.5,'G5'],[3,4,1,'F5'],[4,1,2,'E5'],[4,3,1,'C#5'],[4,4,1,'A4'],
+   [5,1,1.5,'A4'],[5,2.5,1.5,'F5'],[5,4,1,'E5'],[6,1,1.5,'D5'],[6,2.5,.5,'E5'],[6,3,1,'F5'],[6,4,1,'A5'],[7,1,1.5,'G5'],[7,2.5,.5,'F5'],[7,3,1,'D5'],[7,4,1,'Bb4'],[8,1,1.5,'C5'],[8,2.5,.5,'D5'],[8,3,1,'E5'],[8,4,1,'G5'],
+   [9,1,2,'A5'],[9,3,1,'F5'],[9,4,1,'C5'],[10,1,2,'D5'],[10,3,1,'F5'],[10,4,1,'A5'],[11,1,1.5,'G5'],[11,2.5,.5,'E5'],[11,3,1,'D5'],[11,4,1,'Bb4'],[12,1,2,'C#5'],[12,3,.5,'E5'],[12,3.5,.5,'G5'],[12,4,1,'F5'],
+   [13,1,1.5,'E5'],[13,2.5,.5,'D5'],[13,3,2,'A4'],[14,1,1.5,'Bb4'],[14,2.5,.5,'D5'],[14,3,2,'F5'],[15,1,1,'E5'],[15,2,1,'D5'],[15,3,1,'C#5'],[15,4,1,'E5'],[16,1,4,'D5']]},
+ {n:'Drei Uhr früh',bpm:108,bpb:3,sw:1,feel:'waltz',lead:'pno',lead2:'vib',rp:3,
+  ch:['Am6','Am6','Dm7','E7b9','Am6','FM7','Bh7','E7b9','Am6','Am6','Dm7','G7','CM7','FM7','E7b9','Am6'],
+  mel:[[1,1,2,'E5'],[1,3,1,'C5'],[2,1,3,'A4'],[3,1,2,'F5'],[3,3,1,'D5'],[4,1,2,'G#4'],[4,3,1,'B4'],[5,1,1,'C5'],[5,2,1,'E5'],[5,3,1,'A5'],[6,1,2,'A5'],[6,3,1,'F5'],[7,1,1,'D5'],[7,2,1,'F5'],[7,3,1,'A5'],[8,1,2,'G#5'],[8,3,1,'E5'],
+   [9,1,2,'E5'],[9,3,1,'C5'],[10,1,2,'A4'],[10,3,.5,'B4'],[10,3.5,.5,'C5'],[11,1,1,'D5'],[11,2,1,'F5'],[11,3,1,'A5'],[12,1,2,'G5'],[12,3,1,'F5'],[13,1,2,'E5'],[13,3,1,'G5'],[14,1,1,'A5'],[14,2,1,'F5'],[14,3,1,'E5'],[15,1,1,'D5'],[15,2,1,'B4'],[15,3,1,'G#4'],[16,1,3,'A4']]},
+ {n:'Letzte Bahn nach Dribbdebach',bpm:132,bpb:4,sw:1,feel:'walk',lead:'tp',lead2:'sax',rp:3,
+  ch:['Em6','Em6','Am7','Am7','Em6','Em6','F#h7','B7b9','Em6','Em6','Am7','D7','GM7','CM7',['F#h7','B7b9'],'Em6'],
+  mel:[[1,1,.5,'E4'],[1,1.5,.5,'G4'],[1,2,1,'B4'],[1,4,.5,'C#5'],[1,4.5,.5,'B4'],[2,1,1,'G4'],[2,2,2,'E4'],[3,1,.5,'A4'],[3,1.5,.5,'C5'],[3,2,1,'E5'],[3,4,.5,'D5'],[3,4.5,.5,'C5'],[4,1,1,'A4'],[4,2,2,'E4'],
+   [5,1,.5,'E4'],[5,1.5,.5,'G4'],[5,2,1,'B4'],[5,4,.5,'C#5'],[5,4.5,.5,'B4'],[6,1,.5,'G4'],[6,1.5,.5,'B4'],[6,2,2,'E5'],[6,4.5,.5,'D#5'],[7,1,1,'E5'],[7,2,1,'C5'],[7,3,1,'A4'],[7,4,1,'F#4'],[8,1,1,'B4'],[8,2,.5,'A4'],[8,2.5,.5,'F#4'],[8,3,2,'D#4'],
+   [9,1,.5,'E4'],[9,1.5,.5,'G4'],[9,2,1,'B4'],[9,3,1,'E5'],[9,4,1,'G5'],[10,1,.5,'F#5'],[10,1.5,.5,'E5'],[10,2,1,'C#5'],[10,3,2,'B4'],[11,1,.5,'C5'],[11,1.5,.5,'E5'],[11,2,1,'G5'],[11,4,.5,'E5'],[11,4.5,.5,'C5'],[12,1,1,'D5'],[12,2,1,'C5'],[12,3,1,'A4'],[12,4,1,'F#4'],
+   [13,1,1,'G4'],[13,2,1,'B4'],[13,3,1,'D5'],[13,4,1,'F#5'],[14,1,2,'E5'],[14,3,1,'C5'],[14,4,1,'G4'],[15,1,1,'A4'],[15,2,1,'C5'],[15,3,.5,'B4'],[15,3.5,.5,'A4'],[15,4,.5,'F#4'],[15,4.5,.5,'D#4'],[16,1,3,'E4']]},
+ {n:'069 Noir',bpm:70,bpb:4,sw:1,feel:'ballad',lead:'tp',lead2:'vib',
+  ch:['Gm6','Gm6','Cm7','D7b9','Gm6','EbM7',['Ah7','D7b9'],'Gm6','Cm7','F7','BbM7','EbM7','Ah7','D7b9','Gm6',['Ah7','D7b9']],
+  mel:[[1,1,2,'D5'],[1,3,.5,'Bb4'],[1,3.5,.5,'G4'],[1,4,1,'A4'],[2,1,3,'G4'],[3,1,2,'Eb5'],[3,3,.5,'C5'],[3,3.5,.5,'G4'],[3,4,1,'Bb4'],[4,1,2.5,'A4'],[4,3.5,.5,'Eb5'],[4,4,1,'D5'],
+   [5,1,1.5,'D5'],[5,2.5,.5,'E5'],[5,3,.5,'D5'],[5,3.5,.5,'Bb4'],[5,4,1,'G4'],[6,1,2,'G4'],[6,3,1,'Bb4'],[6,4,1,'D5'],[7,1,1.5,'C5'],[7,2.5,.5,'Bb4'],[7,3,1,'A4'],[7,4,1,'F#4'],[8,1,3,'G4'],
+   [9,2,.5,'G4'],[9,2.5,.5,'Bb4'],[9,3,.5,'C5'],[9,3.5,.5,'Eb5'],[9,4,1,'D5'],[10,1,2,'C5'],[10,3,1,'A4'],[10,4,1,'F4'],[11,2,.5,'F4'],[11,2.5,.5,'A4'],[11,3,.5,'Bb4'],[11,3.5,.5,'D5'],[11,4,1,'C5'],[12,1,2,'Bb4'],[12,3,1,'G4'],[12,4,1,'Eb4'],
+   [13,1,1.5,'Eb5'],[13,2.5,.5,'D5'],[13,3,1,'C5'],[13,4,1,'A4'],[14,1,1,'D5'],[14,2,.5,'C5'],[14,2.5,.5,'Bb4'],[14,3,1,'A4'],[14,4,1,'F#4'],[15,1,4,'G4'],[16,3.5,.5,'A4'],[16,4,.5,'Bb4'],[16,4.5,.5,'C5']]}];
+var NCH={m6:[0,3,7,9],m7:[0,3,7,10],m9:[0,3,7,10,14],'7':[0,4,7,10],'7b9':[0,4,7,10,13],M7:[0,4,7,11],h7:[0,3,6,10]};
+function nmNote(s){const m=/^([A-G])([#b]?)(\d)$/.exec(s);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);}
+function nmChord(s){const m=/^([A-G][#b]?)(.*)$/.exec(s);let r=nmNote(m[1]+'2');if(r>47)r-=12;return {r,q:NCH[m[2]]||NCH.m7};}
+const nmF=m=>440*Math.pow(2,(m-69)/12);
+function nmInit(){
+  if(NM.g)return;NM.g=AC.createGain();NM.g.gain.value=0;NM.g.connect(AC.destination);
+  try{NM.rv=AC.createConvolver();NM.rv.buffer=nzImpulse(2.4);const w=AC.createGain();w.gain.value=.34;NM.g.connect(NM.rv);NM.rv.connect(w);w.connect(AC.destination);}catch(e){}
+  const n=AC.sampleRate|0;NM.wn=AC.createBuffer(1,n,AC.sampleRate);const a=NM.wn.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+}
+function nmBass(t,m,dur,v){const f=nmF(m),o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=440;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(v*.42,t+.17);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(lp);lp.connect(g);o2.connect(g);g.connect(NM.g);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);}
+function nmNz(t,dur,v,type,fq,Q,att){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NM.wn;s.loop=true;f.type=type;f.frequency.value=fq;f.Q.value=Q||.7;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(NM.g);s.start(t,Math.random()*.8);s.stop(t+dur+.03);}
+function nmKick(t,v){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(88,t);o.frequency.exponentialRampToValueAtTime(42,t+.11);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(NM.g);o.start(t);o.stop(t+.22);}
+function nmKeys(t,ms,dur,v){for(const m of ms){const f=nmF(m),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain(),g=AC.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.22;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(NM.g);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);}}
+function nmLead(kind,t,m,dur,v){
+  const f=nmF(m),g=AC.createGain();g.connect(NM.g);
+  if(kind==='vib'||kind==='pno'){const o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain(),len=Math.max(dur*1.25,kind==='vib'?1.5:.9);o.type=kind==='vib'?'sine':'triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*(kind==='vib'?4:2);g2.gain.value=kind==='vib'?.16:.3;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*1.5,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);o2.connect(g2);g2.connect(g);
+    if(kind==='vib'){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=4.6;lg.gain.value=v*.35;l.connect(lg);lg.connect(g.gain);l.start(t);l.stop(t+len+.05);}
+    o.start(t);o2.start(t);o.stop(t+len+.05);o2.stop(t+len+.05);return;}
+  const o=AC.createOscillator(),bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),l=AC.createOscillator(),lg=AC.createGain(),sax=kind==='sax';
+  o.type='sawtooth';o.frequency.setValueAtTime(f*.985,t);o.frequency.linearRampToValueAtTime(f,t+.06);
+  bp.type='bandpass';bp.frequency.value=sax?Math.min(2200,700+f*1.1):Math.min(2600,1250+f*.7);bp.Q.value=sax?1.4:2.6;lp.type='lowpass';lp.frequency.value=sax?2100:3000;
+  l.frequency.value=sax?4.9:5.5;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+Math.min(.22,dur*.4));lg.gain.linearRampToValueAtTime(f*(sax?.011:.008),t+Math.min(.55,dur*.9));l.connect(lg);lg.connect(o.frequency);
+  const end=Math.max(t+.09,t+dur-.03);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(sax?.035:.05));g.gain.setValueAtTime(v*.9,end);g.gain.linearRampToValueAtTime(.0001,end+.09);
+  o.connect(bp);bp.connect(lp);lp.connect(g);if(sax){const o2=AC.createOscillator(),g2=AC.createGain();o2.type='square';o2.frequency.value=f;g2.gain.value=.3;lg.connect(o2.frequency);o2.connect(g2);g2.connect(bp);o2.start(t);o2.stop(end+.12);nmNz(t,.07,v*.22,'bandpass',1900,1);}
+  o.start(t);l.start(t);o.stop(end+.12);l.stop(end+.12);
+}
+function nmStart(i,gap){
+  const S2=NSONG[i];NM.si=i;NM.song=S2;NM.H=S2.ch.length;NM.T=0;NM.done=false;NM.mel=new Map();
+  const tk=b=>{const w=Math.floor(b),f=Math.round((b-w)*100)/100;return (w-1)*12+(f===.5?(S2.sw?8:6):Math.round(f*12));};
+  for(const q of S2.mel)NM.mel.set((q[0]-1)*S2.bpb*12+tk(q[1]),[Math.max(3,Math.round(q[2]*12)),nmNote(q[3])]);
+  const now=AC.currentTime;try{NM.g.gain.cancelScheduledValues(now);NM.g.gain.setValueAtTime(NM.g.gain.value,now);NM.g.gain.linearRampToValueAtTime(.0001,now+.12);NM.g.gain.setValueAtTime(.0001,now+(gap||.5)-.05);NM.g.gain.linearRampToValueAtTime(.62*O.mus/100,now+(gap||.5));}catch(e){}
+  NM.next=now+(gap||.5)+.05;NM.ramp=now+(gap||.5)+.15;try{rdoUI();}catch(e){}
+}
+function nmStep(T0,t){
+  const S2=NM.song,H=NM.H,tpb=S2.bpb*12,bar=Math.floor(T0/tpb),tk=T0%tpb,beat=Math.floor(tk/12),sub=tk%12,bd=60/S2.bpm,IN=2,RP=S2.rp||2;
+  if(bar>=IN+RP*H+2){NM.done=true;return;}
+  const end=bar>=IN+RP*H,hb=end?H-1:bar<IN?bar%2:(bar-IN)%H,chorus=bar<IN||end?-1:Math.floor((bar-IN)/H);
+  const cAt=(b,bt)=>{const c=S2.ch[b];return nmChord(Array.isArray(c)?c[bt*2>=S2.bpb?1:0]:c);},c=cAt(hb,beat);
+  const nb=beat+1<S2.bpb?cAt(hb,beat+1):cAt(end?hb:bar<IN?(bar+1)%2:(hb+1)%H,0),pc=beat>0?cAt(hb,beat-1):null,chg=!pc||pc.r!==c.r||pc.q!==c.q;
+  const voic=q=>q.q.slice(1).map(i=>{let m=q.r+24+i;while(m<53)m+=12;while(m>69)m-=12;return m;}),F=S2.feel,odd=bar&1;
+  if(end){if(bar===IN+RP*H&&tk===0){nmBass(t,c.r,bd*5,.3);nmKeys(t,voic(c).concat([c.r+36+c.q[1]]),bd*6,.05);nmNz(t,1.6,.03,'highpass',6500,.7);voic(c).forEach((m,i)=>nmLead('vib',t+.35+i*.22,m+12,1.5,.07));}return;}
+  /* Bass */
+  if(sub===0){
+    if(F==='walk')nmBass(t,chg?c.r:beat===1?c.r+c.q[1]:beat===2?c.r+c.q[2]:nb.r+(odd?1:-1),bd*.95,.3);
+    else if(F==='ballad'){if(beat===0||chg)nmBass(t,c.r,bd*1.9,.3);else if(beat===2)nmBass(t,c.r+c.q[2],bd*1.7,.24);}
+    else if(F==='waltz'){if(beat===0)nmBass(t,c.r,bd*2.2,.3);else if(beat===2&&odd)nmBass(t,c.r+c.q[2],bd*.9,.2);}
+  }
+  if(F==='ballad'&&odd&&tk===44)nmBass(t,nb.r-1,bd*.3,.2);
+  if(F==='bossa'){if(tk===0||tk===42)nmBass(t,c.r,tk?bd*.45:bd*1.4,.3);else if(tk===18||tk===24)nmBass(t,c.r+c.q[2],tk===18?bd*.45:bd*1.4,.26);}
+  /* Schlagzeug: Besen, Becken, Hi-Hat */
+  if(F==='walk'){if(sub===0){nmNz(t,.2,.03,'highpass',7600,.7);nmNz(t,bd*.8,.016,'bandpass',2600,.5,bd*.3);if(beat&1)nmNz(t,.05,.03,'highpass',9500,.7);else nmKick(t,.07);}else if(sub===8&&(beat&1))nmNz(t,.12,.02,'highpass',7600,.7);}
+  else if(F==='ballad'){if(sub===0){nmNz(t,bd*.9,.022,'bandpass',2400,.5,bd*.4);if(beat&1)nmNz(t,.22,.014,'highpass',7600,.7);}else if(sub===8&&beat===3&&odd)nmNz(t,.12,.012,'highpass',7600,.7);}
+  else if(F==='bossa'){if(sub===0||sub===6)nmNz(t,.045,sub?.012:.02,'highpass',8500,.7);if(tk===0||tk===18)nmKick(t,.08);if((odd?[12,30]:[0,18,36]).indexOf(tk)>=0)nmNz(t,.03,.05,'bandpass',1800,4);}
+  else if(F==='waltz'){if(sub===0){if(beat===0){nmNz(t,bd*.9,.022,'bandpass',2400,.5,bd*.35);nmNz(t,.22,.016,'highpass',7600,.7);}else nmNz(t,.05,.022,'highpass',9500,.7);}}
+  /* Klavier */
+  const cv=.042;
+  if(F==='walk'){if(tk===(odd?8:0)||tk===(odd?32:20))nmKeys(t,voic(c),bd*(tk>12?1.3:.6),cv);}
+  else if(F==='ballad'){if(tk===0||(chg&&sub===0))nmKeys(t,voic(c),bd*2.6,cv);else if(odd&&tk===32)nmKeys(t,voic(c),bd*.9,cv*.8);}
+  else if(F==='bossa'){if([0,9,18,30,36].indexOf(tk)>=0)nmKeys(t,voic(c),bd*.55,cv*.9);}
+  else if(F==='waltz'){if(sub===0&&beat>0)nmKeys(t,voic(c),bd*.7,cv);}
+  /* Melodie */
+  if(chorus>=0){const q=NM.mel.get(hb*tpb+tk);if(q){const k=chorus&1?S2.lead2:S2.lead,up=k==='vib'||k==='pno'?(S2.lead===k?0:12):0;nmLead(k,t,q[1]+up,q[0]*bd/12,k==='tp'?.085:k==='sax'?.09:.11);}}
+}
+function nmTick(){
+  let want=-1;if(O.noir){if(mode==='title'||mode==='cc')want=5;else if(!O.nrOff){if(mode==='play'&&W.lvl>=3&&NM.si>=0&&NM.si<4)NM.k=4;want=NM.k;}}
+  if(!AC||mute||AC.state!=='running'||want<0){if(NM.si>=0&&NM.g&&AC){NM.si=-1;try{NM.g.gain.cancelScheduledValues(AC.currentTime);NM.g.gain.setTargetAtTime(.0001,AC.currentTime,.1);}catch(e){}try{rdoUI();}catch(e){}}return;}
+  try{nmInit();if(want!==NM.si)nmStart(want,NM.si<0?.35:.6);
+    const now=AC.currentTime;if(NM.next<now-.6)NM.next=now+.08;const td=60/NM.song.bpm/12;let n=0;
+    while(NM.next<now+.24&&n++<40){nmStep(NM.T,NM.next);if(NM.done){if(NM.si<5){NM.k=(NM.si+1)%5;nmStart(NM.k,1.8);}else nmStart(5,2.4);break;}NM.T++;NM.next+=td;}
+    if(now>NM.ramp)NM.g.gain.value=.62*O.mus/100;}catch(e){}
+}
+function nmPick(i){if(i<0){O.nrOff=true;}else{O.nrOff=false;NM.k=i;}saveO();try{rdoUI();}catch(e){}}
+function nmRadioHTML(){
+  const on=!O.nrOff;return `<div class="card"><h3>Radio</h3><p>Im Noir-Modus sendet nur <b>069 Noir</b>: fünf Stücke für lange Nächte, eins nach dem anderen. ${on&&NM.si>=0&&NM.si<5?`Es läuft: „${NSONG[NM.si].n}“.`:on?'':'Das Radio ist aus.'} Ab drei Sternen spielt der Sender das schnellste Stück.</p><div class="mgb" style="margin-top:6px">${NSONG.slice(0,5).map((s,i)=>`<button class="btn${on&&NM.k===i?'':' plain'}" type="button" data-nr="${i}" style="font-size:16px;padding:2px 10px">${i+1} · ${s.n}</button>`).join('')}<button class="btn${on?' plain':''}" type="button" data-nr="-1" style="font-size:16px;padding:2px 10px">Radio aus</button></div></div>`;
+}
+function nmRadioNext(){if(O.nrOff){O.nrOff=false;}else if(NM.k>=4){O.nrOff=true;NM.k=0;}else NM.k++;saveO();sfx.ui();rdoUI();toast(O.nrOff?'Radio aus.':'Radio: 069 Noir – „'+NSONG[NM.k].n+'“');}
+/* ---------- Noir im Hauptmenü ---------- */
+function mmNoirUI(){
+  const b=$('mmNoirB');if(b){b.setAttribute('aria-pressed',O.noir?'true':'false');const s=b.querySelector('small');if(s)s.textContent=O.noir?'An · Schwarz-Weiß, Jazz und Erzählstimme':'Aus · tippen für Schwarz-Weiß und Jazz';}
+  const t=document.querySelector('#mmHead .sub');if(t){const x=O.noir?'DIE STADT SCHLÄFT NIE. DU AUCH NICHT.':'DIE STADT AM MEIN';if(t.textContent!==x)t.textContent=x;}
+}
+(function(){const b=$('mmNoirB');if(b)b.addEventListener('click',()=>{O.noir=!O.noir;saveO();applyA11y();try{mmWake();}catch(e){}sfx.ui();});mmNoirUI();})();
+MAPDIST.push(['FUTTERGASS',62,39.6]);
+function paintMile(g,L,vis){
+  if(!vis(46*T,33*T,32*T,8*T))return;const F=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(a,b,w,h);};
+  for(const x of [48*T+3,74*T+3]){const t='FUTTERGASS',w=pw(t,1)+6;F('#14161b',x+4,38*T-6,2,14);F('#14161b',x-w/2+4,38*T-17,w+2,11);F('#7a1f1f',x-w/2+5,38*T-16,w,9);ptext(g,t,x-w/2+8,38*T-14,'#ffe2a0',1);}
+  for(const x of [53,59,66,71.5])glow(L,x*T,38*T+4,26,'255,214,150',.3);
+}
+
 function boot(d){
   prerender();populate();icons();menuExtras();tInit();coInit();applyA11y();try{document.fonts.load('700 12px "Barlow Semi Condensed"').then(()=>{chunks.clear();});}catch(e){}drawFace($('pP'),P.look);drawFace($('pM'),Mia.e.look);resize();
   if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)setTouch();
@@ -7833,7 +8171,7 @@ function boot(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({started:mode!=='title',money:P.money,x:P.x,y:P.y,rel:Mia.rel,done:Object.assign({},done),rep:{kaiser:GANGS.kaiser.rep,hafen:GANGS.hafen.rep,turm:GANGS.turm.rep}}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-window.__069={MV,MCAT,mapDraw,mapZoom,mapCenter,mapItems,mapTab,BOATS,BDEF,CG,NAV,WF,BERTH,boatEnter,boatExit,boatSink,boatDmg,boatLoad,boatSync,cgSpawn,rentTalk,dealTalk,landNear,PLANES,ZN,BASE,AIRJ,RBS,DEST,extTick,planeTick,plDepart,plLand,airFly,bagStart,tixTalk,milAlert,rbSpawn,WORK,JOB,MILJ,cars0:cars,get XA(){return [XA0,XA1,X0,X1];},saveData,hitNPC,jlUI,quizAns,ARMDEF,SHOEDEF,INS,BANKS,ATMS,HOUSES,SHOPS,bankEnter,bankExit,bankAlarm,bankTalk,bankTick,bankLimit,bankIncome,bk,arGet,arCur,arBuy,armorHit,atmHit,hurtPlayer,addWanted,sentence,get JLs(){return JL;},S,get D(){return D;},choose,spots,tiles,solid,I,CO,coTest,coHost,coJoin,coQuit,coSwap,coUI,npcs,bikes,pickups,P,W,ENV,get mode(){return mode;},set mode(v){mode=v;},PK,MZ,copCap,carCap,trunkOK,trunkUse,hideIn,hideExit,interact,startM,get A(){return A;},get cam(){return [rcx,rcy,scale];},TC,setHud,worldTap,tUI,hudApply,wheelOpen,get near(){return near;},get nearV(){return nearV;},PAD,padPoll,setInp,get INP(){return INP;},get touch(){return touch;},radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
+window.__069={toast,banner,say,TQ,NM,NSONG,nmTick,nmStart,nmStep,nmPick,msgLog,msgHTML,toastTick,sayDirect,NZ,NVO,noirSay,noirApply,noirTick,MV,MCAT,mapDraw,mapZoom,mapCenter,mapItems,mapTab,BOATS,BDEF,CG,NAV,WF,BERTH,boatEnter,boatExit,boatSink,boatDmg,boatLoad,boatSync,cgSpawn,rentTalk,dealTalk,landNear,PLANES,ZN,BASE,AIRJ,RBS,DEST,extTick,planeTick,plDepart,plLand,airFly,bagStart,tixTalk,milAlert,rbSpawn,WORK,JOB,MILJ,cars0:cars,get XA(){return [XA0,XA1,X0,X1];},saveData,hitNPC,jlUI,quizAns,ARMDEF,SHOEDEF,INS,BANKS,ATMS,HOUSES,SHOPS,bankEnter,bankExit,bankAlarm,bankTalk,bankTick,bankLimit,bankIncome,bk,arGet,arCur,arBuy,armorHit,atmHit,hurtPlayer,addWanted,sentence,get JLs(){return JL;},S,get D(){return D;},choose,spots,tiles,solid,I,CO,coTest,coHost,coJoin,coQuit,coSwap,coUI,npcs,bikes,pickups,P,W,ENV,get mode(){return mode;},set mode(v){mode=v;},PK,MZ,copCap,carCap,trunkOK,trunkUse,hideIn,hideExit,interact,startM,get A(){return A;},get cam(){return [rcx,rcy,scale];},TC,setHud,worldTap,tUI,hudApply,wheelOpen,get near(){return near;},get nearV(){return nearV;},PAD,padPoll,setInp,get INP(){return INP;},get touch(){return touch;},radioNext,radioStep,MU,RSTA,MMSAY,DM,demoStart,hjPay,hjOpts,idleTip,IDL,SRV,TOWQ,towAsk,hitRun,jackCar,bribeDlg,ticket,copSeesMe,busted,MM,TS,mmPage,applyA11y,drawPerson,mkLook,drawCar,setHD,get Z(){return Z;},O,hdG,freeNear,DEB2,LEX,LEXS,lexOpen,lexClose,lexRumor,lexStats,copCuff,ramHit,bikeCrash,hurtPlayer,JAILP,RG,rgShoot,rgStart,rgClose,BIZ,BIZK,bizOffer,bizDay,bizOwn,bizCost,hunt,safeAt,gunDlg,absH,gunMul,hasGun,busBoard,busExit,cars,choose,closeDlg,hitNPC,mk,K,XING,XBOX,XI,KMH,zone50,carLight,pedGreen,HEAL,EMV,busEta,roadField,get AMB(){return AMB;},get BUSR(){return BUSR;},get time(){return time;},SHOPS,HOUSES,FEST,FESTS,CAMPS,CONV,DEB,RSTA,RST,MAPF,shopDlg,updFest,updDebate,popHTML,get FAM(){return FAM;},fieldAt,addWanted,IDC,INDOOR,GARAGE,rush,civWant,updCrowd,polCar,polCrew,gangTake,gangOut,updGangCar,alexDlg,maikHi,JOKES,get ROUTES(){return ROUTES;},PINS,TAXI,BSTOPS,FLATS,FLAT,PET,PETS,JOB,WORK,RES,DAY,HM,bill,homeOpen,homeClose,applyJob,jobAsk,updJob,startC,cLvl,saveNow,saveData,applySave,loadData,saveCode,readCode,resTalk,resSlot,taxiDlg,busDlg,zooDlg,get medic(){return medic;},CS,HOSP,DATE,DATES,PK,TIPS,collapse,csStart,csPick,csNear,updCS,miaWith,dateDo,chased,whack,benches,trees,lamps,nextTip,wireStart,startPick,useVehicle,get tipBag(){return tipBag;},solid,I,sozDue,ST,PH,CC,ccNext,openCC,jobStart,sozFree,phoneIn,get BRO(){return BRO;},WCS,BUSY,puddles,peeStart,peeOn,peePants,SOZ,sozPay,addictTalk,at,WHEEL,RIDE,broken,smash,fixObj,hoboSaw,hoboTalk,wlv,wxp,get svcMan(){return svcMan;},get nearBtl(){return nearBtl;},QZ,EX,QUIZ,jailCmd,violate,quizAsk,quizAns,exGo,exHold,exPunch,bins,FB,WAR,TURF,BC,SR,DNAMES,get O(){return O;},damageCar,ignite,explode,fanSpawn,warStart,warEnd,updFB,setWep,binResult,drinkWine,turfOf,interact,openMenu,get nearBin(){return nearBin;},ENV,MUG,JL,spots,mugSpawn,sentence,jailAct,get nearSpot(){return nearSpot;},driverOut,get hitstopV(){return hitstop;},bikes,bullets,IDC,PK,MU,useVehicle,findVeh,hitCar,idUpdate,pickTry,startPick,attack,fire,get nearV(){return nearV;},getChunk,BUILD,trees,lamps,tiles,solid,inb,I,usedLooks,TALK,chat,MG,mgOpen,set hitstop(v){hitstop=v;},SW,P,W,npcs,GANGS,Mia,S,get mode(){return mode;},get A(){return A;},done,talk,by,startM,spawnBrenner,pickups,get crates(){return crates;},swing,choose,cars};
 })();
 </script>
 </body></html>
