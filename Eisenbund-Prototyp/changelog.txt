@@ -10,6 +10,167 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.4.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Der Wall soll nicht mehr von Anfang an stehen, sondern gebaut werden.
+
+Geändert
+- Der Vorposten startet ohne Mauer und ohne Tore. Gegner laufen anfangs
+  ungehindert in die Basis.
+- Mauer und Tore werden von den Helden gebaut, und zwar nur entlang der
+  vorgesehenen Linie: 16 Mauerplätze und 4 Torplätze, im Spiel als
+  gestrichelte Linie am Rand der Basis sichtbar (Tore goldfarben).
+- Bauen wie an jedem Bauplatz: an die Linie treten, Panel öffnet sich,
+  mit der Interaktionstaste bauen. Jederzeit möglich, auch im Ansturm.
+- Neue Preise (ANNAHME):
+    Mauersegment   15 Holz, 5 Stein    (vorher 20 Holz, 15 Stein)
+    Tor            25 Holz, 10 Stein   (vorher 30 Holz, 10 Stein)
+    Ganzer Ring    340 Holz, 120 Stein (16 Segmente, 4 Tore)
+  HP unverändert: Mauer 200, Tor 260, pro Team-Level 8 % mehr.
+- Herleitung der Preise: Ohne Hütten bringt ein Held etwa 24 Holz pro Minute,
+  mit zwei Holzfällerhütten etwa 60. Zu zweit ist der Ring damit ungefähr bis
+  Ansturm 8 bis 12 zu schaffen, wenn nebenbei Hütten und Türme entstehen.
+  Stein ist bewusst knapp gehalten, weil die Minen weit weg liegen.
+- Solange der Ring Lücken hat, nutzen Gegner die nächste Lücke. Erst wenn
+  alle 20 Teile stehen, müssen sie ein Tor oder eine Mauer brechen.
+- Die Reparatur-Abfrage nach dem Ansturm listet nur beschädigte und von
+  Gegnern zerstörte Teile, nicht die noch nie gebauten.
+
+Neu
+- Anzeige "Wall 0 / 20" in der geteilten Leiste.
+- Meldung, sobald der Wall geschlossen ist.
+- Zielbeschreibung im Startmenü nennt den Wallbau.
+- Minimap zeigt nur gebaute und zerstörte Teile des Walls.
+
+Geprüft
+- 56 automatische Regelprüfungen im Desktop-Browser bestanden, darunter:
+  Start ohne Wall, Gegner läuft direkt hinein, Bau eines Segments und eines
+  Tors mit den neuen Preisen, Ablehnung bei zu wenig Stein, Ring geschlossen.
+- Durchlauf über alle 50 Anstürme mit Debug-Werten bis zum Sieg, fehlerfrei.
+- Lauf mit zwei KI-Helden ohne Bauen, Originalwerte: Niederlage in
+  Ansturm 20. Die KI baut keinen Wall; der Wert sagt nichts darüber, wie
+  weit Menschen mit Wall kommen.
+- Nicht geprüft: echtes Handy, echter Controller, Höreindruck des Tons.
+- Ob der Ring für Menschen wirklich bis Ansturm 8 bis 12 steht, ist eine
+  Rechnung, kein Spieltest.
+
+
+--------------------------------------------------------------------------
+Version 0.3.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: großes Inhalts-Update nach Vorgaben vom 13.12.2026.
+
+Neues Ziel
+- 50 Anstürme überleben und das Tor zur Erde bewachen. Sieg nach Ansturm 50.
+  Niederlage wie bisher: Feuerstelle erloschen oder beide Helden am Boden.
+
+Welt
+- Fläche verdoppelt: 2816 x 2112 -> 3968 x 3008 Pixel.
+- Neu gestaltet als Asgard-Vorposten: Insel im Wolkenmeer, vier Sturmbrücken
+  zu den Eingängen, heller Steinboden, Bifröst-Bogen ("Tor zur Erde") in der
+  Basis, Glasir-Haine mit goldenem Laub, dunkler Tiefwald, Weltenbaum-Spross,
+  verfallene Methalle, Runensteine, Brunnen.
+- 12 Wälder (vorher 6), 3 Steinminen (vorher 1), 5 Wildgebiete (vorher 3).
+- Erschöpfte Steine füllen sich nach 3 Minuten wieder auf (ANNAHME).
+
+Tore, Mauern, Türme
+- Vier Tore versperren die Eingänge. Gegner müssen ein Tor oder eine Mauer
+  zerstören, bevor sie in die Basis kommen. Helden gehen durch jedes Tor.
+- Die Mauer besteht aus 16 Segmenten, jedes einzeln angreifbar.
+- Gegner erkennen offene Eingänge: Ist irgendwo ein Tor oder Segment
+  durchbrochen, laufen sie außen herum dorthin. Tor oder Mauer greifen sie nur
+  an, wenn es keinen offenen Eingang gibt.
+- Zerstörte Tore und Segmente lassen sich am Bauwerk wiederaufbauen.
+- Pfeiltürme: 8 Turmplätze an den Mauern, höchstens 4 Türme gleichzeitig.
+  Kosten 50 Holz, 30 Stein. Schießen selbstständig, Reichweite 280.
+- Werte (ANNAHME): Tor 260 HP (30 Holz, 10 Stein), Mauer 200 HP (20 Holz,
+  15 Stein), Turm 120 HP, 16 Schaden alle 0,9 s.
+
+Regeln geändert
+- Bauen, Reparieren und Verarbeiten gehen jederzeit, auch während eines
+  Ansturms und mit Gegnern in der Basis.
+- Sammeln halb so schnell: 10 / 6 / 4 Schläge pro Einheit statt 5 / 3 / 2.
+- Jede Vorbereitung dauert 60 s, so lang wie die erste.
+- Die Feuerstelle ist reparierbar (20 Holz, 10 Stein je 25 %, ANNAHME).
+- Ansturm früher starten: Abbrechen-Taste ohne offenes Panel, beide Spieler
+  müssen bereit sein (GDD: Modus 50 Anstürme).
+
+Nach jedem Ansturm
+- Abfrage "Alle beschädigten Bauwerke reparieren?" mit Liste, Einzelkosten,
+  Gesamtkosten und Lagerbestand. Reicht das Lager nicht, wird die Liste
+  trotzdem gezeigt, mit dem fehlenden Betrag, und muss weggeklickt werden.
+- Kosten: 20 % der Baukosten je 25 % fehlender HP; zerstörte Tore und Mauern
+  zum vollen Baupreis.
+- Das Spiel steht während der Abfrage. Die 60 s laufen erst danach.
+
+Klassen
+- Vor dem Start wählt jeder Spieler eine Klasse.
+- Axtkämpfer (bisherige Klasse): unverändert, dazu neu: der Dash stößt alle
+  Gegner im Weg um, sie sind 1 s außer Gefecht. Schwere Gegner und Bosse
+  sind davon nicht betroffen.
+- Framea-Werfer (neu): reiner Fernkampf mit dem Wurfspeer, Reichweite 270.
+  Standardangriff 30 % mehr Schaden (32,5 statt 25), Animation länger
+  (0,42 s statt 0,20 s; aufgeladen 0,56 s statt 0,30 s). Der Dash ist ein
+  Ausweichen: ohne Richtungseingabe nach hinten, längere Unverwundbarkeit.
+  Power-Fähigkeit "Speerfächer": fünf Speere im Bogen.
+- ANNAHME: Der aufgeladene Wurf durchschlägt Gegner. Rohstoffe baut der
+  Framea-Werfer im Nahbereich mit dem Speer ab.
+
+Level
+- Erfahrung zählt fürs Team, jeder Held wählt selbst: +15 % Schaden,
+  +20 maximale HP, +10 % Angriffstempo oder +6 % Lauftempo.
+- Aufstiege werden gemerkt und erst zu Beginn der nächsten Vorbereitung
+  abgefragt, nie während eines Ansturms. Höchstlevel 40.
+- ANNAHME (Balancing): Bauwerke und Türme werden pro Team-Level 8 % stärker.
+
+Gegner
+- 50 Anstürme mit stetig steigender Schwierigkeit: 8 bis 156 Gegner,
+  HP bis 4,4-fach, Schaden bis knapp 2-fach, mehr Fernkämpfer und schwere
+  Gegner, bis zu 4 Angriffsrichtungen. Ersetzt die 5-Wellen-Tabelle aus
+  PBI 672.
+- Waldgegner: 12 Lager mit Wölfen und Waldschraten. Sie greifen an, wenn ein
+  Held nahe kommt, verfolgen bis zu einer Grenze und kehren zurück. Fehlende
+  kommen zu Beginn jeder Vorbereitung wieder.
+- Drei Bosse (Namen und Werte ANNAHME):
+  Hrimthurs, der Frostriese (Frostfeld im Nordwesten, angesagter Flächenschlag)
+  Hati, Fenrirs Brut (Wolfsbau im Südwesten, schnell)
+  Lindwurm vom Moor (Südosten, speit drei Geschosse)
+  Jeder Boss gibt viel Erfahrung und Rohstoffe und kommt nicht wieder.
+- Der schwere Schlag trifft jetzt alle Helden im angesagten Kegel.
+
+Anzeige
+- Level und Erfahrungsbalken im persönlichen HUD, Klasse im HUD.
+- Bosse mit Namen und Lebensbalken, Markierung auf der Minimap.
+- Minimap zeigt Zustand von Toren und Mauern.
+- Ergebnis-Bildschirm mit Team-Level und besiegten Bossen.
+- Debug in der Pause: "5 Wellen überspringen", "+1 Level".
+
+Fehler behoben
+- Gegner konnten genau auf der Mauerlinie eines Durchbruchs hängen bleiben.
+
+Abweichungen von GDD/Backlog
+- GDD 3.9: Reparatur war nur in der Vorbereitung erlaubt, jetzt jederzeit.
+- GDD 5.9: Sammelschwelle 5/3/2, jetzt 10/6/4.
+- PBI 672: fünf Wellen mit fester Tabelle, jetzt 50 Wellen nach Formel.
+- PBI 674: Mauern waren nicht angreifbar, jetzt zerstörbar.
+- Feuerstelle reparierbar (im GDD offen).
+
+Geprüft
+- 45 automatische Regelprüfungen im Desktop-Browser bestanden (Tore, Mauern,
+  Durchbruch, Türme, Bauen in der Welle, Reparaturkosten, Klassen, Dash,
+  Level, Waldgegner, Boss-Beute).
+- Durchlauf über alle 50 Anstürme mit Debug-Werten bis zum Sieg, fehlerfrei.
+- Lauf mit zwei KI-Helden ohne Bauen und Reparieren, Originalwerte:
+  Niederlage in Ansturm 10.
+- Dialoge, früher Start und Speerwurf mit echten Tastendrücken geprüft.
+- Handy-Ansicht nur in der Emulation.
+- Nicht geprüft: echtes Handy, echter Controller, Höreindruck des Tons.
+- Das Balancing der späten Anstürme hat noch kein Mensch gespielt.
+
+
+--------------------------------------------------------------------------
 Version 0.2.0 – 13.12.2026
 --------------------------------------------------------------------------
 
