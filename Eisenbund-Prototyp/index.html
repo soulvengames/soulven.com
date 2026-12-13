@@ -241,6 +241,7 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
             <div class="row"><span>Feuerstelle</span><b id="fireHp" class="num">100%</b></div>
             <div class="bar"><span id="fireBar"></span></div>
             <div class="row"><span>Wohnraum</span><b id="pop" class="num">10 / 10</b></div>
+            <div class="row"><span>Bei der Arbeit</span><b id="workN" class="num">0 / 0</b></div>
             <div class="row"><span>Wall</span><b id="wallN" class="num">0 / 20</b></div>
           </div>
         </div>
@@ -278,7 +279,7 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
     <!-- Hauptmenü -->
     <div class="card slab" id="menuMain">
       <h1 class="logo">EISENBUND</h1>
-      <p class="sub">Prototyp 0.5.0 · Asgard-Vorposten</p>
+      <p class="sub">Prototyp 0.6.0 · Asgard-Vorposten</p>
       <p class="goal">Haltet 50 Anstürmen stand und bewacht das Tor zur Erde. Der Vorposten ist anfangs offen: baut Wall und Tore entlang der markierten Linie, bevor die Anstürme zu stark werden.</p>
       <div class="menu">
         <button class="btn mb" id="mnSolo">Solo<small>Ein Held, kein Begleiter. Dieselben 50 Anstürme wie zu zweit.</small></button>
@@ -378,12 +379,12 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
 <script>
 'use strict';
 /* =====================================================================
-   EISENBUND – Web-Prototyp · Version 0.5.0
+   EISENBUND – Web-Prototyp · Version 0.6.0
    Quelle der Regeln: GDD (Stand 28.11.2026), Azure-DevOps-Backlog und die Vorgaben vom 13.12.2026.
    Jede Zahl steht zentral in CFG; der Kommentar nennt die Herkunft.
    "ANNAHME" = im GDD offen oder von mir als erster Balancing-Stand gesetzt.
    ===================================================================== */
-const VERSION='0.5.0';
+const VERSION='0.6.0';
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){return function(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -444,14 +445,17 @@ const CFG={
   fortify:.08,                 /* ANNAHME: Bauwerke und Türme werden pro Team-Level 8 % stärker, sonst hält die Basis späten Wellen nicht stand */
   tower:{range:280,dmg:16,interval:.9,arrow:520},
   pop:{start:10,baseCap:10,perHus:10},
+  /* Vorgabe 13.12. (0.6.0): Holzfäller- und Steinsammlerhütte liefern von selbst, wenn dort ein Bewohner arbeitet.
+     ANNAHME Tempo: Sekunden je Einheit. Ein Held schafft von Hand etwa 1 Holz in 2 s, eine Hütte ist also eine langsame, aber stetige Hilfe. */
+  work:{wood:5,stone:8,perHut:1},
   refugees:{at:w=>w===3||(w>=5&&w%5===0),group:5,penalty:.5},   /* PBI 665, auf 50 Wellen fortgeschrieben */
   locust:{at:w=>w%8===4,swarms:3,every:4,hits:3},               /* VORSCHLAG */
   lurkAggro:210,lurkLeash:520,bossAggro:270,
   cam:{zoomA:384,zoomB:480,zoomOut:.10,split:608,rejoin:500}
 };
 const BT={
-  wood:{name:'Holzfällerhütte',hp:20,cost:{wood:40},col:'#7a5a34',info:'Holz: weniger Schläge pro Einheit'},
-  stone:{name:'Steinsammlerhütte',hp:30,cost:{wood:20,stone:20},col:'#74787f',info:'Stein: weniger Schläge pro Einheit'},
+  wood:{name:'Holzfällerhütte',hp:20,cost:{wood:40},col:'#7a5a34',info:'Weniger Schläge pro Holz. Mit Bewohner: liefert Holz'},
+  stone:{name:'Steinsammlerhütte',hp:30,cost:{wood:20,stone:20},col:'#74787f',info:'Weniger Schläge pro Stein. Mit Bewohner: liefert Stein'},
   kitchen:{name:'Küche',hp:150,cost:{wood:100,stone:100},col:'#a5673f',info:'3 Rohfleisch → 1 Nahrung'},
   refinery:{name:'Raffinerie',hp:70,cost:{wood:80,stone:30},col:'#6d5a7a',info:'Rohhaut → Haut → Leder'},
   hus:{name:'Hūs',hp:100,cost:{wood:100,stone:50,leather:30,food:30},col:'#8a7a4c',info:'+10 Wohnraum'},
@@ -598,7 +602,8 @@ const WALLSEG=[];
   [[0,1],[1,2],[3,4],[4,5]].forEach((s,n)=>{add([hx[s[0]],BASE.y0-WT,hx[s[1]],BASE.y0+WT],0,-1,0,n+1);add([hx[s[0]],BASE.y1-WT,hx[s[1]],BASE.y1+WT],0,1,2,n+1);
     add([BASE.x1-WT,vy[s[0]],BASE.x1+WT,vy[s[1]]],1,0,1,n+1);add([BASE.x0-WT,vy[s[0]],BASE.x0+WT,vy[s[1]]],-1,0,3,n+1);});})();
 const SPAWN=[{x:BX,y:EDGE+14},{x:MW-EDGE-14,y:BY},{x:BX,y:MH-EDGE-14},{x:EDGE+14,y:BY}];
-const PLOTS=[[-165,-172],[165,-172],[290,-118],[-290,118],[-165,172],[165,172]].map(p=>({x:BX+p[0],y:BY+p[1]}));
+/* 0.6.0: zwölf statt sechs Bauplätze. Die Wege zu den vier Toren und der Platz um die Feuerstelle bleiben frei. */
+const PLOTS=[[-165,-172],[165,-172],[290,-118],[-290,118],[-165,172],[165,172],[-290,-75],[290,190],[-165,-78],[165,-78],[-165,78],[165,78]].map(p=>({x:BX+p[0],y:BY+p[1]}));
 const TOWERSLOTS=[[-112,-254],[112,-254],[350,-200],[350,110],[112,254],[-112,254],[-350,200],[-350,-110]].map(p=>({x:BX+p[0],y:BY+p[1]}));
 const ARCH={x:BX-292,y:BY-216};                                   /* Bifröst-Bogen: das Tor zur Erde */
 const YGG={x:BX+780,y:BY+600},HALL={x:BX-860,y:BY+330},WELL={x:BX+800,y:BY-250};
@@ -807,7 +812,7 @@ function newGame(opts){const w=genWorld(),cls=opts.cls||['melee','melee'];
     fire:Object.assign(mkB('fire'),{x:BX,y:BY,lit:!opts.rite}),
     heroes:opts.alone?[mkHero(0,cls[0])]:[mkHero(0,cls[0]),mkHero(1,cls[1])],   /* Solo: ein Held, gleiche Anstürme, keine Wiederbelebung */enemies:[],shots:[],spears:[],arrows:[],fx:[],floaters:[],trees:w.trees,stones:w.stones,deer:w.deer,swarms:[],villagers:[],
     pop:0,night:0,alerts:[],vote:null,penalty:0,spawn:null,telegraph:[],rite:0,locT:0,open:false,wmul:{hp:1,dmg:1},xp:0,lvl:1,
-    stats:{kills:[0,0],revives:[0,0],downs:[0,0],lost:0,built:0,bosses:0},debug:false,ended:false,eid:1};
+    stats:{kills:[0,0],revives:[0,0],downs:[0,0],lost:0,built:0,bosses:0,worked:{wood:0,stone:0}},threat:false,debug:false,ended:false,eid:1};
   const add=o=>{o.i=G.plots.length;o.owner=-1;o.sel=0;o.pending=null;o.flash=0;G.plots.push(o);return o;};
   PLOTS.forEach(p=>add({kind:'plot',x:p.x,y:p.y,b:null,kinds:BORDER,R:33,name:'Bauplatz'}));
   G.fp=add({kind:'fire',x:BX,y:BY,b:G.fire,kinds:[],R:22,fixed:true,name:'Feuerstelle'});
@@ -828,6 +833,19 @@ function pay(c){if(missing(c))return false;for(const k in c)G.res[k]-=c[k];retur
 function gain(k,n,x,y){G.res[k]+=n;UI.bump(k);if(x!==undefined)floater(x,y,'+'+n+' '+RN[k],'#f3e2b8');}
 const hutCount=k=>G.plots.filter(p=>p.b&&p.b.type===k&&p.b.hp>p.b.max*.5).length;
 const needHits=k=>CFG.gatherHits[Math.min(2,hutCount(k))];
+/* ---- Bewohner arbeiten in Holzfäller- und Steinsammlerhütten (0.6.0) ----
+   Ein Bewohner je Hütte. Gearbeitet wird nur in der Vorbereitung und nur, solange kein Gegner in der Basis steht. */
+const isHut=p=>!!p.b&&(p.b.type==='wood'||p.b.type==='stone');
+const workers=()=>{let n=0;for(const p of G.plots)if(isHut(p)&&p.b.worker)n++;return n;};
+const baseThreat=()=>G.enemies.some(e=>inBase(e.x,e.y));
+function workWhy(p){if(!p.b.worker)return 'Kein Bewohner zugewiesen';if(!functional(p))return 'Beschädigt – Reparatur nötig';if(G.phase==='wave')return 'Ruht: Ansturm läuft';if(G.phase!=='prep')return 'Ruht';if(G.threat)return 'Ruht: Gegner in der Basis';return null;}
+function workToggle(h,p){const b=p.b;
+  if(b.worker){b.worker=0;b.wt=0;floater(p.x,p.y-30,'Bewohner abgezogen','#e7dcc5');sfx.ui();return;}
+  if(G.pop<=0)return deny(h,'Noch keine Bewohner');if(workers()>=G.pop)return deny(h,'Kein freier Bewohner ('+workers()+' / '+G.pop+' arbeiten)');
+  b.worker=1;b.wt=0;floater(p.x,p.y-30,'Bewohner arbeitet hier','#8fbf6a');at(p.x,p.y,sfx.confirm);}
+function workUpdate(dt){G.threat=baseThreat();G.workAt=G.plots.filter(p=>isHut(p)&&p.b.worker&&!workWhy(p));
+  for(const p of G.plots){if(!isHut(p)||!p.b.worker||workWhy(p))continue;const need=CFG.work[p.b.type];p.b.wt=(p.b.wt||0)+dt;
+    if(p.b.wt>=need){p.b.wt-=need;gain(p.b.type,CFG.work.perHut,p.x,p.y-26);G.stats.worked[p.b.type]+=CFG.work.perHut;}}}
 const capacity=()=>CFG.pop.baseCap+CFG.pop.perHus*G.plots.filter(p=>p.b&&p.b.type==='hus').length;
 const towerCount=()=>G.plots.filter(p=>p.kind==='tower'&&p.b).length;
 const isBarrier=p=>p.kind==='gate'||p.kind==='wall';
@@ -884,7 +902,7 @@ function primaryTap(h){
 }
 function secondaryTap(h){
   if(voteHere(h)){castVote(h,0);return;}
-  const p=G.plots[h.plot];if(!p||!p.b||p.pending)return;const why=processWhy(p);if(why===null)return;if(why)return deny(h,why);
+  const p=G.plots[h.plot];if(!p||!p.b||p.pending)return;if(isHut(p))return workToggle(h,p);const why=processWhy(p);if(why===null)return;if(why)return deny(h,why);
   const r=RECIPES[p.b.type][p.sel%RECIPES[p.b.type].length];pay(r.in);gain(r.out,r.n,p.x,p.y-26);at(p.x,p.y,sfx.process);
 }
 function requestDemo(h){const p=G.plots[h.plot];if(!p||!p.b)return;if(p.fixed)return deny(h,p.kind==='fire'?'Die Feuerstelle kann nicht abgerissen werden':plotName(p)+' kann nicht abgerissen werden');p.pending='demo';sfx.ui();}
@@ -1122,7 +1140,7 @@ function update(dt){G.t+=dt;G.open=G.plots.some(p=>isBarrier(p)&&!p.b);
   if(G.phase==='rite')riteUpdate(dt);else if(G.phase==='prep')prepUpdate(dt);else if(G.phase==='wave')waveUpdate(dt);
   if(G.ended)return;
   for(const e of G.enemies.slice()){enemyUpdate(e,dt);if(G.ended)return;}
-  enemiesPhysics();shotsUpdate(dt);if(G.ended)return;spearsUpdate(dt);towersUpdate(dt);
+  enemiesPhysics();shotsUpdate(dt);if(G.ended)return;spearsUpdate(dt);towersUpdate(dt);workUpdate(dt);
   for(const t of G.trees){if(t.shake>0)t.shake-=dt;if(t.stage<4){t.t+=dt;if(t.t>=CFG.tree.grow){t.t=0;t.stage++;t.stock=CFG.tree.stock[t.stage];}}}
   for(const s of G.stones){if(s.shake>0)s.shake-=dt;if(s.stock<=0){s.t+=dt;if(s.t>=CFG.stoneRefill){s.t=0;s.stock=CFG.stoneStock;}}}
   for(const q of G.deer)if(q.flash>0)q.flash-=dt;for(const p of G.plots)if(p.flash>0)p.flash-=dt;
@@ -1244,6 +1262,7 @@ function drawBuilding(g,p){const b=p.b,T0=BT[b.type],fl=p.flash>0,off=!functiona
   g.fillStyle=OUT;g.fillRect(-w/2+2,-1.4,w-4,2.4);RO(g,'#2b2118',-5,hgt/2-9,10,9,1);
   if(b.type==='wood'){LO(g,'#8a6338',5,w/2+3,4,w/2+3,18);LO(g,'#a57a48',5,w/2+10,6,w/2+10,18);}
   else if(b.type==='stone'){PG(g,'#8d939c',[w/2,16,w/2+4,6,w/2+12,8,w/2+14,17]);}
+  if((b.type==='wood'||b.type==='stone')&&b.worker){const on=!workWhy(p);g.globalAlpha=on?1:.55;EO(g,on?'#8fbf6a':'#9a958a',-w/2+9,-hgt/2+9,6.5,6.5);EO(g,'#23262b',-w/2+9,-hgt/2+7.4,1.9,1.9);g.fillStyle='#23262b';g.fillRect(-w/2+6.4,-hgt/2+9.6,5.2,3.2);g.globalAlpha=1;}   /* Marke: hier arbeitet ein Bewohner (grün) oder er ruht (grau) */
   else if(b.type==='kitchen'){RO(g,'#3a3632',12,-17,10,10,2);if(!off){g.fillStyle='rgba(220,220,220,.35)';for(let i=0;i<3;i++){const q=(G.t*.6+i/3)%1;g.beginPath();g.arc(17+Math.sin(q*6+i)*4,-18-q*24,3+q*5,0,TAU);g.fill();}}}
   else if(b.type==='refinery'){LO(g,'#7a5a34',2.4,-w/2-12,-12,-w/2-12,14);LO(g,'#7a5a34',2.4,-w/2-3,-12,-w/2-3,14);PG(g,'#b59a7a',[-w/2-12,-9,-w/2-3,-9,-w/2-3,9,-w/2-12,9]);}
   else if(b.type==='hus'){g.fillStyle='rgba(60,40,10,.25)';for(let y=-hgt/2+6;y<hgt/2-4;y+=5)g.fillRect(-w/2+4,y,w-8,1.4);}
@@ -1276,7 +1295,9 @@ function drawFire(g){const f=G.fire,p=G.fp,t=G.t;g.save();g.translate(f.x,f.y);
 function drawPlotPad(g,p){const o=p.owner;g.save();g.translate(p.x,p.y);g.setLineDash([7,6]);g.lineWidth=2;g.strokeStyle=o>=0?PCOL[o]:'rgba(231,220,197,.55)';
   if(p.kind==='tower'){g.beginPath();g.arc(0,0,17,0,TAU);g.stroke();g.setLineDash([]);g.fillStyle=o>=0?PCOL[o]:'rgba(231,220,197,.4)';g.fillRect(-5,-2,10,7);g.fillRect(-5,-6,3,4);g.fillRect(2,-6,3,4);g.restore();return;}
   rr(g,-31,-27,62,54,5);g.stroke();g.setLineDash([]);g.fillStyle=o>=0?PCOL[o]:'rgba(231,220,197,.4)';g.fillRect(-7,-1.2,14,2.4);g.fillRect(-1.2,-7,2.4,14);g.restore();}
-function drawVillager(g,v,n){const hud=G.phase==='wave',r=hud?26+(n%3)*7:v.r,a=v.a+(hud?0:G.t*.05*(n%2?1:-1)),x=BX+Math.cos(a)*r,y=BY+Math.sin(a)*r*.8;
+function drawVillager(g,v,n){const hud=G.phase==='wave',r=hud?26+(n%3)*7:v.r,a=v.a+(hud?0:G.t*.05*(n%2?1:-1));let x=BX+Math.cos(a)*r,y=BY+Math.sin(a)*r*.8;
+  const wp=G.workAt&&G.workAt[n];                         /* zugewiesene Bewohner stehen an ihrer Hütte, solange gearbeitet wird; sonst am Feuer */
+  if(wp){x=wp.x+53;y=wp.y+15+Math.abs(Math.sin(G.t*5+n))*-3;g.strokeStyle='#3a2f22';g.lineWidth=2;const sw=Math.sin(G.t*5+n)*.7;g.beginPath();g.moveTo(x-3,y-1);g.lineTo(x-3-Math.cos(sw)*9,y-1-Math.sin(sw+1)*9);g.stroke();}
   SH(g,x,y+4,5,2.4);EO(g,['#7d6a52','#5f6f58','#8a5f4a','#6a6078','#7a7458'][v.look],x,y,4.4,4);EO(g,'#dcb592',x,y-4.4,2.8,2.8);}
 function drawFx(g,f){const k=f.t/f.dur;g.save();g.globalAlpha=1-k;
   if(f.k==='ring'){g.strokeStyle=f.col;g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,f.r*(.3+.7*k),0,TAU);g.stroke();if(f.fill){g.globalAlpha=(1-k)*.25;g.fillStyle=f.col;g.fill();}}
@@ -1392,6 +1413,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
     for(const k in G.res){const v=G.res[k];if(UI.rc[k]!==v){UI.rc[k]=v;const el=document.querySelector('.res[data-k="'+k+'"] b');if(el)el.textContent=v;}}
     const f=G.fire,fp=Math.max(0,Math.ceil(f.hp/f.max*100));if(UI.rc.fp!==fp){UI.rc.fp=fp;$('fireHp').textContent=fp+' %';$('fireBar').style.transform='scaleX('+fp/100+')';$('fireBar').style.background=fp>50?'#e08a3c':'#e0614f';}
     const pc=G.pop+' / '+capacity();if(UI.rc.pc!==pc){UI.rc.pc=pc;$('pop').textContent=pc;}
+    const wkN=workers(),wkA=G.plots.filter(p=>isHut(p)&&p.b.worker&&!workWhy(p)).length,wc=wkA+' / '+wkN+(wkN&&!wkA?' ruht':'');if(UI.rc.wc!==wc){UI.rc.wc=wc;$('workN').textContent=wc;$('workN').style.color=wkN&&!wkA?'var(--dim)':'';}
     const wn=wallBuilt()+' / '+wallTotal();if(UI.rc.wn!==wn){UI.rc.wn=wn;$('wallN').textContent=wn;}
     let chip,cls,wl,tm,ob;const WM=CFG.wave.max;
     if(G.phase==='rite'){chip='Ankunft';cls='rite';wl='Siedlungsrune aktivieren';tm='--:--';ob=G.heroes.length<2?'An der Rune die Interaktion halten':'Beide Helden halten an der Rune die Interaktion';}
@@ -1427,10 +1449,12 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
         html+='<div class="act"><kbd>'+P.pri+'</kbd>Bauen'+(p.kinds.length>1?'<kbd>'+P.cyc+'</kbd>Auswahl':'')+'</div>';if(den)html+='<span class="why">'+esc(den)+'</span>';}
       else{const b=p.b,T0=BT[b.type],fn=functional(p),rs=RECIPES[b.type];html+=esc(plotName(p))+'</h4><div class="sub">HP '+Math.max(0,Math.ceil(b.hp))+' / '+b.max+(p.fixed?'':fn?' · in Betrieb':' · außer Betrieb (50 % oder weniger)')+'</div>';
         html+='<div class="sub">'+(b.type==='wood'||b.type==='stone'?RN[b.type]+': '+needHits(b.type)+' Schläge pro Einheit':T0.info)+'</div>';
+        if(isHut(p)){const ww=workWhy(p);html+='<div class="sub" style="color:'+(ww?'var(--dim)':'#8fbf6a')+'">'+(ww?esc(ww):'Bewohner arbeitet')+' · +'+CFG.work.perHut+' '+RN[b.type]+' alle '+CFG.work[b.type]+' s</div>';}
         if(p.pending==='repair')html+='<div class="confirm rep">Reparatur bestätigen: +25 % HP für '+costStr(repairCost(p))+'<div class="act"><kbd>'+P.pri+'</kbd>Bestätigen<kbd>'+P.cancel+'</kbd>Abbrechen</div></div>';
         else if(p.pending==='demo')html+='<div class="confirm">'+T0.name+' abreißen? Erstattung: '+costStr(refund(p))+'<div class="act"><kbd>'+P.pri+'</kbd>Abreißen<kbd>'+P.cancel+'</kbd>Abbrechen</div></div>';
         else{if(rs){const pw=processWhy(p);rs.forEach((r,n)=>{const sel=n===p.sel%rs.length;html+='<div class="opt'+(sel?' sel':'')+(pw&&sel?' dis':'')+'" data-n="'+n+'"><span>'+r.label+'</span></div>';});
             html+='<div class="act'+(pw?' dis':'')+'"><kbd>'+P.sec+'</kbd>Verarbeiten'+(rs.length>1?'<kbd>'+P.cyc+'</kbd>Rezept':'')+'</div>'+(pw?'<span class="why">'+esc(pw)+'</span>':'');}
+          if(isHut(p))html+='<div class="act"><kbd>'+P.sec+'</kbd>'+(b.worker?'Bewohner abziehen':'Bewohner zuweisen')+'</div>'+(b.worker?'':'<div class="sub">Frei: '+Math.max(0,G.pop-workers())+' von '+G.pop+'</div>');
           const rw=repairWhy(p);html+='<div class="act'+(rw?' dis':'')+'"><kbd>'+P.pri+'</kbd>Reparieren</div>'+(rw?'<span class="why">'+esc(rw)+'</span>':'<div class="sub">'+costStr(repairCost(p))+' für +25 % HP</div>');
           if(!p.fixed)html+='<div class="act"><kbd>'+P.sec+'</kbd>1 s halten: Abriss anfragen</div><div class="hold"><span></span></div>';
           if(den)html+='<span class="why">'+esc(den)+'</span>';}}
@@ -1479,7 +1503,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
   resume(){UI.paused=false;$('pause').hidden=true;UI.flush();},
   flush(){for(const k in KEY)if(!KEY[k])delete KEY[k];inputFrameEnd();for(const P of PLAYERS)if(P.read)P.read(null);if(G)for(const h of G.heroes){h.atkPrev=true;h.secPrev=true;h.secOn=false;h.revGesture=false;}MOUSE.down=false;MOUSE.wheel=0;},
   end(won,why){UI.screen='end';UI.modal=null;$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
-    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',G.heroes.length<2?'Solo':PLAYERS[1].dev==='bot'?'Koop mit KI-Begleiter':'Koop zu zweit'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
+    $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',G.heroes.length<2?'Solo':PLAYERS[1].dev==='bot'?'Koop mit KI-Begleiter':'Koop zu zweit'],['Von Bewohnern geliefert',s.worked.wood+' Holz, '+s.worked.stone+' Stein'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
     $('end').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;$('vote').hidden=true;},
   start(){audioOn();const rv=n=>document.querySelector('input[name='+n+']:checked').value;UI.mode=UI.setupKind==='solo'?'solo1':rv('mode');UI.opts={alone:UI.mode==='solo1',rite:$('oRite').checked,refugees:$('oRef').checked,locust:$('oLoc').checked,cls:[rv('cls0'),rv('cls1')]};UI.begin();},
   /* ---- Hauptmenü: vier Ansichten in einer Karte, bedienbar mit Maus, Touch, Pfeiltasten und Controller ---- */
@@ -1508,7 +1532,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
 };
 function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick'],['Blickrichtung','Maus · geteilt: Laufrichtung','Laufrichtung','Laufrichtung · rechter Stick überschreibt'],
   ['Angriff · halten lädt auf · Sammeln','Linke Maustaste, Leertaste','Num 0 (K)','RT'],['Dash','L Shift','Num , (L)','LB'],['Power-Fähigkeit','1','Num 1 (7)','A'],
-  ['Bauen · Reparieren · Bestätigen','E','Enter','LT + A'],['Wiederbeleben','E halten','Enter halten','LT + B halten'],['Ressourcen verarbeiten','F tippen','R Strg tippen','LT + X tippen'],
+  ['Bauen · Reparieren · Bestätigen','E','Enter','LT + A'],['Wiederbeleben','E halten','Enter halten','LT + B halten'],['Verarbeiten · Bewohner zuweisen','F tippen','R Strg tippen','LT + X tippen'],
   ['Abriss anfragen','F 1 s halten','R Strg 1 s halten','LT + X 1 s halten'],['Auswahl wechseln*','R, Mausrad','Num + (P)','LT + Steuerkreuz'],['Abbrechen* · Ansturm früher starten','Q','Num − (O)','LT + Y'],['Held und Ausrüstung','Tab','R Shift','View'],['Pause','Esc','Esc','Menu']];
   return '<table class="keys"><tr><th>Aktion</th><th>P1 Tastatur</th><th>P2 Tastatur</th><th>Controller</th></tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><p class="note">* Im GDD noch offen, hier als Arbeitsbelegung. Tasten in Klammern: Ersatz ohne Ziffernblock. Touch: Stick links, Tasten rechts. Helden gehen durch Tore, Gegner nicht.</p>';}
 

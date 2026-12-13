@@ -11,6 +11,76 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.6.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Mehr Bauplätze in der Basis. Holzfäller- und Steinsammlerhütte
+sollen von selbst Holz und Stein liefern, aber nur, wenn dort ein Bewohner
+arbeitet. Bei Anstürmen und bei Gegnern in der Basis arbeitet das Volk nicht.
+
+Neu: Bauplätze
+- Zwölf statt sechs freie Bauplätze innerhalb des Walls.
+- Die sechs neuen liegen links und rechts der Feuerstelle (vier Plätze),
+  im Südosten und im Westen. Die Wege zu den vier Toren, der Platz um die
+  Feuerstelle, die Turmplätze und der Bifröst-Bogen bleiben frei.
+
+Neu: Bewohner arbeiten in den Hütten
+- An einer Holzfäller- oder Steinsammlerhütte weist die Verarbeiten-Taste
+  (Tastatur F, Controller LT + X, Touch-Knopf) einen Bewohner zu. Dieselbe
+  Taste zieht ihn wieder ab.
+- Ein Bewohner je Hütte. Es können nie mehr arbeiten, als Bewohner da sind
+  (am Anfang 10, mit Hūs und Flüchtlingen mehr).
+- Ertrag mit Bewohner: Holzfällerhütte 1 Holz alle 5 s,
+  Steinsammlerhütte 1 Stein alle 8 s. Das sind 12 Holz oder 7 Stein je
+  Vorbereitung von 60 s.
+- Gearbeitet wird nur in der Vorbereitung. Kein Ertrag:
+    * während eines Ansturms,
+    * solange ein Gegner innerhalb des Walls steht (auch in der
+      Vorbereitung, etwa ein angelockter Wolf),
+    * wenn die Hütte unter 50 % HP hat,
+    * vor dem Runen-Ritus (da gibt es noch keine Bewohner).
+- Wird die Hütte zerstört oder abgerissen, ist der Bewohner wieder frei.
+- Der bisherige Vorteil der Hütten bleibt: weniger Schläge pro Einheit beim
+  Sammeln von Hand, auch ohne Bewohner.
+
+Anzeige
+- Neue Zeile oben rechts: "Bei der Arbeit 1 / 2" (arbeiten gerade / sind
+  zugewiesen), bei Ansturm oder Gegnern in der Basis mit dem Zusatz "ruht".
+- Am Bauwerk: Zeile mit Zustand und Ertrag ("Bewohner arbeitet", "Ruht:
+  Ansturm läuft", "Ruht: Gegner in der Basis", "Kein Bewohner zugewiesen")
+  und der Zahl freier Bewohner.
+- Ein zugewiesener Bewohner steht neben seiner Hütte und arbeitet; ruht die
+  Arbeit, geht er zurück ans Feuer. Marke auf dem Dach: grün = arbeitet,
+  grau = ruht.
+- Auswertung am Ende: "Von Bewohnern geliefert".
+- Steuerungstabelle: "Verarbeiten · Bewohner zuweisen".
+
+Abweichungen von GDD / Backlog
+- ANNAHME: Tempo 5 s je Holz und 8 s je Stein, ein Bewohner je Hütte.
+  Zum Vergleich: Ein Held schafft von Hand etwa 1 Holz in 2 s. Eine Hütte
+  mit Bewohner hat ihren Preis (40 Holz) nach gut drei Vorbereitungen wieder
+  eingespielt.
+- ANNAHME: Zugewiesene Bewohner zählen weiter zum Wohnraum und kosten nichts.
+- Der KI-Begleiter (Testhilfe) baut und weist weiterhin nichts zu.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- 16 neue Prüfungen, alle bestanden: Hütte mit echter Taste E auf einem neuen
+  Platz bauen, mit echter Taste F zuweisen und abziehen, +1 Holz nach 5 s in
+  Echtzeit, 6 Holz in 30 s und 3 Stein in 24 s im Zeitraffer, kein Ertrag bei
+  Gegner in der Basis, Arbeit läuft danach weiter, beschädigte Hütte ruht,
+  höchstens so viele Arbeiter wie Bewohner, zerstörte Hütte gibt den Bewohner
+  frei, kein Ertrag im Ansturm, kein neuer Platz überlappt etwas.
+- 56 Regelprüfungen Koop und 27 Prüfungen zu Menü und Solo: bestanden.
+- Koop-Durchlauf über 50 Anstürme mit erhöhten Testwerten: Sieg, kein Fehler.
+- App-Teil über lokalen Testserver: Offline-Speicher trägt die neue
+  Versionsnummer, Spiel startet ohne Netz.
+
+Nicht geprüft
+- Ob 5 s und 8 s im echten Spiel passen. Kein Mensch hat damit gespielt.
+- Touch-Knopf und Controller für das Zuweisen, echte App-Installation.
+
+
+--------------------------------------------------------------------------
 Version 0.5.0 – 13.12.2026
 --------------------------------------------------------------------------
 
