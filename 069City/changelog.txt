@@ -25,6 +25,8 @@ Stadt
 - Die vier Restaurants, die östlich des Hauptbahnhofs mitten auf dem Platz standen, sind umgezogen: Döner Baba, Kabuki, Aldos Pizza und K.Tran bilden jetzt die „Futtergass“ am Südrand des Parkrings, zwischen Park und Innenstadt. Der Platz am Messer ist frei begehbar.
 - Der Job als Küchenhilfe bei Döner Baba und die Toilette im Park sind mit umgezogen. Der Rest der Stadt ist unverändert.
 - Koop: Beide Spieler brauchen Version 34.
+Nachtrag (13.12.2026)
+- Die Seite trägt jetzt den Hinweis, dass Suchmaschinen und KI-Crawler sie nicht aufnehmen, speichern oder auswerten sollen.
 
 
 VERSION 33 – Noir-Modus (12.12.2026)

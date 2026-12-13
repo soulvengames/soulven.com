@@ -10,6 +10,35 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.4.1 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Die Datei soll von Suchmaschinen und KI-Diensten nicht erfasst werden.
+
+Neu
+- Meta-Angaben im Kopf der index.html:
+    robots:    noindex, nofollow, noarchive, nosnippet, noimageindex,
+               notranslate, noai, noimageai
+    googlebot: noindex, nofollow, noarchive, nosnippet, noimageindex
+    bingbot:   noindex, nofollow, noarchive, nosnippet
+- Am Spiel selbst ändert sich nichts.
+
+Grenzen
+- Das sind Bitten an Crawler, kein Schutz. Seriöse Suchmaschinen halten sich
+  an noindex. "noai" und "noimageai" sind kein Standard.
+- KI-Crawler richten sich üblicherweise nach der robots.txt im Hauptordner
+  der Domain, nicht nach Meta-Angaben in der Seite. Eine robots.txt im
+  Unterordner Eisenbund-Prototyp hätte keine Wirkung und wurde deshalb nicht
+  angelegt.
+- Wirklich geschützt ist die Datei nur, wenn sie nicht öffentlich erreichbar
+  ist, zum Beispiel hinter einem Passwort.
+
+Geprüft
+- 56 automatische Regelprüfungen im Desktop-Browser bestanden.
+- Nicht geprüft: ob und wie einzelne Crawler die Angaben befolgen.
+
+
+--------------------------------------------------------------------------
 Version 0.4.0 – 13.12.2026
 --------------------------------------------------------------------------
 
