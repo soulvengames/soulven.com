@@ -11,6 +11,135 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.10.0 – 13.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Debug-Werkzeuge, damit sich jede Funktion in Sekunden prüfen lässt
+und niemand dafür mehrere Stunden spielen muss. Das Menü ist versteckt und
+öffnet nur über eine ungewöhnliche Tastenkombination.
+
+Neu: Debug-Menü
+- Öffnen und schließen:
+    Tastatur    Strg + Alt + Umschalt + D
+                (Mac: Control + Option + Umschalt + D)
+    Controller  beide Sticks gleichzeitig eindrücken (L3 + R3), 1 s halten
+    Touch       5× schnell auf das Phasen-Feld oben tippen
+                ("Vorbereitung" / "Ansturm"); geht auch mit der Maus
+- Im Spiel und in der Tastenübersicht steht kein Hinweis darauf. Die drei
+  Auslöser stehen nur im Menü selbst und hier.
+- Das Spiel steht, solange das Menü offen ist.
+- Bedienung im Menü:
+    Tastatur    Pfeiltasten oder WASD, Enter; Reiter mit Q / E; Esc schließt
+    Controller  Steuerkreuz oder linker Stick, A; Reiter mit LB / RB;
+                B schließt
+    Touch/Maus  antippen; Schaltfläche "Schließen"
+- Jeder Eingriff zeigt kurz eine Meldung. Was nicht geht, wird begründet
+  (etwa "Flüchtlinge kommen nur in der Vorbereitung").
+- Eine Kopfzeile im Menü zeigt den Spielstand (Ansturm, Team-Level, Holz,
+  Stein, Volk, Wall, Türme).
+- Nicht verfügbar: im Hauptmenü, in der Pause, bei offenem Dialog. Auf zwei
+  Rechnern öffnet nur der Host das Menü, weil nur er das Spiel rechnet; der
+  Gast sieht die Wirkung.
+
+Die sechs Reiter
+- Ablauf
+    * Ziel-Ansturm 1 bis 50 wählen und hinspringen
+    * "Springen mit Testaufbau": dazu voller Ausbau (Wall, 16 besetzte
+      Türme, 12 Bauplätze, besetzte Hütten), Team-Level passend zum Ansturm
+      und je 300 Holz und Stein
+    * Ansturm jetzt starten, Ansturm überstehen, Siedlungsrune aktivieren
+    * Vorbereitung +60 s, Vorbereitungszeit anhalten
+    * Spieltempo ¼, ½, 1×, 2×, 4×, 8×
+    * Tageszeit festlegen: Morgen, Mittag, Abend, Nacht oder Spielablauf
+    * Sieg auslösen, Niederlage auslösen
+- Helden (für P1, P2 oder beide)
+    * Schalter: unverwundbar, ein Schlag besiegt, keine Abklingzeit,
+      doppeltes Lauftempo
+    * voll heilen, zu Boden schicken, wiederbeleben (mit der echten
+      Stabilisierung), Klasse wechseln
+    * +1 Level, +5 Level, höchstes Level, Wahlen automatisch verteilen,
+      Level-Wahl öffnen
+    * Teleport: Basis, Tor zur Erde, Steinbruch, Wild, Waldlager und zu den
+      drei Bossen (Ankunft außerhalb ihrer Aufmerksamkeit)
+- Siedlung
+    * +100 / +1000 von allem, Lager leeren, alles kostenlos,
+      Sammeln mit 1 Schlag, Natur auffüllen
+    * +5 / −5 Bewohner, Hütten und Türme besetzen
+    * ganzen Wall bauen, alle Türme bauen und besetzen, alle Bauplätze
+      bebauen, kompletter Ausbau, alles abreißen
+    * alles reparieren, alle Bauwerke auf 40 % HP, Feuerstelle auf 30 % HP,
+      ein Tor oder eine Mauer zerstören, Reparatur-Abfrage öffnen
+- Gegner
+    * 1, 5 oder 20 Gegner erzeugen, beim Helden oder an einem der vier
+      Spawnpunkte: Ahnengeist, Nachtkrieger, Waldgeist, Wolf, Waldschrat
+      (mit den Werten des aktuellen Ansturms)
+    * Gegner einfrieren, alle Angreifer besiegen, Waldgegner entfernen
+    * Bosse auf 10 % HP, besiegte Bosse zurückholen
+- Ereignisse
+    * Flüchtlinge jetzt, Heuschrecken jetzt
+    * Musik-Stimmung festlegen: automatisch, ruhig, Kampf, kritisch
+- Werte
+    * Balancing: Pause nach Schlag, Vorbereitung, Abriss-Erstattung
+      (bisher im Pause-Menü), "Werte auf Standard"
+    * Info-Anzeige im Spiel: Bilder pro Sekunde, Phase, Gegnerzahlen, Werte
+      des Ansturms, Wall, Volk, Level, Uhr, Musik, Ort und Zustand der Helden
+    * Reichweiten zeichnen: Türme, Angriffs- und Aufmerksamkeitsradien der
+      Gegner, Reichweite der Helden, Spawnpunkte, Grenze der Basis
+    * alle Debug-Schalter aus
+
+Kennzeichnung
+- Solange ein Schalter aktiv ist, steht unten im Bild ein rotes Feld
+  "DEBUG · ...", das die aktiven Schalter nennt.
+- Jeder Eingriff markiert den Lauf: Die Auswertung zeigt dann wie bisher
+  "Debug oder geänderte Werte: ja – kein Abnahmelauf".
+- Jedes neue Spiel (Start und Neustart) beginnt ohne Schalter. Nur geänderte
+  Balancing-Werte bleiben, bis man sie zurücksetzt, und markieren den Lauf
+  weiter.
+
+Geändert
+- Pause-Menü: Der Block "Balancing und Debug" (drei Regler, vier Testknöpfe)
+  ist entfernt. Alles daraus steht jetzt im Debug-Menü.
+- Rückkehr der Tageszeit zu "Spielablauf": Die Uhr springt auf die Zeit, die
+  zur Phase gehört.
+- Version im Hauptmenü: 0.10.0.
+
+Abweichungen von GDD/Backlog
+- PBI 1017 "Minimum Debug Support" will nur die kleinste nötige Testhilfe
+  und ausdrücklich kein allgemeines Cheat- oder Debug-System. Das Menü hier
+  geht bewusst darüber hinaus (Vorgabe 13.12.) und gilt nur für diesen
+  Web-Prototyp. Eingehalten sind aus PBI 1017: Debug-Läufe werden
+  gekennzeichnet, ein neues Spiel startet ohne Schalter, die Regeln selbst
+  bleiben unverändert, solange kein Schalter aktiv ist.
+- ANNAHME: die drei Auslöser und die Bedienung im Menü (im GDD nicht
+  geregelt); "Team-Level passend zum Ansturm" beim Testaufbau ist aus der
+  Erfahrung der Anstürme davor gerechnet, ohne Waldgegner und Bosse.
+
+Hinweise
+- Das Menü steckt auch in der Fassung auf dem Server. Wer die Kombination
+  kennt, kann es dort öffnen.
+- "Zu Boden schicken" im Singleplayer führt sofort zur Niederlage, weil die
+  Regel das so vorsieht.
+- Flüchtlinge und Heuschrecken lassen sich nur in der Vorbereitung auslösen.
+- Die Anzeige im Spiel zeigt höchstens drei Warnungen gleichzeitig; bei
+  vielen Eingriffen kurz hintereinander kann eine fehlen.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- Neuer Test Debug-Menü: 132 von 132 Prüfungen bestanden, zweimal in Folge.
+  Darin: alle drei Auslöser (echte Tasten, nachgebildeter Controller,
+  Tippen auf einem Telefon-Bildschirm 844 × 390), Bedienung mit Tastatur
+  und Controller, jede Schaltfläche der sechs Reiter mit Wirkung im Spiel,
+  alle Ablehnungen, Kennzeichnung, Neustart.
+- Zwei Rechner (zwei Browser, echte Verbindung): 9 von 9. Gast wird
+  abgewiesen, Eingriffe des Hosts kommen beim Gast an.
+- Bisherige Tests unverändert bestanden: Regeln 56, Menü und Solo 27,
+  Bewohner 16, Licht 14, Türme 20, Netz 22 + 5; Durchlauf über 50 Anstürme
+  gewonnen; App-Installation und Offline-Start mit Version 0.10.0.
+- Tempo 8× in Ansturm 40 mit 47 Gegnern: 2,6 ms Rechenzeit pro Bild.
+- Nicht geprüft: echter Controller, echtes Telefon oder Tablet, andere
+  Browser als Chrome, Mac-Tastatur.
+
+
+--------------------------------------------------------------------------
 Version 0.9.0 – 13.12.2026
 --------------------------------------------------------------------------
 

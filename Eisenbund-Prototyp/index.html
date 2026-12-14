@@ -257,6 +257,31 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
   .wp{width:176px;font-size:12px;padding:5px 6px}
   .ph{width:46%}
 }
+/* ---- Debug-Menü (0.10.0) ---- */
+#chip{pointer-events:auto;position:relative}#chip::after{content:'';position:absolute;inset:-9px}
+#dbg{align-items:flex-start}
+#dbg .card{width:min(100%,780px);padding:12px 14px;user-select:none;-webkit-user-select:none}
+.dhead{display:flex;align-items:center;gap:10px}.dhead h1{flex:1;margin:0;text-align:left}.dhead .dbtn{min-width:110px}
+#dbgState{text-align:left;margin:4px 0 0;font-size:13px}
+#dbgTabs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}
+.dtab{flex:1 1 auto;min-height:42px;padding:9px 6px;border:1px solid #555a63;border-radius:4px;background:#191b20;font:700 13px var(--ui);letter-spacing:.05em;text-transform:uppercase}
+.dtab[aria-selected=true]{background:linear-gradient(#8c6a3b,#5d4524);border-color:var(--bronze2)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px}
+.dbtn{min-height:42px;padding:6px 8px;border:1px solid #555a63;border-radius:4px;background:#22252b;font:600 14px/1.15 var(--ui);text-align:center}
+.dbtn:active{filter:brightness(1.3)}
+.dbtn[aria-pressed=true]{background:#33502a;border-color:var(--ok);color:#fff}
+.dtog::before{content:'\25CB\00A0'}.dtog[aria-pressed=true]::before{content:'\25CF\00A0'}
+.dbtn:disabled{opacity:.4;cursor:not-allowed}
+.dtab:focus-visible,.dbtn:focus-visible{outline:3px solid #fff2b8;outline-offset:1px}
+.dseg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.dl{flex:0 0 128px;color:var(--dim);font-size:13px}
+.dsg{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:200px}.dsg .dbtn{flex:1 1 auto;min-width:52px}
+.dval{flex:1 1 auto;min-width:76px;text-align:center;align-self:center;font-size:15px}
+#dbgBadge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:3px 10px;background:rgba(120,44,36,.94);border:1px solid var(--danger2);border-radius:3px;font-size:12px;letter-spacing:.04em;max-width:92%;text-align:center}
+body.touch #dbgBadge{bottom:auto;top:calc(var(--topH,110px) + 4px)}
+#dbgInfo{position:absolute;left:10px;bottom:132px;margin:0;padding:6px 8px;background:rgba(10,11,13,.8);border:1px solid #555a63;border-radius:3px;font:500 12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;max-width:calc(100% - 20px);overflow:hidden}
+body.touch #dbgInfo{bottom:auto;top:calc(var(--topH,110px) + 96px);font-size:10px;opacity:.88}
+#dbgToast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);padding:8px 14px;background:rgba(21,23,27,.97);border:1px solid var(--bronze2);border-radius:4px;font-size:14px;pointer-events:none;max-width:90%;text-align:center}
 </style>
 </head>
 <body>
@@ -308,6 +333,8 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
     <div id="rel0" class="relic slab" hidden></div>
     <div id="rel1" class="relic slab" hidden></div>
     <div id="vote" class="slab" hidden></div>
+    <div id="dbgBadge" hidden></div>
+    <pre id="dbgInfo" hidden></pre>
   </div>
   <div id="touch">
     <div id="stick"><div id="knob"></div></div>
@@ -326,7 +353,7 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
     <!-- Hauptmenü (0.9.0): vier Modi in zwei Bereichen, darunter Steuerung, Einstellungen und App -->
     <div class="card slab wide" id="menuMain">
       <h1 class="logo">EISENBUND</h1>
-      <p class="sub">Prototyp 0.9.0 · Asgard-Vorposten</p>
+      <p class="sub">Prototyp 0.10.0 · Asgard-Vorposten</p>
       <p class="goal">Haltet 50 Anstürmen stand und bewacht das Tor zur Erde. Der Vorposten ist anfangs offen: baut Wall und Tore entlang der markierten Linie, bevor die Anstürme zu stark werden.</p>
       <h3>Zusammen spielen</h3>
       <div class="modegrid">
@@ -465,16 +492,6 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
         <label for="vLight">Tageslicht und Schatten</label><input type="checkbox" id="vLight"><span></span>
       </div></div>
       <details><summary>Steuerung</summary><div id="keysPause"></div></details>
-      <details><summary>Balancing und Debug</summary>
-        <div class="set">
-          <label for="bAtk">Pause nach Schlag</label><input type="range" id="bAtk" min="0" max="1.5" step="0.1"><span id="bAtkV" class="num"></span>
-          <label for="bPrep">Vorbereitung</label><input type="range" id="bPrep" min="30" max="240" step="10"><span id="bPrepV" class="num"></span>
-          <label for="bRef">Abriss-Erstattung</label><input type="range" id="bRef" min="0" max="100" step="5"><span id="bRefV" class="num"></span>
-        </div>
-        <div class="row2"><button class="btn sec" id="dRes">+100 Holz, Stein</button><button class="btn sec" id="dWave">Welle sofort starten</button></div>
-        <div class="row2"><button class="btn sec" id="dSkip">5 Wellen überspringen</button><button class="btn sec" id="dXp">+1 Level</button></div>
-        <p class="note">Debug-Eingriffe und geänderte Werte werden im Ergebnis vermerkt (PBI 1017). Geänderte Werte gelten ab sofort.</p>
-      </details>
       <button class="btn sec" id="btnQuit">Zum Hauptmenü</button>
     </div>
   </div>
@@ -490,16 +507,28 @@ details summary{cursor:pointer;color:var(--bronze2);font:700 13px var(--ui);text
       <div class="row2"><button class="btn" id="btnRestart">Neustart</button><button class="btn sec" id="btnExit">Beenden</button></div>
     </div>
   </div>
+
+  <!-- Debug-Menü (0.10.0): verborgen, öffnet nur über die Auslöser in 65_debug.js. Der Inhalt wird beim ersten Öffnen aufgebaut. -->
+  <div id="dbg" class="ov" hidden>
+    <div class="card slab" id="dbgCard">
+      <div class="dhead"><h1 class="endT">Debug-Menü</h1><button class="dbtn" id="dbgClose" type="button">Schließen</button></div>
+      <p class="sub" id="dbgState"></p>
+      <div id="dbgTabs"></div>
+      <div id="dbgBody"></div>
+      <p class="note" id="dbgHelp"></p>
+    </div>
+  </div>
+  <div id="dbgToast" hidden></div>
 </div>
 <script>
 'use strict';
 /* =====================================================================
-   EISENBUND – Web-Prototyp · Version 0.9.0
+   EISENBUND – Web-Prototyp · Version 0.10.0
    Quelle der Regeln: GDD (Stand 28.11.2026), Azure-DevOps-Backlog und die Vorgaben vom 13.12.2026.
    Jede Zahl steht zentral in CFG; der Kommentar nennt die Herkunft.
    "ANNAHME" = im GDD offen oder von mir als erster Balancing-Stand gesetzt.
    ===================================================================== */
-const VERSION='0.9.0';
+const VERSION='0.10.0';
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 function rng(seed){return function(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -589,6 +618,11 @@ const PCOL=['#75d9ea','#e8b35c'],OUT='#14161a';
 const ODEF={sfx:80,mus:55,ui:90,mute:false,light:true};
 let O=Object.assign({},ODEF);
 try{O=Object.assign(O,JSON.parse(localStorage.getItem('optEisenbund')||'{}'));}catch(e){}
+/* ---- Debug-Werkzeuge (0.10.0): Schalter, die das Spiel selbst abfragt. Das Menü dazu steht in 65_debug.js. ----
+   god unverwundbar · oneHit ein Heldentreffer besiegt · noCd keine Abklingzeit · run doppeltes Lauftempo · free alles kostenlos
+   gather1 ein Schlag je Rohstoff · freeze Gegner stehen still · hold Vorbereitungszeit steht · clock feste Uhrzeit (-1 = Spielablauf) · speed Spieltempo */
+const DBG={open:false,tab:0,who:2,god:false,oneHit:false,noCd:false,run:false,free:false,gather1:false,freeze:false,hold:false,clock:-1,speed:1,info:false,ranges:false,
+  jump:1,spawnN:1,spawnAt:-1,padT:0,padLock:false,nav:null,rep:0,built:false,taps:[],fps:60,infoT:0,toastT:0};
 function saveO(){try{localStorage.setItem('optEisenbund',JSON.stringify(O));}catch(e){}}
 /* ================= AUDIO =================
    Gleiche Schnittstelle wie in 069 City: AC, audioOn(), setMute(), sOut(), at(), tone(), noise(), seq(), sfx{},
@@ -1172,7 +1206,7 @@ let G=null;
 const hcls=h=>CFG.cls[h.cls];
 const hDmg=h=>CFG.hero.dmg*hcls(h).dmgMul*(1+CFG.level.dmg*h.up.dmg);
 const hAspd=h=>1+CFG.level.aspd*h.up.aspd;
-const hSpeed=h=>CFG.hero.speed*(1+CFG.level.mspd*h.up.mspd);
+const hSpeed=h=>CFG.hero.speed*(1+CFG.level.mspd*h.up.mspd)*(DBG.run?2:1);
 function mkHero(i,cls){return {i,cls:cls||'melee',x:BX+(i?62:-62),y:BY+84,fx:0,fy:-1,hp:CFG.hero.hp,max:CFG.hero.hp,down:false,stab:0,healLeft:0,healRate:0,
   up:{dmg:0,hp:0,aspd:0,mspd:0},pend:0,ready:false,
   atkCd:0,atkTot:0,execDur:.2,queue:0,charging:false,chargeT:0,chargeRdy:false,exec:0,execCh:false,dashT:0,dashCd:0,dvx:0,dvy:0,inv:0,powCd:0,powExec:0,aggro:0,
@@ -1203,11 +1237,11 @@ function settle(){G.fire.lit=true;G.pop=CFG.pop.start;syncVillagers();}
 function syncVillagers(){while(G.villagers.length<G.pop){const n=G.villagers.length;G.villagers.push({a:n*2.4,r:52+(n%4)*13,ph:n*1.7,look:n%5});}G.villagers.length=G.pop;}
 
 /* ---- Gemeinsames Inventar: eine Buchung pro Aktion, nie negativ ---- */
-const missing=c=>{for(const k in c)if(G.res[k]<c[k])return 'Zu wenig '+RN[k];return '';};
-function pay(c){if(missing(c))return false;for(const k in c)G.res[k]-=c[k];return true;}
+const missing=c=>{if(DBG.free)return '';for(const k in c)if(G.res[k]<c[k])return 'Zu wenig '+RN[k];return '';};
+function pay(c){if(DBG.free)return true;if(missing(c))return false;for(const k in c)G.res[k]-=c[k];return true;}
 function gain(k,n,x,y){G.res[k]+=n;UI.bump(k);if(x!==undefined)floater(x,y,'+'+n+' '+RN[k],'#f3e2b8');}
 const hutCount=k=>G.plots.filter(p=>p.b&&p.b.type===k&&p.b.hp>p.b.max*.5).length;
-const needHits=k=>CFG.gatherHits[Math.min(2,hutCount(k))];
+const needHits=k=>DBG.gather1?1:CFG.gatherHits[Math.min(2,hutCount(k))];
 /* ---- Bewohner arbeiten in Holzfäller- und Steinsammlerhütten (0.6.0) ----
    Ein Bewohner je Hütte. Gearbeitet wird nur in der Vorbereitung und nur, solange kein Gegner in der Basis steht. */
 const isHut=p=>!!p.b&&(p.b.type==='wood'||p.b.type==='stone');
@@ -1262,7 +1296,7 @@ function processWhy(p){const rs=RECIPES[p.b.type];if(!rs)return null;if(!functio
 function repairAllInfo(){const items=[],total={};const addC=c=>{for(const k in c)total[k]=(total[k]||0)+c[k];};
   for(const p of G.plots){if(p.b&&p.b.hp<p.b.max){const steps=Math.ceil((p.b.max-p.b.hp)/(p.b.max*CFG.repair.heal)-1e-9),sc=repairCost(p),c={};for(const k in sc)c[k]=sc[k]*steps;items.push({p,name:plotName(p),hp:Math.max(0,Math.ceil(p.b.hp)),max:p.b.max,cost:c});addC(c);}
     else if(!p.b&&isBarrier(p)&&p.lost){const c=BT[p.kind].cost;   /* nur von Gegnern zerstörte, nicht die noch nie gebauten */items.push({p,name:p.name,destroyed:true,cost:c});addC(c);}}
-  const lack={};for(const k in total)if(G.res[k]<total[k])lack[k]=total[k]-G.res[k];return {items,total,afford:!Object.keys(lack).length,lack};}
+  const lack={};if(!DBG.free)for(const k in total)if(G.res[k]<total[k])lack[k]=total[k]-G.res[k];return {items,total,afford:!Object.keys(lack).length,lack};}
 function repairAllDo(){const I=repairAllInfo();if(!I.items.length||!I.afford||!pay(I.total))return false;for(const it of I.items){if(it.destroyed){it.p.b=mkB(it.p.kind);it.p.lost=false;}else it.p.b.hp=it.p.b.max;it.p.pending=null;}sfx.repair();return true;}
 function releasePlot(h){if(h.plot>=0){const p=G.plots[h.plot];if(p.owner===h.i){p.owner=-1;p.pending=null;}h.plot=-1;}h.secOn=false;}
 /* Fokus über Nähe mit Hysterese; unbeschädigte Mauern und Tore öffnen kein Panel */
@@ -1335,7 +1369,7 @@ function spearsUpdate(dt){for(let i=G.spears.length-1;i>=0;i--){const s=G.spears
     if(!done)for(const q of G.swarms.slice())if(hyp(q.x-s.x,q.y-s.y)<24&&!s.hit.includes(q)){s.hit.push(q);hitSwarm(q,s.pierce?2:1);if(!s.pierce){done=true;break;}}
     if(!done)for(const d of G.deer)if(!d.dead&&hyp(d.x-s.x,d.y-s.y)<13){hitDeer(d,s.dmg);if(!s.pierce){done=true;break;}}
     if(done)G.spears.splice(i,1);}}
-function hitEnemy(e,dmg,h){if(e.hp<=0)return;e.hp-=dmg;e.flash=.13;if(h){e.aggroBy=h.i;e.aggroT=4;}at(e.x,e.y,()=>sfx.hit(e.type));fxAdd({k:'spark',x:e.x,y:e.y,dur:.2});floater(e.x,e.y-18,String(Math.round(dmg)),'#ffd9a0');
+function hitEnemy(e,dmg,h){if(e.hp<=0)return;if(DBG.oneHit&&h)dmg=Math.max(dmg,e.hp);e.hp-=dmg;e.flash=.13;if(h){e.aggroBy=h.i;e.aggroT=4;}at(e.x,e.y,()=>sfx.hit(e.type));fxAdd({k:'spark',x:e.x,y:e.y,dur:.2});floater(e.x,e.y-18,String(Math.round(dmg)),'#ffd9a0');
   if(e.hp<=0){const i=G.enemies.indexOf(e),E=CFG.enemy[e.type];if(i>=0)G.enemies.splice(i,1);if(h)G.stats.kills[h.i]++;at(e.x,e.y,()=>sfx.kill(e.type));fxAdd({k:'puff',x:e.x,y:e.y,r:E.boss?70:26,dur:E.boss?.9:.45,col:E.ai==='heavy'?'#4f7a4a':E.ai==='ranged'?'#7a2f35':'#9fb4c9'});addXp(e.xp);
     if(E.boss){G.stats.bosses++;for(const k in E.loot)gain(k,E.loot[k]);alertMsg('boss'+e.id,E.name+' ist besiegt. Beute: '+Object.keys(E.loot).map(k=>E.loot[k]+' '+RN[k]).join(', '),3,7,sfx.win);}}}
 function hitDeer(d,dmg){if(d.dead)return;d.hp-=dmg;d.flash=.13;at(d.x,d.y,()=>sfx.hit('deer'));if(d.hp<=0){d.dead=true;at(d.x,d.y,()=>sfx.kill('deer'));gain('rawMeat',CFG.deer.meat,d.x,d.y-10);gain('rawHide',CFG.deer.hide,d.x,d.y-24);}}
@@ -1350,7 +1384,7 @@ function power(h){const P=CFG.hero.power,K=hcls(h),pd=P.dmg*K.dmgMul*(1+CFG.leve
   for(const e of G.enemies.slice())if(hyp(e.x-h.x,e.y-h.y)<=P.radius+e.r)hitEnemy(e,pd,h);
   for(const s of G.swarms.slice())if(hyp(s.x-h.x,s.y-h.y)<=P.radius+20)hitSwarm(s,1);
   for(const d of G.deer)if(!d.dead&&hyp(d.x-h.x,d.y-h.y)<=P.radius+10)hitDeer(d,pd);}
-function hurtHero(h,dmg,heavy){if(h.down||h.inv>0)return;h.hp-=dmg*(1-CFG.hero.dr);h.flash=.16;h.aggro=Math.max(h.aggro,2);at(h.x,h.y,sfx.hurt);
+function hurtHero(h,dmg,heavy){if(h.down||h.inv>0||DBG.god)return;h.hp-=dmg*(1-CFG.hero.dr);h.flash=.16;h.aggro=Math.max(h.aggro,2);at(h.x,h.y,sfx.hurt);
   if(heavy){if(h.charging){h.charging=false;h.chargeT=0;floater(h.x,h.y-26,'Unterbrochen','#e0614f');sfx.interrupt();}if(h.reviving>0){h.reviving=0;h.revGesture=false;floater(h.x,h.y-26,'Unterbrochen','#e0614f');sfx.interrupt();}}
   if(h.hp<=0)downHero(h);}
 function downHero(h){h.hp=0;h.down=true;h.stab=0;h.healLeft=0;h.charging=false;h.reviving=0;h.dashT=0;h.queue=0;releasePlot(h);h.focus=-1;G.stats.downs[h.i]++;sfx.down();
@@ -1361,6 +1395,7 @@ function revive(t,by){const C=CFG.hero;t.down=false;t.hp=1;t.stab=C.stabTime;t.h
 
 function heroUpdate(h,inp,dt){const C=CFG.hero,K=hcls(h),other=G.heroes[1-h.i];
   for(const k of ['atkCd','dashCd','powCd','exec','powExec','inv','flash','aggro','denyT'])if(h[k]>0)h[k]=Math.max(0,h[k]-dt);
+  if(DBG.noCd){h.dashCd=0;h.powCd=0;}
   if(inp.relic){h.relic=!h.relic;UI.relicDirty=true;sfx.ui();}
   if(h.down){h.atkPrev=inp.atk;h.secPrev=inp.sec;h.moving=false;return;}
   if(h.stab>0){const add=Math.min(h.healLeft,h.healRate*dt);h.hp=Math.min(h.max,h.hp+add);h.healLeft-=add;h.stab-=dt;
@@ -1477,12 +1512,14 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const pickSpawners=n=>shuffle([0,1,2,3]).slice(0,n).sort();
 const dirNames=l=>l.map(i=>DIRN[i]).join(', ');
 const waveAlive=()=>{let n=0;for(const e of G.enemies)if(e.wave)n++;return n;};
+function refugeesStart(){G.vote={n:CFG.refugees.group,v:[-1,-1]};UI.voteDirty=true;alertMsg('ref',CFG.refugees.group+' Flüchtlinge bitten um Aufnahme – Entscheidung an der Feuerstelle',2,7,sfx.notice);}
+function locustStart(){G.swarms=[];for(let i=0;i<CFG.locust.swarms;i++){const a=i/CFG.locust.swarms*TAU+1;G.swarms.push({x:BX+Math.cos(a)*120,y:BY+Math.sin(a)*96,ox:BX+Math.cos(a)*120,oy:BY+Math.sin(a)*96,hits:0,ph:i*2});}G.locT=CFG.locust.every;
+  alertMsg('loc','Heuschreckenplage: Schwärme mit Schlägen vertreiben, sonst schwindet die Nahrung',1,1e9,sfx.notice);}
 function beginPrep(first){G.phase='prep';G.timer=CFG.prep;G.telegraph=[];G.shots.length=0;alertOff('rite');for(const h of G.heroes)h.ready=false;
   if(!first){for(const d of G.deer){d.dead=false;d.hp=CFG.deer.hp;}spawnLurkers();}
   G.heroes.forEach(h=>{if(PLAYERS[h.i].dev==='bot')botLevel(h);});
-  if(G.opts.refugees&&CFG.refugees.at(G.wave)){G.vote={n:CFG.refugees.group,v:[-1,-1]};UI.voteDirty=true;alertMsg('ref',CFG.refugees.group+' Flüchtlinge bitten um Aufnahme – Entscheidung an der Feuerstelle',2,7,sfx.notice);}
-  if(G.opts.locust&&CFG.locust.at(G.wave)){G.swarms=[];for(let i=0;i<CFG.locust.swarms;i++){const a=i/CFG.locust.swarms*TAU+1;G.swarms.push({x:BX+Math.cos(a)*120,y:BY+Math.sin(a)*96,ox:BX+Math.cos(a)*120,oy:BY+Math.sin(a)*96,hits:0,ph:i*2});}G.locT=CFG.locust.every;
-    alertMsg('loc','Heuschreckenplage: Schwärme mit Schlägen vertreiben, sonst schwindet die Nahrung',1,1e9,sfx.notice);}
+  if(G.opts.refugees&&CFG.refugees.at(G.wave))refugeesStart();
+  if(G.opts.locust&&CFG.locust.at(G.wave))locustStart();
   if(!first)UI.between();                                   /* Reparatur-Abfrage und offene Level-Wahlen; die Vorbereitungszeit läuft erst danach */
 }
 function startWave(){const W=CFG.wave,n=G.wave,q=[];
@@ -1500,7 +1537,7 @@ function startWave(){const W=CFG.wave,n=G.wave,q=[];
 function waveUpdate(dt){const s=G.spawn;G.waveT+=dt;s.t-=dt;const alive=waveAlive();
   if(s.queue.length&&s.t<=0){if(alive<s.max){const si=s.spawners[(s.total-s.queue.length)%s.spawners.length],p=SPAWN[si];mkEnemy(s.queue.shift(),p.x+(Math.random()-.5)*70,p.y+(Math.random()-.5)*70,{wave:true,mul:G.wmul});s.t=s.interval;}else s.t=0;}
   if(!s.queue.length&&!alive){if(G.wave>=CFG.wave.max)return win();alertMsg('wave','Ansturm '+G.wave+' überstanden',3,4,sfx.confirm);G.wave++;beginPrep();}}
-function prepUpdate(dt){G.timer-=dt;
+function prepUpdate(dt){if(!DBG.hold)G.timer-=dt;
   if(G.heroes.every(h=>h.ready||h.down)&&G.heroes.some(h=>h.ready&&PLAYERS[h.i].dev!=='bot'))G.timer=Math.min(G.timer,0);    /* beide bereit: Welle startet früher (GDD: Modus 50 Anstürme) */
   if(G.timer<=CFG.telegraph&&!G.telegraph.length){G.telegraph=pickSpawners(CFG.wave.spawners(G.wave));if(G.timer>1)alertMsg('tele','Angriff erwartet aus '+dirNames(G.telegraph),2,Math.max(2,G.timer),sfx.notice);}
   if(G.swarms.length){G.locT-=dt;if(G.locT<=0){G.locT=CFG.locust.every;const s=G.swarms[0];at(s.x,s.y,sfx.locust);if(G.res.food>0){G.res.food--;floater(s.x,s.y-20,'−1 Nahrung','#e0614f');}}
@@ -1523,7 +1560,7 @@ function update(dt){G.t+=dt;G.open=G.plots.some(p=>isBarrier(p)&&!p.b);
   const a=G.heroes[0],b=G.heroes[1]||a,dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy)||.01;if(b!==a&&d<20&&!a.down&&!b.down){const k=(20-d)/2/d*.6;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;}
   if(G.phase==='rite')riteUpdate(dt);else if(G.phase==='prep')prepUpdate(dt);else if(G.phase==='wave')waveUpdate(dt);
   if(G.ended)return;
-  for(const e of G.enemies.slice()){enemyUpdate(e,dt);if(G.ended)return;}
+  if(!DBG.freeze)for(const e of G.enemies.slice()){enemyUpdate(e,dt);if(G.ended)return;}
   enemiesPhysics();shotsUpdate(dt);if(G.ended)return;spearsUpdate(dt);towersUpdate(dt);workUpdate(dt);
   for(const t of G.trees){if(t.shake>0)t.shake-=dt;if(t.stage<4){t.t+=dt;if(t.t>=CFG.tree.grow){t.t=0;t.stage++;t.stock=CFG.tree.stock[t.stage];}}}
   for(const s of G.stones){if(s.shake>0)s.shake-=dt;if(s.stock<=0){s.t+=dt;if(s.t>=CFG.stoneRefill){s.t=0;s.stock=CFG.stoneStock;}}}
@@ -1541,7 +1578,7 @@ function clockTarget(){
   if(G.phase==='rite')return 5.6;
   if(G.phase==='wave'){const d=G.spawn?G.spawn.dur:60;return 21.3+clamp(G.waveT/d,0,1)*6.2+clamp((G.waveT-d)/150,0,1)*.9;}
   const k=clamp(1-G.timer/Math.max(1,CFG.prep),0,1);return k<.14?5.2+k/.14*1.9:k<.72?7.1+(k-.14)/.58*10.5:17.6+(k-.72)/.28*3.5;}
-function clockUpdate(dt){let d=((clockTarget()-G.clock)%24+24)%24;if(d>14)d=0;G.clock=(G.clock+Math.min(d,dt*2.2))%24;lightUpdate();}
+function clockUpdate(dt){if(DBG.clock>=0){G.clock=DBG.clock;lightUpdate();return;}let d=((clockTarget()-G.clock)%24+24)%24;if(d>14)d=0;G.clock=(G.clock+Math.min(d,dt*2.2))%24;lightUpdate();}
 /* ================= KAMERA =================
    Gemeinsame Kamera auf dem Mittelpunkt, leichtes Herauszoomen, danach stabiler vertikaler Split mit Hysterese
    und kurzem Übergang, in dem sich die Trennlinie zur Senkrechten dreht (GDD 4.19–4.24, PBI 707/913). */
@@ -1818,6 +1855,7 @@ function drawWorld(g,i){const c=VIEW.cam[i],z=VIEW.z,d=VIEW.dpr,W=VIEW.W,H=VIEW.
   for(const s of G.spears){g.strokeStyle=OUT;g.lineWidth=4.4;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*24,s.y-s.vy*24);g.stroke();g.strokeStyle=s.pierce?'#fff2b8':'#b08a58';g.lineWidth=2;g.stroke();g.fillStyle=s.pierce?'#fff':PCOL[s.owner];g.beginPath();g.arc(s.x,s.y,2.6,0,TAU);g.fill();}
   g.strokeStyle='#f3e2b8';g.lineWidth=1.8;for(const a of G.arrows){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a.x-(a.vx||0)*10,a.y-(a.vy||0)*10);g.stroke();}
   for(const f of G.fx)if(f.k!=='ring'&&f.k!=='trail')drawFx(g,f);
+  if(DBG.ranges)dbgRanges(g,vis);
   /* Anzeigen über der Welt */
   for(const p of G.plots)if(p.b&&vis(p,60)){const k=p.b.hp/p.b.max;if(k<1||(p.owner>=0&&!p.rect)||p.kind==='fire')bar(g,p.x,p.y-(p.rect?20:p.kind==='fire'?36:p.kind==='tower'?28:38),p.kind==='fire'?46:40,k,k>.5?'#8fbf6a':'#e0614f');
     if(!functional(p))label(g,p.x,p.y-44,'außer Betrieb','#e0614f');else if(p.b.type==='tower'&&!p.b.worker)label(g,p.x,p.y-34,'unbesetzt','#e8b35c');}
@@ -1859,6 +1897,217 @@ function drawMini(dt){miniT-=dt;if(miniT>0)return;miniT=.12;const g=mctx,kx=140/
   for(const n of sp){g.fillStyle=Math.sin(G.t*8)>0?'#e0614f':'#7a2f25';g.beginPath();g.arc(clamp(SPAWN[n].x*kx,4,136),clamp(SPAWN[n].y*ky,4,101),3.4,0,TAU);g.fill();}
   for(const e of G.enemies){const E=CFG.enemy[e.type];if(E.boss){g.fillStyle='#b06ad9';g.beginPath();g.moveTo(e.x*kx,e.y*ky-4);g.lineTo(e.x*kx+3.4,e.y*ky);g.lineTo(e.x*kx,e.y*ky+4);g.lineTo(e.x*kx-3.4,e.y*ky);g.fill();}else if(e.wave||e.tgt){g.fillStyle='#ff5a45';g.fillRect(e.x*kx-1,e.y*ky-1,2,2);}}
   for(const h of G.heroes){g.fillStyle=OUT;g.beginPath();g.arc(h.x*kx,h.y*ky,3.6,0,TAU);g.fill();g.fillStyle=h.down?'#8d9096':PCOL[h.i];g.beginPath();g.arc(h.x*kx,h.y*ky,2.6,0,TAU);g.fill();}
+}
+/* ================= DEBUG-WERKZEUGE (0.10.0, PBI 1017) =================
+   Ein verstecktes Menü, mit dem sich jede Funktion des Prototyps in Sekunden statt nach Stunden Spielzeit prüfen lässt.
+   Öffnen und schließen:
+     Tastatur    Strg + Alt + Umschalt + D   (Mac: Control + Option + Umschalt + D)
+     Controller  beide Sticks gleichzeitig eindrücken (L3 + R3) und 1 s halten
+     Touch       5× schnell auf das Phasen-Feld (Vorbereitung / Ansturm) in der oberen Leiste tippen
+   Solange das Menü offen ist, steht das Spiel. Jeder Eingriff setzt G.debug; das Ergebnis vermerkt dann "kein Abnahmelauf".
+   Start und Neustart schalten alle Schalter aus; nur geänderte Balancing-Werte bleiben (und markieren den Lauf weiter).
+   Auf zwei Rechnern öffnet nur der Host das Menü, weil nur er das Spiel rechnet.
+   Die Schalter selbst (DBG) stehen in 10_core.js und werden von den Spielregeln in 50_game.js abgefragt. */
+const dbgHeroes=()=>DBG.who===2||G.heroes.length<2?G.heroes:G.heroes.filter(h=>h.i===DBG.who);
+const dbgActive=()=>DBG.god||DBG.oneHit||DBG.noCd||DBG.run||DBG.free||DBG.gather1||DBG.freeze||DBG.hold||DBG.clock>=0||DBG.speed!==1;
+function dbgToast(t){const e=$('dbgToast');e.textContent=t;e.hidden=false;DBG.toastT=2.6;}
+function dbgDirty(){UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;}
+
+/* ---- Ablauf ---- */
+function dbgLevelFor(n){const W=CFG.wave,L=CFG.level,E=CFG.enemy;let xp=0,l=1;   /* Level, das ein Team allein aus den Anstürmen davor hätte */
+  for(let k=1;k<n;k++){const r=W.ranged(k),h=W.heavy(k);xp+=W.count(k)*(r*E.ranged.xp+h*E.heavy.xp+(1-r-h)*E.melee.xp);}
+  while(l<L.max&&xp>=L.need0+L.needStep*(l-1)){xp-=L.need0+L.needStep*(l-1);l++;}return l;}
+function dbgLevels(d){const t=clamp(G.lvl+d,1,CFG.level.max),n=t-G.lvl;if(n<=0)return 0;G.lvl=t;G.xp=0;for(const h of G.heroes)h.pend+=n;refortify();return n;}
+function dbgKit(n){dbgBuildAll();const t=dbgLevelFor(n);if(t>G.lvl)dbgLevels(t-G.lvl);for(const h of G.heroes){botLevel(h);h.hp=h.max;}
+  G.res.wood=Math.max(G.res.wood,300);G.res.stone=Math.max(G.res.stone,300);G.res.food=Math.max(G.res.food,60);}
+function dbgJump(n,kit){n=clamp(Math.round(n),1,CFG.wave.max);
+  G.enemies=G.enemies.filter(e=>e.home);G.shots.length=0;G.arrows.length=0;G.spears.length=0;G.spawn=null;G.vote=null;G.swarms=[];G.penalty=0;G.alerts=[];
+  if(!G.fire.lit)settle();G.rite=1;
+  for(const h of G.heroes){if(h.down){h.down=false;h.stab=0;h.healLeft=0;}h.hp=Math.max(h.hp,1);}
+  for(const d of G.deer){d.dead=false;d.hp=CFG.deer.hp;}
+  G.wave=n;if(kit)dbgKit(n);beginPrep(true);spawnLurkers();
+  return 'Vorbereitung auf Ansturm '+n+(kit?' · voller Ausbau, Team-Level '+G.lvl:'');}
+function dbgStartWave(){if(G.phase==='rite'){settle();G.rite=1;beginPrep(true);}if(G.phase!=='prep')return '!Es läuft schon ein Ansturm';startWave();return 'Ansturm '+G.wave+' gestartet';}
+function dbgEndWave(){if(G.phase!=='wave')return '!Es läuft kein Ansturm';G.spawn.queue.length=0;G.enemies=G.enemies.filter(e=>e.home);return 'Ansturm '+G.wave+' gilt als überstanden';}
+function dbgRite(){if(G.phase!=='rite')return '!Die Siedlungsrune ist schon aktiv';settle();G.rite=1;beginPrep(true);return 'Siedlungsrune aktiviert';}
+function dbgMoreTime(){if(G.phase!=='prep')return '!Nur in der Vorbereitung';G.timer+=60;G.telegraph=[];alertOff('tele');return 'Vorbereitung +60 s';}
+
+/* ---- Helden ---- */
+function dbgHeal(){for(const h of dbgHeroes()){if(h.down){h.down=false;h.stab=0;h.healLeft=0;alertOff('down'+h.i);}h.hp=h.max;}return 'Geheilt';}
+function dbgDown(){const L=dbgHeroes().filter(h=>!h.down);if(!L.length)return '!Schon am Boden';for(const h of L)if(!G.ended)downHero(h);return 'Zu Boden geschickt';}
+function dbgRevive(){const L=dbgHeroes().filter(h=>h.down);if(!L.length)return '!Kein Held am Boden';for(const h of L)revive(h,G.heroes[1-h.i]||h);return 'Wiederbelebt – Stabilisierung läuft';}
+function dbgClass(c){for(const h of dbgHeroes()){h.cls=c;h.charging=false;h.queue=0;h.exec=0;}UI.buildPH();return 'Klasse: '+CFG.cls[c].name;}
+function dbgAuto(){let n=0;for(const h of G.heroes){n+=h.pend;botLevel(h);}return n?n+' Level-Wahlen automatisch verteilt':'!Keine offene Level-Wahl';}
+function dbgSafe(x,y){for(let i=0;i<60&&isWater(x,y);i++){x+=(BX-x)*.04;y+=(BY-y)*.04;}return [clamp(x,EDGE,MW-EDGE),clamp(y,EDGE,MH-EDGE)];}
+function dbgToward(o,d){const dx=BX-o.x,dy=BY-o.y,m=hyp(dx,dy)||1;return [o.x+dx/m*d,o.y+dy/m*d];}   /* Punkt vor einem Ziel, auf der Seite zur Basis */
+function dbgTp(q){const L=dbgHeroes();L.forEach((h,n)=>{const s=dbgSafe(q[0]+(L.length>1?(n?26:-26):0),q[1]);h.x=s[0];h.y=s[1];releasePlot(h);h.focus=-1;h.dashT=0;h.charging=false;});cameraUpdate(0,true);}
+
+/* ---- Siedlung ---- */
+function dbgPut(p,type){p.b=mkB(type);p.lost=false;p.pending=null;p.sel=0;p.cd=0;}
+const DBG_PLOTS=['wood','wood','stone','stone','kitchen','refinery','hus','hus','hus','hus','hus','hus'];
+function dbgWall(){let n=0;for(const p of G.plots)if(isBarrier(p)&&!p.b){dbgPut(p,p.kind);n++;}return 'Wall geschlossen ('+n+' Teile gebaut)';}
+function dbgPlots(){let n=0,k=0;for(const p of G.plots)if(p.kind==='plot'){if(!p.b){dbgPut(p,DBG_PLOTS[k%DBG_PLOTS.length]);n++;}k++;}return n+' Bauplätze bebaut';}
+function dbgCrew(){let need=0;for(const p of G.plots)if(isCrew(p))need+=crewMax(p);const up=G.pop<need;if(up){G.pop=need+4;syncVillagers();}
+  for(const p of G.plots)if(isCrew(p))p.b.worker=crewMax(p);return 'Hütten und Türme besetzt'+(up?' · Bevölkerung auf '+G.pop+' gesetzt':'');}
+function dbgTowers(){let n=0;for(const p of G.plots)if(p.kind==='tower'&&!p.b){dbgPut(p,'tower');n++;}dbgCrew();return n+' Türme gebaut, alle besetzt';}
+function dbgBuildAll(){dbgWall();dbgPlots();for(const p of G.plots)if(p.kind==='tower'&&!p.b)dbgPut(p,'tower');dbgCrew();return 'Kompletter Ausbau steht';}
+function dbgRaze(){for(const p of G.plots)if(p.kind!=='fire'&&p.b){p.b=null;p.pending=null;p.sel=0;p.lost=false;}return 'Alles abgerissen';}
+function dbgRepair(){for(const p of G.plots){if(p.b)p.b.hp=p.b.max;else if(isBarrier(p)&&p.lost)dbgPut(p,p.kind);}return 'Alles repariert';}
+function dbgHurtAll(k){let n=0;for(const p of G.plots)if(p.b&&p.kind!=='fire'){p.b.hp=Math.min(p.b.hp,Math.ceil(p.b.max*k));n++;}return n?n+' Bauwerke auf '+Math.round(k*100)+' % HP':'!Noch nichts gebaut';}
+function dbgBreak(kind){const p=G.plots.find(q=>q.kind===kind&&q.b);if(!p)return '!'+(kind==='gate'?'Kein Tor':'Keine Mauer')+' gebaut';damageBuilding(p,p.b.hp+1);return p.name+' zerstört';}
+function dbgPop(d){G.pop=Math.max(0,G.pop+d);if(workers()>G.pop)for(const p of G.plots)if(isCrew(p))p.b.worker=0;syncVillagers();return 'Bevölkerung '+G.pop+' / '+capacity();}
+function dbgNature(){for(const t of G.trees){t.stage=4;t.stock=CFG.tree.stock[4];t.t=0;}for(const s of G.stones){s.stock=CFG.stoneStock;s.t=0;}for(const d of G.deer){d.dead=false;d.hp=CFG.deer.hp;}return 'Bäume, Steine und Wild aufgefüllt';}
+
+/* ---- Gegner ---- */
+function dbgSpawn(type){const E=CFG.enemy[type],W=CFG.wave,w=G.wave,h=G.heroes[0],n=DBG.spawnN,at=DBG.spawnAt,a0=Math.random()*TAU;
+  for(let i=0;i<n;i++){let x,y;if(at<0){const a=i/n*TAU+a0,r=160+Math.random()*90;x=h.x+Math.cos(a)*r;y=h.y+Math.sin(a)*r;}else{const p=SPAWN[at];x=p.x+(Math.random()-.5)*70;y=p.y+(Math.random()-.5)*70;}
+    x=clamp(x,EDGE,MW-EDGE);y=clamp(y,EDGE,MH-EDGE);
+    if(E.lurk)mkEnemy(type,x,y,{home:true,mul:{hp:1+.05*(w-1),dmg:1+.02*(w-1),xp:1}});else mkEnemy(type,x,y,{wave:true,mul:{hp:W.hp(w),dmg:W.dmg(w),xp:1}});}
+  return n+' × '+E.name+(at<0?' beim Helden':' im '+DIRN[at]);}
+function dbgKillWave(){const L=G.enemies.filter(e=>!e.home);if(!L.length)return '!Keine Angreifer auf dem Feld';for(const e of L)hitEnemy(e,e.hp,null);return L.length+' Angreifer besiegt';}
+function dbgClearLurk(){const n=G.enemies.length;G.enemies=G.enemies.filter(e=>!e.home||CFG.enemy[e.type].boss);return (n-G.enemies.length)+' Waldgegner entfernt';}
+function dbgBossHp(){let n=0;for(const e of G.enemies)if(CFG.enemy[e.type].boss){e.hp=Math.min(e.hp,e.max*.1);n++;}return n?n+' Bosse auf 10 % HP':'!Kein Boss mehr am Leben';}
+function dbgBossBack(){let n=0;for(const l of LAIRS)if(!G.enemies.some(e=>e.type===l.type)){mkEnemy(l.type,l.x,l.y,{home:l});n++;}return n?n+' Bosse zurückgeholt':'!Alle Bosse leben noch';}
+
+/* ---- Ereignisse ---- */
+function dbgRefugees(){if(G.phase!=='prep')return '!Flüchtlinge kommen nur in der Vorbereitung';refugeesStart();return 'Flüchtlinge bitten um Aufnahme – Entscheidung an der Feuerstelle';}
+function dbgLocust(){if(G.phase!=='prep')return '!Heuschrecken kommen nur in der Vorbereitung';locustStart();return 'Heuschreckenplage gestartet';}
+function dbgRepairDlg(){if(!repairAllInfo().items.length)return '!Kein Schaden vorhanden – erst etwas beschädigen';UI.mq=['repair'];UI.nextModal();return 'Reparatur-Abfrage';}
+function dbgLevelDlg(){if(!G.heroes.some(h=>h.pend>0&&PLAYERS[h.i].dev!=='bot'))return '!Keine offene Level-Wahl – erst Level geben';UI.mq=['level'];UI.nextModal();return 'Level-Wahl';}
+/* Jedes neue Spiel beginnt als normales Spiel (PBI 1017): die Schalter gehen beim Start und beim Neustart von selbst aus */
+function dbgNormal(){for(const k of ['god','oneHit','noCd','run','free','gather1','freeze','hold'])DBG[k]=false;DBG.clock=-1;DBG.speed=1;MU.force=-1;}
+function dbgReset(){dbgNormal();DBG.info=DBG.ranges=false;return 'Alle Debug-Schalter aus';}
+const DBG_DEF={atk:CFG.hero.atkInterval,prep:CFG.prep,ref:CFG.demoRefund};
+const dbgTuned=()=>CFG.hero.atkInterval!==DBG_DEF.atk||CFG.prep!==DBG_DEF.prep||CFG.demoRefund!==DBG_DEF.ref;   /* weicht ein Balancing-Wert vom Standard ab? */
+function dbgValues(){CFG.hero.atkInterval=DBG_DEF.atk;CFG.prep=DBG_DEF.prep;CFG.demoRefund=DBG_DEF.ref;return 'Balancing-Werte wieder auf Standard';}
+
+/* ---- Menü ---- */
+function dbgDo(fn,label,close){if(!G||UI.screen!=='play')return;let msg;try{msg=fn();}catch(e){console.error(e);msg='!Fehler: '+e.message;}
+  if(typeof msg==='string'&&msg[0]==='!'){sfx.deny();dbgToast(msg.slice(1));dbgSync();return;}
+  G.debug=true;dbgDirty();sfx.confirm();dbgToast(typeof msg==='string'&&msg?msg:label);dbgSync();
+  if(close||UI.screen!=='play'||UI.modal)dbgClose();}
+function dbgBuild(){if(DBG.built)return;DBG.built=true;const root=$('dbgBody'),tabs=$('dbgTabs'),S=DBG.syncs=[];DBG.secs=[];DBG.tabsEl=[];
+  const mk=(tag,cls,txt,par)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(tag==='button')e.type='button';if(par)par.appendChild(e);return e;};
+  const tab=name=>{const i=DBG.secs.length,b=mk('button','dtab',name,tabs);b.addEventListener('click',()=>{sfx.ui();dbgTab(i);});DBG.tabsEl.push(b);const s=mk('div','dsec',null,root);s.hidden=true;DBG.secs.push(s);return s;};
+  const head=(s,t)=>mk('h3',null,t,s),grid=s=>mk('div','dgrid',null,s);
+  const btn=(par,label,fn,close)=>{const b=mk('button','dbtn',label,par);b.addEventListener('click',()=>dbgDo(fn,label,close));return b;};
+  const tog=(par,label,key)=>{const b=mk('button','dbtn dtog',label,par);b.dataset.k=key;b.addEventListener('click',()=>{DBG[key]=!DBG[key];if(G&&dbgActive())G.debug=true;sfx.ui();dbgSync();});S.push(()=>b.setAttribute('aria-pressed',DBG[key]?'true':'false'));return b;};
+  const seg=(s,label,opts,get,set)=>{const w=mk('div','dseg',null,s);mk('span','dl',label,w);const g=mk('div','dsg',null,w);
+    opts.forEach(o=>{const b=mk('button','dbtn',o[1],g);b.addEventListener('click',()=>{set(o[0]);sfx.ui();dbgSync();});S.push(()=>{b.setAttribute('aria-pressed',get()===o[0]?'true':'false');if(o[2])b.disabled=!o[2]();});});};
+  const num=(s,label,steps,get,set,fmt)=>{const w=mk('div','dseg',null,s);mk('span','dl',label,w);const g=mk('div','dsg',null,w),out=mk('b','dval num');
+    steps.forEach((d,n)=>{if(n===steps.length/2)g.appendChild(out);const b=mk('button','dbtn',d[1],g);b.addEventListener('click',()=>{set(get()+d[0]);sfx.ui();dbgSync();});});S.push(()=>{out.textContent=fmt(get());});};
+  let s,g;
+  /* 1 Ablauf */
+  s=tab('Ablauf');head(s,'Ansturm');
+  num(s,'Ziel-Ansturm',[[-10,'−10'],[-1,'−1'],[1,'+1'],[10,'+10']],()=>DBG.jump,v=>{DBG.jump=clamp(v,1,CFG.wave.max);},v=>v+' / '+CFG.wave.max);
+  g=grid(s);btn(g,'Zum Ziel-Ansturm springen',()=>dbgJump(DBG.jump,false),true).id='dJump';btn(g,'Springen mit Testaufbau',()=>dbgJump(DBG.jump,true),true).id='dJumpKit';
+  btn(g,'Ansturm jetzt starten',dbgStartWave,true).id='dStart';btn(g,'Ansturm überstehen',dbgEndWave,true).id='dEnd';btn(g,'Siedlungsrune aktivieren',dbgRite,true);btn(g,'Vorbereitung +60 s',dbgMoreTime);tog(g,'Vorbereitungszeit anhalten','hold');
+  head(s,'Zeit');
+  seg(s,'Spieltempo',[[.25,'¼'],[.5,'½'],[1,'1×'],[2,'2×'],[4,'4×'],[8,'8×']],()=>DBG.speed,v=>{DBG.speed=v;if(v!==1)G.debug=true;});
+  seg(s,'Tageszeit',[[-1,'Spielablauf'],[6.3,'Morgen'],[13,'Mittag'],[19.2,'Abend'],[1,'Nacht']],()=>DBG.clock,v=>{DBG.clock=v;if(v>=0){G.debug=true;G.clock=v;}else G.clock=clockTarget()%24;});   /* zurück im Spielablauf: die Uhr springt auf die Zeit, die zur Phase gehört */
+  head(s,'Spielende');g=grid(s);btn(g,'Sieg auslösen',()=>{win();return 'Sieg';},true).id='dWin';btn(g,'Niederlage auslösen',()=>{lose('Debug: Niederlage ausgelöst.');return 'Niederlage';},true).id='dLose';
+  /* 2 Helden */
+  s=tab('Helden');
+  seg(s,'Gilt für',[[0,'P1'],[1,'P2',()=>G.heroes.length>1],[2,'Beide',()=>G.heroes.length>1]],()=>G.heroes.length>1?DBG.who:0,v=>{DBG.who=v;});
+  head(s,'Schalter');g=grid(s);tog(g,'Unverwundbar','god');tog(g,'Ein Schlag besiegt','oneHit');tog(g,'Keine Abklingzeit','noCd');tog(g,'Doppeltes Lauftempo','run');
+  head(s,'Zustand');g=grid(s);btn(g,'Voll heilen',dbgHeal).id='dHeal';btn(g,'Zu Boden schicken',dbgDown).id='dDown';btn(g,'Wiederbeleben',dbgRevive).id='dRev';
+  btn(g,'Klasse: Axtkämpfer',()=>dbgClass('melee'));btn(g,'Klasse: Framea-Werfer',()=>dbgClass('framea'));
+  head(s,'Level (Team)');g=grid(s);btn(g,'+1 Level',()=>dbgLevels(1)?'Team-Level '+G.lvl:'!Höchstes Level erreicht').id='dLv1';btn(g,'+5 Level',()=>dbgLevels(5)?'Team-Level '+G.lvl:'!Höchstes Level erreicht');btn(g,'Höchstes Level',()=>dbgLevels(99)?'Team-Level '+G.lvl:'!Höchstes Level erreicht');
+  btn(g,'Wahlen automatisch verteilen',dbgAuto);btn(g,'Level-Wahl öffnen',dbgLevelDlg,true).id='dLvDlg';
+  head(s,'Teleport');g=grid(s);btn(g,'Basis',()=>dbgTp([BX,BY+84]),true).id='dTpBase';btn(g,'Tor zur Erde',()=>dbgTp([ARCH.x+12,ARCH.y+62]),true);btn(g,'Steinbruch',()=>dbgTp(dbgToward(MINES[0],70)),true);btn(g,'Wild',()=>dbgTp(dbgToward(DEER[0],90)),true);btn(g,'Waldlager',()=>dbgTp(dbgToward(CAMPS[0],250)),true);
+  LAIRS.forEach(l=>btn(g,'Boss: '+CFG.enemy[l.type].name.split(',')[0],()=>dbgTp(dbgToward(l,330)),true));
+  /* 3 Siedlung */
+  s=tab('Siedlung');head(s,'Lager');g=grid(s);
+  btn(g,'+100 von allem',()=>{for(const k in G.res)G.res[k]+=100;}).id='dRes';btn(g,'+1000 von allem',()=>{for(const k in G.res)G.res[k]+=1000;});btn(g,'Lager leeren',()=>{for(const k in G.res)G.res[k]=0;});tog(g,'Alles kostenlos','free');tog(g,'Sammeln: 1 Schlag','gather1');
+  btn(g,'Natur auffüllen',dbgNature);
+  head(s,'Volk');g=grid(s);btn(g,'+5 Bewohner',()=>dbgPop(5)).id='dPop';btn(g,'−5 Bewohner',()=>dbgPop(-5));btn(g,'Hütten und Türme besetzen',dbgCrew);
+  head(s,'Bauen');g=grid(s);btn(g,'Ganzen Wall bauen',dbgWall).id='dWall';btn(g,'Alle Türme bauen und besetzen',dbgTowers).id='dTowers';btn(g,'Alle Bauplätze bebauen',dbgPlots);btn(g,'Kompletter Ausbau',dbgBuildAll).id='dAll';btn(g,'Alles abreißen',dbgRaze).id='dRaze';
+  head(s,'Schaden');g=grid(s);btn(g,'Alles reparieren',dbgRepair);btn(g,'Alle Bauwerke auf 40 % HP',()=>dbgHurtAll(.4)).id='dHurt';btn(g,'Feuerstelle auf 30 % HP',()=>{G.fire.hp=Math.min(G.fire.hp,G.fire.max*.3);});btn(g,'Ein Tor zerstören',()=>dbgBreak('gate')).id='dGate';btn(g,'Eine Mauer zerstören',()=>dbgBreak('wall'));btn(g,'Reparatur-Abfrage öffnen',dbgRepairDlg,true).id='dRepDlg';
+  /* 4 Gegner */
+  s=tab('Gegner');
+  seg(s,'Anzahl',[[1,'1'],[5,'5'],[20,'20']],()=>DBG.spawnN,v=>{DBG.spawnN=v;});
+  seg(s,'Ort',[[-1,'Beim Helden'],[0,'Norden'],[1,'Osten'],[2,'Süden'],[3,'Westen']],()=>DBG.spawnAt,v=>{DBG.spawnAt=v;});
+  head(s,'Erzeugen');g=grid(s);for(const t of ['melee','ranged','heavy','wolf','schrat'])btn(g,CFG.enemy[t].name+(t==='melee'?' (Nahkampf)':t==='ranged'?' (Fernkampf)':t==='heavy'?' (schwer)':''),()=>dbgSpawn(t)).id='dSp_'+t;
+  head(s,'Eingreifen');g=grid(s);tog(g,'Gegner einfrieren','freeze');btn(g,'Alle Angreifer besiegen',dbgKillWave).id='dKill';btn(g,'Waldgegner entfernen',dbgClearLurk);
+  head(s,'Bosse');g=grid(s);btn(g,'Bosse auf 10 % HP',dbgBossHp).id='dBoss';btn(g,'Besiegte Bosse zurückholen',dbgBossBack);
+  /* 5 Ereignisse */
+  s=tab('Ereignisse');head(s,'Zwischenfälle');g=grid(s);btn(g,'Flüchtlinge jetzt',dbgRefugees,true).id='dRef';btn(g,'Heuschrecken jetzt',dbgLocust,true).id='dLoc';
+  head(s,'Musik');seg(s,'Stimmung',[[-1,'Automatisch'],[0,'Ruhig'],[1,'Kampf'],[2,'Kritisch']],()=>MU.force,v=>{MU.force=v;});
+  /* 6 Werte und Anzeige */
+  s=tab('Werte');head(s,'Balancing');
+  num(s,'Pause nach Schlag',[[-.1,'−0,1'],[.1,'+0,1']],()=>CFG.hero.atkInterval,v=>{CFG.hero.atkInterval=clamp(Math.round(v*10)/10,0,1.5);G.debug=true;},v=>v?v.toFixed(1)+' s':'keine');
+  num(s,'Vorbereitung',[[-30,'−30'],[-10,'−10'],[10,'+10'],[30,'+30']],()=>CFG.prep,v=>{CFG.prep=clamp(v,10,600);G.debug=true;},v=>v+' s');
+  num(s,'Abriss-Erstattung',[[-5,'−5'],[5,'+5']],()=>Math.round(CFG.demoRefund*100),v=>{CFG.demoRefund=clamp(v,0,100)/100;G.debug=true;UI.panelSig=[];},v=>v+' %');
+  head(s,'Anzeige');g=grid(s);tog(g,'Info-Anzeige','info');tog(g,'Reichweiten zeichnen','ranges');btn(g,'Alle Debug-Schalter aus',dbgReset).id='dReset';btn(g,'Werte auf Standard',dbgValues).id='dValues';
+  $('dbgClose').addEventListener('click',()=>dbgClose());
+  $('dbgHelp').textContent='Öffnen und schließen: Strg + Alt + Umschalt + D · Controller: beide Sticks 1 s eindrücken (L3 + R3) · Touch: 5× schnell auf das Phasen-Feld oben tippen. Im Menü: Pfeiltasten oder Steuerkreuz, Enter oder A, Reiter wechseln mit Q / E oder LB / RB, schließen mit Esc oder B. Das Spiel steht, solange das Menü offen ist. Eingriffe werden im Ergebnis als „kein Abnahmelauf“ vermerkt. Ein neues Spiel startet immer ohne Schalter; geänderte Balancing-Werte bleiben, bis du sie zurücksetzt.';
+}
+function dbgBadge(){const a=[];if(DBG.god)a.push('unverwundbar');if(DBG.oneHit)a.push('ein Schlag');if(DBG.noCd)a.push('keine Abklingzeit');if(DBG.run)a.push('Lauf ×2');if(DBG.free)a.push('kostenlos');if(DBG.gather1)a.push('Sammeln 1');
+  if(DBG.freeze)a.push('Gegner stehen');if(DBG.hold)a.push('Zeit steht');if(DBG.clock>=0)a.push('Uhr fest');if(DBG.speed!==1)a.push('Tempo ×'+DBG.speed);if(MU.force>=0)a.push('Musik fest');
+  const e=$('dbgBadge');e.hidden=!a.length;e.textContent='DEBUG · '+a.join(' · ');}
+function dbgSync(){dbgBadge();if(!DBG.built||!G)return;for(const f of DBG.syncs)f();
+  $('dbgState').textContent=(G.phase==='wave'?'Ansturm '+G.wave+' läuft':G.phase==='rite'?'Ankunft: Rune noch nicht aktiv':'Vorbereitung auf Ansturm '+G.wave)+' · Team-Level '+G.lvl+' · Holz '+G.res.wood+' · Stein '+G.res.stone+' · Volk '+G.pop+' / '+capacity()+' · Wall '+wallBuilt()+' / '+wallTotal()+' · Türme '+towerManned()+' / '+towerCount();}
+const dbgItems=()=>[...$('dbg').querySelectorAll('button')].filter(e=>!e.disabled&&e.offsetParent!==null);
+function dbgFocus(e){if(!e)return;try{e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'});}catch(x){}}
+function dbgTab(i,focus){const n=DBG.secs.length;DBG.tab=(i+n)%n;DBG.secs.forEach((s,k)=>{s.hidden=k!==DBG.tab;DBG.tabsEl[k].setAttribute('aria-selected',k===DBG.tab?'true':'false');});dbgSync();
+  if(focus)dbgFocus(DBG.secs[DBG.tab].querySelector('button:not(:disabled)'));}
+/* Fokus in eine Richtung: das nächste Bedienelement, das in dieser Richtung liegt */
+function dbgMove(dx,dy){const L=dbgItems();if(!L.length)return;const a=document.activeElement;if(!L.includes(a))return dbgFocus(DBG.secs[DBG.tab].querySelector('button:not(:disabled)')||L[0]);
+  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+  for(const e of L){if(e===a)continue;const q=e.getBoundingClientRect(),vx=q.left+q.width/2-cx,vy=q.top+q.height/2-cy,along=vx*dx+vy*dy,across=Math.abs(vx*dy)+Math.abs(vy*dx);if(along<6)continue;const sc=along+across*2.6;if(sc<bs){bs=sc;best=e;}}
+  if(best){dbgFocus(best);sfx.ui();}}
+function dbgToggle(){if(DBG.open)return dbgClose();
+  if(NET.role==='guest')return dbgToast('Debug-Menü: nur beim Host, er rechnet das Spiel');
+  if(UI.screen!=='play')return dbgToast('Debug-Menü: erst ein Spiel starten');
+  if(UI.paused)return dbgToast('Debug-Menü: erst die Pause beenden');
+  if(UI.modal)return dbgToast('Debug-Menü: erst den Dialog schließen');
+  dbgBuild();DBG.open=true;DBG.nav=null;DBG.jump=clamp(G.wave,1,CFG.wave.max);$('dbg').hidden=false;$('dbgCard').scrollTop=0;for(const el of UI.panelEl)if(el)el.hidden=true;dbgTab(DBG.tab,LASTDEV!=='touch');audioOn();sfx.ui();}
+function dbgClose(){if(!DBG.open)return;DBG.open=false;DBG.nav=null;$('dbg').hidden=true;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(e){}dbgBadge();dbgDirty();UI.flush();}
+/* Jedes Bild: Auslöser am Controller, Bedienung des offenen Menüs mit dem Controller, Meldung, Info-Anzeige */
+function dbgPoll(dt){const L=pads();let combo=false;for(const gp of L){const B=i=>!!(gp.buttons[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.5));if(B(10)&&B(11))combo=true;}
+  if(combo){if(!DBG.padLock){DBG.padT+=dt;if(DBG.padT>=.8){DBG.padLock=true;DBG.padT=0;dbgToggle();}}}else{DBG.padT=0;DBG.padLock=false;}
+  if(DBG.toastT>0){DBG.toastT-=dt;if(DBG.toastT<=0)$('dbgToast').hidden=true;}
+  dbgInfo(dt);
+  if(!DBG.open)return;
+  const n={x:0,y:0,a:false,b:false,lb:false,rb:false};
+  for(const gp of L){const B=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),ax=gp.axes[0]||0,ay=gp.axes[1]||0;if(B(12)||ay<-.6)n.y=-1;else if(B(13)||ay>.6)n.y=1;if(B(14)||ax<-.6)n.x=-1;else if(B(15)||ax>.6)n.x=1;n.a=n.a||B(0);n.b=n.b||B(1);n.lb=n.lb||B(4);n.rb=n.rb||B(5);}
+  const p=DBG.nav;DBG.nav=n;if(!p)return;                      /* erstes Bild nach dem Öffnen: gehaltene Tasten zählen nicht */
+  if(n.x||n.y){const go=()=>dbgMove(n.y?0:n.x,n.y);if(n.x!==p.x||n.y!==p.y){DBG.rep=.38;go();}else{DBG.rep-=dt;if(DBG.rep<=0){DBG.rep=.13;go();}}}
+  if(n.a&&!p.a){const e=document.activeElement;if(dbgItems().includes(e))e.click();}
+  if(!DBG.open)return;
+  if(n.b&&!p.b)return dbgClose();if(n.lb&&!p.lb)dbgTab(DBG.tab-1,true);if(n.rb&&!p.rb)dbgTab(DBG.tab+1,true);}
+function dbgInfo(dt){if(dt>0)DBG.fps=lerp(DBG.fps,1/dt,.05);const e=$('dbgInfo');if(!DBG.info||UI.screen!=='play'||!G){if(!e.hidden)e.hidden=true;return;}
+  DBG.infoT-=dt;if(DBG.infoT>0&&!e.hidden)return;DBG.infoT=.25;e.hidden=false;
+  const W=CFG.wave,w=clamp(G.wave,1,W.max),s=G.spawn,nw=G.enemies.filter(q=>!q.home).length,nb=G.enemies.filter(q=>CFG.enemy[q.type].boss).length,nl=G.enemies.length-nw-nb;
+  const T=['Eisenbund '+VERSION+' · '+Math.round(DBG.fps)+' Bilder/s · Tempo ×'+DBG.speed,
+    'Phase '+G.phase+' · Ansturm '+G.wave+' / '+W.max+' · '+(G.phase==='wave'?'läuft seit '+G.waveT.toFixed(1)+' s':'Zeit '+Math.max(0,G.timer).toFixed(1)+' s'),
+    'Angreifer '+nw+(s&&G.phase==='wave'?' · wartend '+s.queue.length+' · gleichzeitig höchstens '+s.max:'')+' · Waldgegner '+nl+' · Bosse '+nb,
+    'Werte Ansturm '+w+': '+W.count(w)+' Gegner · HP ×'+W.hp(w).toFixed(2)+' · Schaden ×'+W.dmg(w).toFixed(2)+' · Eingänge '+W.spawners(w),
+    'Wall '+wallBuilt()+' / '+wallTotal()+(G.open?' · offen':' · geschlossen')+' · Gegner in der Basis: '+(G.threat?'ja':'nein'),
+    'Volk '+G.pop+' / '+capacity()+' · eingesetzt '+workers()+' · Türme besetzt '+towerManned()+' / '+towerCount(),
+    'Team-Level '+G.lvl+' · Erfahrung '+Math.round(G.xp)+' / '+xpNeed()+' · Uhr '+G.clock.toFixed(1)+' · Musik '+['ruhig','Kampf','kritisch'][musicMood()]];
+  for(const h of G.heroes)T.push('P'+(h.i+1)+' '+hcls(h).name+' · HP '+Math.ceil(h.hp)+' / '+h.max+' · Ort '+Math.round(h.x)+', '+Math.round(h.y)+' · Aggro '+h.aggro.toFixed(1)+(h.down?' · am Boden':h.stab>0?' · stabilisiert sich':''));
+  e.textContent=T.join('\n');}
+/* Reichweiten in der Welt: Türme, Angriffs- und Aufmerksamkeitsradien, Heldenreichweite, Spawnpunkte, Basisgrenze */
+function dbgRanges(g,vis){g.save();g.lineWidth=1.5;g.setLineDash([7,6]);const C=(x,y,r,col)=>{g.strokeStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();};
+  g.strokeStyle='rgba(117,217,234,.7)';g.strokeRect(BASE.x0,BASE.y0,BASE.x1-BASE.x0,BASE.y1-BASE.y0);
+  for(const p of G.plots)if(p.kind==='tower'&&p.b&&vis(p,CFG.tower.range))C(p.x,p.y,CFG.tower.range,p.b.worker?'rgba(243,226,184,.85)':'rgba(243,226,184,.3)');
+  for(const e of G.enemies){const E=CFG.enemy[e.type],ag=E.boss?CFG.bossAggro:CFG.lurkAggro;if(!vis(e,Math.max(E.range,ag)+40))continue;C(e.x,e.y,E.range+11,'rgba(224,97,79,.9)');if(e.home){C(e.x,e.y,ag,'rgba(232,179,92,.7)');C(e.home.x,e.home.y,CFG.lurkLeash,'rgba(232,179,92,.25)');}}
+  for(const h of G.heroes){C(h.x,h.y,hcls(h).range,PCOL[h.i]);if(h.cls==='melee')C(h.x,h.y,CFG.hero.power.radius,'rgba(255,255,255,.35)');}
+  SPAWN.forEach((p,i)=>{if(!vis(p,80))return;C(p.x,p.y,46,'rgba(224,97,79,.9)');label(g,p.x,p.y-52,'Spawn '+DIRN[i],'#e0614f',12);});
+  g.setLineDash([]);g.restore();}
+/* Auslöser auf Tastatur und Touch; die Bedienung des offenen Menüs mit der Tastatur */
+function dbgBoot(){
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyD'&&e.ctrlKey&&e.altKey&&e.shiftKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dbgToggle();return;}
+    if(!DBG.open)return;
+    e.stopImmediatePropagation();const c=e.code;
+    if(c==='Escape'){e.preventDefault();if(!e.repeat)dbgClose();}
+    else if(c==='ArrowDown'||c==='KeyS'){e.preventDefault();dbgMove(0,1);}else if(c==='ArrowUp'||c==='KeyW'){e.preventDefault();dbgMove(0,-1);}
+    else if(c==='ArrowLeft'||c==='KeyA'){e.preventDefault();dbgMove(-1,0);}else if(c==='ArrowRight'||c==='KeyD'){e.preventDefault();dbgMove(1,0);}
+    else if(c==='KeyQ'||c==='PageUp'){e.preventDefault();if(!e.repeat)dbgTab(DBG.tab-1,true);}else if(c==='KeyE'||c==='PageDown'){e.preventDefault();if(!e.repeat)dbgTab(DBG.tab+1,true);}
+  },true);
+  $('chip').addEventListener('pointerdown',()=>{const t=performance.now();DBG.taps=DBG.taps.filter(x=>t-x<2500);DBG.taps.push(t);if(DBG.taps.length>=5){DBG.taps=[];dbgToggle();}});
 }
 /* ================= HUD UND MENÜS =================
    Geteilte Siedlungsdaten einmal, persönliche Helden-HUDs je Spieler, Baupanels in der Welt am Platz (GDD 10.3, 10.6; PBI 1013, 1153).
@@ -1973,7 +2222,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
       if(UI.modal==='repair'){if(inp.priTap)return UI.modalAct('yes');if(inp.cancel)return UI.modalAct('no');}
       else if(h.pend>0){if(inp.cyc){UI.msel[h.i]=(UI.msel[h.i]+inp.cyc+4)%4;sfx.ui();UI.drawModal();}if(inp.priTap)UI.levelPick(h.i,CFG.level.ups[UI.msel[h.i]][0]);}}},
   /* ---- Pause: jeder darf pausieren, weiter geht es erst, wenn beide bereit sind (GDD 10.7) ---- */
-  escape(){if(NET.role==='guest'){if(UI.screen==='play'&&!UI.paused)netSend({t:'c',c:'pause'});return;}   /* der Gast bittet den Host um die Pause */
+  escape(){if(DBG.open)dbgClose();if(NET.role==='guest'){if(UI.screen==='play'&&!UI.paused)netSend({t:'c',c:'pause'});return;}   /* der Gast bittet den Host um die Pause */
     if(UI.screen!=='play'||UI.paused)return;UI.paused=true;UI.ready=[false,!PLAYERS[1]||PLAYERS[1].dev==='bot'];UI.padPrev=[];$('pauseVol').appendChild($('volBox'));$('pause').hidden=false;$('keysPause').innerHTML=keysTable();UI.readyDraw();sfx.ui();if(NET.role==='host')netHostFrame();},   /* der Gast erfährt sofort von der Pause, auch wenn dieses Fenster gleich in den Hintergrund geht */
   readyDraw(){const how=i=>{const d=PLAYERS[i].dev;return d==='bot'?'KI':d==='net'?'am anderen Rechner':d==='pad'?'A drücken':d==='kb2'?'Enter drücken':'E oder Schaltfläche';};
     $('ready').innerHTML=PLAYERS.map((q,i)=>i).map(i=>'<span class="'+(UI.ready[i]?'ok':'')+'">P'+(i+1)+': '+(UI.ready[i]?'bereit':'wartet · '+how(i))+'</span>').join('');
@@ -1982,7 +2231,7 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
   pausePoll(){if(NET.role==='guest')return;const L=pads();let n=0;for(let i=0;i<PLAYERS.length;i++){const d=PLAYERS[i].dev;if(d!=='pad'&&d!=='solo')continue;const gp=L[d==='solo'?0:n++];if(!gp)continue;const a=!!(gp.buttons[0]&&gp.buttons[0].pressed);if(a&&UI.padPrev[i]===false){UI.ready[i]=!UI.ready[i];UI.readyDraw();}UI.padPrev[i]=a;}},
   resume(){UI.paused=false;$('pause').hidden=true;UI.flush();},
   flush(){for(const k in KEY)if(!KEY[k])delete KEY[k];inputFrameEnd();for(const P of PLAYERS)if(P.read)P.read(null);if(G)for(const h of G.heroes){h.atkPrev=true;h.secPrev=true;h.secOn=false;h.revGesture=false;}MOUSE.down=false;MOUSE.wheel=0;},
-  end(won,why){UI.screen='end';UI.endWhy=why;UI.modal=null;$('btnRestart').hidden=NET.role==='guest';$('endNote').textContent=NET.role==='guest'?'Der Host kann neu starten oder zurück in die Lobby gehen.':NET.role==='host'?'Neustart beginnt für beide neu. Beenden führt euch zurück in die Lobby.':'';$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
+  end(won,why){if(DBG.open)dbgClose();UI.screen='end';UI.endWhy=why;UI.modal=null;$('btnRestart').hidden=NET.role==='guest';$('endNote').textContent=NET.role==='guest'?'Der Host kann neu starten oder zurück in die Lobby gehen.':NET.role==='host'?'Neustart beginnt für beide neu. Beenden führt euch zurück in die Lobby.':'';$('modal').hidden=true;UI.setTouch();const s=G.stats;$('endT').textContent=won?'Sieg':'Niederlage';$('endT').className='endT '+(won?'win':'lose');$('endSub').textContent=why;
     $('endStats').innerHTML=[['Spielzeit',fmtT(G.t)],['Erreichter Ansturm',Math.min(G.wave,CFG.wave.max)+' / '+CFG.wave.max],['Team-Level',G.lvl],(G.heroes.length<2?['Besiegte Gegner',s.kills[0]]:['Besiegte Gegner P1 / P2',s.kills[0]+' / '+s.kills[1]]),['Bosse besiegt',s.bosses+' / '+LAIRS.length],['Modus',NET.role?'Lokal Koop (2 PCs)':G.heroes.length<2?'Singleplayer':PLAYERS[1].dev==='bot'?'Singleplayer mit KI-Partner':'Lokal Koop (1 PC)'],['Von Bewohnern geliefert',s.worked.wood+' Holz, '+s.worked.stone+' Stein'],['Gebäude gebaut / verloren',s.built+' / '+s.lost],['Debug oder geänderte Werte',G.debug?'ja – kein Abnahmelauf':'nein']].map(r=>'<span>'+r[0]+'</span><b class="num">'+r[1]+'</b>').join('');
     $('end').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;$('vote').hidden=true;},
   start(){audioOn();if(NET.role)netLeave();const rv=n=>document.querySelector('input[name='+n+']:checked').value,k=UI.setupKind,c0=rv('cls0');UI.mode=k==='solo'?'solo1':k==='ai'?'solo':rv('mode');
@@ -2008,12 +2257,12 @@ const UI={screen:'title',paused:false,modal:null,mq:[],msel:[0,0],ready:[false,f
     h.textContent=inApp?'Läuft als installierte App. Version '+VERSION+'.':INSTALL?'Dein Browser kann das Spiel als App installieren.':framed?'Als App installieren geht in der Fassung auf eurem Server, nicht in dieser Vorschau. Version '+VERSION+'.':location.protocol!=='https:'&&location.hostname!=='localhost'?'Als App installieren geht nur, wenn die Seite über HTTPS von einem Server kommt. Version '+VERSION+'.':ios?'iPhone und iPad: im Browser auf Teilen tippen, dann „Zum Home-Bildschirm“. Version '+VERSION+'.':'Als App installieren: im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Version '+VERSION+'.';},
   install(){if(!INSTALL)return;const ev=INSTALL;INSTALL=null;try{ev.prompt();ev.userChoice.then(()=>UI.installUI(),()=>UI.installUI());}catch(e){UI.installUI();}},
   /* Neustart stellt den Anfangszustand her; gehaltene Tasten lösen nichts aus (PBI 670) */
-  begin(){assign(UI.mode);newGame(UI.opts);if(NET.role){netReset();if(NET.role==='host')netSend({t:'go',opts:UI.opts});}if(UI.tuned)G.debug=true;UI.screen='play';UI.paused=false;UI.modal=null;UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;
+  begin(){assign(UI.mode);newGame(UI.opts);if(NET.role){netReset();if(NET.role==='host')netSend({t:'go',opts:UI.opts});}if(DBG.open)dbgClose();dbgNormal();if(dbgTuned())G.debug=true;dbgBadge();UI.screen='play';UI.paused=false;UI.modal=null;UI.rc={};UI.panelSig=[];UI.alertDirty=UI.voteDirty=UI.relicDirty=true;
     for(const id of ['title','pause','end','modal'])$(id).hidden=true;$('hud').hidden=false;$('ph1').style.opacity=PLAYERS[1]&&PLAYERS[1].dev==='bot'?'.85':'1';
     UI.setTouch();UI.buildPH();VIEW.split=false;VIEW.s=0;cameraUpdate(0,true);UI.flush();resize();},
   /* Spiel verlassen. Auf zwei Rechnern: Der Host führt beide zurück in die Lobby, der Gast trennt die Verbindung. */
   leave(){if(NET.role==='host'){netSend({t:'tolobby'});NET.lob.ready=false;UI.toTitle();NET.view='lobby';netDraw();UI.menu('menuNet');}else if(NET.role==='guest'){netLeave();UI.toTitle();}else UI.toTitle();},
-  toTitle(){UI.screen='title';UI.paused=false;UI.modal=null;for(const id of ['pause','end','modal'])$(id).hidden=true;$('hud').hidden=true;$('title').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;assign('solo');newGame({rite:false,refugees:false,locust:false});G.clock=18.7;UI.setTouch();UI.menu('menuMain');}
+  toTitle(){if(DBG.open)dbgClose();UI.screen='title';UI.paused=false;UI.modal=null;for(const id of ['pause','end','modal'])$(id).hidden=true;$('hud').hidden=true;$('title').hidden=false;for(const el of UI.panelEl)if(el)el.hidden=true;assign('solo');newGame({rite:false,refugees:false,locust:false});G.clock=18.7;UI.setTouch();UI.menu('menuMain');}
 };
 function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick'],['Blickrichtung','Maus · geteilt: Laufrichtung','Laufrichtung','Laufrichtung · rechter Stick überschreibt'],
   ['Angriff · halten lädt auf · Sammeln','Linke Maustaste, Leertaste','Num 0 (K)','RT'],['Dash','L Shift','Num , (L)','LB'],['Power-Fähigkeit','1','Num 1 (7)','A'],
@@ -2023,9 +2272,12 @@ function keysTable(){const rows=[['Bewegen','WASD','Pfeiltasten','Linker Stick']
 
 /* ================= START ================= */
 let last=0,INSTALL=null;
+/* Spieltempo aus dem Debug-Menü: langsamer über kürzere Schritte, schneller über mehrere Schritte pro Bild */
+function simStep(dt){const s=DBG.speed;if(s<=1)return update(dt*s);for(let i=0;i<s;i++){update(dt);if(G.ended||UI.modal||UI.paused||UI.screen!=='play')break;}}
 function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;
-  try{if(NET.role==='guest')netGuestFrame(dt);                                              /* der Gast rechnet nicht selbst, er zeigt den Zustand des Hosts */
-    else if(UI.screen==='play'&&!UI.paused){if(UI.modal)UI.modalPoll();else{NET.rec=NET.role==='host';try{update(dt);}finally{NET.rec=false;}}}else if(UI.paused)UI.pausePoll();
+  try{dbgPoll(dt);                                                                          /* Debug-Menü: Auslöser am Controller, Bedienung, Info-Anzeige */
+    if(NET.role==='guest')netGuestFrame(dt);                                                /* der Gast rechnet nicht selbst, er zeigt den Zustand des Hosts */
+    else if(UI.screen==='play'&&!UI.paused){if(DBG.open){/* das Spiel steht, solange das Debug-Menü offen ist */}else if(UI.modal)UI.modalPoll();else{NET.rec=NET.role==='host';try{simStep(dt);}finally{NET.rec=false;}}}else if(UI.paused)UI.pausePoll();
     if(NET.role==='host')netHostFrame();
     cameraUpdate(dt);render();if(UI.screen!=='title'){UI.hud(dt);drawMini(dt);}
     if(UI.screen==='title')UI.menuPoll();musicTick(dt);envTick(dt);inputFrameEnd();}catch(e){if(!frame.err){frame.err=true;console.error(e);}}
@@ -2047,16 +2299,12 @@ function boot(){paintTerrain();bindInput();resize();addEventListener('resize',re
   $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),o=e.target.closest('[data-k]');
     if(NET.role==='guest'){if(b)netSend({t:'c',c:'act',a:b.dataset.act});else if(o&&o.dataset.h==='1')netSend({t:'c',c:'lvl',k:o.dataset.k});return;}
     if(b)UI.modalAct(b.dataset.act);else if(o&&!(NET.role==='host'&&o.dataset.h==='1'))UI.levelPick(+o.dataset.h,o.dataset.k);});   /* auf zwei Rechnern wählt jeder nur für den eigenen Helden */
-  /* Lautstärke und Balancing */
+  /* Lautstärke; Balancing-Werte und Testhilfen stehen seit 0.10.0 im Debug-Menü (65_debug.js) */
   const bind=(id,get,set,fmt)=>{const el=$(id),out=$(id+'V');el.value=get();const show=()=>{if(out)out.textContent=fmt(+el.value);};show();el.addEventListener('input',()=>{set(+el.value);show();});};
   bind('vMus',()=>O.mus,v=>{O.mus=v;setVol();},v=>v+' %');bind('vSfx',()=>O.sfx,v=>{O.sfx=v;setVol();},v=>v+' %');bind('vUi',()=>O.ui,v=>{O.ui=v;setVol();},v=>v+' %');
   $('vMute').checked=mute;$('vMute').addEventListener('change',e=>setMute(e.target.checked));
   $('vLight').checked=O.light!==false;$('vLight').addEventListener('change',e=>{O.light=e.target.checked;saveO();});
-  bind('bAtk',()=>CFG.hero.atkInterval,v=>{CFG.hero.atkInterval=v;G.debug=UI.tuned=true;},v=>v?v.toFixed(1)+' s':'keine');bind('bPrep',()=>CFG.prep,v=>{CFG.prep=v;G.debug=UI.tuned=true;},v=>v+' s');bind('bRef',()=>CFG.demoRefund*100,v=>{CFG.demoRefund=v/100;G.debug=UI.tuned=true;UI.panelSig=[];},v=>v+' %');
-  $('dRes').addEventListener('click',()=>{G.res.wood+=100;G.res.stone+=100;G.debug=true;sfx.gain();});
-  $('dWave').addEventListener('click',()=>{if(G.phase==='prep'){G.timer=Math.min(G.timer,.05);G.debug=true;UI.ready=[true,true];UI.readyDraw();}});
-  $('dSkip').addEventListener('click',()=>{if(G.phase==='prep'){G.wave=Math.min(CFG.wave.max,G.wave+5);G.debug=true;sfx.ui();UI.rc={};}});
-  $('dXp').addEventListener('click',()=>{addXp(xpNeed()-G.xp);G.debug=true;UI.rc={};});
+  dbgBoot();
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&UI.screen==='play')UI.escape();});
   requestAnimationFrame(frame);}
 boot();
