@@ -1,6 +1,6 @@
 /* Eisenbund-Prototyp – Offline-Speicher für die installierte App.
    Bei jeder neuen Spielversion die Zeile VERSION anpassen, dann holt die App die neue Fassung. */
-const VERSION = 'eisenbund-0.10.0';
+const VERSION = 'eisenbund-0.11.0';
 const SHELL = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {

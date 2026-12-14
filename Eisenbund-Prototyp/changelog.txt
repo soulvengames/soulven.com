@@ -5,9 +5,214 @@ Changelog
 Dateien:    index.html (das ganze Spiel in einer Datei), dazu seit 0.5.0
             manifest.json, sw.js und vier Symbolbilder für die App-Installation
 Grundlage:  GDD Stand 28.11.2026, Azure-DevOps-Export "All Epics Features PBI2"
+Abgleich:   Zu jeder Version ab 0.11.0 gibt es ein eigenes Dokument, das den
+            Stand mit GDD und Board vergleicht.
 Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
             Abweichungen von GDD/Backlog und was geprüft wurde.
             "ANNAHME" = Wert, der im GDD ausdrücklich offen (OPEN) ist.
+
+
+--------------------------------------------------------------------------
+Version 0.11.0 – 14.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Großes Update nach den Vorgaben vom 14.12.: Basis an den Kartenrand,
+Türme besetzen sich selbst, Fähigkeiten 2 bis 4 für beide Klassen, schlauere
+Gegner, Anstürme mit Mustern. Dazu ab jetzt zu jeder Version ein Dokument,
+das den Stand mit GDD und Board abgleicht.
+
+Geändert: Karte und Basis
+- Die Basis liegt unten in der Mitte am Rand der Insel. Ihre Südseite ist
+  die Klippe zum Wolkenmeer: kein Wall, kein Tor, kein Angriff von dort.
+- Drei Lanes statt vier: Norden, Osten, Westen. Die Lane im Süden entfällt.
+  Der Weg von Norden ist jetzt länger (2.260 px statt 1.120).
+- Wall: 12 Mauersegmente und 3 Tore (bisher 16 und 4). Der ganze Wall
+  kostet 255 Holz und 90 Stein (bisher 340 und 120).
+- Turmplätze: 12 (Norden 6, Osten 3, Westen 3; bisher 16).
+- Bauplätze: weiter 12, aber neu angeordnet mit Sicherheitsabstand. Zwischen
+  zwei Bauwerken (auch Türmen, Feuerstelle und Bogen) bleiben überall
+  mindestens 39 px frei; ein Held ist 22 px breit.
+- Der Bifröst-Bogen ("Tor zur Erde") steht jetzt an der Klippe im Süden.
+- Wälder, Lager, Steinbrüche, Wild und Boss-Reviere sind neu verteilt. Die
+  beiden Lager nahe der Basis liegen am Rand der nächsten Wälder.
+
+Neu: Bewohner besetzen Türme von selbst
+- Im Ansturm beziehen Bewohner alle gebauten Türme automatisch. Dafür
+  kommen alle Bewohner in Frage, auch die aus den Hütten (die ruhen im
+  Ansturm ohnehin).
+- Nach dem Ansturm gehen alle dorthin zurück, wo sie vorher waren.
+- Gibt es weniger Bewohner als Türme, werden zuerst die Türme an den
+  angegriffenen Lanes besetzt.
+- Von Hand abziehen geht weiter (Taste "Verarbeiten" am Turm): Der Bewohner
+  steht dann am Feuer und der Turm bleibt leer, auch in späteren Anstürmen,
+  bis man ihn mit derselben Taste wieder freigibt.
+- Entfallen: Türme von Hand besetzen. Türme binden in der Vorbereitung
+  keine Bewohner mehr.
+
+Neu: Hammer statt Axt
+- Die Nahkampfklasse heißt Hammerkämpfer und trägt einen Hammer. Schwung,
+  Treffer, aufgeladener Schlag und Rundschlag klingen tiefer und schwerer,
+  der Treffer hat einen dumpfen Schlag mit kurzem Metallklang. Die Figur
+  schwingt den Hammer; Ausholen und Aufschlag sind eigene Bewegungen.
+
+Neu: Fähigkeiten 2 bis 4 (Tasten 2, 3, 4 · Num 2, 3, 4 · Controller B, X, Y)
+Freigeschaltet über das Team-Level: 2 ab Level 5, 3 ab Level 10, 4 ab
+Level 20. 1 Kachel/Feld = 48 px.
+- Hammerkämpfer
+    2 Erdbruch: Schlag auf den Boden, Riss in Blickrichtung über 5 Kacheln.
+      Alle Gegner darin sind 3 s betäubt (Bosse 1 s). Kein Schaden. Nach
+      0,42 s ist der Held wieder steuerbar. Abklingzeit 14 s.
+    3 Hammerwurf: Der Hammer springt im Umkreis von 5 Kacheln von Gegner zu
+      Gegner: 6 Treffer in 3 s, jeder mit dreifachem Schaden ("200 % mehr").
+      Sind es weniger Gegner, beginnt er wieder beim zuerst getroffenen. Der
+      Held steht so lange und ist verwundbar. Geht er zu Boden, endet der
+      Wurf sofort. Abklingzeit 22 s.
+    4 Donnerzorn: Taste 5 s halten (Donnerwolke, Blitze, Hammer leuchtet
+      blau), dann loslassen: Druckwelle, danach 60 s vierfacher Schaden bei
+      normalen Schlägen ("300 % mehr") und dreifaches Lauftempo. In dieser
+      Zeit verliert der Held gleichmäßig die Hälfte der HP, die er beim
+      Auslösen hatte, und regeneriert nicht. Abklingzeit 150 s.
+- Framea-Werfer
+    2 Speerwirbel: Gegner im Umkreis von 2 Feldern werden herumgewirbelt,
+      nach 2,2 s 5 Felder in Blickrichtung geschleudert und sind danach
+      1,5 s betäubt. Dauer 3 s, der Held ist so lange nicht steuerbar, aber
+      angreifbar. Kein Schaden. Bosse werden nicht erfasst. Abklingzeit 16 s.
+    3 Wuchtwurf: doppelte Reichweite, fünffacher Schaden ("400 % mehr"),
+      durchschlägt. Wer nah an der Flugbahn steht, ohne getroffen zu werden,
+      ist 1,4 s betäubt. Abklingzeit 18 s.
+    4 Nebelzwilling: Taste 3 s halten (Risse im Boden, dichter Nebel,
+      Blitze), dann loslassen: Ein Doppelgänger mit den Werten des Helden
+      verteidigt 60 s lang die Lane, die dem Helden am nächsten ist. Er
+      steht vor dem Tor dieser Lane, wirft Speere und den Speerfächer und
+      kann besiegt werden. Abklingzeit 150 s.
+- Zu früh losgelassen oder durch einen schweren Treffer oder eine Betäubung
+  unterbrochen: Fähigkeit 4 bricht ab (kurze Sperre von 2 bis 3 s).
+- Anzeige: Die Leiste jedes Helden zeigt alle vier Fähigkeiten mit Namen,
+  Abklingzeit und Level-Sperre. Auf Touch gibt es drei neue Tasten.
+- Der KI-Partner nutzt alle Fähigkeiten.
+
+Neu: Helden können betäubt werden
+- Ein betäubter Held kann sich etwa 1,2 s nicht bewegen und nichts tun.
+
+Geändert: Gegner
+- Ahnengeist: weicht zurück und wartet auf einen Kameraden, wenn er allein
+  vor dem Helden steht und ein anderer nachkommt. Fast immer (85 %), wenn
+  der nächste Treffer ihn besiegen würde, sonst manchmal (30 %); ein Teil
+  tut es nie.
+- Nachtkrieger: neuer Betäubungsschuss. 2 s aufladen, die Richtung steht
+  0,45 s vor dem Schuss fest und wird als Linie angezeigt. Treffer: 1,5-facher
+  Schaden und Betäubung. Zur Seite laufen oder Dash weicht aus. Alle 9 bis
+  14 s.
+- Waldgeist: explodiert 0,6 s nach dem Tod. Umkreis 74 px, 1,5-facher
+  Schaden an Helden. Der Bereich wird angezeigt.
+- Wolf heißt jetzt Riesenwolf und ist größer gezeichnet (Mähne, Fangzähne).
+  Er streift durch sein Revier, weicht einem Heldentreffer ein Feld zur
+  Seite aus (danach 3 bis 4,5 s nicht) und flieht unter 50 % HP, wenn der
+  Held ihn nicht einholen kann. 4 von 10 kämpfen bis zum Ende.
+- Waldschrat: jetzt Fernkämpfer, wirft Baumstämme (Reichweite 230 px).
+  Er hetzt jeden Riesenwolf im Umkreis von 300 px, der noch keine Aggro
+  hat, auf den Helden. Ist keiner da, greift er selbst an.
+- Bosse: Aggro zuerst auf den Helden, der zuerst in der Nähe war, danach
+  auf den, der bisher am meisten Schaden gemacht hat. Ist der außer
+  Reichweite, auf den, der noch da ist; dieser Wechsel heilt nicht. Erst
+  wenn kein Held mehr in Reichweite ist, verliert der Boss die Aggro und
+  heilt dann sofort 50 % seiner HP pro Sekunde. Behoben damit: Bosse durch
+  Hin- und Herlaufen verwirren.
+
+Geändert: Anstürme
+- Größe der ersten sechs: 6, 7, 20, 22, 26, 26 (bisher 10, 12, 15, 17, 20,
+  22). Ansturm 5 hat 20 % mehr Gegner als 4; Ansturm 6 so viele wie 5,
+  aber in Trupps. Die pauschalen +20 % aus 0.8.0 sind darin aufgegangen.
+- Ab Ansturm 7: 26 + 2,8 je Ansturm + 0,035 × Quadrat (Ansturm 10: 38,
+  25: 92, 50: 217).
+- Muster statt gleichmäßigem Strom:
+    Strom       1 bis 5   einzeln nacheinander
+    Gruppen     6         Trupps von 6 mit Pausen
+    Zange       7         zwei Lanes gleichzeitig
+    Finte       8         ein Trupp biegt ab und greift eine andere Lane an,
+                          der Trupp dort wartet, bis beide zugleich ankommen
+    Geleit      9         Schwere vorn, Schützen dahinter
+    Sturm       10, 20 …  Strom auf allen Lanes, zum Schluss ein Schwall
+    Belagerung  11        alle Lanes laufen auf ein Tor zusammen
+  Ab Ansturm 12 wiederholen sich Gruppen bis Belagerung im Wechsel.
+- Die Ansage vor dem Ansturm nennt die Lanes, auf denen Gegner erscheinen.
+  Wohin eine Finte läuft, verrät sie nicht.
+- Lanes: 1 (Ansturm 1 und 2), 2 (3 bis 6), 3 (ab 7).
+- Schützen ab Ansturm 3 (25 %, später bis 30 %), Schwere ab 4 (5 %, später
+  bis 22 %).
+- Stärke: +6 % HP und +2 % Schaden je Ansturm, ab Ansturm 7 zusätzlich
+  quadratisch (HP: Ansturm 20 = 2,9-fach, 50 = 11,7-fach).
+- Gleichzeitig aktiv: höchstens 10 + Ansturm-Nummer.
+
+Abstimmung in Testläufen
+Zwei KI-Helden (Hammerkämpfer und Framea-Werfer) haben reguläre Runden
+gespielt, in zwei Spielweisen:
+  "unachtsam": schlägt langsam, nutzt keine Fähigkeit und keinen Dash,
+               weicht nicht aus, baut nichts, 25 s Vorbereitung
+  "umsichtig": nutzt alles, weicht aus, zieht sich zurück, baut nach Plan
+               (Hütten, 3 Türme, Wall, weitere Türme), repariert
+Ergebnis mit den Werten dieser Version:
+  Ansturm   unachtsam (10 Läufe)              umsichtig (5 Läufe)
+  1         nie unter 69 % HP                 100 % HP
+  2         nie unter 62 % HP                 90 bis 100 % HP
+  3         unter 41 % HP, 1 Held am Boden,   53 bis 80 % HP
+            Feuerstelle einmal auf 5 %
+  4         3 von 10 verloren                 54 bis 92 % HP
+  5         4 von 7 verloren                  35 bis 91 % HP
+  6         2 von 3 verloren                  70 bis 100 % HP
+  7 bis 9   keiner kommt so weit              1 von 5 in Ansturm 8 verloren
+Ein längerer Lauf (umsichtig, 3 Läufe, vor der letzten kleinen Anhebung
+der Ansturmgrößen): bis Ansturm 22 ohne Niederschlag, ab 24 gehen Helden zu
+Boden, erste Niederlagen bei 26 und 32. Zwischen Ansturm 12 und 20 ist es
+für diese Bots eher ruhig, weil Wall und 12 Türme dann stehen.
+Einschränkung: Die Bots treffen und reagieren perfekt. Für Menschen ist
+derselbe Ansturm schwerer. Singleplayer mit einem Helden ist nicht neu
+abgestimmt.
+
+Geändert: sonst
+- KI-Partner: sammelt in der Vorbereitung auch Stein, weicht
+  Betäubungsschuss und Explosion aus und zieht sich fast besiegt zurück.
+- Debug-Menü: neuer Schalter "Fähigkeiten ohne Level", neuer Knopf "Helden
+  betäuben", Spawn-Orte Norden/Osten/Westen, Anzeige des Musters am
+  Ziel-Ansturm. "Alle Bauplätze bebauen" ergibt jetzt immer jede
+  Gebäudeart.
+- Zwei Rechner: Der Gast sieht und nutzt alles Neue (Fähigkeiten, Zwilling,
+  Ansagen).
+
+Abweichungen von GDD/Backlog
+Siehe das Dokument "Eisenbund: Abgleich Prototyp 0.11.0 mit GDD und Board".
+Kurz: Basis am Rand mit 3 Lanes, Turm-Automatik, Hammer, Fähigkeiten 2 bis
+4, Betäubung von Helden, neues Gegner-Verhalten und Ansturm-Muster stehen
+weder im GDD noch im Board.
+
+ANNAHMEN in dieser Version (nicht von dir vorgegeben)
+- 1 Kachel = 48 px. Abklingzeiten aller Fähigkeiten. Betäubungsdauern.
+- Erdbruch und Speerwirbel machen keinen Schaden (die Vorgabe nennt keinen).
+- Donnerzorn: "50 % der aktuellen HP" als Verlust über die ganze Minute
+  gelesen; dreifaches Tempo gilt fürs Laufen, nicht fürs Zuschlagen.
+- Nebelzwilling: 3 s Aufladen, 60 s Dauer, HP wie der Held.
+- Wuchtwurf durchschlägt alle Gegner auf der Bahn.
+- Waldgeist: 0,6 s Zündzeit, damit man ausweichen kann; trifft nur Helden.
+- Boss: Aggro-Reichweite 270 px zum Entdecken, 420 px zum Halten.
+- Abgezogene Turmwache: Turm bleibt leer, bis man ihn wieder freigibt.
+- Alle Zahlen der Anstürme und die Reihenfolge der Muster.
+
+Geprüft (automatisch, Chrome ohne Bildschirm)
+- Neuer Test 0.11.0: 79 von 79 Prüfungen bestanden. Darin Karte und
+  Abstände, Turm-Automatik, jede der sechs neuen Fähigkeiten mit Wirkung,
+  Dauer und Abbruch, jedes neue Gegner-Verhalten, Boss-Aggro, Ansturmgrößen
+  und Muster, Finte im Spiel, echte Tasten 2, 3, 4.
+- Zwei Rechner (zwei Browser, echte Verbindung): 22 + 5 + 11 bestanden.
+- Bisherige Tests, an Karte und Namen angepasst: Regeln 56, Menü und
+  Solo 27, Hütten-Bewohner 16, Licht 14, Debug-Menü 132.
+- 50 Anstürme mit unverwundbaren Helden: gewonnen, ohne Skriptfehler.
+- App-Installation und Offline-Start mit Version 0.11.0.
+- 9 Bilder der neuen Effekte und der Basis angesehen.
+- Entfallen: der alte Turm-Test (20 Prüfungen) passt nicht mehr zur
+  Automatik; seine noch gültigen Punkte stecken im neuen Test.
+- Nicht geprüft: Spiel von Menschen, echter Controller, echtes Telefon,
+  Klang nach Gehör, andere Browser als Chrome, zwei echte Rechner im WLAN,
+  Singleplayer-Balance, Klassenpaare außer Hammer + Framea (nur auf Fehler).
 
 
 --------------------------------------------------------------------------
