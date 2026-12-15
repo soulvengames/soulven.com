@@ -3,792 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Scrum Poker</title>
-<!-- PeerJS: browser-to-browser connections (WebRTC). Uses the free public PeerJS server only to connect browsers. -->
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>
-  :root {
-    --bg: #0e141b;
-    --panel: #151e28;
-    --panel-2: #1b2632;
-    --line: #2a3644;
-    --text: #e9eef3;
-    --muted: #8d9cab;
-    --accent: #f2b544;
-    --accent-ink: #231a05;
-    --felt: #1c3a32;
-    --felt-2: #142b25;
-    --card: #fbf6ea;
-    --card-ink: #1d2733;
-    --ok: #4cc38a;
-    --warn: #f2b544;
-    --danger: #ef6461;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  button { font: inherit; cursor: pointer; }
-  button:disabled { cursor: not-allowed; }
-  [hidden] { display: none !important; }
-
-  /* ---------- Header ---------- */
-  header {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
-  .brand-mark {
-    width: 26px; height: 34px; border-radius: 5px; background: var(--card); color: var(--card-ink);
-    display: grid; place-items: center; font-size: 14px; font-weight: 800; transform: rotate(-8deg);
-    box-shadow: 6px 2px 0 -1px var(--accent);
-  }
-  .pill {
-    font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
-    color: var(--muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  }
-  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .pill.ok::before { background: var(--ok); }
-  .pill.warn::before { background: var(--warn); }
-  .pill.err::before { background: var(--danger); }
-
-  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; }
-
-  /* ---------- Setup screens ---------- */
-  .center { max-width: 560px; margin: 4vh auto 0; }
-  h1 { font-size: 28px; margin: 0 0 6px; }
-  h2 { font-size: 20px; margin: 0 0 16px; }
-  .lead-text { color: var(--muted); margin: 0 0 24px; }
-  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .choice {
-    text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--text);
-    border-radius: var(--radius); padding: 20px; transition: border-color .15s, transform .15s;
-  }
-  .choice:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .choice strong { display: block; font-size: 17px; margin-bottom: 4px; }
-  .choice span { color: var(--muted); font-size: 14px; }
-  .choice .ico { font-size: 22px; display: block; margin-bottom: 10px; }
-
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  label.field { display: block; margin-bottom: 16px; }
-  label.field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  input[type=text], input[type=number] {
-    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--text); font: inherit;
-  }
-  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .deck-opts { display: grid; gap: 8px; }
-  .deck-opt {
-    display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line);
-    border-radius: 10px; cursor: pointer; background: var(--bg);
-  }
-  .deck-opt:has(input:checked) { border-color: var(--accent); }
-  .deck-opt input { margin-top: 4px; accent-color: var(--accent); }
-  .deck-opt small { display: block; color: var(--muted); }
-  .check { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; cursor: pointer; }
-  .check input { accent-color: var(--accent); width: 16px; height: 16px; }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .btn {
-    border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 600;
-    background: var(--accent); color: var(--accent-ink); transition: filter .15s, opacity .15s;
-  }
-  .btn:hover:not(:disabled) { filter: brightness(1.08); }
-  .btn:disabled { opacity: .35; }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .link { background: none; border: 0; color: var(--muted); padding: 0; text-decoration: underline; }
-  .error { color: var(--danger); font-size: 14px; margin: 0 0 14px; }
-
-  .spinner {
-    width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent);
-    animation: spin 1s linear infinite; margin: 0 auto 16px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ---------- Table screen ---------- */
-  .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-  .topbar h2 { margin: 0; }
-  .meta { color: var(--muted); font-size: 14px; }
-
-  .timer { min-width: 190px; text-align: right; }
-  .timer .t-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
-  .timer .t-value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
-  .timer .t-bar { height: 4px; border-radius: 4px; background: var(--line); margin-top: 6px; overflow: hidden; }
-  .timer .t-fill { height: 100%; background: var(--ok); width: 100%; transition: width .3s linear; }
-  .timer.warn .t-value { color: var(--warn); }
-  .timer.warn .t-fill { background: var(--warn); }
-  .timer.over .t-value { color: var(--danger); animation: pulse 1.2s ease-in-out infinite; }
-  .timer.over .t-fill { background: var(--danger); }
-  @keyframes pulse { 50% { opacity: .45; } }
-
-  .felt {
-    background: radial-gradient(ellipse at center, var(--felt) 0%, var(--felt-2) 100%);
-    border: 1px solid #2c5248; border-radius: 28px; padding: 34px 20px; min-height: 230px;
-    box-shadow: inset 0 0 60px rgba(0,0,0,.35);
-  }
-  .seats { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; }
-  .empty-table { color: #a9c3ba; text-align: center; margin: 60px 0; }
-  .seat { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; }
-  .seat-name { font-size: 13px; text-align: center; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .seat-name em { color: #a9c3ba; font-style: normal; }
-
-  .seat-card { width: 70px; height: 100px; perspective: 900px; }
-  .seat-card .inner {
-    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-    transition: transform .75s cubic-bezier(.2,.75,.25,1.15);
-  }
-  .seat-card.flipped .inner { transform: rotateY(180deg); transition-delay: var(--d, 0ms); }
-  .face {
-    position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .face.back {
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 6px, transparent 6px 12px),
-      linear-gradient(160deg, #c2862a, #8a5a14);
-    border: 3px solid var(--card); box-shadow: 0 6px 14px rgba(0,0,0,.35);
-  }
-  .face.front {
-    background: var(--card); color: var(--card-ink); transform: rotateY(180deg);
-    box-shadow: 0 6px 14px rgba(0,0,0,.35);
-  }
-  .seat-card.empty .face, .seat-card.novote .face { display: none; }
-  .seat-card.empty .inner, .seat-card.novote .inner {
-    border: 2px dashed rgba(255,255,255,.25); border-radius: 10px;
-    display: grid; place-items: center; color: rgba(255,255,255,.35);
-  }
-  .seat-card.novote .inner::after { content: "–"; font-size: 22px; }
-  .seat.me .seat-name { color: var(--accent); }
-
-  .num { font-size: 30px; font-weight: 800; line-height: 1; }
-  .unit { font-size: 12px; font-weight: 600; margin-top: 4px; text-transform: lowercase; opacity: .75; }
-
-  .status { text-align: center; color: var(--muted); margin: 16px 0 0; min-height: 22px; }
-  .summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-  .chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
-  .chip b { color: var(--accent); }
-
-  .controls {
-    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-    margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
-  }
-  .share { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
-  .share code { background: var(--bg); padding: 4px 8px; border-radius: 6px; color: var(--text); word-break: break-all; }
-
-  .hand-wrap { margin-top: 26px; text-align: center; }
-  .hand-hint { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-  .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .pick {
-    width: 72px; height: 104px; border-radius: 10px; border: 2px solid transparent;
-    background: var(--card); color: var(--card-ink); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.3);
-    transition: transform .15s, box-shadow .15s, border-color .15s, opacity .15s;
-  }
-  .pick:hover:not(:disabled) { transform: translateY(-6px); }
-  .pick.selected { border-color: var(--accent); transform: translateY(-12px); box-shadow: 0 10px 22px rgba(242,181,68,.35); }
-  .pick:disabled { opacity: .45; }
-  .pick:disabled.selected { opacity: 1; }
-
-  @media (max-width: 600px) {
-    .choices { grid-template-columns: 1fr; }
-    .timer { text-align: left; }
-    .seat { width: 78px; }
-    .seat-card { width: 58px; height: 84px; }
-    .pick { width: 60px; height: 88px; }
-    .num { font-size: 24px; }
-    .felt { padding: 24px 12px; }
-  }
-</style>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Scrum Poker · Soulven</title>
+<meta name="description" content="Internal planning poker for estimating backlog items as a team.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/img/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/scrumpoker.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <div class="brand"><div class="brand-mark">5</div> Scrum Poker</div>
-  <span id="conn" class="pill">Not connected</span>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="site-logo" href="./" aria-label="Soulven Scrum Poker, start"><span class="site-logo__mark" aria-hidden="true"></span></a>
+    <div class="site-header__product">Solutions <strong>Scrum Poker</strong></div>
+    <div class="site-header__side">
+      <div class="role-pill" id="role-pill" hidden><span id="role-pill-text">Leader</span></div>
+      <span class="badge badge--status badge--idle" id="conn" role="status" aria-live="polite">Offline</span>
+    </div>
+  </div>
 </header>
 
-<main>
-  <!-- 1. Choose role -->
-  <section id="screen-role" class="center">
-    <h1>Planning poker</h1>
-    <p class="lead-text">Everyone who opens this page joins the same session. Choose how you want to take part.</p>
-    <div class="choices">
-      <button class="choice" id="choose-lead">
-        <span class="ico">🎯</span>
-        <strong>Lead the session</strong>
-        <span>Pick the deck, set a timebox, reveal the cards and start new rounds.</span>
-      </button>
-      <button class="choice" id="choose-join">
-        <span class="ico">🃏</span>
-        <strong>Join as participant</strong>
-        <span>Pick your estimate. The cards stay hidden until the leader reveals them.</span>
-      </button>
-    </div>
-  </section>
+<main id="main">
+  <div class="stage">
+    <div class="wrap">
 
-  <!-- 2. Leader setup -->
-  <section id="screen-lead" class="center" hidden>
-    <div class="panel">
-      <h2>Session setup</h2>
-      <p id="lead-error" class="error" hidden></p>
-      <label class="field">
-        <span>Your name</span>
-        <input type="text" id="lead-name" maxlength="24" placeholder="e.g. Alex" autocomplete="off">
-      </label>
-      <div class="field" style="margin-bottom:16px">
-        <span class="hint" style="display:block;margin:0 0 6px;font-size:13px">Estimation deck</span>
-        <div class="deck-opts">
-          <label class="deck-opt">
-            <input type="radio" name="deck" value="fib" checked>
-            <div><strong>Fibonacci</strong><small>1, 2, 3, 5, 8, 13</small></div>
-          </label>
-          <label class="deck-opt">
-            <input type="radio" name="deck" value="time">
-            <div><strong>Time estimate</strong><small>1 hour, 4 hours, 1 day, 3 days, 5 days, 12 days, 15 days</small></div>
-          </label>
+      <!-- 1. Choose a role -->
+      <section id="screen-role" aria-labelledby="role-title">
+        <div class="stage__head">
+          <p class="eyebrow">Soulven Solutions · Planning</p>
+          <h1 id="role-title">Scrum Poker</h1>
+          <p class="lead">Estimate your backlog together. Everyone who opens this page joins the same session. Choose how you take part.</p>
         </div>
-      </div>
-      <label class="field">
-        <span>Timebox per round (minutes)</span>
-        <input type="number" id="lead-timer" min="0" max="180" step="1" value="0">
-        <div class="hint">0 = no timer. Otherwise a countdown runs for everyone each round. It is only a guide and doesn't block anything.</div>
-      </label>
-      <label class="check">
-        <input type="checkbox" id="lead-votes">
-        <span>I also want to vote</span>
-      </label>
-      <div class="row">
-        <button class="btn" id="lead-start">Start session</button>
-        <button class="link" data-back>Back</button>
-      </div>
-    </div>
-  </section>
+        <div class="cards cards--2">
+          <button type="button" class="card role-card" id="choose-lead">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span>
+            <h3>Lead the session</h3>
+            <p>Choose the deck, set a timebox per item, reveal the cards and start new rounds.</p>
+            <span class="link-cta">Set up session <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="card role-card" id="choose-join">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+            <h3>Join as participant</h3>
+            <p>Pick your estimate. All cards stay face down until the leader reveals them.</p>
+            <span class="link-cta">Join session <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </button>
+        </div>
+      </section>
 
-  <!-- 3. Participant setup -->
-  <section id="screen-join" class="center" hidden>
-    <div class="panel">
-      <h2>Join the session</h2>
-      <p id="join-error" class="error" hidden></p>
-      <label class="field">
-        <span>Your name</span>
-        <input type="text" id="join-name" maxlength="24" placeholder="e.g. Sam" autocomplete="off">
-      </label>
-      <div class="row">
-        <button class="btn" id="join-start">Join</button>
-        <button class="link" data-back>Back</button>
-      </div>
-    </div>
-  </section>
+      <!-- 2. Leader setup -->
+      <section id="screen-lead" aria-labelledby="lead-title" hidden>
+        <button type="button" class="back-link" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button>
+        <div class="stage__head">
+          <p class="eyebrow">Lead the session</p>
+          <h2 id="lead-title">Session setup</h2>
+        </div>
+        <form class="card form-card" id="lead-form" novalidate>
+          <p class="error" id="lead-error" role="alert" hidden></p>
+          <label class="field">
+            <span class="field__label">Your name</span>
+            <input class="input" type="text" id="lead-name" maxlength="24" placeholder="e.g. Alex" autocomplete="off" required>
+          </label>
+          <fieldset class="field">
+            <legend class="field__label">Estimation deck</legend>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="deck" value="fib" checked>
+                <span class="option__box"><strong>Fibonacci</strong><span>1 · 2 · 3 · 5 · 8 · 13</span></span>
+              </label>
+              <label class="option">
+                <input type="radio" name="deck" value="time">
+                <span class="option__box"><strong>Time estimate</strong><span>1 h · 4 h · 1 d · 3 d · 5 d · 12 d · 15 d</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span class="field__label">Timebox per item (minutes)</span>
+            <input class="input input--short" type="number" id="lead-timer" min="0" max="180" step="1" value="0" inputmode="numeric">
+            <p class="field__hint">0 = no timer. Otherwise a countdown runs for everyone in each round. It is only a guide and doesn't block anything.</p>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="lead-votes">
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>I also want to vote</span>
+          </label>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Start session <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </form>
+      </section>
 
-  <!-- 4. Waiting / connecting -->
-  <section id="screen-wait" class="center" hidden>
-    <div class="panel" style="text-align:center">
-      <div class="spinner"></div>
-      <p id="wait-text" style="margin:0 0 14px">Connecting…</p>
-      <button class="link" id="wait-cancel">Cancel</button>
-    </div>
-  </section>
+      <!-- 3. Participant setup -->
+      <section id="screen-join" aria-labelledby="join-title" hidden>
+        <button type="button" class="back-link" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button>
+        <div class="stage__head">
+          <p class="eyebrow">Join as participant</p>
+          <h2 id="join-title">Join the session</h2>
+        </div>
+        <form class="card form-card" id="join-form" novalidate>
+          <p class="error" id="join-error" role="alert" hidden></p>
+          <label class="field">
+            <span class="field__label">Your name</span>
+            <input class="input" type="text" id="join-name" maxlength="24" placeholder="e.g. Sam" autocomplete="off" required>
+          </label>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Join <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </form>
+      </section>
 
-  <!-- 5. Poker table -->
-  <section id="screen-table" hidden>
-    <div class="topbar">
-      <div>
-        <h2 id="round-title">Round 1</h2>
-        <div class="meta" id="round-meta"></div>
-      </div>
-      <div class="timer" id="timer" hidden>
-        <div class="t-label" id="timer-label">Timebox</div>
-        <div class="t-value" id="timer-value">00:00</div>
-        <div class="t-bar"><div class="t-fill" id="timer-fill"></div></div>
-      </div>
-    </div>
-
-    <div class="felt">
-      <div class="seats" id="seats"></div>
-      <p class="status" id="status"></p>
-      <div class="summary" id="summary"></div>
-    </div>
-
-    <div class="controls" id="leader-controls" hidden>
-      <div class="share">
-        Team joins via <code id="share-url"></code>
-        <button class="link" id="copy-url">Copy</button>
-      </div>
-      <div class="row">
-        <button class="btn" id="btn-reveal" disabled>Reveal cards</button>
-        <button class="btn ghost" id="btn-new" disabled>New round</button>
-      </div>
-    </div>
-
-    <div class="hand-wrap" id="hand-wrap" hidden>
-      <div class="hand-hint" id="hand-hint">Pick a card.</div>
-      <div class="hand" id="hand"></div>
-    </div>
-
-    <div style="text-align:center;margin-top:28px">
-      <button class="link" id="leave">Leave session</button>
-    </div>
-  </section>
-</main>
-
-<script>
-(() => {
-  'use strict';
-
-  // ---------- Config ----------
-  const DECKS = {
-    fib:  { label: 'Fibonacci',     values: ['1', '2', '3', '5', '8', '13'] },
-    time: { label: 'Time estimate', values: ['1 hour', '4 hours', '1 day', '3 days', '5 days', '12 days', '15 days'] }
-  };
-  const PING_MS = 4000;        // participant -> leader heartbeat
-  const BROADCAST_MS = 5000;   // leader -> participants state refresh (keeps timers in sync)
-  const TIMEOUT_MS = 90000;    // drop silent connections (generous: background tabs are throttled)
-
-  // All visitors of the same page URL share one session. Optional ?room=name for separate rooms.
-  const params = new URLSearchParams(location.search);
-  const roomName = (params.get('room') || 'default').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24) || 'default';
-  const hash = s => { let h = 2166136261 >>> 0; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
-  const ROOM_ID = 'scrumpoker-' + hash(location.host + location.pathname) + '-' + roomName;
-
-  // ---------- Helpers ----------
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
-  };
-  const cleanName = n => String(n || '').trim().slice(0, 24) || 'Anonymous';
-  const screens = ['role', 'lead', 'join', 'wait', 'table'];
-  const show = name => screens.forEach(n => { $('#screen-' + n).hidden = n !== name; });
-  const setConn = (text, kind) => { const el = $('#conn'); el.textContent = text; el.className = 'pill ' + (kind || ''); };
-  const faceHTML = v => {
-    const [n, ...u] = String(v).split(' ');
-    return `<span class="num">${esc(n)}</span>${u.length ? `<span class="unit">${esc(u.join(' '))}</span>` : ''}`;
-  };
-  const fmt = sec => { const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); };
-
-  // ---------- Shared client state ----------
-  let role = null;       // 'leader' | 'participant'
-  let peer = null;
-  let myId = null;
-  let myVote = null;
-  let S = null;          // last state snapshot (as broadcast by the leader)
-  let offset = 0;        // leader clock - local clock
-  let lastSeatSig = '', lastHandSig = '';
-  const intervals = [];
-
-  // ---------- Leader ----------
-  const L = { deck: 'fib', timerSec: 0, phase: 'voting', round: 1, roundStartedAt: 0, revealedAt: 0,
-              leaderName: '', leaderVotes: false, players: new Map(), conns: new Map() };
-
-  function startLeader(name, deck, minutes, votes) {
-    role = 'leader';
-    Object.assign(L, { deck, timerSec: minutes * 60, phase: 'voting', round: 1, roundStartedAt: 0, revealedAt: 0,
-                       leaderName: name, leaderVotes: votes });
-    L.players.clear(); L.conns.clear();
-    if (votes) L.players.set('leader', { name, vote: null, lastSeen: Infinity, isLeader: true });
-
-    $('#wait-text').textContent = 'Starting session…';
-    show('wait');
-    setConn('Connecting…', 'warn');
-
-    peer = new Peer(ROOM_ID);
-    peer.on('open', () => {
-      myId = 'leader';
-      L.roundStartedAt = Date.now();
-      setConn('Session live', 'ok');
-      $('#share-url').textContent = location.href.split('#')[0];
-      broadcast();
-      intervals.push(setInterval(leaderHousekeeping, BROADCAST_MS));
-    });
-    peer.on('connection', conn => {
-      conn.on('data', msg => onLeaderMessage(conn, msg));
-      conn.on('close', () => dropPlayer(conn.peer));
-      conn.on('error', () => dropPlayer(conn.peer));
-    });
-    peer.on('disconnected', () => { setConn('Reconnecting…', 'warn'); if (!peer.destroyed) peer.reconnect(); });
-    peer.on('error', err => {
-      if (err.type === 'unavailable-id') {
-        teardown();
-        show('lead');
-        showError('#lead-error', 'This session already has a leader. If you just closed or reloaded the leader tab, wait a few seconds and try again.');
-      } else if (err.type !== 'peer-unavailable') {
-        setConn('Connection problem', 'err');
-      }
-    });
-  }
-
-  function onLeaderMessage(conn, msg) {
-    if (!msg || typeof msg !== 'object') return;
-    const id = conn.peer;
-    if (msg.type === 'join') {
-      L.conns.set(id, conn);
-      const existing = L.players.get(id);
-      L.players.set(id, { name: cleanName(msg.name), vote: existing ? existing.vote : null, lastSeen: Date.now() });
-      broadcast();
-      return;
-    }
-    const p = L.players.get(id);
-    if (!p) return;
-    p.lastSeen = Date.now();
-    if (msg.type === 'vote' && L.phase === 'voting') {
-      p.vote = DECKS[L.deck].values.includes(msg.value) ? msg.value : null;
-      broadcast();
-    }
-  }
-
-  function dropPlayer(id) {
-    const c = L.conns.get(id);
-    L.conns.delete(id);
-    if (L.players.delete(id)) broadcast();
-    try { c && c.close(); } catch (e) { /* ignore */ }
-  }
-
-  function leaderHousekeeping() {
-    const now = Date.now();
-    for (const [id, p] of L.players) {
-      if (!p.isLeader && now - p.lastSeen > TIMEOUT_MS) dropPlayer(id);
-    }
-    broadcast();
-  }
-
-  function snapshot() {
-    return {
-      type: 'state', now: Date.now(), deck: L.deck, timerSec: L.timerSec, phase: L.phase, round: L.round,
-      roundStartedAt: L.roundStartedAt, revealedAt: L.revealedAt, leaderName: L.leaderName,
-      players: [...L.players].map(([id, p]) => ({
-        id, name: p.name, isLeader: !!p.isLeader, voted: p.vote !== null,
-        // Votes are only sent to participants once the cards are revealed.
-        vote: L.phase === 'revealed' ? p.vote : null
-      }))
-    };
-  }
-
-  function broadcast() {
-    const s = snapshot();
-    for (const c of L.conns.values()) { if (c.open) { try { c.send(s); } catch (e) { /* ignore */ } } }
-    applyState(s);
-  }
-
-  function allVoted() {
-    const ps = [...L.players.values()];
-    return ps.length > 0 && ps.every(p => p.vote !== null);
-  }
-
-  function reveal() {
-    if (L.phase !== 'voting' || !allVoted()) return;
-    L.phase = 'revealed';
-    L.revealedAt = Date.now();
-    broadcast();
-  }
-
-  function newRound() {
-    if (L.phase !== 'revealed') return;
-    L.phase = 'voting';
-    L.round += 1;
-    L.roundStartedAt = Date.now();
-    L.revealedAt = 0;
-    for (const p of L.players.values()) p.vote = null;
-    myVote = null;
-    broadcast();
-  }
-
-  // ---------- Participant ----------
-  let conn = null, retryT = null, openT = null, lastHeard = 0, myName = '';
-
-  function startParticipant(name) {
-    role = 'participant';
-    myName = name;
-    $('#wait-text').textContent = 'Connecting…';
-    show('wait');
-    setConn('Connecting…', 'warn');
-
-    peer = new Peer();
-    peer.on('open', id => { myId = id; connectToLeader(); });
-    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
-    peer.on('error', err => {
-      if (err.type === 'peer-unavailable') {
-        waiting('Waiting for the session leader to start the session…');
-      } else {
-        waiting('Connection problem – retrying…');
-      }
-      scheduleRetry();
-    });
-    intervals.push(setInterval(() => {
-      if (conn && conn.open) { try { conn.send({ type: 'ping' }); } catch (e) { /* ignore */ } }
-      if (S && conn && Date.now() - lastHeard > TIMEOUT_MS) {
-        waiting('Lost connection to the leader – reconnecting…');
-        connectToLeader();
-      }
-    }, PING_MS));
-  }
-
-  function waiting(text) {
-    S = null; lastSeatSig = ''; lastHandSig = '';
-    $('#wait-text').textContent = text;
-    show('wait');
-    setConn('Waiting', 'warn');
-  }
-
-  function connectToLeader() {
-    clearTimeout(retryT); clearTimeout(openT);
-    if (!peer || peer.destroyed) return;
-    if (conn) { const old = conn; conn = null; try { old.close(); } catch (e) { /* ignore */ } }
-    const c = peer.connect(ROOM_ID, { reliable: true });
-    conn = c;
-    openT = setTimeout(() => { if (conn === c && !c.open) scheduleRetry(0); }, 10000);
-    c.on('open', () => {
-      clearTimeout(openT);
-      lastHeard = Date.now();
-      c.send({ type: 'join', name: myName });
-      setConn('Connected', 'ok');
-    });
-    c.on('data', msg => {
-      if (conn !== c || !msg || msg.type !== 'state') return;
-      lastHeard = Date.now();
-      // If the leader dropped us (e.g. after a long sleep), join again.
-      if (!msg.players.some(p => p.id === myId)) c.send({ type: 'join', name: myName });
-      applyState(msg);
-    });
-    c.on('close', () => {
-      if (conn !== c) return;
-      waiting('The leader has left. Waiting for the session to continue…');
-      scheduleRetry();
-    });
-  }
-
-  function scheduleRetry(delay = 3000) {
-    clearTimeout(retryT);
-    retryT = setTimeout(() => {
-      if (!peer || peer.destroyed) return;
-      if (peer.open) connectToLeader(); else scheduleRetry();
-    }, delay);
-  }
-
-  // ---------- Voting ----------
-  function vote(v) {
-    if (!S || S.phase !== 'voting') return;
-    myVote = v;
-    if (role === 'leader') {
-      const me = L.players.get('leader');
-      if (me) { me.vote = v; broadcast(); }
-    } else if (conn && conn.open) {
-      conn.send({ type: 'vote', value: v });
-      renderHand();
-    }
-  }
-
-  // ---------- Rendering ----------
-  function applyState(s) {
-    const prev = S;
-    offset = s.now - Date.now();
-    S = s;
-    // New round (or fresh connection): clear the local selection.
-    if (role === 'participant' && (!prev || prev.round !== s.round)) myVote = null;
-    if ($('#screen-table').hidden) show('table');
-    render(prev ? prev.phase : null);
-  }
-
-  function render(prevPhase) {
-    const deck = DECKS[S.deck];
-    $('#round-title').textContent = 'Round ' + S.round;
-    $('#round-meta').textContent = deck.label + ' · led by ' + S.leaderName;
-    renderSeats(prevPhase);
-    renderStatus();
-    renderSummary();
-    renderHand();
-    updateTimer();
-  }
-
-  function renderSeats(prevPhase) {
-    const sig = JSON.stringify([S.phase, S.round, S.players.map(p => [p.id, p.name, p.voted, p.vote])]);
-    if (sig === lastSeatSig) return;
-    lastSeatSig = sig;
-    const wrap = $('#seats');
-    if (!S.players.length) {
-      wrap.innerHTML = '<p class="empty-table">Waiting for participants to join…</p>';
-      return;
-    }
-    const animate = prevPhase === 'voting' && S.phase === 'revealed';
-    wrap.innerHTML = S.players.map((p, i) => {
-      const cls = ['seat-card'];
-      if (S.phase === 'voting' && !p.voted) cls.push('empty');
-      if (S.phase === 'revealed') {
-        if (!p.vote) cls.push('novote');
-        else if (!animate) cls.push('flipped');
-      }
-      const me = p.id === myId;
-      return `<div class="seat ${me ? 'me' : ''}">
-        <div class="${cls.join(' ')}" style="--d:${i * 110}ms">
-          <div class="inner">
-            <div class="face back"></div>
-            <div class="face front">${p.vote ? faceHTML(p.vote) : ''}</div>
+      <!-- 4. Connecting / waiting -->
+      <section id="screen-wait" aria-live="polite" hidden>
+        <div class="stage__head">
+          <p class="eyebrow">Scrum Poker</p>
+          <h2>One moment</h2>
+        </div>
+        <div class="card waiting">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <p id="wait-text">Connecting…</p>
+            <div class="meta">The page keeps trying on its own.</div>
           </div>
         </div>
-        <div class="seat-name" title="${esc(p.name)}">${esc(p.name)}${me ? ' <em>(you)</em>' : ''}</div>
-      </div>`;
-    }).join('');
-    if (animate) {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        wrap.querySelectorAll('.seat-card:not(.novote)').forEach(el => el.classList.add('flipped'));
-      }));
-    }
-  }
+        <div class="btn-row"><button type="button" class="btn btn--outline btn--small" id="wait-cancel">Cancel</button></div>
+      </section>
 
-  function renderStatus() {
-    const total = S.players.length;
-    const voted = S.players.filter(p => p.voted).length;
-    let text;
-    if (S.phase === 'revealed') text = 'Cards revealed.' + (role === 'participant' ? ' Waiting for the leader to start a new round.' : '');
-    else if (!total) text = role === 'leader' ? 'Share the link below with your team.' : '';
-    else if (voted === total) text = role === 'leader' ? 'Everyone has voted – you can reveal the cards.' : 'Everyone has voted. Waiting for the leader to reveal…';
-    else text = `${voted} of ${total} voted`;
-    $('#status').textContent = text;
+      <!-- 5. Poker table -->
+      <section id="screen-table" aria-labelledby="round-title" hidden>
+        <div class="table-head">
+          <div>
+            <p class="eyebrow" id="round-meta">Fibonacci</p>
+            <h1 id="round-title">Round 1</h1>
+          </div>
+          <div class="timer" id="timer" role="timer" hidden>
+            <div class="timer__label" id="timer-label">Timebox</div>
+            <div class="timer__value" id="timer-value">00:00</div>
+            <div class="timer__bar"><div class="timer__fill" id="timer-fill"></div></div>
+          </div>
+        </div>
 
-    const isLeader = role === 'leader';
-    $('#leader-controls').hidden = !isLeader;
-    if (isLeader) {
-      $('#btn-reveal').disabled = !(S.phase === 'voting' && total > 0 && voted === total);
-      $('#btn-new').disabled = S.phase !== 'revealed';
-    }
-  }
+        <div class="card table">
+          <div class="seats" id="seats"></div>
+          <p class="table__status" id="status" aria-live="polite"></p>
+          <div class="summary" id="summary"></div>
+        </div>
 
-  function renderSummary() {
-    const el = $('#summary');
-    if (S.phase !== 'revealed') { el.innerHTML = ''; return; }
-    const order = DECKS[S.deck].values;
-    const votes = S.players.map(p => p.vote).filter(Boolean);
-    if (!votes.length) { el.innerHTML = ''; return; }
-    const counts = {};
-    votes.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
-    const distinct = Object.keys(counts).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    const chips = [];
-    if (distinct.length === 1) {
-      chips.push(`Consensus: <b>${esc(distinct[0])}</b>`);
-    } else {
-      const max = Math.max(...Object.values(counts));
-      const top = distinct.filter(v => counts[v] === max);
-      chips.push(`Range: <b>${esc(distinct[0])} – ${esc(distinct[distinct.length - 1])}</b>`);
-      chips.push(`Most votes: <b>${top.map(esc).join(' / ')}</b> (${max}×)`);
-      if (S.deck === 'fib') {
-        const avg = votes.reduce((a, v) => a + Number(v), 0) / votes.length;
-        chips.push(`Average: <b>${avg.toFixed(1)}</b>`);
-      }
-    }
-    el.innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join('');
-  }
+        <div class="card controls" id="leader-controls" hidden>
+          <div class="share">
+            <span>Team joins via</span>
+            <code id="share-url"></code>
+            <button type="button" class="btn btn--outline btn--small" id="copy-url"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="btn-reveal" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>Reveal cards</button>
+            <button type="button" class="btn btn--outline" id="btn-new" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>New round</button>
+          </div>
+        </div>
 
-  function renderHand() {
-    const canVote = role === 'participant' || (role === 'leader' && L.leaderVotes);
-    $('#hand-wrap').hidden = !canVote;
-    if (!canVote || !S) return;
-    const locked = S.phase !== 'voting';
-    $('#hand-hint').textContent = locked
-      ? 'Cards are revealed. Wait for the next round.'
-      : (myVote ? 'Your vote is in. You can change it until the cards are revealed.' : 'Pick your estimate.');
-    const sig = JSON.stringify([S.deck, locked, myVote]);
-    if (sig === lastHandSig) return;
-    lastHandSig = sig;
-    $('#hand').innerHTML = DECKS[S.deck].values.map(v =>
-      `<button class="pick ${v === myVote ? 'selected' : ''}" data-v="${esc(v)}" ${locked ? 'disabled' : ''} aria-pressed="${v === myVote}">${faceHTML(v)}</button>`
-    ).join('');
-  }
+        <div class="hand" id="hand-wrap" hidden>
+          <p class="eyebrow">Your estimate</p>
+          <p class="hand__hint" id="hand-hint">Pick a card.</p>
+          <div class="hand__cards" id="hand" role="group" aria-label="Estimate cards"></div>
+        </div>
 
-  function updateTimer() {
-    const el = $('#timer');
-    if (!S || !S.timerSec) { el.hidden = true; return; }
-    el.hidden = false;
-    const now = S.phase === 'revealed' ? S.revealedAt : Date.now() + offset;
-    const remaining = Math.max(0, Math.ceil(S.timerSec - (now - S.roundStartedAt) / 1000));
-    $('#timer-value').textContent = fmt(remaining);
-    $('#timer-fill').style.width = (remaining / S.timerSec * 100) + '%';
-    const over = remaining <= 0;
-    $('#timer-label').textContent = over ? "Time's up" : (S.phase === 'revealed' ? 'Timebox · stopped' : 'Timebox');
-    el.classList.toggle('over', over && S.phase === 'voting');
-    el.classList.toggle('warn', !over && remaining <= Math.min(30, S.timerSec * 0.25));
-  }
+        <div class="leave"><button type="button" class="link-button" id="leave">Leave session</button></div>
+      </section>
 
-  // ---------- Lifecycle ----------
-  function teardown() {
-    intervals.splice(0).forEach(clearInterval);
-    clearTimeout(retryT); clearTimeout(openT);
-    try { conn && conn.close(); } catch (e) { /* ignore */ }
-    try { peer && peer.destroy(); } catch (e) { /* ignore */ }
-    peer = null; conn = null; role = null; myId = null; myVote = null; S = null;
-    lastSeatSig = ''; lastHandSig = '';
-    setConn('Not connected', '');
-  }
+    </div>
+  </div>
+</main>
 
-  function showError(sel, text) { const el = $(sel); el.textContent = text; el.hidden = !text; }
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-logo" href="./" aria-label="Soulven Scrum Poker, start"><span class="site-logo__mark" aria-hidden="true"></span></a>
+      <p>Internal planning tool of Soulven GmbH. Votes travel directly between the browsers in a session. Nothing is stored on a server.</p>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ul>
+        <li>1. The leader starts a session</li>
+        <li>2. Everyone picks a card</li>
+        <li>3. The leader reveals and starts the next round</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <span>© Soulven GmbH <span id="year">2026</span></span>
+    <span>Scrum Poker · Soulven Solutions</span>
+  </div>
+</footer>
 
-  // ---------- Wiring ----------
-  $('#choose-lead').addEventListener('click', () => {
-    $('#lead-name').value = store.get('sp-name') || '';
-    showError('#lead-error', '');
-    show('lead');
-    $('#lead-name').focus();
-  });
-  $('#choose-join').addEventListener('click', () => {
-    $('#join-name').value = store.get('sp-name') || '';
-    showError('#join-error', '');
-    show('join');
-    $('#join-name').focus();
-  });
-  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show('role')));
-
-  $('#lead-start').addEventListener('click', () => {
-    const name = $('#lead-name').value.trim();
-    if (!name) return showError('#lead-error', 'Please enter your name.');
-    const minutes = Math.max(0, Math.min(180, Math.floor(Number($('#lead-timer').value) || 0)));
-    const deck = document.querySelector('input[name=deck]:checked').value;
-    store.set('sp-name', name);
-    showError('#lead-error', '');
-    startLeader(cleanName(name), deck, minutes, $('#lead-votes').checked);
-  });
-
-  $('#join-start').addEventListener('click', () => {
-    const name = $('#join-name').value.trim();
-    if (!name) return showError('#join-error', 'Please enter your name.');
-    store.set('sp-name', name);
-    startParticipant(cleanName(name));
-  });
-  $('#join-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('#join-start').click(); });
-  $('#lead-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lead-start').click(); });
-
-  $('#wait-cancel').addEventListener('click', () => { teardown(); show('role'); });
-  $('#leave').addEventListener('click', () => {
-    if (role === 'leader' && !confirm('Leaving ends the session for everyone. Continue?')) return;
-    teardown(); show('role');
-  });
-
-  $('#hand').addEventListener('click', e => {
-    const btn = e.target.closest('.pick');
-    if (!btn || btn.disabled) return;
-    const v = btn.dataset.v;
-    vote(v === myVote ? null : v);
-  });
-
-  $('#btn-reveal').addEventListener('click', reveal);
-  $('#btn-new').addEventListener('click', newRound);
-  $('#copy-url').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#share-url').textContent); $('#copy-url').textContent = 'Copied'; }
-    catch (e) { $('#copy-url').textContent = 'Copy failed'; }
-    setTimeout(() => { $('#copy-url').textContent = 'Copy'; }, 1500);
-  });
-
-  setInterval(() => { if (S) updateTimer(); }, 250);
-  window.addEventListener('beforeunload', () => { try { peer && peer.destroy(); } catch (e) { /* ignore */ } });
-
-  if (typeof Peer === 'undefined') {
-    setConn('PeerJS failed to load', 'err');
-  }
-})();
-</script>
+<script src="assets/js/peerjs.min.js"></script>
+<script src="assets/js/scrumpoker.js"></script>
 </body>
 </html>
