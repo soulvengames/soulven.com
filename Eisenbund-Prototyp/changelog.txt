@@ -13,6 +13,191 @@ Aufbau:     Neueste Version steht oben. Jede Version nennt Datum, Änderungen,
 
 
 --------------------------------------------------------------------------
+Version 0.12.0 – 15.12.2026
+--------------------------------------------------------------------------
+
+Anlass: Großes Update nach den Vorgaben vom 15.12.: düstere Welt mit Nebel
+des Krieges, 20 Anstürme statt 50, Nahrung als Pflicht, neue Gegner und
+Varianten, gemeinsame Abstimmungen mit Würfel, Held gestalten, Meta-Karten.
+
+Geändert: Helden
+- Hammerwurf: Der Hammerkämpfer bleibt während des Wurfs beweglich (laufen
+  und Dash). Zuschlagen und weitere Fähigkeiten gehen erst wieder, wenn der
+  Hammer zurück ist.
+- HP-Regeneration halbiert: 1,5 HP pro Sekunde (bisher 3).
+- Essen an der Feuerstelle: Taste "Verarbeiten" an der Feuerstelle kostet
+  1 Nahrung und heilt 8 HP (ANNAHME: bewusst wenig).
+- Der Text "Lädt auf" im Helden-HUD ist entfernt.
+
+Neu: Held gestalten und Meta-Karten (vor jeder Runde)
+- Je Spieler: Geschlecht (3), Hautton (6) und je 20 Varianten für Haare,
+  Oberkörper, Schultern und Beine (5 Formen × 4 Farben). Mit Vorschau und
+  "Zufall". Die Auswahl bleibt im Browser gespeichert. Die Spielerfarbe
+  bleibt am Ring unter dem Helden und am Namensschild.
+- Meta-Karten, eine je Held, die ersten fünf sind freigeschaltet:
+  1 Wodans Geist: gehst du zu Boden, kehrst du sofort mit voller HP zurück
+    (ANNAHME: einmal je Runde).
+  2 Lokis Geschick: 10 % Chance, dass ein Angriff dich verfehlt.
+  3 Donars Tatendrang: 2 % Chance auf doppelten Schaden beim normalen und
+    beim aufgeladenen Schlag, Anzeige "KRITISCH".
+  4 Jörds Hände: 1 Schlag weniger je Holz und Stein, Regeneration +50 %.
+  5 Heimdalls Schutz: ein Schild fängt genau den ersten Treffer ab und lädt
+    sich nach 5 s ohne Kampf wieder auf (Dauer ANNAHME).
+- Auf zwei Rechnern gestaltet jeder seinen Helden in der Lobby. Der
+  KI-Partner bekommt ein zufälliges Aussehen und keine Karte (ANNAHME).
+
+Geändert: Level-Aufstieg
+- Beide Spieler stimmen ab. Bei gleicher Stimme gilt sie sofort. Sonst
+  würfelt das Spiel zwischen den beiden Stimmen (ungerade: Stimme von P1,
+  gerade: Stimme von P2). Das Ergebnis gilt für beide Helden.
+- Allein entscheidet die eigene Stimme, der KI-Partner stimmt wie der
+  Spieler.
+
+Geändert: Ereignisse
+- Heuschrecken: können ab Ansturm 3 zu Beginn jedes Tages und jeder Nacht
+  kommen (Chance 20 %, ANNAHME), auch mehrfach. Sie sind nicht bekämpfbar.
+  Eine Nacht und einen Tag lang arbeiten alle Bewohner halb so gut: Hütten,
+  Gaststätte und Turmwachen (Türme schießen halb so schnell).
+- Flüchtlinge: Pop-up vor Ansturm 5, 10 und 15 (5, 7 und 10 Flüchtlinge,
+  Größe ANNAHME) mit drei Optionen: "Alle aufnehmen" (nur wählbar, wenn der
+  Wohnraum reicht), "Weg schicken" (50 %: sie greifen in der nächsten Nacht
+  als Sklaven mit Sprengsatz an), "Alle töten". Abgestimmt wird wie beim
+  Level-Aufstieg. Die Entscheidung an der Feuerstelle entfällt, ebenso die
+  alte Strafe (+50 % Gegner).
+
+Neu: Nahrung ist Pflicht
+- Jeder Bewohner isst zu Tagesbeginn 1 Nahrung. Der erste Tag ist frei.
+- Fehlt Nahrung, isst jeder unversorgte Bewohner stattdessen 10 Rohfleisch
+  (Lesart der Vorgabe, siehe "Offene Fragen").
+- Reicht beides nicht: Hunger. Hütten und Gaststätte arbeiten bis zum
+  nächsten Morgen halb so schnell (ANNAHME; Turmwachen sind nicht
+  betroffen).
+- Die Küche heißt jetzt Gaststätte. Sie braucht einen Bewohner und kocht
+  dann von selbst alle 4 s aus 3 Rohfleisch 1 Nahrung (Tempo ANNAHME). Das
+  Kochen von Hand entfällt.
+- Steinsammlerhütte: höchstens 2 Bewohner (bisher 3). Holzfällerhütte:
+  höchstens 2 (bisher 1).
+- Anzeige "Bewohner 50 %" in der Leiste, solange Plage oder Hunger wirkt.
+
+Geändert: Gegner
+- Alle Gegner haben doppelt so viele HP (auch Bosse, ANNAHME).
+- Drei Varianten: normal, gepanzert (nimmt 60 % des Schadens) und
+  beschildet (Schild in Höhe der HP, lädt nach 5 s ohne Treffer nach).
+  Anteile: gepanzert ab Ansturm 4 (8 %, bis 30 %), beschildet ab Ansturm 8
+  (5 %, bis 20 %); im Wald 20 % und 10 %. Alle Zahlen ANNAHME.
+- Nachtkrieger: Reichweite 300 (bisher 161) und damit größer als die der
+  Pfeiltürme (280). Hit and Run: hält Abstand, weicht zwischen zwei Schüssen
+  zurück oder zur Seite. Kommt der Held zu schnell heran (Dash oder näher
+  als 92 px), stellt er sich 2,6 s und schießt nur noch. Den
+  Betäubungsschuss setzt er zuerst und nur ein, wenn andere Gegner in der
+  Nähe sind; allein schießt er normal.
+- Neu: Eisriese als Mini-Boss in Ansturm 5, 10, 15 und 20 (1, 1, 2, 2;
+  ANNAHME). Doppelt so groß wie ein Waldgeist, Keule, jeder Schlag trifft
+  alle im Umkreis. Er lädt einen Schlag auf (1,5 s, angesagt): Wer getroffen
+  wird, fliegt 3 Kacheln zurück und ist 0,8 s betäubt.
+- Neu: Sklaven (weggeschickte Flüchtlinge). Ein Treffer genügt, dann
+  explodieren sie wie ein Waldgeist. Sonst greifen sie an wie schwache
+  Nahkämpfer.
+- Waldgegner bei Nacht: doppelter Schaden, halber erlittener Schaden,
+  Aggro-Reichweite 273 statt 210. Bosse sind davon ausgenommen (ANNAHME).
+- Beute liegt am Boden und wird beim Darüberlaufen aufgenommen:
+  Waldschrat 0–10 Holz, Riesenwolf 0–5 Rohfleisch, Hati 20–30 Rohfleisch,
+  Hrimthurs 30–40 Holz und 20–30 Stein, Lindwurm 20–30 Rohfleisch. Die
+  bisherige feste Boss-Beute (Leder, Nahrung, Stein, Holz) entfällt.
+
+Geändert: Anstürme
+- 20 Anstürme statt 50.
+- Weil alle Gegner doppelte HP haben, sind die Anzahlen auf rund 60 %
+  gesenkt (meine Abstimmung aus Testläufen, ANNAHME): Ansturm 1 bis 6 jetzt
+  4, 4, 12, 13, 16, 16 (bisher 6, 7, 20, 22, 26, 26), danach
+  16 + 1,7 (w−6) + 0,02 (w−6)² (Ansturm 10: 23, 15: 33, 20: 44; dazu
+  Eisriesen und Sklaven). Die Verhältnisse vom 14.12. bleiben: 5 hat 20 %
+  mehr als 4, 6 so viele wie 5. Trupps sind entsprechend kleiner.
+
+Neu: 20 Karten
+- Wälder, Steinbrüche, Wild, Lager der Waldgegner und Reviere der Bosse
+  stehen je Karte anders. Karte 1 ist die handgebaute Karte aus 0.11.0,
+  19 weitere werden nach festen Regeln errechnet: zwei Wälder, ein
+  Steinbruch und drei Wildwiesen liegen in Reichweite der Basis; Lager
+  liegen mindestens 520 px vom Wall und 430 px von diesen nahen Vorkommen
+  entfernt, ihre Aggro-Reichweite (nachts 273) erreicht beides nicht;
+  Bosse stehen mindestens 1.500 px von der Feuerstelle entfernt.
+- Die Karte wird beim Start gewürfelt; auf zwei Rechnern gibt der Host
+  sie vor. Im Debug-Menü lässt sich eine Karte fest einstellen.
+- Mehr grasende Tiere: 40 auf Karte 1 (bisher 25), 45 auf den anderen.
+- 16 Bauplätze statt 12 (vier neue im Norden der Basis).
+
+Neu: Nebel des Krieges und Minimap
+- Unerkundetes Gelände ist schwarz. Erkundetes ohne Sicht ist abgedunkelt
+  und zeigt keine Gegner, kein Wild und keine Beute. Sicht geben Helden
+  (340 px, nachts 270), Nebelzwillinge, die Siedlung und besetzte Türme
+  (330 px). Alle Zahlen ANNAHME.
+- Die Minimap ist auf den Helden zentriert und läuft mit; sie zeigt den
+  Nebel. Zwei Spieler an einem Gerät: jeder hat seine Minimap außen im
+  eigenen Helden-HUD. Allein, mit KI-Partner und auf zwei Rechnern: eine
+  Minimap oben rechts für den eigenen Helden.
+- Ressourcen-Leiste: mittig und nur so breit wie nötig.
+
+Geändert: Stimmung
+- Gelände, Himmel, Bäume und Licht sind dunkel und kalt, dazu ziehende
+  Nebelschwaden, kahle Flecken, Knochen und ein dunkler Bildrand. Der Tag
+  ist fahl und bedeckt.
+- Musik: Die ruhige Ebene ist jetzt düstere Überlebensmusik (Bordun, Wind,
+  Herzschlag-Trommel, klagende Stimme). Das Hauptmenü hat eine eigene
+  Musik: Bordun mit Hornrufen, Chor und Glasglocken, im achten Takt öffnet
+  sie sich nach Dur. Eigene Komposition, synthetisiert.
+- Einleitung beim Spielstart aus dem Menü: sechs kurze Seiten mit "Weiter"
+  und "Überspringen" (Text ist mein Vorschlag, ANNAHME). Abschaltbar in den
+  Einstellungen. Beim Neustart erscheint sie nicht.
+
+Debug-Menü
+- Neu: Karte fest einstellen, Nebel aus, Meta-Karte je Held, Varianten
+  beim Erzeugen von Gegnern, Eisriese und Sklave erzeugen, Sklaven zum
+  nächsten Ansturm, Hunger an/aus, Tagesbeginn (Bewohner essen), Beute
+  fallen lassen. "Heuschrecken" schaltet die Plage an und aus.
+
+Offene Fragen an dich
+1. Rohfleisch: Ich lese "10 Rohfleisch" je unversorgtem Bewohner. Wäre es
+   für alle zusammen gemeint, würde Rohfleisch besser sättigen als Nahrung
+   aus der Gaststätte.
+2. "Alle töten" hat keine Folge und ist damit immer besser als "Weg
+   schicken". Soll es etwas kosten?
+3. Die Gaststätte kostet weiter 100 Holz und 100 Stein. In den Testläufen
+   steht sie frühestens zu Ansturm 4 bis 5; davor herrscht ab Tag 3 Hunger.
+4. Wodans Geist ohne Begrenzung wäre Unverwundbarkeit; deshalb einmal je
+   Runde.
+
+Geprüft
+- t32 (neu): 38 von 38. Regeln dieser Version einzeln und über die echte
+  Oberfläche (Einrichtung, Einleitung, Abstimmung mit Tastatur und Maus).
+- Bestehende Prüfungen, an die neuen Regeln angepasst: t6 56/56,
+  t12 28/28, t16 17/17, t18 14/14, t27 22/22 (zwei Browser als Host und
+  Gast, mit Würfel-Abstimmung), t28 5/5, t29 133/133 (Debug-Menü),
+  t30 11/11, t31 79/79. Keine Skriptfehler.
+- Alle 20 Karten erzeugt und gegen die Abstandsregeln geprüft.
+- 20 Anstürme mit unverwundbaren Helden: Sieg, Level 14, keine Fehler.
+- App-Installation: Offline-Speicher meldet eisenbund-0.12.0.
+- Bilder angesehen: Titel, Einrichtung, Einleitung, Spiel bei Tag und
+  Nacht, alle Varianten mit Eisriese, Nebel im Wald, Plage, Abstimmung mit
+  Würfel, Telefonansicht.
+- Testläufe mit zwei KI-Helden (Hammer + Framea, Karte 1):
+  sorgfältig, erst Verteidigung (3 Läufe): Ansturm 1–2 leicht (HP nie
+  unter 84 %), 3–4 fordernd (48–76 %), 5 mit Eisriese sehr knapp (3–16 %),
+  6 ein Lauf mit Niederschlag, 8 in 2 von 3 Läufen verloren, 10 verloren.
+  sorgfältig, erst Gaststätte (2 Läufe): ein Lauf in Ansturm 5 verloren,
+  einer in Ansturm 10.
+  unachtsam, ohne Bauen (5 Läufe): 1–2 leicht, 3 sehr knapp (2–11 %),
+  4 ein Lauf verloren, 5 in allen übrigen 4 Läufen verloren.
+  Die KI trifft perfekt, plant und baut aber schlechter als Menschen; die
+  Zahlen zeigen die Richtung, nicht die Grenze.
+
+Nicht geprüft
+- Spiel von Menschen, echter Controller, echtes Telefon, Ton nach Gehör,
+  andere Browser, zwei echte Rechner im WLAN, Balance im Singleplayer.
+- Die Anstürme 11 bis 20 im regulären Spiel: Die KI kommt nicht so weit.
+
+
+--------------------------------------------------------------------------
 Version 0.11.0 – 14.12.2026
 --------------------------------------------------------------------------
 
